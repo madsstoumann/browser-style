@@ -1,0 +1,35 @@
+/* gap-decorations fallback — pseudo-element lines anchored to their item where row-rule is unsupported (Safari)
+   Docs: core/base.md § gap-decorations fallback */
+@supports not (row-rule: 1px solid) {
+	@layer layout.base {
+		lay-out[gap-decorations]:not([overflow]) {
+			--_gd-cg: calc(var(--layout-colmg) * var(--layout-space-unit));
+			--_gd-rg: calc(var(--layout-rg) * var(--layout-space-unit));
+
+			anchor-scope: --gd-first;
+
+			& > * { anchor-name: --gd; anchor-scope: --gd; }
+			& > :first-child { anchor-name: --gd, --gd-first; }
+		}
+		lay-out[gap-decorations*="cols"]:not([overflow]) > ::before,
+		lay-out[gap-decorations*="rows"]:not([overflow]) > ::after {
+			content: "";
+			pointer-events: none;
+			position: absolute;
+			position-anchor: --gd;
+		}
+		/* first column/row collapse to zero size: the start clamps to the first child's edge */
+		lay-out[gap-decorations*="cols"]:not([overflow]) > ::before {
+			--_gd-w: var(--layout-col-rule-w, var(--_rule-w));
+			background: var(--layout-col-rule-c, var(--_rule-c));
+			inset-block: max(calc(anchor(start) - var(--_gd-rg)), anchor(--gd-first start)) anchor(end);
+			inset-inline: max(calc(anchor(start) - (var(--_gd-cg) + var(--_gd-w)) / 2), anchor(--gd-first start)) calc(anchor(start) + (var(--_gd-cg) - var(--_gd-w)) / 2);
+		}
+		lay-out[gap-decorations*="rows"]:not([overflow]) > ::after {
+			--_gd-w: var(--layout-row-rule-w, var(--_rule-w));
+			background: var(--layout-row-rule-c, var(--_rule-c));
+			inset-block: max(calc(anchor(start) - (var(--_gd-rg) + var(--_gd-w)) / 2), anchor(--gd-first start)) calc(anchor(start) + (var(--_gd-rg) - var(--_gd-w)) / 2);
+			inset-inline: max(calc(anchor(start) - var(--_gd-cg) / 2), anchor(--gd-first start)) max(calc(anchor(end) - var(--_gd-cg) / 2), 0px);
+		}
+	}
+}

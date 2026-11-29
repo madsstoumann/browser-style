@@ -9,11 +9,17 @@
 	<meta name="description" content="Gap Decorations using CSS layout system">
 	<link rel="stylesheet" href="layout.min.css">
 	<link rel="stylesheet" href="/ui/layout/demo.css">
+	<link rel="stylesheet" href="../polyfills/gap-decorations.css">
 	<script type="module" src="../polyfills/attr-fallback.js"></script>
 	<style>
 		lay-out[gap-decorations] {
 			--layout-rule-w: 1px;
 			--layout-rule-c: #999;
+		}
+		/* border-radius over clip-path: clip-path would clip the Safari fallback lines */
+		lay-out[gap-decorations] item-card {
+			border-radius: 1em;
+			clip-path: none;
 		}
 	</style>
 </head>
@@ -54,6 +60,68 @@
 		<small>Complete grid decoration</small>
 		<p><code>&lt;lay-out lg="grid(3a)" gap-decorations="cols rows"&gt;</code></p>
 		<lay-out lg="grid(3a)" gap-decorations="cols rows">
+			<item-card></item-card>
+			<item-card></item-card>
+			<item-card></item-card>
+		</lay-out>
+	</section>
+	<h2>Rule Lists</h2>
+	<p>Width, style and colour accept comma-separated lists and <code>repeat()</code>. Values cycle across the gaps. The Safari fallback takes single values only, so a list draws no rule there.</p>
+	<section>
+		<h3>Alternating Row Rules</h3>
+		<small>A thick rule after every second row</small>
+		<p><code>&lt;lay-out lg="columns(2)" gap-decorations="rows" style="--layout-row-rule-w: 1px, 3px"&gt;</code></p>
+		<lay-out lg="columns(2)" gap-decorations="rows" style="--layout-row-rule-w: 1px, 3px">
+			<item-card></item-card>
+			<item-card></item-card>
+			<item-card></item-card>
+			<item-card></item-card>
+			<item-card></item-card>
+			<item-card></item-card>
+		</lay-out>
+	</section>
+
+	<h2>Inset</h2>
+	<p><strong>--layout-rule-i</strong> shortens rules at their ends: <code>&lt;cap&gt; / &lt;junction&gt;</code>. Positive values pull the ends in; <code>overlap-join</code> makes crossing rules meet.</p>
+	<section>
+		<h3>Inset Caps, Joined Crossings</h3>
+		<small>1rem off the outer edges, rules meet where they cross</small>
+		<p><code>&lt;lay-out lg="grid(3a)" gap-decorations="cols rows" style="--layout-rule-i: 1rem / overlap-join"&gt;</code></p>
+		<lay-out lg="grid(3a)" gap-decorations="cols rows" style="--layout-rule-i: 1rem / overlap-join">
+			<item-card></item-card>
+			<item-card></item-card>
+			<item-card></item-card>
+			<item-card></item-card>
+			<item-card></item-card>
+			<item-card></item-card>
+		</lay-out>
+	</section>
+
+	<h2>Break</h2>
+	<p><strong>--layout-rule-b</strong> sets where rules break: <code>none</code> (continuous), <code>intersection</code> (at every crossing) or <code>normal</code>.</p>
+	<section>
+		<h3>Break at Intersections</h3>
+		<small>Short segments with a gap at each crossing</small>
+		<p><code>&lt;lay-out lg="columns(3)" gap-decorations="cols rows" style="--layout-rule-b: intersection; --layout-rule-i: 0 / 0.5rem"&gt;</code></p>
+		<lay-out lg="columns(3)" gap-decorations="cols rows" style="--layout-rule-b: intersection; --layout-rule-i: 0 / 0.5rem">
+			<item-card></item-card>
+			<item-card></item-card>
+			<item-card></item-card>
+			<item-card></item-card>
+			<item-card></item-card>
+			<item-card></item-card>
+		</lay-out>
+	</section>
+
+	<h2>Visibility</h2>
+	<p><strong>--layout-rule-v</strong> decides which gaps get a rule: <code>all</code>, <code>around</code> (next to at least one item), <code>between</code> (between two items) or <code>normal</code>.</p>
+	<section>
+		<h3>Only Between Items</h3>
+		<small>The short last row draws no rule into the empty cell</small>
+		<p><code>&lt;lay-out lg="columns(3)" gap-decorations="cols rows" style="--layout-rule-v: between"&gt;</code></p>
+		<lay-out lg="columns(3)" gap-decorations="cols rows" style="--layout-rule-v: between">
+			<item-card></item-card>
+			<item-card></item-card>
 			<item-card></item-card>
 			<item-card></item-card>
 			<item-card></item-card>
