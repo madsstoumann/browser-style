@@ -11,8 +11,10 @@
 	<link rel="stylesheet" href="layout.min.css">
 	<link rel="stylesheet" href="/ui/layout/demo.css">
 	<script type="module" src="../polyfills/attr-fallback.js"></script>
+	<script type="module" src="/layout/demo-images.js"></script>
 </head>
 <body>
+	<label class="demo-images"><input type="checkbox" id="demo-images" switch> Images</label>
 	<h1>Animate-self: Reveal</h1>
 	<p>These demos show <strong>reveal</strong> animations on the <strong>lay-out</strong> container using <strong>animate-self</strong>.<br>
 	Scroll down to see containers reveal via clip-path as they enter the viewport.</p>
@@ -32,9 +34,9 @@
 		<small>Container reveals via circular clip-path.</small>
 		<p><code>&lt;lay-out animate-self="reveal(circle)" lg="columns(3)"&gt;</code></p>
 		<lay-out animate-self="reveal(circle)" lg="columns(3)">
-			<item-card></item-card>
-			<item-card></item-card>
-			<item-card></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/hubble.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/hubble.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/hubble.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/hubble.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/hubble.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/gastronomy.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/gastronomy.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/gastronomy.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/gastronomy.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/gastronomy.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/autumn.jpg" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/autumn.jpg 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/autumn.jpg 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/autumn.jpg 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/autumn.jpg 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
 		</lay-out>
 	</section>
 
@@ -43,9 +45,9 @@
 		<small>Container reveals via inset clip-path expanding from center.</small>
 		<p><code>&lt;lay-out animate-self="reveal(inset)" lg="columns(3)"&gt;</code></p>
 		<lay-out animate-self="reveal(inset)" lg="columns(3)">
-			<item-card></item-card>
-			<item-card></item-card>
-			<item-card></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/websummit.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/websummit.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/websummit.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/websummit.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/websummit.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/elephants.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/elephants.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/elephants.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/elephants.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/elephants.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/quantum.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/quantum.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/quantum.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/quantum.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/quantum.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
 		</lay-out>
 	</section>
 
@@ -54,9 +56,9 @@
 		<small>Container reveals via diamond-to-rectangle polygon clip-path.</small>
 		<p><code>&lt;lay-out animate-self="reveal(polygon)" lg="columns(3)"&gt;</code></p>
 		<lay-out animate-self="reveal(polygon)" lg="columns(3)">
-			<item-card></item-card>
-			<item-card></item-card>
-			<item-card></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/real_03.jpg" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/real_03.jpg 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/real_03.jpg 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/real_03.jpg 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/real_03.jpg 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/mindfulness.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/mindfulness.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/mindfulness.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/mindfulness.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/mindfulness.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/hammershus.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/hammershus.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/hammershus.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/hammershus.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/hammershus.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
 		</lay-out>
 	</section>
 
@@ -65,9 +67,9 @@
 		<small>Container reveals with superellipse (squircle) corners via <strong>corner-shape</strong>.</small>
 		<p><code>&lt;lay-out animate-self="reveal(superellipse)" lg="columns(3)"&gt;</code></p>
 		<lay-out animate-self="reveal(superellipse)" lg="columns(3)">
-			<item-card></item-card>
-			<item-card></item-card>
-			<item-card></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/summersalad.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/summersalad.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/summersalad.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/summersalad.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/summersalad.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/destinations.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/destinations.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/destinations.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/destinations.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/destinations.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/nordic-table-series.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/nordic-table-series.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/nordic-table-series.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/nordic-table-series.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/nordic-table-series.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
 		</lay-out>
 	</section>
 
@@ -83,9 +85,9 @@
 		<small>Container reveals from a hexagon.</small>
 		<p><code>&lt;lay-out animate-self="reveal(hex)" lg="columns(3)"&gt;</code></p>
 		<lay-out animate-self="reveal(hex)" lg="columns(3)">
-			<item-card></item-card>
-			<item-card></item-card>
-			<item-card></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/hubble.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/hubble.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/hubble.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/hubble.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/hubble.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/gastronomy.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/gastronomy.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/gastronomy.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/gastronomy.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/gastronomy.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/autumn.jpg" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/autumn.jpg 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/autumn.jpg 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/autumn.jpg 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/autumn.jpg 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
 		</lay-out>
 	</section>
 
@@ -94,9 +96,9 @@
 		<small>Container reveals from a star.</small>
 		<p><code>&lt;lay-out animate-self="reveal(star)" lg="columns(3)"&gt;</code></p>
 		<lay-out animate-self="reveal(star)" lg="columns(3)">
-			<item-card></item-card>
-			<item-card></item-card>
-			<item-card></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/websummit.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/websummit.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/websummit.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/websummit.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/websummit.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/elephants.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/elephants.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/elephants.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/elephants.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/elephants.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/quantum.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/quantum.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/quantum.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/quantum.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/quantum.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
 		</lay-out>
 	</section>
 
@@ -105,9 +107,9 @@
 		<small>Container reveals from a rhombus.</small>
 		<p><code>&lt;lay-out animate-self="reveal(rhomb)" lg="columns(3)"&gt;</code></p>
 		<lay-out animate-self="reveal(rhomb)" lg="columns(3)">
-			<item-card></item-card>
-			<item-card></item-card>
-			<item-card></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/real_03.jpg" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/real_03.jpg 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/real_03.jpg 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/real_03.jpg 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/real_03.jpg 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/mindfulness.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/mindfulness.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/mindfulness.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/mindfulness.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/mindfulness.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/hammershus.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/hammershus.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/hammershus.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/hammershus.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/hammershus.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
 		</lay-out>
 	</section>
 
@@ -116,9 +118,9 @@
 		<small>Container reveals from a plus.</small>
 		<p><code>&lt;lay-out animate-self="reveal(plus)" lg="columns(3)"&gt;</code></p>
 		<lay-out animate-self="reveal(plus)" lg="columns(3)">
-			<item-card></item-card>
-			<item-card></item-card>
-			<item-card></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/summersalad.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/summersalad.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/summersalad.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/summersalad.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/summersalad.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/destinations.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/destinations.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/destinations.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/destinations.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/destinations.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/nordic-table-series.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/nordic-table-series.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/nordic-table-series.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/nordic-table-series.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/nordic-table-series.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
 		</lay-out>
 	</section>
 
@@ -127,9 +129,9 @@
 		<small>Container reveals from a circle.</small>
 		<p><code>&lt;lay-out animate-self="reveal(circ)" lg="columns(3)"&gt;</code></p>
 		<lay-out animate-self="reveal(circ)" lg="columns(3)">
-			<item-card></item-card>
-			<item-card></item-card>
-			<item-card></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/hubble.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/hubble.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/hubble.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/hubble.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/hubble.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/gastronomy.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/gastronomy.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/gastronomy.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/gastronomy.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/gastronomy.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/autumn.jpg" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/autumn.jpg 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/autumn.jpg 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/autumn.jpg 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/autumn.jpg 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
 		</lay-out>
 	</section>
 
@@ -138,9 +140,9 @@
 		<small>Container reveals from a downward point.</small>
 		<p><code>&lt;lay-out animate-self="reveal(pt-d)" lg="columns(3)"&gt;</code></p>
 		<lay-out animate-self="reveal(pt-d)" lg="columns(3)">
-			<item-card></item-card>
-			<item-card></item-card>
-			<item-card></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/websummit.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/websummit.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/websummit.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/websummit.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/websummit.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/elephants.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/elephants.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/elephants.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/elephants.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/elephants.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/quantum.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/quantum.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/quantum.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/quantum.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/quantum.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
 		</lay-out>
 	</section>
 
@@ -149,9 +151,9 @@
 		<small>Container reveals from a notched base.</small>
 		<p><code>&lt;lay-out animate-self="reveal(pt-u)" lg="columns(3)"&gt;</code></p>
 		<lay-out animate-self="reveal(pt-u)" lg="columns(3)">
-			<item-card></item-card>
-			<item-card></item-card>
-			<item-card></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/real_03.jpg" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/real_03.jpg 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/real_03.jpg 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/real_03.jpg 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/real_03.jpg 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/mindfulness.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/mindfulness.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/mindfulness.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/mindfulness.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/mindfulness.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/hammershus.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/hammershus.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/hammershus.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/hammershus.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/hammershus.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
 		</lay-out>
 	</section>
 
@@ -160,9 +162,9 @@
 		<small>Container reveals from a left-pointing tab.</small>
 		<p><code>&lt;lay-out animate-self="reveal(pt-l)" lg="columns(3)"&gt;</code></p>
 		<lay-out animate-self="reveal(pt-l)" lg="columns(3)">
-			<item-card></item-card>
-			<item-card></item-card>
-			<item-card></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/summersalad.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/summersalad.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/summersalad.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/summersalad.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/summersalad.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/destinations.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/destinations.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/destinations.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/destinations.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/destinations.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/nordic-table-series.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/nordic-table-series.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/nordic-table-series.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/nordic-table-series.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/nordic-table-series.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
 		</lay-out>
 	</section>
 
@@ -171,9 +173,9 @@
 		<small>Container reveals from a right-pointing tab.</small>
 		<p><code>&lt;lay-out animate-self="reveal(pt-r)" lg="columns(3)"&gt;</code></p>
 		<lay-out animate-self="reveal(pt-r)" lg="columns(3)">
-			<item-card></item-card>
-			<item-card></item-card>
-			<item-card></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/hubble.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/hubble.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/hubble.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/hubble.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/hubble.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/gastronomy.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/gastronomy.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/gastronomy.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/gastronomy.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/gastronomy.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/autumn.jpg" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/autumn.jpg 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/autumn.jpg 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/autumn.jpg 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/autumn.jpg 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
 		</lay-out>
 	</section>
 
@@ -182,9 +184,9 @@
 		<small>Container reveals from a right-cut slant.</small>
 		<p><code>&lt;lay-out animate-self="reveal(cut-r)" lg="columns(3)"&gt;</code></p>
 		<lay-out animate-self="reveal(cut-r)" lg="columns(3)">
-			<item-card></item-card>
-			<item-card></item-card>
-			<item-card></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/websummit.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/websummit.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/websummit.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/websummit.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/websummit.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/elephants.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/elephants.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/elephants.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/elephants.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/elephants.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/quantum.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/quantum.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/quantum.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/quantum.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/quantum.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
 		</lay-out>
 	</section>
 
@@ -193,9 +195,9 @@
 		<small>Container reveals from a left-cut slant.</small>
 		<p><code>&lt;lay-out animate-self="reveal(cut-l)" lg="columns(3)"&gt;</code></p>
 		<lay-out animate-self="reveal(cut-l)" lg="columns(3)">
-			<item-card></item-card>
-			<item-card></item-card>
-			<item-card></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/real_03.jpg" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/real_03.jpg 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/real_03.jpg 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/real_03.jpg 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/real_03.jpg 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/mindfulness.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/mindfulness.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/mindfulness.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/mindfulness.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/mindfulness.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/hammershus.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/hammershus.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/hammershus.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/hammershus.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/hammershus.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
 		</lay-out>
 	</section>
 
@@ -204,9 +206,9 @@
 		<small>Container reveals from a right skew.</small>
 		<p><code>&lt;lay-out animate-self="reveal(skew-r)" lg="columns(3)"&gt;</code></p>
 		<lay-out animate-self="reveal(skew-r)" lg="columns(3)">
-			<item-card></item-card>
-			<item-card></item-card>
-			<item-card></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/summersalad.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/summersalad.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/summersalad.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/summersalad.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/summersalad.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/destinations.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/destinations.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/destinations.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/destinations.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/destinations.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/nordic-table-series.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/nordic-table-series.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/nordic-table-series.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/nordic-table-series.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/nordic-table-series.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
 		</lay-out>
 	</section>
 
@@ -215,9 +217,9 @@
 		<small>Container reveals from a left skew.</small>
 		<p><code>&lt;lay-out animate-self="reveal(skew-l)" lg="columns(3)"&gt;</code></p>
 		<lay-out animate-self="reveal(skew-l)" lg="columns(3)">
-			<item-card></item-card>
-			<item-card></item-card>
-			<item-card></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/hubble.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/hubble.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/hubble.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/hubble.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/hubble.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/gastronomy.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/gastronomy.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/gastronomy.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/gastronomy.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/gastronomy.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/autumn.jpg" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/autumn.jpg 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/autumn.jpg 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/autumn.jpg 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/autumn.jpg 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
 		</lay-out>
 	</section>
 
@@ -226,9 +228,9 @@
 		<small>Container reveals from a parallelogram.</small>
 		<p><code>&lt;lay-out animate-self="reveal(para)" lg="columns(3)"&gt;</code></p>
 		<lay-out animate-self="reveal(para)" lg="columns(3)">
-			<item-card></item-card>
-			<item-card></item-card>
-			<item-card></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/websummit.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/websummit.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/websummit.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/websummit.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/websummit.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/elephants.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/elephants.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/elephants.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/elephants.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/elephants.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/quantum.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/quantum.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/quantum.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/quantum.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/quantum.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
 		</lay-out>
 	</section>
 
@@ -237,9 +239,9 @@
 		<small>Container reveals from a left chevron.</small>
 		<p><code>&lt;lay-out animate-self="reveal(chev-l)" lg="columns(3)"&gt;</code></p>
 		<lay-out animate-self="reveal(chev-l)" lg="columns(3)">
-			<item-card></item-card>
-			<item-card></item-card>
-			<item-card></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/real_03.jpg" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/real_03.jpg 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/real_03.jpg 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/real_03.jpg 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/real_03.jpg 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/mindfulness.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/mindfulness.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/mindfulness.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/mindfulness.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/mindfulness.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/hammershus.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/hammershus.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/hammershus.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/hammershus.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/hammershus.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
 		</lay-out>
 	</section>
 
@@ -248,9 +250,9 @@
 		<small>Container reveals from a right chevron.</small>
 		<p><code>&lt;lay-out animate-self="reveal(chev-r)" lg="columns(3)"&gt;</code></p>
 		<lay-out animate-self="reveal(chev-r)" lg="columns(3)">
-			<item-card></item-card>
-			<item-card></item-card>
-			<item-card></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/summersalad.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/summersalad.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/summersalad.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/summersalad.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/summersalad.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/destinations.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/destinations.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/destinations.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/destinations.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/destinations.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/nordic-table-series.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/nordic-table-series.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/nordic-table-series.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/nordic-table-series.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/nordic-table-series.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
 		</lay-out>
 	</section>
 
@@ -259,9 +261,9 @@
 		<small>Container reveals from a left arrow.</small>
 		<p><code>&lt;lay-out animate-self="reveal(arr-l)" lg="columns(3)"&gt;</code></p>
 		<lay-out animate-self="reveal(arr-l)" lg="columns(3)">
-			<item-card></item-card>
-			<item-card></item-card>
-			<item-card></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/hubble.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/hubble.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/hubble.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/hubble.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/hubble.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/gastronomy.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/gastronomy.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/gastronomy.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/gastronomy.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/gastronomy.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/autumn.jpg" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/autumn.jpg 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/autumn.jpg 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/autumn.jpg 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/autumn.jpg 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
 		</lay-out>
 	</section>
 
@@ -270,9 +272,9 @@
 		<small>Container reveals from a right arrow.</small>
 		<p><code>&lt;lay-out animate-self="reveal(arr-r)" lg="columns(3)"&gt;</code></p>
 		<lay-out animate-self="reveal(arr-r)" lg="columns(3)">
-			<item-card></item-card>
-			<item-card></item-card>
-			<item-card></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/websummit.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/websummit.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/websummit.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/websummit.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/websummit.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/elephants.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/elephants.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/elephants.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/elephants.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/elephants.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/quantum.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/quantum.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/quantum.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/quantum.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/quantum.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
 		</lay-out>
 	</section>
 
@@ -281,9 +283,9 @@
 		<small>Container reveals from a horizontal bar.</small>
 		<p><code>&lt;lay-out animate-self="reveal(minus)" lg="columns(3)"&gt;</code></p>
 		<lay-out animate-self="reveal(minus)" lg="columns(3)">
-			<item-card></item-card>
-			<item-card></item-card>
-			<item-card></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/real_03.jpg" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/real_03.jpg 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/real_03.jpg 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/real_03.jpg 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/real_03.jpg 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/mindfulness.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/mindfulness.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/mindfulness.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/mindfulness.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/mindfulness.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/hammershus.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/hammershus.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/hammershus.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/hammershus.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/hammershus.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
 		</lay-out>
 	</section>
 
@@ -292,9 +294,9 @@
 		<small>Container reveals from an X.</small>
 		<p><code>&lt;lay-out animate-self="reveal(close)" lg="columns(3)"&gt;</code></p>
 		<lay-out animate-self="reveal(close)" lg="columns(3)">
-			<item-card></item-card>
-			<item-card></item-card>
-			<item-card></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/summersalad.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/summersalad.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/summersalad.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/summersalad.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/summersalad.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/destinations.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/destinations.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/destinations.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/destinations.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/destinations.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/nordic-table-series.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/nordic-table-series.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/nordic-table-series.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/nordic-table-series.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/nordic-table-series.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
 		</lay-out>
 	</section>
 
@@ -303,9 +305,9 @@
 		<small>Container reveals from a lightning bolt.</small>
 		<p><code>&lt;lay-out animate-self="reveal(bolt)" lg="columns(3)"&gt;</code></p>
 		<lay-out animate-self="reveal(bolt)" lg="columns(3)">
-			<item-card></item-card>
-			<item-card></item-card>
-			<item-card></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/hubble.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/hubble.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/hubble.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/hubble.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/hubble.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/gastronomy.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/gastronomy.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/gastronomy.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/gastronomy.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/gastronomy.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/autumn.jpg" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/autumn.jpg 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/autumn.jpg 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/autumn.jpg 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/autumn.jpg 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
 		</lay-out>
 	</section>
 
@@ -314,9 +316,9 @@
 		<small>Container reveals from a speech bubble.</small>
 		<p><code>&lt;lay-out animate-self="reveal(msg)" lg="columns(3)"&gt;</code></p>
 		<lay-out animate-self="reveal(msg)" lg="columns(3)">
-			<item-card></item-card>
-			<item-card></item-card>
-			<item-card></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/websummit.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/websummit.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/websummit.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/websummit.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/websummit.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/elephants.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/elephants.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/elephants.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/elephants.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/elephants.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/quantum.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/quantum.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/quantum.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/quantum.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/quantum.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
 		</lay-out>
 	</section>
 
@@ -325,9 +327,9 @@
 		<small>Container reveals from a frame whose hole closes.</small>
 		<p><code>&lt;lay-out animate-self="reveal(frame)" lg="columns(3)"&gt;</code></p>
 		<lay-out animate-self="reveal(frame)" lg="columns(3)">
-			<item-card></item-card>
-			<item-card></item-card>
-			<item-card></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/real_03.jpg" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/real_03.jpg 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/real_03.jpg 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/real_03.jpg 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/real_03.jpg 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/mindfulness.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/mindfulness.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/mindfulness.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/mindfulness.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/mindfulness.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/hammershus.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/hammershus.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/hammershus.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/hammershus.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/hammershus.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
 		</lay-out>
 	</section>
 
@@ -336,9 +338,9 @@
 		<small>Container reveals from a small inset window.</small>
 		<p><code>&lt;lay-out animate-self="reveal(frame-in)" lg="columns(3)"&gt;</code></p>
 		<lay-out animate-self="reveal(frame-in)" lg="columns(3)">
-			<item-card></item-card>
-			<item-card></item-card>
-			<item-card></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/summersalad.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/summersalad.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/summersalad.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/summersalad.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/summersalad.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/destinations.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/destinations.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/destinations.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/destinations.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/destinations.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/nordic-table-series.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/nordic-table-series.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/nordic-table-series.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/nordic-table-series.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/nordic-table-series.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
 		</lay-out>
 	</section>
 
@@ -347,9 +349,9 @@
 		<small>Container reveals from horizontal blinds.</small>
 		<p><code>&lt;lay-out animate-self="reveal(blinds-h)" lg="columns(3)"&gt;</code></p>
 		<lay-out animate-self="reveal(blinds-h)" lg="columns(3)">
-			<item-card></item-card>
-			<item-card></item-card>
-			<item-card></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/hubble.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/hubble.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/hubble.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/hubble.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/hubble.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/gastronomy.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/gastronomy.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/gastronomy.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/gastronomy.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/gastronomy.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/autumn.jpg" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/autumn.jpg 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/autumn.jpg 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/autumn.jpg 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/autumn.jpg 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
 		</lay-out>
 	</section>
 
@@ -358,9 +360,9 @@
 		<small>Container reveals from vertical blinds.</small>
 		<p><code>&lt;lay-out animate-self="reveal(blinds-v)" lg="columns(3)"&gt;</code></p>
 		<lay-out animate-self="reveal(blinds-v)" lg="columns(3)">
-			<item-card></item-card>
-			<item-card></item-card>
-			<item-card></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/websummit.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/websummit.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/websummit.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/websummit.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/websummit.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/elephants.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/elephants.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/elephants.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/elephants.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/elephants.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/quantum.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/quantum.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/quantum.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/quantum.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/quantum.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
 		</lay-out>
 	</section>
 
@@ -369,9 +371,9 @@
 		<small>Container reveals from a downward curve.</small>
 		<p><code>&lt;lay-out animate-self="reveal(curve-d)" lg="columns(3)"&gt;</code></p>
 		<lay-out animate-self="reveal(curve-d)" lg="columns(3)">
-			<item-card></item-card>
-			<item-card></item-card>
-			<item-card></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/real_03.jpg" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/real_03.jpg 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/real_03.jpg 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/real_03.jpg 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/real_03.jpg 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/mindfulness.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/mindfulness.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/mindfulness.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/mindfulness.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/mindfulness.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/hammershus.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/hammershus.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/hammershus.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/hammershus.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/hammershus.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
 		</lay-out>
 	</section>
 
@@ -380,9 +382,9 @@
 		<small>Container reveals from an upward curve.</small>
 		<p><code>&lt;lay-out animate-self="reveal(curve-u)" lg="columns(3)"&gt;</code></p>
 		<lay-out animate-self="reveal(curve-u)" lg="columns(3)">
-			<item-card></item-card>
-			<item-card></item-card>
-			<item-card></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/summersalad.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/summersalad.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/summersalad.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/summersalad.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/summersalad.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/destinations.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/destinations.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/destinations.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/destinations.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/destinations.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/nordic-table-series.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/nordic-table-series.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/nordic-table-series.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/nordic-table-series.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/nordic-table-series.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
 		</lay-out>
 	</section>
 
@@ -391,9 +393,9 @@
 		<small>Container reveals from a right-leaning curve.</small>
 		<p><code>&lt;lay-out animate-self="reveal(curve-r)" lg="columns(3)"&gt;</code></p>
 		<lay-out animate-self="reveal(curve-r)" lg="columns(3)">
-			<item-card></item-card>
-			<item-card></item-card>
-			<item-card></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/hubble.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/hubble.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/hubble.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/hubble.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/hubble.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/gastronomy.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/gastronomy.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/gastronomy.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/gastronomy.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/gastronomy.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/autumn.jpg" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/autumn.jpg 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/autumn.jpg 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/autumn.jpg 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/autumn.jpg 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
 		</lay-out>
 	</section>
 
@@ -402,9 +404,9 @@
 		<small>Container reveals from a left-leaning curve.</small>
 		<p><code>&lt;lay-out animate-self="reveal(curve-l)" lg="columns(3)"&gt;</code></p>
 		<lay-out animate-self="reveal(curve-l)" lg="columns(3)">
-			<item-card></item-card>
-			<item-card></item-card>
-			<item-card></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/websummit.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/websummit.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/websummit.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/websummit.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/websummit.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/elephants.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/elephants.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/elephants.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/elephants.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/elephants.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/quantum.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/quantum.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/quantum.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/quantum.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/quantum.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
 		</lay-out>
 	</section>
 
@@ -413,9 +415,9 @@
 		<small>Container reveals from a 45% circle.</small>
 		<p><code>&lt;lay-out animate-self="reveal(circ-45)" lg="columns(3)"&gt;</code></p>
 		<lay-out animate-self="reveal(circ-45)" lg="columns(3)">
-			<item-card></item-card>
-			<item-card></item-card>
-			<item-card></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/real_03.jpg" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/real_03.jpg 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/real_03.jpg 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/real_03.jpg 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/real_03.jpg 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/mindfulness.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/mindfulness.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/mindfulness.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/mindfulness.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/mindfulness.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/hammershus.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/hammershus.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/hammershus.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/hammershus.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/hammershus.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
 		</lay-out>
 	</section>
 
@@ -426,9 +428,9 @@
 		<small>Wider scroll range for a gentler reveal.</small>
 		<p><code>&lt;lay-out animate-self="reveal(circle) slow" lg="columns(3)"&gt;</code></p>
 		<lay-out animate-self="reveal(circle) slow" lg="columns(3)">
-			<item-card></item-card>
-			<item-card></item-card>
-			<item-card></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/summersalad.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/summersalad.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/summersalad.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/summersalad.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/summersalad.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/destinations.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/destinations.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/destinations.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/destinations.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/destinations.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/nordic-table-series.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/nordic-table-series.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/nordic-table-series.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/nordic-table-series.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/nordic-table-series.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
 		</lay-out>
 	</section>
 
@@ -437,9 +439,9 @@
 		<small>Narrow scroll range for a snappy reveal.</small>
 		<p><code>&lt;lay-out animate-self="reveal(inset) fast" lg="columns(3)"&gt;</code></p>
 		<lay-out animate-self="reveal(inset) fast" lg="columns(3)">
-			<item-card></item-card>
-			<item-card></item-card>
-			<item-card></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/hubble.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/hubble.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/hubble.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/hubble.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/hubble.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/gastronomy.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/gastronomy.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/gastronomy.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/gastronomy.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/gastronomy.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/autumn.jpg" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/autumn.jpg 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/autumn.jpg 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/autumn.jpg 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/autumn.jpg 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
 		</lay-out>
 	</section>
 
@@ -450,9 +452,9 @@
 		<small>Reveals on entry, reverses on exit.</small>
 		<p><code>&lt;lay-out animate-self="reveal(circle) exit" lg="columns(3)"&gt;</code></p>
 		<lay-out animate-self="reveal(circle) exit" lg="columns(3)">
-			<item-card></item-card>
-			<item-card></item-card>
-			<item-card></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/websummit.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/websummit.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/websummit.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/websummit.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/websummit.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/elephants.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/elephants.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/elephants.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/elephants.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/elephants.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/quantum.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/quantum.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/quantum.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/quantum.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/quantum.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
 		</lay-out>
 	</section>
 
@@ -461,9 +463,9 @@
 		<small>Slow entry, snappy exit.</small>
 		<p><code>&lt;lay-out animate-self="reveal(polygon) slow exit-fast" lg="columns(3)"&gt;</code></p>
 		<lay-out animate-self="reveal(polygon) slow exit-fast" lg="columns(3)">
-			<item-card></item-card>
-			<item-card></item-card>
-			<item-card></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/real_03.jpg" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/real_03.jpg 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/real_03.jpg 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/real_03.jpg 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/real_03.jpg 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/mindfulness.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/mindfulness.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/mindfulness.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/mindfulness.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/mindfulness.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/hammershus.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/hammershus.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/hammershus.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/hammershus.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/hammershus.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
 		</lay-out>
 	</section>
 
@@ -472,9 +474,9 @@
 		<small>Very slow entry, reverse on exit.</small>
 		<p><code>&lt;lay-out animate-self="reveal(inset) very-slow exit" lg="columns(3)"&gt;</code></p>
 		<lay-out animate-self="reveal(inset) very-slow exit" lg="columns(3)">
-			<item-card></item-card>
-			<item-card></item-card>
-			<item-card></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/summersalad.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/summersalad.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/summersalad.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/summersalad.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/summersalad.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/destinations.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/destinations.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/destinations.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/destinations.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/destinations.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/nordic-table-series.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/nordic-table-series.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/nordic-table-series.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/nordic-table-series.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/nordic-table-series.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
 		</lay-out>
 	</section>
 
@@ -485,9 +487,9 @@
 		<small>Spring easing on circle reveal.</small>
 		<p><code>&lt;lay-out animate-self="reveal(circle)" easing="ease-spring-3" lg="columns(3)"&gt;</code></p>
 		<lay-out animate-self="reveal(circle)" easing="ease-spring-3" lg="columns(3)">
-			<item-card></item-card>
-			<item-card></item-card>
-			<item-card></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/hubble.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/hubble.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/hubble.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/hubble.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/hubble.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/gastronomy.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/gastronomy.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/gastronomy.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/gastronomy.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/gastronomy.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/autumn.jpg" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/autumn.jpg 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/autumn.jpg 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/autumn.jpg 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/autumn.jpg 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
 		</lay-out>
 	</section>
 
@@ -498,9 +500,9 @@
 		<small>Polygon reveal combined with a fade-up.</small>
 		<p><code>&lt;lay-out animate-self="reveal(polygon) fade-up()" lg="columns(3)"&gt;</code></p>
 		<lay-out animate-self="reveal(polygon) fade-up()" lg="columns(3)">
-			<item-card></item-card>
-			<item-card></item-card>
-			<item-card></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/websummit.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/websummit.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/websummit.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/websummit.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/websummit.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/elephants.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/elephants.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/elephants.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/elephants.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/elephants.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/quantum.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/quantum.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/quantum.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/quantum.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/quantum.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
 		</lay-out>
 	</section>
 
@@ -509,9 +511,9 @@
 		<small>Circle reveal combined with a zoom-in.</small>
 		<p><code>&lt;lay-out animate-self="reveal(circle) zoom-in()" lg="columns(3)"&gt;</code></p>
 		<lay-out animate-self="reveal(circle) zoom-in()" lg="columns(3)">
-			<item-card></item-card>
-			<item-card></item-card>
-			<item-card></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/real_03.jpg" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/real_03.jpg 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/real_03.jpg 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/real_03.jpg 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/real_03.jpg 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/mindfulness.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/mindfulness.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/mindfulness.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/mindfulness.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/mindfulness.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/hammershus.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/hammershus.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/hammershus.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/hammershus.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/hammershus.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
 		</lay-out>
 	</section>
 
