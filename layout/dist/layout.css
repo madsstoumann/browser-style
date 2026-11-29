@@ -165,25 +165,31 @@
 		&[bleed][width] { --_pi: calc((100dvi - var(--_mi)) / 2); }
 
 		/* === gap-decorations === */
+		/* longhands, so width/style/colour lists and repeat() pass through. Docs: core/base.md § gap-decorations */
 		&[gap-decorations] {
 			--_rule-w: var(--layout-rule-w, 1px);
 			--_rule-s: var(--layout-rule-s, solid);
 			--_rule-c: var(--layout-rule-c, var(--color-border, #CCC));
-			--_rule-o: var(--layout-rule-o, 0%);
+			--_rule-i: var(--layout-rule-i, 0);
+			--_rule-b: var(--layout-rule-b, normal);
+			--_rule-v: var(--layout-rule-v, normal);
+			rule-overlap: var(--layout-rule-overlap, row-over-column);
 		}
 		&[gap-decorations*="cols"] {
-			column-rule: 
-				var(--layout-col-rule-w, var(--_rule-w)) 
-				var(--layout-col-rule-s, var(--_rule-s)) 
-				var(--layout-col-rule-c, var(--_rule-c));
-			column-rule-outset: var(--layout-col-rule-o, var(--_rule-o));
+			column-rule-width: var(--layout-col-rule-w, var(--_rule-w));
+			column-rule-style: var(--layout-col-rule-s, var(--_rule-s));
+			column-rule-color: var(--layout-col-rule-c, var(--_rule-c));
+			column-rule-inset: var(--layout-col-rule-i, var(--_rule-i));
+			column-rule-break: var(--layout-col-rule-b, var(--_rule-b));
+			column-rule-visibility-items: var(--layout-col-rule-v, var(--_rule-v));
 		}
 		&[gap-decorations*="rows"] {
-			row-rule: 
-				var(--layout-row-rule-w, var(--_rule-w)) 
-				var(--layout-row-rule-s, var(--_rule-s)) 
-				var(--layout-row-rule-c, var(--_rule-c));
-			row-rule-outset: var(--layout-row-rule-o, var(--_rule-o));
+			row-rule-width: var(--layout-row-rule-w, var(--_rule-w));
+			row-rule-style: var(--layout-row-rule-s, var(--_rule-s));
+			row-rule-color: var(--layout-row-rule-c, var(--_rule-c));
+			row-rule-inset: var(--layout-row-rule-i, var(--_rule-i));
+			row-rule-break: var(--layout-row-rule-b, var(--_rule-b));
+			row-rule-visibility-items: var(--layout-row-rule-v, var(--_rule-v));
 		}
 
 		/* === lanes === */

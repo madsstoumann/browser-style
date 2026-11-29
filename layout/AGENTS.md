@@ -38,7 +38,8 @@ layout/
 │   │   └── layout/       # Optional web component
 │   └── srcsets.js        # Srcset generation utilities
 ├── polyfills/
-│   └── attr-fallback.js  # Safari/Firefox polyfill
+│   ├── attr-fallback.js  # Safari/Firefox polyfill
+│   └── gap-decorations.css # Safari fallback for gap-decorations (opt-in <link>)
 └── docs/                 # The user guide (README.md + 10 chapters, screenshots in assets/), proposals & integration notes
     └── card-integration.md
 ```
@@ -965,7 +966,8 @@ layout/
 │                             #   changes — emits pre-v4 attributes; stale)
 ├── polyfills/
 │   ├── attr-fallback.js  # Safari/Firefox polyfill
-│   └── attr-fallback.css # Polyfill styles
+│   ├── attr-fallback.css # Polyfill styles
+│   └── gap-decorations.css # Safari gap-decorations fallback
 ├── dist/
 │   ├── layout.css        # Built CSS bundle
 │   └── *.html            # Demo pages

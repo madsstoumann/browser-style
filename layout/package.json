@@ -27,6 +27,7 @@
     "./components": "./src/components/index.js",
     "./polyfills/attr-fallback": "./polyfills/attr-fallback.js",
     "./polyfills/attr-fallback.css": "./polyfills/attr-fallback.css",
+    "./polyfills/gap-decorations.css": "./polyfills/gap-decorations.css",
     "./builder": "./src/builder.js",
     "./icons/*": "./dist/icons/*"
   },

@@ -115,7 +115,53 @@ For real rules in the gaps, without a background, use `gap-decorations` with `co
 ![grid(3a) with a vertical line between the top items and a horizontal line below them](assets/spacing-gap-decorations.png)
 
 The line's width, style and colour come from `--layout-rule-w`, `--layout-rule-s` and
-`--layout-rule-c`.
+`--layout-rule-c`. Each token also has a column-only and a row-only spelling, such as
+`--layout-col-rule-c` and `--layout-row-rule-w`.
+
+Width, style and colour take lists, and the values cycle across the gaps. This draws a thick
+line after every second row:
+
+```html
+<lay-out lg="columns(2)" gap-decorations="rows" style="--layout-row-rule-w: 1px, 3px">
+```
+
+![Six items in two columns, with a thin line after the first row and a thick line after the second](assets/spacing-gap-lists.png)
+
+`--layout-rule-i` shortens the lines at their ends. The first value applies at the outer
+edges and the second, after a slash, where lines cross. `overlap-join` makes crossing lines
+meet:
+
+```html
+<lay-out lg="grid(3a)" gap-decorations="cols rows" style="--layout-rule-i: 1rem / overlap-join">
+```
+
+![grid(3a) with lines that stop 1rem short of the outer edges and join where they cross](assets/spacing-gap-inset.png)
+
+`--layout-rule-v` picks which gaps get a line: `all`, `around` (next to at least one item)
+or `between` (between two items). With `between`, a short last row draws no line into its
+empty cell:
+
+```html
+<lay-out lg="columns(3)" gap-decorations="cols rows" style="--layout-rule-v: between">
+```
+
+![Five items in three columns, with no lines beside the empty sixth cell](assets/spacing-gap-visibility.png)
+
+*Screenshots: [`gapdeco.html`](https://v4.browser.style/layout/dist/gapdeco.html), at 1000px.*
+
+`--layout-rule-b` sets where lines break (`none`, `intersection` or `normal`), and
+`--layout-rule-overlap: column-over-row` paints column lines on top of row lines.
+
+Gap decorations draw in Chrome and Edge 149 and later. For Safari, add the fallback sheet
+after `layout.css`:
+
+```html
+<link rel="stylesheet" href="@browser.style/layout/polyfills/gap-decorations.css">
+```
+
+It draws solid lines with each item's `::before` and `::after`, from the same width and
+colour tokens. Its limits are listed in
+[`core/base.md`](../core/base.md#gap-decorations-fallback).
 
 ## Margins
 
