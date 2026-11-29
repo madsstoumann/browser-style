@@ -272,6 +272,12 @@ from individual attributes into the `media=` token attribute**: the `nav`, `arro
   **The two placement grids differ by one cell**: `mrk()` has all nine
   (`ts tc te cs cc ce bs bc be`), `arw()` has **eight** — there is no `arw(ce)`, that
   cell is `arw(set)`'s own default.
+- **`until(<bp>)` switches the scroller off from a breakpoint up** (`overflow="preview until(lg)"`).
+  It lives on `overflow`, so the breakpoint attributes stay additive. Generated for md
+  and up (`generateOverflowUntilCSS()`), about 0.8 KB minified each; it resets every
+  property the `[overflow]` block sets and hides `::scroll-button()`, which Chromium keeps
+  generating on a non-scrolling box. The Safari polyfill hides its controls when
+  `overflow-x` computes to `visible`. Reference: `core/base.md` § overflow.
 - **Not available on `<lay-out overflow>`:** `axis(y)` (the layout scroller is always
   inline-axis) and therefore `mrk(rail)`, which requires `axis(y)` + `mrk(tmb)`. Both
   are `<ui-media>`-only.

@@ -100,6 +100,11 @@ is a scroller in its own right and runs the same control vocabulary (see
 sheet has always matched `:where(ui-media, lay-out[overflow])`; this arm is the
 polyfill catching up.
 
+A `<lay-out overflow="… until(lg)">` stops scrolling at `lg`. `measure()` runs on
+every resize, so it sets `hidden` on the controls whenever the scroller's `overflow-x`
+computes to `visible`, and `carousel.css` turns `[hidden]` into `display: none`. The
+controls come back when the layout scrolls again below the breakpoint.
+
 `NAV` is `:is([media~="nav"], [media*="nav("])` — whole-token, mirroring the core, so
 a future token merely *containing* "nav" cannot fire it. `scan()` then skips any
 scroller nested inside another `<ui-media>`, matching the native path, which disables

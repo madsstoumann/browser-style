@@ -160,6 +160,24 @@
 		</lay-out>
 	</section>
 
+	<h2>Carousel until a breakpoint</h2>
+	<p>Add <strong>until(lg)</strong> to the overflow tokens to stop scrolling at <strong>lg</strong>. Below it, the items scroll with a preview. From <strong>lg</strong> up, they sit in the <strong>lg</strong> layout, all visible.</p>
+	<section>
+		<h3>Scroll below lg, grid(4a) from lg</h3>
+		<small>One item and a preview on phones, two and a preview from md, the full grid from lg</small>
+		<p><code>&lt;lay-out md="columns(2)" lg="grid(4a)" overflow="preview until(lg)"&gt;</code></p>
+		<lay-out md="columns(2)" lg="grid(4a)" overflow="preview until(lg)">
+			<item-card></item-card>
+			<item-card repeat></item-card>
+			<item-card repeat></item-card>
+			<item-card repeat></item-card>
+			<item-card repeat></item-card>
+			<item-card repeat></item-card>
+			<item-card repeat></item-card>
+			<item-card repeat></item-card>
+		</lay-out>
+	</section>
+
 	<h2>Preview Sizes</h2>
 	<p>Control the preview width with size modifiers. All examples use <strong>columns(1)</strong>.</p>
 	<section>

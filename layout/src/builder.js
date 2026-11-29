@@ -174,6 +174,43 @@ export class LayoutBuilder {
 		this.generateSpacingCSS(breakpointName, mediaQuery, breakpointConfig)
 		this.generateSubgridCSS(breakpointName, mediaQuery)
 		this.generateAlignmentCSS(breakpointName, mediaQuery)
+		this.generateOverflowUntilCSS(breakpointName, mediaQuery)
+	}
+
+	// overflow="… until(lg)" — the carousel scrolls below lg and is a plain layout
+	// from lg up. It lives on the overflow attribute, not in the breakpoint
+	// attributes, so those stay additive. Emitted for every breakpoint that has a
+	// media query from md up (until(xs) would never scroll; until(sm) is skipped to save CSS). The rules undo what base.css's
+	// [overflow] block adds: flex + scroll + snap, the fade mask, the nav() band
+	// padding/background, center/frame's bleed padding reset and the gaps margins.
+	// The breakpoint layer outranks layout.base, so no specificity is needed.
+	generateOverflowUntilCSS(breakpointName, mediaQuery) {
+		if (!mediaQuery || breakpointName === 'sm') return
+		const el = this.config.element || 'lay-out'
+		const sel = `${el}[overflow*="until(${breakpointName})"]`
+		const unit = 'var(--layout-space-unit)'
+		const meta = { kind: 'feature', variantKey: `until(${breakpointName})` }
+		this.addRule(mediaQuery, sel, {
+			'animation': 'none',
+			'display': 'grid',
+			'mask': 'none',
+			'overflow': 'visible',
+			'padding-block-end': `calc(var(--layout-pbe) * ${unit})`,
+			'padding-block-start': `calc(var(--layout-pbs) * ${unit})`,
+			'padding-inline': `calc(var(--layout-pi) * ${unit})`,
+			'scroll-padding': 'auto',
+			'scroll-snap-type': 'none',
+		}, breakpointName, meta)
+		this.addRule(mediaQuery, `${sel}:not([bleed])`,
+			{ 'background': 'var(--layout-bg, var(--_theme-bg, #0000))' }, breakpointName, meta)
+		this.addRule(mediaQuery, `${sel}[bleed]`, { 'background': '#0000' }, breakpointName, meta)
+		this.addRule(mediaQuery, `${sel}[bleed]:not([bleed="0"])`, {
+			'padding-inline': `max(calc(var(--layout-pi) * ${unit}), var(--_pi) * var(--_s, 1)) max(calc(var(--layout-pi) * ${unit}), var(--_pi) * var(--_e, 1))`,
+		}, breakpointName, meta)
+		this.addRule(mediaQuery, `${sel}[overflow~="gaps"] > *:not(${el})`, { 'margin-inline': '0' }, breakpointName, meta)
+		// Chromium still generates ::scroll-button on a box that no longer scrolls
+		// (markers vanish on their own). Own rule: an engine without the pseudo drops only this one.
+		this.addRule(mediaQuery, `${sel}::scroll-button(*)`, { 'display': 'none' }, breakpointName, meta)
 	}
 
 	// Prefixes of every layout family configured at a breakpoint (e.g. ['columns', 'grid']).

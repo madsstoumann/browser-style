@@ -25,6 +25,7 @@ tablets and four on desktops.
 | `fade`, `fade-start`, `fade-end` | Fade the edges as you scroll |
 | `stop` | Stop at every item, one at a time |
 | `none` | Clip instead of scroll |
+| `until(lg)` | Scroll below `lg`, show the `lg` layout from `lg` up (also `md`, `xl`, `xxl`) |
 
 A centred "cinematic" carousel with a peek on each side:
 
@@ -35,6 +36,35 @@ A centred "cinematic" carousel with a peek on each side:
 ![A centred item with the previous and next items peeking in at both sides](assets/carousel-center.png)
 
 *Screenshot: [`overflow.html`](https://v4.browser.style/layout/dist/overflow.html) at 1200px, scrolled to the second slide.*
+
+## Carousel on small screens, grid on large: `until()`
+
+Add `until(<breakpoint>)` to the `overflow` tokens and the layout scrolls only below that
+breakpoint. From the breakpoint up, the items sit in the layout that breakpoint sets, all
+visible. Eight items as a carousel on phones and tablets, and as a grid on desktops:
+
+```html
+<lay-out md="columns(2)" lg="grid(4a)" overflow="preview until(lg)">
+```
+
+Below `md`, one item and a preview fill the view:
+
+![One item and part of the next](assets/carousel-until-xs.png)
+
+From `md`, two items and a preview:
+
+![Two items and part of a third](assets/carousel-until-md.png)
+
+From `lg`, the `grid(4a)` layout shows all eight:
+
+![All eight items in a grid of one large and three small tiles, twice](assets/carousel-until-lg.png)
+
+*Screenshots: [`overflow.html`](https://v4.browser.style/layout/dist/overflow.html) at 375px, 600px
+and 1000px.*
+
+`until()` takes `md`, `lg`, `xl` or `xxl`. At and above it, the
+other `overflow` tokens (`preview`, `fade`, `center`, `gaps` …) and the `media` controls switch off
+with the scrolling, and the layout's own spacing tokens apply.
 
 ## Controls: arrows and dots
 

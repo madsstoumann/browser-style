@@ -1355,6 +1355,38 @@
     --layout-ai: stretch;
     --_fill: on;
   }
+
+  lay-out[overflow*="until(md)"] {
+    animation: none;
+    display: grid;
+    mask: none;
+    overflow: visible;
+    padding-block-end: calc(var(--layout-pbe) * var(--layout-space-unit));
+    padding-block-start: calc(var(--layout-pbs) * var(--layout-space-unit));
+    padding-inline: calc(var(--layout-pi) * var(--layout-space-unit));
+    scroll-padding: auto;
+    scroll-snap-type: none;
+  }
+
+  lay-out[overflow*="until(md)"]:not([bleed]) {
+    background: var(--layout-bg, var(--_theme-bg, #0000));
+  }
+
+  lay-out[overflow*="until(md)"][bleed] {
+    background: #0000;
+  }
+
+  lay-out[overflow*="until(md)"][bleed]:not([bleed="0"]) {
+    padding-inline: max(calc(var(--layout-pi) * var(--layout-space-unit)), var(--_pi) * var(--_s, 1)) max(calc(var(--layout-pi) * var(--layout-space-unit)), var(--_pi) * var(--_e, 1));
+  }
+
+  lay-out[overflow*="until(md)"][overflow~="gaps"] > *:not(lay-out) {
+    margin-inline: 0;
+  }
+
+  lay-out[overflow*="until(md)"]::scroll-button(*) {
+    display: none;
+  }
 }
 }
 
@@ -2289,6 +2321,38 @@
     --layout-ai: stretch;
     --_fill: on;
   }
+
+  lay-out[overflow*="until(lg)"] {
+    animation: none;
+    display: grid;
+    mask: none;
+    overflow: visible;
+    padding-block-end: calc(var(--layout-pbe) * var(--layout-space-unit));
+    padding-block-start: calc(var(--layout-pbs) * var(--layout-space-unit));
+    padding-inline: calc(var(--layout-pi) * var(--layout-space-unit));
+    scroll-padding: auto;
+    scroll-snap-type: none;
+  }
+
+  lay-out[overflow*="until(lg)"]:not([bleed]) {
+    background: var(--layout-bg, var(--_theme-bg, #0000));
+  }
+
+  lay-out[overflow*="until(lg)"][bleed] {
+    background: #0000;
+  }
+
+  lay-out[overflow*="until(lg)"][bleed]:not([bleed="0"]) {
+    padding-inline: max(calc(var(--layout-pi) * var(--layout-space-unit)), var(--_pi) * var(--_s, 1)) max(calc(var(--layout-pi) * var(--layout-space-unit)), var(--_pi) * var(--_e, 1));
+  }
+
+  lay-out[overflow*="until(lg)"][overflow~="gaps"] > *:not(lay-out) {
+    margin-inline: 0;
+  }
+
+  lay-out[overflow*="until(lg)"]::scroll-button(*) {
+    display: none;
+  }
 }
 }
 
@@ -2516,6 +2580,38 @@
     --layout-ai: stretch;
     --_fill: on;
   }
+
+  lay-out[overflow*="until(xl)"] {
+    animation: none;
+    display: grid;
+    mask: none;
+    overflow: visible;
+    padding-block-end: calc(var(--layout-pbe) * var(--layout-space-unit));
+    padding-block-start: calc(var(--layout-pbs) * var(--layout-space-unit));
+    padding-inline: calc(var(--layout-pi) * var(--layout-space-unit));
+    scroll-padding: auto;
+    scroll-snap-type: none;
+  }
+
+  lay-out[overflow*="until(xl)"]:not([bleed]) {
+    background: var(--layout-bg, var(--_theme-bg, #0000));
+  }
+
+  lay-out[overflow*="until(xl)"][bleed] {
+    background: #0000;
+  }
+
+  lay-out[overflow*="until(xl)"][bleed]:not([bleed="0"]) {
+    padding-inline: max(calc(var(--layout-pi) * var(--layout-space-unit)), var(--_pi) * var(--_s, 1)) max(calc(var(--layout-pi) * var(--layout-space-unit)), var(--_pi) * var(--_e, 1));
+  }
+
+  lay-out[overflow*="until(xl)"][overflow~="gaps"] > *:not(lay-out) {
+    margin-inline: 0;
+  }
+
+  lay-out[overflow*="until(xl)"]::scroll-button(*) {
+    display: none;
+  }
 }
 }
 
@@ -2593,6 +2689,38 @@
   lay-out[xxl*="items(fill)"] {
     --layout-ai: stretch;
     --_fill: on;
+  }
+
+  lay-out[overflow*="until(xxl)"] {
+    animation: none;
+    display: grid;
+    mask: none;
+    overflow: visible;
+    padding-block-end: calc(var(--layout-pbe) * var(--layout-space-unit));
+    padding-block-start: calc(var(--layout-pbs) * var(--layout-space-unit));
+    padding-inline: calc(var(--layout-pi) * var(--layout-space-unit));
+    scroll-padding: auto;
+    scroll-snap-type: none;
+  }
+
+  lay-out[overflow*="until(xxl)"]:not([bleed]) {
+    background: var(--layout-bg, var(--_theme-bg, #0000));
+  }
+
+  lay-out[overflow*="until(xxl)"][bleed] {
+    background: #0000;
+  }
+
+  lay-out[overflow*="until(xxl)"][bleed]:not([bleed="0"]) {
+    padding-inline: max(calc(var(--layout-pi) * var(--layout-space-unit)), var(--_pi) * var(--_s, 1)) max(calc(var(--layout-pi) * var(--layout-space-unit)), var(--_pi) * var(--_e, 1));
+  }
+
+  lay-out[overflow*="until(xxl)"][overflow~="gaps"] > *:not(lay-out) {
+    margin-inline: 0;
+  }
+
+  lay-out[overflow*="until(xxl)"]::scroll-button(*) {
+    display: none;
   }
 }
 }
