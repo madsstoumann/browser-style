@@ -5464,15 +5464,19 @@
 @property --_fill { syntax: "*"; inherits: false; }
 @property --_fill-cell { syntax: "*"; inherits: false; }
 @property --layout-w { syntax: "*"; inherits: false; }
+@property --_cn { syntax: "<integer>"; inherits: false; initial-value: 1; }
+@property --_cp { syntax: "<integer>"; inherits: false; initial-value: 0; }
+@property --_ca { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@property --_ck { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --_cs { syntax: "<length-percentage>"; inherits: false; initial-value: 0%; }
+@property --_cr { syntax: "<length-percentage>"; inherits: false; initial-value: 0%; }
 @layer layout.base {
   [data-layout-root] {
     display: grid;
     row-gap: var(--layout-page-gap, calc(attr(data-page-gap type(<number>), attr(page-gap type(<number>), 1)) * var(--layout-space-unit, 1rem)));
   }
-  @supports (-webkit-hyphens: none) {
-    html:has(:is(lay-out, lay-out-group)[bleed]) {
-      overflow-x: clip;
-    }
+  html:has(:is(lay-out, lay-out-group)[bleed]) {
+    overflow-x: clip;
   }
   lay-out {
     --layout-preview-size: 100px;
@@ -5540,7 +5544,7 @@
     }
     &[bleed] {
       --layout-mw: 100dvi;
-      --layout-w: calc(100dvi - var(--layout-mi, 0px));
+      --layout-w: auto;
       --_pi: calc((100dvi - var(--layout-bleed-mw, 100dvi)) / 2);
       background-color: #0000;
       border-image: conic-gradient(var(--layout-bg, var(--_theme-bg)) 0 0) fill 0//0 100dvi;
@@ -5558,15 +5562,26 @@
       --_rule-w: var(--layout-rule-w, 1px);
       --_rule-s: var(--layout-rule-s, solid);
       --_rule-c: var(--layout-rule-c, var(--color-border, #CCC));
-      --_rule-o: var(--layout-rule-o, 0%);
+      --_rule-i: var(--layout-rule-i, 0);
+      --_rule-b: var(--layout-rule-b, normal);
+      --_rule-v: var(--layout-rule-v, normal);
+      rule-overlap: var(--layout-rule-overlap, row-over-column);
     }
     &[gap-decorations*=cols] {
-      column-rule: var(--layout-col-rule-w, var(--_rule-w)) var(--layout-col-rule-s, var(--_rule-s)) var(--layout-col-rule-c, var(--_rule-c));
-      column-rule-outset: var(--layout-col-rule-o, var(--_rule-o));
+      column-rule-width: var(--layout-col-rule-w, var(--_rule-w));
+      column-rule-style: var(--layout-col-rule-s, var(--_rule-s));
+      column-rule-color: var(--layout-col-rule-c, var(--_rule-c));
+      column-rule-inset: var(--layout-col-rule-i, var(--_rule-i));
+      column-rule-break: var(--layout-col-rule-b, var(--_rule-b));
+      column-rule-visibility-items: var(--layout-col-rule-v, var(--_rule-v));
     }
     &[gap-decorations*=rows] {
-      row-rule: var(--layout-row-rule-w, var(--_rule-w)) var(--layout-row-rule-s, var(--_rule-s)) var(--layout-row-rule-c, var(--_rule-c));
-      row-rule-outset: var(--layout-row-rule-o, var(--_rule-o));
+      row-rule-width: var(--layout-row-rule-w, var(--_rule-w));
+      row-rule-style: var(--layout-row-rule-s, var(--_rule-s));
+      row-rule-color: var(--layout-row-rule-c, var(--_rule-c));
+      row-rule-inset: var(--layout-row-rule-i, var(--_rule-i));
+      row-rule-break: var(--layout-row-rule-b, var(--_rule-b));
+      row-rule-visibility-items: var(--layout-row-rule-v, var(--_rule-v));
     }
     &[lanes-min] {
       --layout-lanes-min: attr(lanes-min type(<length> | <custom-ident>), 10rem);
@@ -5906,10 +5921,10 @@
   }
 }
 @layer layout.xs {
-  lay-out:is([xs*="auto("], [xs*="stack("]) {
+  lay-out:is([xs*="auto("], [xs*="circle("], [xs*="stack("]) {
     --_ga: initial;
   }
-  lay-out:is([xs*="auto("], [xs*="stack("]) > * {
+  lay-out:is([xs*="auto("], [xs*="circle("], [xs*="stack("]) > * {
     --layout-ga: auto;
   }
   lay-out[xs*="auto(fit)"] {
@@ -5917,6 +5932,34 @@
   }
   lay-out[xs*="auto(fill)"] {
     --layout-gtc: repeat(auto-fill, minmax(min(7.5rem, 100%), 1fr));
+  }
+  lay-out[xs*="circle("] {
+    --layout-gtc: minmax(0, 1fr);
+    --layout-gtr: minmax(0, 1fr);
+    aspect-ratio: 1;
+  }
+  lay-out[xs*="circle("] > * {
+    --layout-ga: 1 / 1;
+    --_cn: sibling-count();
+    --_cp: calc(sibling-index() - 1);
+    --_ca: calc(var(--layout-circle-start, 0turn) + var(--_cp) / var(--_cn) * 1turn);
+    --_ck: sin(0.5turn / var(--_cn));
+    --_cs: var(--layout-circle-item, max(calc((var(--_ck) * 100% - var(--layout-colmg) * var(--layout-space-unit)) / (1 + var(--_ck))), (2 - min(var(--_cn), 2)) * 50%));
+    --_cr: calc((100% - var(--_cs)) / 2 * min(1, var(--_cn) - 1));
+    aspect-ratio: var(--layout-circle-ratio, 1);
+    inline-size: var(--_cs);
+    inset-block-start: calc(-1 * cos(var(--_ca)) * var(--_cr));
+    inset-inline-start: calc(sin(var(--_ca)) * var(--_cr));
+    place-self: center;
+    position: relative;
+  }
+  lay-out[xs*="circle(hub)"] > * {
+    --_cn: max(1, sibling-count() - 1);
+    --_cp: calc(sibling-index() - 2);
+  }
+  lay-out[xs*="circle(hub)"] > :first-child {
+    --_cs: var(--layout-circle-hub, max(calc(100% - 2 * (var(--_ck) * 100% - var(--layout-colmg) * var(--layout-space-unit)) / (1 + var(--_ck)) - 2 * var(--layout-colmg) * var(--layout-space-unit)), 25%));
+    --_cr: 0%;
   }
   lay-out[xs*="stack("] {
     --layout-gtc: 1fr;
@@ -6401,11 +6444,39 @@
 }
 @media (min-width: 540px) {
   @layer layout.md {
-    lay-out:is([md*="columns("], [md*="lanes("], [md*="stack("], [md*="grid("]) {
+    lay-out:is([md*="circle("], [md*="columns("], [md*="lanes("], [md*="stack("], [md*="grid("]) {
       --_ga: initial;
     }
-    lay-out:is([md*="columns("], [md*="lanes("], [md*="stack("], [md*="grid("]) > * {
+    lay-out:is([md*="circle("], [md*="columns("], [md*="lanes("], [md*="stack("], [md*="grid("]) > * {
       --layout-ga: auto;
+    }
+    lay-out[md*="circle("] {
+      --layout-gtc: minmax(0, 1fr);
+      --layout-gtr: minmax(0, 1fr);
+      aspect-ratio: 1;
+    }
+    lay-out[md*="circle("] > * {
+      --layout-ga: 1 / 1;
+      --_cn: sibling-count();
+      --_cp: calc(sibling-index() - 1);
+      --_ca: calc(var(--layout-circle-start, 0turn) + var(--_cp) / var(--_cn) * 1turn);
+      --_ck: sin(0.5turn / var(--_cn));
+      --_cs: var(--layout-circle-item, max(calc((var(--_ck) * 100% - var(--layout-colmg) * var(--layout-space-unit)) / (1 + var(--_ck))), (2 - min(var(--_cn), 2)) * 50%));
+      --_cr: calc((100% - var(--_cs)) / 2 * min(1, var(--_cn) - 1));
+      aspect-ratio: var(--layout-circle-ratio, 1);
+      inline-size: var(--_cs);
+      inset-block-start: calc(-1 * cos(var(--_ca)) * var(--_cr));
+      inset-inline-start: calc(sin(var(--_ca)) * var(--_cr));
+      place-self: center;
+      position: relative;
+    }
+    lay-out[md*="circle(hub)"] > * {
+      --_cn: max(1, sibling-count() - 1);
+      --_cp: calc(sibling-index() - 2);
+    }
+    lay-out[md*="circle(hub)"] > :first-child {
+      --_cs: var(--layout-circle-hub, max(calc(100% - 2 * (var(--_ck) * 100% - var(--layout-colmg) * var(--layout-space-unit)) / (1 + var(--_ck)) - 2 * var(--layout-colmg) * var(--layout-space-unit)), 25%));
+      --_cr: 0%;
     }
     lay-out[md*="columns(1)"] {
       --layout-gtc: minmax(0, 1fr);
@@ -6491,14 +6562,40 @@
       --layout-ai: stretch;
       --_fill: on;
     }
+    lay-out[overflow*="until(md)"] {
+      animation: none;
+      display: grid;
+      mask: none;
+      overflow: visible;
+      padding-block-end: calc(var(--layout-pbe) * var(--layout-space-unit));
+      padding-block-start: calc(var(--layout-pbs) * var(--layout-space-unit));
+      padding-inline: calc(var(--layout-pi) * var(--layout-space-unit));
+      scroll-padding: auto;
+      scroll-snap-type: none;
+    }
+    lay-out[overflow*="until(md)"]:not([bleed]) {
+      background: var(--layout-bg, var(--_theme-bg, #0000));
+    }
+    lay-out[overflow*="until(md)"][bleed] {
+      background: #0000;
+    }
+    lay-out[overflow*="until(md)"][bleed]:not([bleed="0"]) {
+      padding-inline: max(calc(var(--layout-pi) * var(--layout-space-unit)), var(--_pi) * var(--_s, 1)) max(calc(var(--layout-pi) * var(--layout-space-unit)), var(--_pi) * var(--_e, 1));
+    }
+    lay-out[overflow*="until(md)"][overflow~=gaps] > *:not(lay-out) {
+      margin-inline: 0;
+    }
+    lay-out[overflow*="until(md)"]::scroll-button(*) {
+      display: none;
+    }
   }
 }
 @media (min-width: 720px) {
   @layer layout.lg {
-    lay-out:is([lg*="asym("], [lg*="bento("], [lg*="columns("], [lg*="grid("], [lg*="lanes("], [lg*="ratio("], [lg*="stack("]) {
+    lay-out:is([lg*="asym("], [lg*="bento("], [lg*="circle("], [lg*="columns("], [lg*="grid("], [lg*="lanes("], [lg*="ratio("], [lg*="stack("]) {
       --_ga: initial;
     }
-    lay-out:is([lg*="asym("], [lg*="bento("], [lg*="columns("], [lg*="grid("], [lg*="lanes("], [lg*="ratio("], [lg*="stack("]) > * {
+    lay-out:is([lg*="asym("], [lg*="bento("], [lg*="circle("], [lg*="columns("], [lg*="grid("], [lg*="lanes("], [lg*="ratio("], [lg*="stack("]) > * {
       --layout-ga: auto;
     }
     lay-out[lg*="asym(l-r)"],
@@ -6732,6 +6829,34 @@
     }
     lay-out[lg*="bento(9b)"] {
       --layout-gtc: repeat(10, 1fr);
+    }
+    lay-out[lg*="circle("] {
+      --layout-gtc: minmax(0, 1fr);
+      --layout-gtr: minmax(0, 1fr);
+      aspect-ratio: 1;
+    }
+    lay-out[lg*="circle("] > * {
+      --layout-ga: 1 / 1;
+      --_cn: sibling-count();
+      --_cp: calc(sibling-index() - 1);
+      --_ca: calc(var(--layout-circle-start, 0turn) + var(--_cp) / var(--_cn) * 1turn);
+      --_ck: sin(0.5turn / var(--_cn));
+      --_cs: var(--layout-circle-item, max(calc((var(--_ck) * 100% - var(--layout-colmg) * var(--layout-space-unit)) / (1 + var(--_ck))), (2 - min(var(--_cn), 2)) * 50%));
+      --_cr: calc((100% - var(--_cs)) / 2 * min(1, var(--_cn) - 1));
+      aspect-ratio: var(--layout-circle-ratio, 1);
+      inline-size: var(--_cs);
+      inset-block-start: calc(-1 * cos(var(--_ca)) * var(--_cr));
+      inset-inline-start: calc(sin(var(--_ca)) * var(--_cr));
+      place-self: center;
+      position: relative;
+    }
+    lay-out[lg*="circle(hub)"] > * {
+      --_cn: max(1, sibling-count() - 1);
+      --_cp: calc(sibling-index() - 2);
+    }
+    lay-out[lg*="circle(hub)"] > :first-child {
+      --_cs: var(--layout-circle-hub, max(calc(100% - 2 * (var(--_ck) * 100% - var(--layout-colmg) * var(--layout-space-unit)) / (1 + var(--_ck)) - 2 * var(--layout-colmg) * var(--layout-space-unit)), 25%));
+      --_cr: 0%;
     }
     lay-out[lg*="columns(1)"] {
       --layout-gtc: minmax(0, 1fr);
@@ -7239,6 +7364,32 @@
       --layout-ai: stretch;
       --_fill: on;
     }
+    lay-out[overflow*="until(lg)"] {
+      animation: none;
+      display: grid;
+      mask: none;
+      overflow: visible;
+      padding-block-end: calc(var(--layout-pbe) * var(--layout-space-unit));
+      padding-block-start: calc(var(--layout-pbs) * var(--layout-space-unit));
+      padding-inline: calc(var(--layout-pi) * var(--layout-space-unit));
+      scroll-padding: auto;
+      scroll-snap-type: none;
+    }
+    lay-out[overflow*="until(lg)"]:not([bleed]) {
+      background: var(--layout-bg, var(--_theme-bg, #0000));
+    }
+    lay-out[overflow*="until(lg)"][bleed] {
+      background: #0000;
+    }
+    lay-out[overflow*="until(lg)"][bleed]:not([bleed="0"]) {
+      padding-inline: max(calc(var(--layout-pi) * var(--layout-space-unit)), var(--_pi) * var(--_s, 1)) max(calc(var(--layout-pi) * var(--layout-space-unit)), var(--_pi) * var(--_e, 1));
+    }
+    lay-out[overflow*="until(lg)"][overflow~=gaps] > *:not(lay-out) {
+      margin-inline: 0;
+    }
+    lay-out[overflow*="until(lg)"]::scroll-button(*) {
+      display: none;
+    }
   }
 }
 @media (min-width: 920px) {
@@ -7415,6 +7566,32 @@
       --layout-ai: stretch;
       --_fill: on;
     }
+    lay-out[overflow*="until(xl)"] {
+      animation: none;
+      display: grid;
+      mask: none;
+      overflow: visible;
+      padding-block-end: calc(var(--layout-pbe) * var(--layout-space-unit));
+      padding-block-start: calc(var(--layout-pbs) * var(--layout-space-unit));
+      padding-inline: calc(var(--layout-pi) * var(--layout-space-unit));
+      scroll-padding: auto;
+      scroll-snap-type: none;
+    }
+    lay-out[overflow*="until(xl)"]:not([bleed]) {
+      background: var(--layout-bg, var(--_theme-bg, #0000));
+    }
+    lay-out[overflow*="until(xl)"][bleed] {
+      background: #0000;
+    }
+    lay-out[overflow*="until(xl)"][bleed]:not([bleed="0"]) {
+      padding-inline: max(calc(var(--layout-pi) * var(--layout-space-unit)), var(--_pi) * var(--_s, 1)) max(calc(var(--layout-pi) * var(--layout-space-unit)), var(--_pi) * var(--_e, 1));
+    }
+    lay-out[overflow*="until(xl)"][overflow~=gaps] > *:not(lay-out) {
+      margin-inline: 0;
+    }
+    lay-out[overflow*="until(xl)"]::scroll-button(*) {
+      display: none;
+    }
   }
 }
 @media (min-width: 1140px) {
@@ -7476,6 +7653,32 @@
     lay-out[xxl*="items(fill)"] {
       --layout-ai: stretch;
       --_fill: on;
+    }
+    lay-out[overflow*="until(xxl)"] {
+      animation: none;
+      display: grid;
+      mask: none;
+      overflow: visible;
+      padding-block-end: calc(var(--layout-pbe) * var(--layout-space-unit));
+      padding-block-start: calc(var(--layout-pbs) * var(--layout-space-unit));
+      padding-inline: calc(var(--layout-pi) * var(--layout-space-unit));
+      scroll-padding: auto;
+      scroll-snap-type: none;
+    }
+    lay-out[overflow*="until(xxl)"]:not([bleed]) {
+      background: var(--layout-bg, var(--_theme-bg, #0000));
+    }
+    lay-out[overflow*="until(xxl)"][bleed] {
+      background: #0000;
+    }
+    lay-out[overflow*="until(xxl)"][bleed]:not([bleed="0"]) {
+      padding-inline: max(calc(var(--layout-pi) * var(--layout-space-unit)), var(--_pi) * var(--_s, 1)) max(calc(var(--layout-pi) * var(--layout-space-unit)), var(--_pi) * var(--_e, 1));
+    }
+    lay-out[overflow*="until(xxl)"][overflow~=gaps] > *:not(lay-out) {
+      margin-inline: 0;
+    }
+    lay-out[overflow*="until(xxl)"]::scroll-button(*) {
+      display: none;
     }
   }
 }
