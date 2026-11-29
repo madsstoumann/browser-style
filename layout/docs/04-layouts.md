@@ -7,15 +7,15 @@ demo page shows all of them, with an icon for each.
 | Family | Variants | Use it for | Demo |
 |---|---|---|---|
 | `columns()` | `1`–`6` | Equal columns | [`columns.html`](https://v4.browser.style/layout/dist/columns.html) |
-| `grid()` | 19 (`3a`–`6b`) | Small patterns with one or two wide or tall items | [`grid.html`](https://v4.browser.style/layout/dist/grid.html) |
-| `bento()` | 10 (`4a`–`9b`) | Fixed patterns with a lead item | [`bento.html`](https://v4.browser.style/layout/dist/bento.html) |
-| `mosaic()` | `photo` `scatter` `hex` `pinwheel` `cornerstone` | Editorial and gallery arrangements, some overlapping | [`mosaic.html`](https://v4.browser.style/layout/dist/mosaic.html) |
-| `asym()` | `l-r` `r-l` `t-b` `b-t` `tl-br` `bl-tr` | Two or three items, offset against each other | [`asymmetrical.html`](https://v4.browser.style/layout/dist/asymmetrical.html) |
 | `ratio()` | `25:75` `33:66` `40:60` `60:40` `66:33` `75:25` `25:25:50` `25:50:25` `50:25:25` | Columns with fixed proportions, such as a sidebar and main content | [`ratios.html`](https://v4.browser.style/layout/dist/ratios.html) |
+| `grid()` | 19 (`3a`–`6b`) | Small patterns with one or two wide or tall items | [`grid.html`](https://v4.browser.style/layout/dist/grid.html) |
+| `asym()` | `l-r` `r-l` `t-b` `b-t` `tl-br` `bl-tr` | Two or three items, offset against each other | [`asymmetrical.html`](https://v4.browser.style/layout/dist/asymmetrical.html) |
+| `bento()` | 10 (`4a`–`9b`) | Fixed patterns with a lead item | [`bento.html`](https://v4.browser.style/layout/dist/bento.html) |
 | `lanes()` | `auto` `2`–`6` | Masonry: columns of items with different heights | [`lanes.html`](https://v4.browser.style/layout/dist/lanes.html) |
-| `auto()` | `fit` `fill` | As many columns as fit, with no breakpoints needed | [`autofit.html`](https://v4.browser.style/layout/dist/autofit.html) |
+| `mosaic()` | `photo` `scatter` `hex` `pinwheel` `cornerstone` | Editorial and gallery arrangements, some overlapping | [`mosaic.html`](https://v4.browser.style/layout/dist/mosaic.html) |
 | `stack()` | `layers` `pin` `reveal` `seq` `deck` `pan` `depth` | Children layered on top of each other, and scroll-driven scenes | [`stack.html`](https://v4.browser.style/layout/dist/stack.html) |
 | `circle()` | `ring` `hub` | Items around a circle, like the numbers on a clock | [`circle.html`](https://v4.browser.style/layout/dist/circle.html) |
+| `auto()` | `fit` `fill` | As many columns as fit, with no breakpoints needed | [`autofit.html`](https://v4.browser.style/layout/dist/autofit.html) |
 
 The patterned families (`grid`, `bento`, `mosaic`, `asym`) are designed for a certain number
 of items, which is the number in their name. Extra items wrap into the next row and repeat
@@ -34,6 +34,17 @@ Equal-width columns, from one to six. Items fill the columns row by row.
 The columns are truly equal. One item with long, unbreakable content can't push its column
 wider than the others.
 
+## Ratio
+
+Columns with fixed proportions. `ratio(33:66)` is a classic sidebar and main column, and
+`ratio(25:50:25)` puts the main content between two sidebars.
+
+```html
+<lay-out md="columns(2)" lg="ratio(33:66)">
+```
+
+![ratio(33:66): a narrow column next to a wide one](assets/family-ratio.png)
+
 ## Grid
 
 Small patterns built on a two- or three-column grid, where one or two items span more than
@@ -47,28 +58,6 @@ small ones next to it.
 
 ![grid(3a): two items side by side, one full-width item below](assets/family-grid.png)
 
-## Bento
-
-Fixed patterns with a clear hierarchy, named after the compartments of a bento box. Bento
-layouts work best when you have exactly the number of items in the name.
-
-```html
-<lay-out md="columns(3)" lg="bento(7b)">
-```
-
-![bento(7b): seven items of mixed sizes with a large lead item](assets/family-bento.png)
-
-## Mosaic
-
-Arrangements that break the grid: `scatter` overlaps items, and `hex` clips items into
-hexagons. They're best used at wide breakpoints, with a simpler layout below.
-
-```html
-<lay-out md="columns(2)" lg="grid(4d)" xl="mosaic(hex)">
-```
-
-![mosaic(hex): eight hexagons in a honeycomb](assets/family-mosaic.png)
-
 ## Asymmetrical
 
 Two or three items, deliberately offset against each other. For example, `tl-br` runs from
@@ -81,16 +70,16 @@ teasers.
 
 ![asym(tl-br): three items stepping diagonally](assets/family-asym.png)
 
-## Ratio
+## Bento
 
-Columns with fixed proportions. `ratio(33:66)` is a classic sidebar and main column, and
-`ratio(25:50:25)` puts the main content between two sidebars.
+Fixed patterns with a clear hierarchy, named after the compartments of a bento box. Bento
+layouts work best when you have exactly the number of items in the name.
 
 ```html
-<lay-out md="columns(2)" lg="ratio(33:66)">
+<lay-out md="columns(3)" lg="bento(7b)">
 ```
 
-![ratio(33:66): a narrow column next to a wide one](assets/family-ratio.png)
+![bento(7b): seven items of mixed sizes with a large lead item](assets/family-bento.png)
 
 ## Lanes (masonry)
 
@@ -109,26 +98,16 @@ lane width.
 Safari uses native CSS masonry (`display: grid-lanes`). Chrome uses a CSS columns fallback
 that produces the same number of lanes.
 
-## Auto
+## Mosaic
 
-`auto(fit)` and `auto(fill)` create as many columns as fit, each at least 7.5rem wide, so
-they need no breakpoint switching. They are CSS grid's `repeat(auto-fit, …)` and
-`repeat(auto-fill, …)`, and they differ only when there are fewer items than columns:
-`fit` collapses the empty columns, so the items stretch across the row, and `fill` keeps
-the empty columns, so the items keep their column width. With enough items to fill the row,
-the two look the same.
+Arrangements that break the grid: `scatter` overlaps items, and `hex` clips items into
+hexagons. They're best used at wide breakpoints, with a simpler layout below.
 
 ```html
-<lay-out sm="auto(fit)">
+<lay-out md="columns(2)" lg="grid(4d)" xl="mosaic(hex)">
 ```
 
-![auto(fit): three items stretch across the row](assets/family-auto.png)
-
-```html
-<lay-out sm="auto(fill)">
-```
-
-![auto(fill): three items keep their column width, the rest of the row stays empty](assets/family-auto-fill.png)
+![mosaic(hex): eight hexagons in a honeycomb](assets/family-mosaic.png)
 
 ## Stack
 
@@ -331,6 +310,27 @@ On right-to-left pages the order runs counter-clockwise from 12 o'clock, mirrori
 every other layout swaps sides. A circle stays a circle at larger breakpoints, so put it on
 the largest breakpoint where you want it to start, and use another layout below it:
 `xs="auto(fit)" md="circle(ring)"`.
+
+## Auto
+
+`auto(fit)` and `auto(fill)` create as many columns as fit, each at least 7.5rem wide, so
+they need no breakpoint switching. They are CSS grid's `repeat(auto-fit, …)` and
+`repeat(auto-fill, …)`, and they differ only when there are fewer items than columns:
+`fit` collapses the empty columns, so the items stretch across the row, and `fill` keeps
+the empty columns, so the items keep their column width. With enough items to fill the row,
+the two look the same.
+
+```html
+<lay-out sm="auto(fit)">
+```
+
+![auto(fit): three items stretch across the row](assets/family-auto.png)
+
+```html
+<lay-out sm="auto(fill)">
+```
+
+![auto(fill): three items keep their column width, the rest of the row stays empty](assets/family-auto-fill.png)
 
 ## Other layout attributes
 
