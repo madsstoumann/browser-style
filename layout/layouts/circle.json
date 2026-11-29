@@ -24,8 +24,12 @@
       },
       "rules": [
         {
+          "selector": "&",
+          "properties": { "container-type": "inline-size" }
+        },
+        {
           "selector": "&::before",
-          "properties": { "content": "\"\"", "grid-area": "1 / 1", "padding-block-start": "100%" }
+          "properties": { "block-size": "100cqi", "content": "\"\"", "grid-area": "1 / 1" }
         },
         {
           "selector": "*",
@@ -35,8 +39,8 @@
             "--_cp": "calc(sibling-index() - 1)",
             "--_ca": "calc(var(--layout-circle-start, 0turn) + var(--_cp) / var(--_cn) * 1turn)",
             "--_ck": "sin(0.5turn / var(--_cn))",
-            "--_cs": "var(--layout-circle-item, max(calc((var(--_ck) * 100% - var(--layout-colmg) * var(--layout-space-unit)) / (1 + var(--_ck))), (2 - min(var(--_cn), 2)) * 50%))",
-            "--_cr": "calc((100% - var(--_cs)) / 2 * min(1, var(--_cn) - 1))",
+            "--_cs": "var(--layout-circle-item, max(calc((var(--_ck) * 100cqi - var(--layout-colmg) * var(--layout-space-unit)) / (1 + var(--_ck))), (2 - min(var(--_cn), 2)) * 50cqi))",
+            "--_cr": "calc((100cqi - var(--_cs)) / 2 * min(1, var(--_cn) - 1))",
             "aspect-ratio": "var(--layout-circle-ratio, 1)",
             "inline-size": "var(--_cs)",
             "inset-block-start": "calc(-1 * cos(var(--_ca)) * var(--_cr))",
@@ -75,7 +79,7 @@
         {
           "selector": ":first-child",
           "properties": {
-            "--_cs": "var(--layout-circle-hub, max(calc(100% - 2 * (var(--_ck) * 100% - var(--layout-colmg) * var(--layout-space-unit)) / (1 + var(--_ck)) - 2 * var(--layout-colmg) * var(--layout-space-unit)), 25%))",
+            "--_cs": "var(--layout-circle-hub, max(calc(100cqi - 2 * (var(--_ck) * 100cqi - var(--layout-colmg) * var(--layout-space-unit)) / (1 + var(--_ck)) - 2 * var(--layout-colmg) * var(--layout-space-unit)), 25cqi))",
             "--_cr": "0%"
           }
         }
