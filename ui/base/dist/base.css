@@ -3157,7 +3157,7 @@
   }
   @keyframes reveal-inset {
     0% {
-      clip-path: inset(45% 20% 45% 20%);
+      clip-path: inset(50% 20% 50% 20%);
     }
     100% {
       clip-path: inset(0% 0% 0% 0%);

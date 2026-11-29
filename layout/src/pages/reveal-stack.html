@@ -31,7 +31,8 @@
 			text-align: center;
 		}
 		.hero h1 { font-size: clamp(2rem, 6vw, 4rem); font-weight: 200; margin: 0; }
-		.hero p { font-size: 1.2rem; opacity: 0.6; }
+		.hero p { color: rgb(255 255 255 / 75%); font-size: 1.2rem; }
+		.hero p code { color: white; }
 		.hero .hero-scroll { margin-block-start: 4rem; opacity: 0.3; }
 		.layer {
 			display: grid;
@@ -48,7 +49,7 @@
 			margin: 0;
 		}
 		.layer p { font-size: 1rem; margin: 0; opacity: 0.7; }
-		.layer code {
+		.layer code, .hero code {
 			background: rgb(255 255 255 / 15%);
 			border-radius: 0.5ch;
 			color: inherit;
@@ -405,7 +406,7 @@
 				<p>High-contrast section revealed via diamond clip.</p>
 			</div>
 		</div>
-		<div class="layer" style="background: linear-gradient(135deg, #1e293b, #334155); color: #94a3b8;">
+		<div class="layer" style="background: linear-gradient(135deg, #1e293b, #334155); color: #e2e8f0;">
 			<div>
 				<h2>Polygon Reveal</h2>
 				<p>The top layer clips into a diamond, revealing the red section.</p>

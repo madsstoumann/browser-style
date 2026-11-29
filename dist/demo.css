@@ -3157,7 +3157,7 @@
   }
   @keyframes reveal-inset {
     0% {
-      clip-path: inset(45% 20% 45% 20%);
+      clip-path: inset(50% 20% 50% 20%);
     }
     100% {
       clip-path: inset(0% 0% 0% 0%);
@@ -5605,19 +5605,6 @@
         column-count: round(down, (min(var(--layout-bleed-mw, 1024px), 100cqi - 2 * var(--layout-mi, 1rem)) + calc(var(--layout-colmg) * var(--layout-space-unit))) / (var(--layout-lanes-min, 10rem) + calc(var(--layout-colmg) * var(--layout-space-unit))), 1);
       }
     }
-    &:where([xs*="stack(reveal)"], [sm*="stack(reveal)"], [md*="stack(reveal)"], [lg*="stack(reveal)"], [xl*="stack(reveal)"], [xxl*="stack(reveal)"]) {
-      contain: inline-size;
-      grid-template-rows: 1fr;
-      min-height: calc(100dvh + var(--layout-reveal-pad, 200dvh));
-      & > * {
-        align-self: start;
-        position: sticky;
-        top: 0;
-      }
-      & > :last-child {
-        z-index: 1;
-      }
-    }
     &[overflow] {
       display: flex;
       flex-wrap: nowrap;
@@ -5896,20 +5883,124 @@
   }
 }
 @layer layout.animations {
-  @media (prefers-reduced-motion: no-preference) {
-    @supports (view-transition-name: none) {
-      :where([xs*="stack(reveal)"], [sm*="stack(reveal)"], [md*="stack(reveal)"], [lg*="stack(reveal)"], [xl*="stack(reveal)"], [xxl*="stack(reveal)"]):where([animate-self*="reveal("]) {
-        animation-name: none, none;
-        view-timeline: --stack-reveal;
+  :where([xs*="stack(pin)"], [sm*="stack(pin)"], [md*="stack(pin)"], [lg*="stack(pin)"], [xl*="stack(pin)"], [xxl*="stack(pin)"]) {
+    --_spad: var(--layout-stack-pad, 200dvh);
+  }
+  :where([xs*="stack(reveal)"], [sm*="stack(reveal)"], [md*="stack(reveal)"], [lg*="stack(reveal)"], [xl*="stack(reveal)"], [xxl*="stack(reveal)"]) {
+    --_sra: none;
+    --_srx: none;
+    --_spad: var(--layout-reveal-pad, var(--layout-stack-pad, 200dvh));
+    & > :last-child {
+      z-index: 1;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      @supports (view-transition-name: none) {
+        & > :last-child {
+          animation-name: var(--_sra, none), var(--_srx, none);
+          animation-direction: reverse, normal;
+          animation-timeline: --stack-run, --stack-run;
+          animation-timing-function: var(--animtm, linear), var(--animtm, linear);
+          animation-fill-mode: forwards, forwards;
+          animation-range: cover 25% cover 60%, cover 60% cover 75%;
+        }
       }
-      :where([xs*="stack(reveal)"], [sm*="stack(reveal)"], [md*="stack(reveal)"], [lg*="stack(reveal)"], [xl*="stack(reveal)"], [xxl*="stack(reveal)"]):where([animate-self*="reveal("]) > :last-child {
-        animation-name: var(--_animn), var(--_anim-exit, none);
-        animation-direction: reverse, normal;
-        animation-timeline: --stack-reveal, --stack-reveal;
-        animation-timing-function: var(--animtm, linear), var(--animtm, linear);
-        animation-fill-mode: forwards, forwards;
-        animation-range: cover 25% cover 60%, cover 60% cover 75%;
+    }
+  }
+  :where([xs*="stack("], [sm*="stack("], [md*="stack("], [lg*="stack("], [xl*="stack("], [xxl*="stack("]) {
+    --_sa: none;
+  }
+  :where([xs*="stack(seq)"], [sm*="stack(seq)"], [md*="stack(seq)"], [lg*="stack(seq)"], [xl*="stack(seq)"], [xxl*="stack(seq)"], [xs*="stack(pan)"], [sm*="stack(pan)"], [md*="stack(pan)"], [lg*="stack(pan)"], [xl*="stack(pan)"], [xxl*="stack(pan)"]) {
+    --_spad: calc((var(--_sn, 2) - 1) * var(--layout-stack-step, 100dvh));
+    &:has(> :nth-child(3)) {
+      --_sn: 3;
+    }
+    &:has(> :nth-child(4)) {
+      --_sn: 4;
+    }
+    &:has(> :nth-child(5)) {
+      --_sn: 5;
+    }
+    &:has(> :nth-child(6)) {
+      --_sn: 6;
+    }
+    &:has(> :nth-child(7)) {
+      --_sn: 7;
+    }
+    &:has(> :nth-child(8)) {
+      --_sn: 8;
+    }
+  }
+  :where([xs*="stack(seq)"], [sm*="stack(seq)"], [md*="stack(seq)"], [lg*="stack(seq)"], [xl*="stack(seq)"], [xxl*="stack(seq)"]) > :not(:first-child) {
+    @supports (animation-timeline: view()) {
+      animation: var(--_sa) linear both;
+      animation-timeline: --stack-run;
+      animation-range: contain calc((sibling-index() - 2) / (sibling-count() - 1) * 100%) contain calc((sibling-index() - 1) / (sibling-count() - 1) * 100%);
+      @media (prefers-reduced-motion: reduce) {
+        animation-timing-function: steps(2, jump-none);
       }
+    }
+  }
+  :where([xs*="stack(pan)"], [sm*="stack(pan)"], [md*="stack(pan)"], [lg*="stack(pan)"], [xl*="stack(pan)"], [xxl*="stack(pan)"]) > * {
+    @supports (animation-timeline: view()) {
+      animation: var(--_sa) linear both;
+      animation-timeline: --stack-run;
+      animation-range: contain 0% contain 100%;
+      @media (prefers-reduced-motion: reduce) {
+        animation-timing-function: steps(sibling-count(), jump-none);
+      }
+    }
+  }
+  :where([xs*="stack(deck)"], [sm*="stack(deck)"], [md*="stack(deck)"], [lg*="stack(deck)"], [xl*="stack(deck)"], [xxl*="stack(deck)"]) > * {
+    inset-block-start: calc((sibling-index() - 1) * var(--layout-stack-offset, 1rem));
+    transform-origin: 50% 0;
+    @media (prefers-reduced-motion: no-preference) {
+      @supports (animation-timeline: view()) {
+        &:not(:last-child) {
+          animation: var(--_sa) linear both;
+          animation-timeline: --stack-run;
+          animation-range: contain calc((sibling-index() - 1) / (sibling-count() - 1) * 100%) contain calc(sibling-index() / (sibling-count() - 1) * 100%);
+        }
+      }
+    }
+  }
+  :where([xs*="stack(depth)"], [sm*="stack(depth)"], [md*="stack(depth)"], [lg*="stack(depth)"], [xl*="stack(depth)"], [xxl*="stack(depth)"]) > * {
+    --_sd: calc((sibling-index() - 1) * var(--layout-stack-depth, 3rem));
+    @media (prefers-reduced-motion: no-preference) {
+      @supports (animation-timeline: view()) {
+        animation: var(--_sa) linear both;
+        animation-timeline: --stack-run;
+        animation-range: cover 0% cover 100%;
+      }
+    }
+  }
+  @keyframes stack-seq {
+    from {
+      clip-path: inset(100% 0 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+  @keyframes stack-recede {
+    to {
+      filter: brightness(var(--layout-stack-dim, 0.6));
+      scale: var(--layout-stack-scale, 0.92);
+    }
+  }
+  @keyframes stack-pan {
+    from {
+      translate: calc((sibling-index() - 1) * 100%) 0;
+    }
+    to {
+      translate: calc((sibling-index() - sibling-count()) * 100%) 0;
+    }
+  }
+  @keyframes stack-depth {
+    from {
+      translate: 0 var(--_sd, 0px);
+    }
+    to {
+      translate: 0 calc(-1 * var(--_sd, 0px));
     }
   }
 }
@@ -5928,8 +6019,13 @@
   }
   lay-out[xs*="circle("] {
     --layout-gtc: minmax(0, 1fr);
-    --layout-gtr: minmax(0, 1fr);
-    aspect-ratio: 1;
+    --layout-gtr: auto;
+    container-type: inline-size;
+  }
+  lay-out[xs*="circle("]::before {
+    block-size: 100cqi;
+    content: "";
+    grid-area: 1 / 1;
   }
   lay-out[xs*="circle("] > * {
     --layout-ga: 1 / 1;
@@ -5937,8 +6033,8 @@
     --_cp: calc(sibling-index() - 1);
     --_ca: calc(var(--layout-circle-start, 0turn) + var(--_cp) / var(--_cn) * 1turn);
     --_ck: sin(0.5turn / var(--_cn));
-    --_cs: var(--layout-circle-item, max(calc((var(--_ck) * 100% - var(--layout-colmg) * var(--layout-space-unit)) / (1 + var(--_ck))), (2 - min(var(--_cn), 2)) * 50%));
-    --_cr: calc((100% - var(--_cs)) / 2 * min(1, var(--_cn) - 1));
+    --_cs: var(--layout-circle-item, max(calc((var(--_ck) * 100cqi - var(--layout-colmg) * var(--layout-space-unit)) / (1 + var(--_ck))), (2 - min(var(--_cn), 2)) * 50cqi));
+    --_cr: calc((100cqi - var(--_cs)) / 2 * min(1, var(--_cn) - 1));
     aspect-ratio: var(--layout-circle-ratio, 1);
     inline-size: var(--_cs);
     inset-block-start: calc(-1 * cos(var(--_ca)) * var(--_cr));
@@ -5951,7 +6047,7 @@
     --_cp: calc(sibling-index() - 2);
   }
   lay-out[xs*="circle(hub)"] > :first-child {
-    --_cs: var(--layout-circle-hub, max(calc(100% - 2 * (var(--_ck) * 100% - var(--layout-colmg) * var(--layout-space-unit)) / (1 + var(--_ck)) - 2 * var(--layout-colmg) * var(--layout-space-unit)), 25%));
+    --_cs: var(--layout-circle-hub, max(calc(100cqi - 2 * (var(--_ck) * 100cqi - var(--layout-colmg) * var(--layout-space-unit)) / (1 + var(--_ck)) - 2 * var(--layout-colmg) * var(--layout-space-unit)), 25cqi));
     --_cr: 0%;
   }
   lay-out[xs*="stack("] {
@@ -5959,6 +6055,55 @@
   }
   lay-out[xs*="stack("] > * {
     --layout-ga: 1 / 1;
+  }
+  lay-out[xs*="stack(pin)"] {
+    grid-template-rows: 1fr;
+    min-block-size: calc(100dvh + var(--_spad));
+    view-timeline: --stack-run;
+  }
+  lay-out[xs*="stack(pin)"] > *,
+  lay-out[xs*="stack(reveal)"] > *,
+  lay-out[xs*="stack(seq)"] > *,
+  lay-out[xs*="stack(pan)"] > * {
+    align-self: start;
+    inset-block-start: 0;
+    position: sticky;
+  }
+  lay-out[xs*="stack(reveal)"] {
+    grid-template-rows: 1fr;
+    min-block-size: calc(100dvh + var(--_spad));
+    view-timeline: --stack-run;
+    --_sra: var(--_animn);
+    --_srx: var(--_anim-exit, none);
+  }
+  lay-out[xs*="stack(reveal)"][animate-self*="reveal("] {
+    animation-name: none, none;
+  }
+  lay-out[xs*="stack(seq)"] {
+    grid-template-rows: 1fr;
+    min-block-size: calc(100dvh + var(--_spad));
+    view-timeline: --stack-run;
+    --_sa: var(--layout-stack-seq, stack-seq);
+  }
+  lay-out[xs*="stack(deck)"] {
+    view-timeline: --stack-run;
+    --_sa: stack-recede;
+  }
+  lay-out[xs*="stack(deck)"] > * {
+    --layout-ga: auto;
+    position: sticky;
+  }
+  lay-out[xs*="stack(pan)"] {
+    grid-template-rows: 1fr;
+    min-block-size: calc(100dvh + var(--_spad));
+    view-timeline: --stack-run;
+    overflow-x: clip;
+    --_sa: stack-pan;
+  }
+  lay-out[xs*="stack(depth)"] {
+    overflow: clip;
+    view-timeline: --stack-run;
+    --_sa: stack-depth;
   }
   :is(lay-out, lay-out-group) {
     &[xs*="p(0)"] {
@@ -6342,10 +6487,10 @@
 }
 @media (min-width: 380px) {
   @layer layout.sm {
-    lay-out:is([sm*="auto("], [sm*="lanes("], [sm*="stack("], [sm*="columns("], [sm*="grid("], [sm*="mosaic("]) {
+    lay-out:is([sm*="auto("], [sm*="lanes("], [sm*="columns("], [sm*="grid("], [sm*="mosaic("]) {
       --_ga: initial;
     }
-    lay-out:is([sm*="auto("], [sm*="lanes("], [sm*="stack("], [sm*="columns("], [sm*="grid("], [sm*="mosaic("]) > * {
+    lay-out:is([sm*="auto("], [sm*="lanes("], [sm*="columns("], [sm*="grid("], [sm*="mosaic("]) > * {
       --layout-ga: auto;
     }
     lay-out[sm*="auto(fit)"] {
@@ -6376,12 +6521,6 @@
     lay-out[sm*="lanes(6)"] {
       --_ci: 6;
       --layout-gtc: repeat(auto-fill, minmax(min(calc((100% - 5 * var(--layout-colmg) * var(--layout-space-unit)) / 6), 100%), 1fr));
-    }
-    lay-out[sm*="stack("] {
-      --layout-gtc: 1fr;
-    }
-    lay-out[sm*="stack("] > * {
-      --layout-ga: 1 / 1;
     }
     lay-out[sm*="columns(2)"] {
       --layout-gtc: minmax(0, 1fr) minmax(0, 1fr);
@@ -6437,16 +6576,21 @@
 }
 @media (min-width: 540px) {
   @layer layout.md {
-    lay-out:is([md*="circle("], [md*="columns("], [md*="lanes("], [md*="stack("], [md*="grid("]) {
+    lay-out:is([md*="circle("], [md*="columns("], [md*="lanes("], [md*="grid("]) {
       --_ga: initial;
     }
-    lay-out:is([md*="circle("], [md*="columns("], [md*="lanes("], [md*="stack("], [md*="grid("]) > * {
+    lay-out:is([md*="circle("], [md*="columns("], [md*="lanes("], [md*="grid("]) > * {
       --layout-ga: auto;
     }
     lay-out[md*="circle("] {
       --layout-gtc: minmax(0, 1fr);
-      --layout-gtr: minmax(0, 1fr);
-      aspect-ratio: 1;
+      --layout-gtr: auto;
+      container-type: inline-size;
+    }
+    lay-out[md*="circle("]::before {
+      block-size: 100cqi;
+      content: "";
+      grid-area: 1 / 1;
     }
     lay-out[md*="circle("] > * {
       --layout-ga: 1 / 1;
@@ -6454,8 +6598,8 @@
       --_cp: calc(sibling-index() - 1);
       --_ca: calc(var(--layout-circle-start, 0turn) + var(--_cp) / var(--_cn) * 1turn);
       --_ck: sin(0.5turn / var(--_cn));
-      --_cs: var(--layout-circle-item, max(calc((var(--_ck) * 100% - var(--layout-colmg) * var(--layout-space-unit)) / (1 + var(--_ck))), (2 - min(var(--_cn), 2)) * 50%));
-      --_cr: calc((100% - var(--_cs)) / 2 * min(1, var(--_cn) - 1));
+      --_cs: var(--layout-circle-item, max(calc((var(--_ck) * 100cqi - var(--layout-colmg) * var(--layout-space-unit)) / (1 + var(--_ck))), (2 - min(var(--_cn), 2)) * 50cqi));
+      --_cr: calc((100cqi - var(--_cs)) / 2 * min(1, var(--_cn) - 1));
       aspect-ratio: var(--layout-circle-ratio, 1);
       inline-size: var(--_cs);
       inset-block-start: calc(-1 * cos(var(--_ca)) * var(--_cr));
@@ -6468,7 +6612,7 @@
       --_cp: calc(sibling-index() - 2);
     }
     lay-out[md*="circle(hub)"] > :first-child {
-      --_cs: var(--layout-circle-hub, max(calc(100% - 2 * (var(--_ck) * 100% - var(--layout-colmg) * var(--layout-space-unit)) / (1 + var(--_ck)) - 2 * var(--layout-colmg) * var(--layout-space-unit)), 25%));
+      --_cs: var(--layout-circle-hub, max(calc(100cqi - 2 * (var(--_ck) * 100cqi - var(--layout-colmg) * var(--layout-space-unit)) / (1 + var(--_ck)) - 2 * var(--layout-colmg) * var(--layout-space-unit)), 25cqi));
       --_cr: 0%;
     }
     lay-out[md*="columns(1)"] {
@@ -6517,12 +6661,6 @@
     lay-out[md*="lanes(6)"] {
       --_ci: 6;
       --layout-gtc: repeat(auto-fill, minmax(min(calc((100% - 5 * var(--layout-colmg) * var(--layout-space-unit)) / 6), 100%), 1fr));
-    }
-    lay-out[md*="stack("] {
-      --layout-gtc: 1fr;
-    }
-    lay-out[md*="stack("] > * {
-      --layout-ga: 1 / 1;
     }
     lay-out[md*="grid(3a)"] {
       --layout-gtc: 1fr 1fr;
@@ -6585,10 +6723,10 @@
 }
 @media (min-width: 720px) {
   @layer layout.lg {
-    lay-out:is([lg*="asym("], [lg*="bento("], [lg*="circle("], [lg*="columns("], [lg*="grid("], [lg*="lanes("], [lg*="ratio("], [lg*="stack("]) {
+    lay-out:is([lg*="asym("], [lg*="bento("], [lg*="circle("], [lg*="columns("], [lg*="grid("], [lg*="lanes("], [lg*="ratio("]) {
       --_ga: initial;
     }
-    lay-out:is([lg*="asym("], [lg*="bento("], [lg*="circle("], [lg*="columns("], [lg*="grid("], [lg*="lanes("], [lg*="ratio("], [lg*="stack("]) > * {
+    lay-out:is([lg*="asym("], [lg*="bento("], [lg*="circle("], [lg*="columns("], [lg*="grid("], [lg*="lanes("], [lg*="ratio("]) > * {
       --layout-ga: auto;
     }
     lay-out[lg*="asym(l-r)"],
@@ -6825,8 +6963,13 @@
     }
     lay-out[lg*="circle("] {
       --layout-gtc: minmax(0, 1fr);
-      --layout-gtr: minmax(0, 1fr);
-      aspect-ratio: 1;
+      --layout-gtr: auto;
+      container-type: inline-size;
+    }
+    lay-out[lg*="circle("]::before {
+      block-size: 100cqi;
+      content: "";
+      grid-area: 1 / 1;
     }
     lay-out[lg*="circle("] > * {
       --layout-ga: 1 / 1;
@@ -6834,8 +6977,8 @@
       --_cp: calc(sibling-index() - 1);
       --_ca: calc(var(--layout-circle-start, 0turn) + var(--_cp) / var(--_cn) * 1turn);
       --_ck: sin(0.5turn / var(--_cn));
-      --_cs: var(--layout-circle-item, max(calc((var(--_ck) * 100% - var(--layout-colmg) * var(--layout-space-unit)) / (1 + var(--_ck))), (2 - min(var(--_cn), 2)) * 50%));
-      --_cr: calc((100% - var(--_cs)) / 2 * min(1, var(--_cn) - 1));
+      --_cs: var(--layout-circle-item, max(calc((var(--_ck) * 100cqi - var(--layout-colmg) * var(--layout-space-unit)) / (1 + var(--_ck))), (2 - min(var(--_cn), 2)) * 50cqi));
+      --_cr: calc((100cqi - var(--_cs)) / 2 * min(1, var(--_cn) - 1));
       aspect-ratio: var(--layout-circle-ratio, 1);
       inline-size: var(--_cs);
       inset-block-start: calc(-1 * cos(var(--_ca)) * var(--_cr));
@@ -6848,7 +6991,7 @@
       --_cp: calc(sibling-index() - 2);
     }
     lay-out[lg*="circle(hub)"] > :first-child {
-      --_cs: var(--layout-circle-hub, max(calc(100% - 2 * (var(--_ck) * 100% - var(--layout-colmg) * var(--layout-space-unit)) / (1 + var(--_ck)) - 2 * var(--layout-colmg) * var(--layout-space-unit)), 25%));
+      --_cs: var(--layout-circle-hub, max(calc(100cqi - 2 * (var(--_ck) * 100cqi - var(--layout-colmg) * var(--layout-space-unit)) / (1 + var(--_ck)) - 2 * var(--layout-colmg) * var(--layout-space-unit)), 25cqi));
       --_cr: 0%;
     }
     lay-out[lg*="columns(1)"] {
@@ -6966,12 +7109,6 @@
     }
     lay-out[lg*="ratio(50:25:25)"] {
       --layout-gtc: 2fr 1fr 1fr;
-    }
-    lay-out[lg*="stack("] {
-      --layout-gtc: 1fr;
-    }
-    lay-out[lg*="stack("] > * {
-      --layout-ga: 1 / 1;
     }
     :is(lay-out, lay-out-group) {
       &[lg*="p(0)"] {
@@ -7387,17 +7524,11 @@
 }
 @media (min-width: 920px) {
   @layer layout.xl {
-    lay-out:is([xl*="stack("], [xl*="bento("], [xl*="mosaic("]) {
+    lay-out:is([xl*="bento("], [xl*="mosaic("]) {
       --_ga: initial;
     }
-    lay-out:is([xl*="stack("], [xl*="bento("], [xl*="mosaic("]) > * {
+    lay-out:is([xl*="bento("], [xl*="mosaic("]) > * {
       --layout-ga: auto;
-    }
-    lay-out[xl*="stack("] {
-      --layout-gtc: 1fr;
-    }
-    lay-out[xl*="stack("] > * {
-      --layout-ga: 1 / 1;
     }
     lay-out[xl*="bento(6a)"] {
       --layout-gtc: repeat(10, 1fr);
@@ -7589,17 +7720,11 @@
 }
 @media (min-width: 1140px) {
   @layer layout.xxl {
-    lay-out:is([xxl*="stack("], [xxl*="bento("]) {
+    lay-out:is([xxl*="bento("]) {
       --_ga: initial;
     }
-    lay-out:is([xxl*="stack("], [xxl*="bento("]) > * {
+    lay-out:is([xxl*="bento("]) > * {
       --layout-ga: auto;
-    }
-    lay-out[xxl*="stack("] {
-      --layout-gtc: 1fr;
-    }
-    lay-out[xxl*="stack("] > * {
-      --layout-ga: 1 / 1;
     }
     lay-out[xxl*="bento(6a)"] {
       --layout-gtc: repeat(10, 1fr);
