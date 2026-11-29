@@ -97,7 +97,7 @@
       "items": 3,
       "icon": [
         { "w": 76, "h": 76, "x": 2, "y": 2, "class": "light" },
-        { "w": 76, "h": 76, "x": 12, "y": 12, "class": "light" },
+        { "w": 76, "h": 76, "x": 12, "y": 12, "class": "mid" },
         { "w": 76, "h": 76, "x": 22, "y": 22 }
       ],
       "srcset": "100%",
@@ -132,7 +132,7 @@
       "items": 3,
       "icon": [
         { "w": 80, "h": 50, "x": 10, "y": 2, "class": "light", "label": false },
-        { "w": 90, "h": 50, "x": 5, "y": 18, "class": "light", "label": false },
+        { "w": 90, "h": 50, "x": 5, "y": 18, "class": "mid", "label": false },
         { "w": 100, "h": 60, "x": 0, "y": 38 }
       ],
       "srcset": "100%",

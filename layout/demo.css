@@ -126,5 +126,9 @@
 			fill: #CCC;
 			& + text { fill: #333; }
 		}
+		rect.mid {
+			fill: #999;
+			& + text { fill: #111; }
+		}
 	}
 }
