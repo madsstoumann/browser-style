@@ -329,7 +329,7 @@ Stacks all direct children into the same grid cell so they overlap. Paint order 
 | `stack(pan)` | Pins full-width panels side by side and slides them sideways, one panel per `--layout-stack-step` of scroll |
 | `stack(depth)` | Parallax: layer n drifts `(n − 1) × --layout-stack-depth` (`3rem`) while the stack crosses the viewport |
 
-Demos: [stack](https://v4.browser.style/layout/dist/stack.html) and [reveal stack](https://v4.browser.style/layout/dist/reveal-stack.html). Guide: [docs/04-layouts.md § Scroll stacks](docs/04-layouts.md#scroll-stacks).
+Demos: [stack](https://v4.browser.style/layout/dist/stack.html) and [Stack: reveal and pin](https://v4.browser.style/layout/dist/reveal-stack.html). Guide: [docs/04-layouts.md § Scroll stacks](docs/04-layouts.md#scroll-stacks).
 
 **Circle:**
 ```html

@@ -10,8 +10,8 @@ export function renderIcons(layouts, gap = 2, borderRadius = 4) {
 				const tX = rect.x + (rect.w / 2) - 4
 				const tY = rect.y + (rect.h / 2) + 2
 				return `
-        <rect rx="${rect.rx ?? borderRadius}" width="${rect.w - gap}" height="${rect.h - gap}" x="${rect.x}" y="${rect.y}"${rect.class ? ` class="${rect.class}"` : ''} />
-        <text x="${tX}" y="${tY}%">${index + 1}</text>`
+        <rect rx="${rect.rx ?? borderRadius}" width="${rect.w - gap}" height="${rect.h - gap}" x="${rect.x}" y="${rect.y}"${rect.class ? ` class="${rect.class}"` : ''} />${rect.label === false ? '' : `
+        <text x="${tX}" y="${tY}%">${index + 1}</text>`}`
 			}).join('')
 		}${layout.text ? `<text x="50%" y="90%" class="text">${layout.text}</text>` : ''}
     </svg>`

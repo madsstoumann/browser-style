@@ -427,10 +427,9 @@ function generateIconsHTML(iconsDir) {
 	return html
 }
 
-/* Index groups. Each entry is [file, label, blurb]; a file listed here but not
-   produced by this run is skipped, and anything produced but NOT listed falls into
-   "Other" at the end — so a new src/pages/*.html always shows up somewhere rather
-   than silently vanishing from the index. */
+/* Index groups. Each entry is [file, label, blurb, sub?]; sub lists sub-pages shown nested
+   under the entry. A file listed here but not produced by this run is skipped, and anything
+   produced but NOT listed falls into "Other" at the end. */
 const INDEX_GROUPS = [
 	['Layouts', 'The layout tokens themselves — one demo per pattern, generated from layouts/*.json.', [
 		['columns.html', 'Columns', 'Equal-width columns, 1–6'],
@@ -441,8 +440,9 @@ const INDEX_GROUPS = [
 		['bento.html', 'Bento', '10 dashboard-style box layouts'],
 		['mosaic.html', 'Mosaic', '5 patterns, including hex'],
 		['lanes.html', 'Lanes', 'Masonry via display: grid-lanes'],
-		['stack.html', 'Stack', 'Layers in one cell, and the scroll stacks seq, deck, pan and depth'],
-		['reveal-stack.html', 'Reveal stack', 'stack(reveal) and stack(pin) — pinned, layered scroll scenes'],
+		['stack.html', 'Stack', 'Layers in one cell, and the scroll stacks seq, deck, pan and depth', [
+			['reveal-stack.html', 'Reveal and pin', 'stack(reveal) and stack(pin) — pinned, layered scroll scenes'],
+		]],
 		['circle.html', 'Circle', 'Items around a circle, like a clock face'],
 	]],
 	['Modifiers', 'Attributes that change how a layout behaves, on top of any layout token.', [
@@ -465,7 +465,7 @@ const INDEX_GROUPS = [
 
 function generateMainIndexHTML(generatedFiles) {
 	const title = 'Layout System Demos'
-	const listed = new Set(INDEX_GROUPS.flatMap(([, , items]) => items.map(([f]) => f)))
+	const listed = new Set(INDEX_GROUPS.flatMap(([, , items]) => items.flatMap(([f, , , sub = []]) => [f, ...sub.map(([s]) => s)])))
 	const groups = INDEX_GROUPS
 		.map(([name, desc, items]) => [name, desc, items.filter(([f]) => generatedFiles.has(f))])
 		.filter(([, , items]) => items.length)
@@ -517,9 +517,13 @@ function generateMainIndexHTML(generatedFiles) {
 			<h2>${name}</h2>${desc ? `
 			<p>${desc}</p>` : ''}
 			<ol>`
-		for (const [file, label, blurb] of items) {
+		for (const [file, label, blurb, sub = []] of items) {
+			const subs = sub.filter(([f]) => generatedFiles.has(f))
 			html += `
-				<li><a href="${file}">${label}</a>${blurb ? `<br><small>${blurb}</small>` : ''}</li>`
+				<li><a href="${file}">${label}</a>${blurb ? `<br><small>${blurb}</small>` : ''}${subs.length ? `
+					<ul>${subs.map(([f, l, b]) => `
+						<li><a href="${f}">${l}</a>${b ? `<br><small>${b}</small>` : ''}</li>`).join('')}
+					</ul>` : ''}</li>`
 		}
 		html += `
 			</ol>

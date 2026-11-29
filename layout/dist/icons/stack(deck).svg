@@ -1,8 +1,6 @@
 <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
         <rect rx="4" width="78" height="48" x="10" y="2" class="light" />
-        <text x="46" y="29%">1</text>
         <rect rx="4" width="88" height="48" x="5" y="18" class="light" />
-        <text x="46" y="45%">2</text>
         <rect rx="4" width="98" height="58" x="0" y="38" />
         <text x="46" y="70%">3</text>
     </svg>

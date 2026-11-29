@@ -131,8 +131,8 @@
       "description": "Stacking cards: each child sticks a step below the one before and slides over it; the covered card shrinks and dims",
       "items": 3,
       "icon": [
-        { "w": 80, "h": 50, "x": 10, "y": 2, "class": "light" },
-        { "w": 90, "h": 50, "x": 5, "y": 18, "class": "light" },
+        { "w": 80, "h": 50, "x": 10, "y": 2, "class": "light", "label": false },
+        { "w": 90, "h": 50, "x": 5, "y": 18, "class": "light", "label": false },
         { "w": 100, "h": 60, "x": 0, "y": 38 }
       ],
       "srcset": "100%",
@@ -204,7 +204,7 @@
       "description": "Parallax: overlapping layers drift at different speeds while the stack crosses the viewport; later layers move further",
       "items": 3,
       "icon": [
-        { "w": 100, "h": 100, "x": 0, "y": 0, "class": "light" },
+        { "w": 100, "h": 100, "x": 0, "y": 0, "class": "light", "label": false },
         { "w": 44, "h": 32, "x": 8, "y": 58 },
         { "w": 44, "h": 32, "x": 48, "y": 12 }
       ],
