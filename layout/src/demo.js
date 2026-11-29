@@ -228,6 +228,24 @@ function generateOverflowHTML(columnsData, iconsDir) {
 	</section>`
 	}
 
+	// until(<bp>) section — a carousel on small screens, a grid from lg up
+	html += `
+
+	<h2>Carousel until a breakpoint</h2>
+	<p>Add <strong>until(lg)</strong> to the overflow tokens to stop scrolling at <strong>lg</strong>. Below it, the items scroll with a preview. From <strong>lg</strong> up, they sit in the <strong>lg</strong> layout, all visible.</p>
+	<section>
+		<h3>Scroll below lg, grid(4a) from lg</h3>
+		<small>One item and a preview on phones, two and a preview from md, the full grid from lg</small>
+		<p><code>&lt;lay-out md="columns(2)" lg="grid(4a)" overflow="preview until(lg)"&gt;</code></p>
+		<lay-out md="columns(2)" lg="grid(4a)" overflow="preview until(lg)">`
+	for (let i = 0; i < 8; i++) {
+		html += `
+			<item-card${i ? ' repeat' : ''}></item-card>`
+	}
+	html += `
+		</lay-out>
+	</section>`
+
 	// Preview Sizes section
 	html += `
 

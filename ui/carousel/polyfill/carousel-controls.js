@@ -82,6 +82,8 @@ function measure(scroller) {
 	const controls = scroller.querySelector(':scope > ui-carousel-controls');
 	if (!controls) return;
 	const cs = getComputedStyle(scroller);
+	// overflow="… until(<bp>)": no scrolling from that breakpoint up, so no controls
+	controls.hidden = cs.overflowX === 'visible';
 	const ch = scroller.clientHeight - parseFloat(cs.paddingBlockStart) - parseFloat(cs.paddingBlockEnd);
 	controls.style.setProperty('--_h', scroller.clientHeight + 'px');
 	controls.style.setProperty('--_ch', ch + 'px');

@@ -39,6 +39,7 @@
 	scroll-snap-align: none;
 	z-index: 3;
 }
+lay-out > ui-carousel-controls[hidden] { display: none; } /* overflow="… until(<bp>)" — layout/core/base.md § overflow */
 :where(ui-card, ui-reveal):where([media*="axis(y)"]) ui-media > ui-carousel-controls,
 ui-media:where([media*="axis(y)"]) > ui-carousel-controls {
 	/* % margins resolve against INLINE size, so the vertical variant uses the
