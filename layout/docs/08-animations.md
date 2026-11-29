@@ -63,6 +63,13 @@ Add plain words to the same attribute:
 <lay-out animate="fade-up() slow exit" lg="columns(3)">
 ```
 
+The speed words set how far you scroll while the animation plays, measured against the
+viewport height. By default an animation finishes when the section's top edge is about a third of the way
+up the screen, and `very-slow` finishes when the section is centred.
+The `trigger` words need `timeline-trigger`, which Safari does not have yet, so Safari plays
+them on scroll at these speeds instead. The ranges are listed in
+[the animation reference](../core/animations.md#pace).
+
 The `easing` attribute picks a curve from base's easing tokens:
 `easing="ease-spring-1"`.
 

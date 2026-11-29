@@ -230,19 +230,20 @@
 	   Pace: entry speed
 	   ========================================================================== */
 
-	:is([animate~="very-slow"], [animate-self~="very-slow"])  { --_animrs: entry 0%;  --_animre: contain 50%; }
-	:is([animate~="slow"], [animate-self~="slow"])       { --_animrs: entry 0%;  --_animre: entry 100%; }
-	/* (normal/default):   entry 0% → entry 75% — no attribute needed */
-	:is([animate~="fast"], [animate-self~="fast"])       { --_animrs: entry 25%; --_animre: entry 60%; }
-	:is([animate~="very-fast"], [animate-self~="very-fast"])  { --_animrs: entry 35%; --_animre: entry 55%; }
+	/* scrubbed ranges end on cover %, so the scroll distance scales with the viewport. Docs: layout/core/animations.md § Pace */
+	:is([animate~="very-slow"], [animate-self~="very-slow"])  { --_animre: cover 50%; }
+	:is([animate~="slow"], [animate-self~="slow"])       { --_animre: cover 40%; }
+	/* (normal/default):   entry 0% → cover 30% — no attribute needed */
+	:is([animate~="fast"], [animate-self~="fast"])       { --_animre: cover 20%; }
+	:is([animate~="very-fast"], [animate-self~="very-fast"])  { --_animre: cover 12%; }
 
 	/* ==========================================================================
 	   Pace: exit (activates second animation slot + sets range)
 	   ========================================================================== */
 
-	[animate-self~="exit"]      { --_anim-exit: var(--_animn); --_exit-rs: exit 0%;      --_exit-re: exit 100%; }
-	[animate-self~="exit-fast"] { --_anim-exit: var(--_animn); --_exit-rs: exit 40%;     --_exit-re: exit 100%; }
-	[animate-self~="exit-slow"] { --_anim-exit: var(--_animn); --_exit-rs: contain 50%;  --_exit-re: exit 100%; }
+	[animate-self~="exit"]      { --_anim-exit: var(--_animn); --_exit-rs: cover 70%; }
+	[animate-self~="exit-fast"] { --_anim-exit: var(--_animn); --_exit-rs: cover 80%; }
+	[animate-self~="exit-slow"] { --_anim-exit: var(--_animn); --_exit-rs: cover 50%; }
 
 	/* Item exit: --_animn is on children, not the container, so set --_anim-exit there */
 	:where([animate~="exit"], [animate~="exit-fast"], [animate~="exit-slow"]) > * {
@@ -261,8 +262,8 @@
 			animation-timing-function: var(--animtm, linear), var(--animtm, linear);
 			animation-fill-mode: var(--animfm, forwards), var(--animfm, forwards);
 			animation-range:
-				var(--_animrs, entry 0%) var(--_animre, entry 75%),
-				var(--_exit-rs, exit 0%) var(--_exit-re, exit 100%);
+				var(--_animrs, entry 0%) var(--_animre, cover 30%),
+				var(--_exit-rs, cover 70%) cover 100%;
 		}
 
 		/* === Item Animations — each item on its OWN view(), cascade capped at the 3rd (docs: layout/core/animations.md § Item Animation) === */
@@ -284,8 +285,8 @@
 			animation-fill-mode: backwards, forwards;
 			animation-timeline: view(block var(--_anim-o) var(--_anim-o)), view(block var(--_anim-o) var(--_anim-o));
 			animation-range:
-				var(--_animrs, entry 0%) var(--_animre, entry 75%),
-				exit 25% exit 100%;
+				var(--_animrs, entry 0%) var(--_animre, cover 30%),
+				cover 75% cover 100%;
 		}
 
 		/* cascade index (0-based), capped at the 3rd item */
@@ -317,7 +318,7 @@
 			animation-timeline: --animate-item;
 			animation-range:
 				entry calc(var(--_child-offset, 0) * 1%)
-				entry calc((75 + var(--_child-offset, 0)) * 1%);
+				cover calc((30 + var(--_child-offset, 0) / 2) * 1%);
 		}
 		[animate~="deep"]:where([overflow]) > * > * {
 			animation-timeline: --animate-tl;

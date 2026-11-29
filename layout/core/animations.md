@@ -177,7 +177,7 @@ The `deep` modifier animates grandchildren (elements *inside* each item) with st
 
 Deep stagger uses two offset levels:
 - **Item offset** — each item publishes `view-timeline: --animate-item` with the same inset as its own animation, so its grandchildren start where the item does. In an `overflow` carousel and in trigger mode the item offset is `--_item-offset` (the capped item index × 20).
-- **Child offset** (`--_child-offset`) — based on element position within each item: 10% of the item's entry range per child (`sibling-index()`, or `nth-child` up to the fourth).
+- **Child offset** (`--_child-offset`) — based on element position within each item: 10% of the item's entry range per child for the start, and half that added to the `cover 30%` end (`sibling-index()`, or `nth-child` up to the fourth).
 
 The combined offset determines when each grandchild animates relative to its item's scroll position.
 
@@ -225,23 +225,29 @@ Pace tokens control animation speed and when the animation plays relative to the
 
 ### Entry Speed
 
+Every entry range starts at `entry 0%`, when the element's top edge reaches the bottom of the viewport, and ends at a percentage of the `cover` range. `cover` runs from that first touch until the element has left at the top, so its length is the viewport height plus the element height. Because of this, the scroll distance grows with the screen: on a 1180px-tall iPad a 224px-tall section animates over about 420px of scrolling, and on a 900px-tall laptop over about 340px.
+
 | Token | Start | End | Description |
 |-------|-------|-----|-------------|
-| `very-slow` | `entry 0%` | `contain 50%` | Widest range, very gradual |
-| `slow` | `entry 0%` | `entry 100%` | Full entry phase |
-| *(default)* | `entry 0%` | `entry 75%` | Normal speed — no attribute needed |
-| `fast` | `entry 25%` | `entry 60%` | Narrow range, snappy |
-| `very-fast` | `entry 35%` | `entry 55%` | Narrowest range, instant feel |
+| `very-slow` | `entry 0%` | `cover 50%` | Ends when the element is centred in the viewport |
+| `slow` | `entry 0%` | `cover 40%` | |
+| *(default)* | `entry 0%` | `cover 30%` | Normal speed — no attribute needed |
+| `fast` | `entry 0%` | `cover 20%` | |
+| `very-fast` | `entry 0%` | `cover 12%` | Close to the old default |
+
+The ranges used to end on `entry` percentages (`entry 75%` by default). The `entry` range is only as long as the element is tall, so a short section finished its whole animation in the bottom 170px of the screen. With a flick on a touch screen that took a fraction of a second, which is how the demos looked in Safari on iPad. Safari has no `timeline-trigger`, so the `trigger` words fall back to these scrubbed ranges there too.
 
 ### Exit
 
-Exit tokens activate a second animation slot that plays the same keyframe in reverse as the element scrolls out.
+Exit tokens activate a second animation slot that plays the same keyframe in reverse as the element scrolls out. Every exit ends at `cover 100%`, when the element has left the viewport.
 
 | Token | Start | End | Description |
 |-------|-------|-----|-------------|
-| `exit` | `exit 0%` | `exit 100%` | Default exit speed |
-| `exit-fast` | `exit 40%` | `exit 100%` | Narrow range, snappy |
-| `exit-slow` | `contain 50%` | `exit 100%` | Starts before exit phase |
+| `exit` | `cover 70%` | `cover 100%` | Default exit speed |
+| `exit-fast` | `cover 80%` | `cover 100%` | |
+| `exit-slow` | `cover 50%` | `cover 100%` | Starts when the element is centred |
+
+Item animations (`animate`) that have an exit token use `cover 75%` to `cover 100%` for it.
 
 ### Combining Tokens
 
