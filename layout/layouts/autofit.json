@@ -1,20 +1,19 @@
 {
   "name": "Auto Layouts",
   "prefix": "auto",
-  "desc": "These layouts use the <strong>auto()</strong> layout mode to create various patterns.<br>When you add more items, repeatable patterns continue automatically.",
+  "desc": "These layouts use the <strong>auto()</strong> layout mode. Both create as many columns as fit the row.<br>With fewer items than columns, <strong>auto(fit)</strong> stretches the items across the row, and <strong>auto(fill)</strong> keeps the empty columns.",
   "layouts": [
     {
       "id": "fit", 
-      "description": "Auto-fit grid that creates columns as needed, preserving empty ones",
+      "description": "Auto-fit grid: as many columns as fit, empty ones collapse so the items stretch to fill the row",
       "columns": "repeat(auto-fit, minmax(min(7.5rem, 100%), 1fr))",
-      "items": 4,
+      "items": 3,
       "icon": [
-        { "w": 25, "h": 50, "x": 0, "y": 25 },
-        { "w": 25, "h": 50, "x": 25, "y": 25 },
-        { "w": 25, "h": 50, "x": 50, "y": 25 },
-        { "w": 25, "h": 50, "x": 75, "y": 25, "class": "light" }
+        { "w": 33.33, "h": 50, "x": 0, "y": 25 },
+        { "w": 33.33, "h": 50, "x": 33.33, "y": 25 },
+        { "w": 33.33, "h": 50, "x": 66.67, "y": 25 }
       ],
-      "repeatable": true,
+      "repeatable": false,
       "srcset": "20%",
       "breakpoints": {
         "sm": "auto(fit)"
@@ -22,17 +21,17 @@
     },
     {
       "id": "fill", 
-      "description": "Auto-fill grid that creates columns to fill available space, including empty ones",
+      "description": "Auto-fill grid: as many columns as fit, empty ones keep their space so the items keep their width",
       "columns": "repeat(auto-fill, minmax(min(7.5rem, 100%), 1fr))",
       "items": 3,
       "icon": [
-        { "w": 20, "h": 50, "x": 0, "y": 25, "class": "light" },
-        { "w": 20, "h": 50, "x": 20, "y": 25, "class": "light" },
-        { "w": 20, "h": 50, "x": 40, "y": 25, "class": "light" },
+        { "w": 20, "h": 50, "x": 0, "y": 25 },
+        { "w": 20, "h": 50, "x": 20, "y": 25 },
+        { "w": 20, "h": 50, "x": 40, "y": 25 },
         { "w": 20, "h": 50, "x": 60, "y": 25, "class": "light" },
         { "w": 20, "h": 50, "x": 80, "y": 25, "class": "light" }
       ],
-      "repeatable": true,
+      "repeatable": false,
       "srcset": "20%",
       "breakpoints": {
         "sm": "auto(fill)"

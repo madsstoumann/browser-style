@@ -111,15 +111,24 @@ that produces the same number of lanes.
 
 ## Auto
 
-`auto(fit)` and `auto(fill)` create as many columns as fit, so they need no breakpoint
-switching. `fit` stretches the items to use the full width, and `fill` keeps empty column
-slots at the end of the row.
+`auto(fit)` and `auto(fill)` create as many columns as fit, each at least 7.5rem wide, so
+they need no breakpoint switching. They are CSS grid's `repeat(auto-fit, …)` and
+`repeat(auto-fill, …)`, and they differ only when there are fewer items than columns:
+`fit` collapses the empty columns, so the items stretch across the row, and `fill` keeps
+the empty columns, so the items keep their column width. With enough items to fill the row,
+the two look the same.
 
 ```html
 <lay-out sm="auto(fit)">
 ```
 
-![auto(fit): items share the row](assets/family-auto.png)
+![auto(fit): three items stretch across the row](assets/family-auto.png)
+
+```html
+<lay-out sm="auto(fill)">
+```
+
+![auto(fill): three items keep their column width, the rest of the row stays empty](assets/family-auto-fill.png)
 
 ## Stack
 
