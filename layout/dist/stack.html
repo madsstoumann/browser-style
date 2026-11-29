@@ -24,6 +24,12 @@
 		.inset-1 { margin: 2.75rem 2rem 2rem; }
 		.inset-2 { margin: 5.5rem 4rem 4rem; }
 		.back, .mid { padding: 0.6rem 1rem; place-content: start start; }
+		html:has(#demo-images:checked) {
+			.back { color: #FFF; }
+			.mid, .front { backdrop-filter: blur(6px); }
+			.mid { background: hsl(220 60% 40% / 0.55); }
+			.front { background: hsl(220 60% 20% / 0.7); }
+		}
 
 		/* Scroll scenes: full-height layers with a label */
 		.scene {
@@ -85,7 +91,7 @@
 		<small>Three children in one cell. Each layer paints over the one before it.</small>
 		<p><code>&lt;lay-out xs="stack(layers)"&gt;</code></p>
 		<lay-out xs="stack(layers)">
-			<div class="layer back">Layer 1 (bottom)</div>
+			<div class="layer back"><img class="demo-img" src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/hubble.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/hubble.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/hubble.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/hubble.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/hubble.png 1080w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1440/assets/images/hubble.png 1440w" sizes="(min-width: 1024px) 1024px, 100vw" alt="" loading="lazy" decoding="async">Layer 1 (bottom)</div>
 			<div class="layer mid inset-1">Layer 2 (middle)</div>
 			<div class="layer front inset-2">Layer 3 (top)</div>
 		</lay-out>
