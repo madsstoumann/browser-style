@@ -9,8 +9,8 @@ each one stands on its own.
 2. [Getting started](02-getting-started.md): install it, load it and build your first layout.
 3. [Breakpoints: a different layout at every width](03-breakpoints.md): the idea the whole
    system is built around.
-4. [The layouts](04-layouts.md): columns, grid, bento, mosaic, asym, ratio, lanes, auto and
-   stack.
+4. [The layouts](04-layouts.md): columns, grid, bento, mosaic, asym, ratio, lanes, auto,
+   stack and circle.
 5. [Spacing: padding, margins and gaps](05-spacing.md): the spacing tokens, the scale they
    use, and the space between sections.
 6. [Bleed and widths](06-bleed-and-widths.md): full-width bands, and content columns

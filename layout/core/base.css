@@ -21,6 +21,14 @@
    Still a per-element knob: set it ON the lay-out you want to size. */
 @property --layout-w { syntax: "*"; inherits: false; }
 
+/* circle() — sibling values registered so they are counted once per item. Docs: layout/AGENTS.md § Circle */
+@property --_cn { syntax: "<integer>"; inherits: false; initial-value: 1; }
+@property --_cp { syntax: "<integer>"; inherits: false; initial-value: 0; }
+@property --_ca { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@property --_ck { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --_cs { syntax: "<length-percentage>"; inherits: false; initial-value: 0%; }
+@property --_cr { syntax: "<length-percentage>"; inherits: false; initial-value: 0%; }
+
 @layer layout.base {
 	/* Page wrapper — mark the element that DIRECTLY contains the top-level
 	   <lay-out> sections (usually <body>, sometimes <main>) with `data-layout-root`

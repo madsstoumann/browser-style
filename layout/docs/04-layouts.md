@@ -1,7 +1,7 @@
 # 4. The layouts
 
 Every layout token has the form `family(variant)`, like `columns(3)`, `grid(3a)` or
-`bento(6a)`. There are nine families. Each section below shows one variant, and the matching
+`bento(6a)`. There are ten families. Each section below shows one variant, and the matching
 demo page shows all of them, with an icon for each.
 
 | Family | Variants | Use it for | Demo |
@@ -15,6 +15,7 @@ demo page shows all of them, with an icon for each.
 | `lanes()` | `auto` `2`–`6` | Masonry: columns of items with different heights | [`lanes.html`](https://v4.browser.style/layout/dist/lanes.html) |
 | `auto()` | `fit` `fill` | As many columns as fit, with no breakpoints needed | [`autofit.html`](https://v4.browser.style/layout/dist/autofit.html) |
 | `stack()` | any name | Children layered on top of each other | [`stack.html`](https://v4.browser.style/layout/dist/stack.html) |
+| `circle()` | `ring` `hub` | Items around a circle, like the numbers on a clock | [`circle.html`](https://v4.browser.style/layout/dist/circle.html) |
 
 The patterned families (`grid`, `bento`, `mosaic`, `asym`) are designed for a certain number
 of items, which is the number in their name. Extra items wrap into the next row and repeat
@@ -137,6 +138,57 @@ yours to choose (`stack(hero)`, `stack(card)`), and they all behave the same way
 
 `stack(reveal)` is the one reserved name: it adds a sticky, scroll-driven reveal. See
 [Animations](08-animations.md#reveal-layers-with-stackreveal).
+
+## Circle
+
+`circle()` places the children around a circle, like the numbers on a clock. Item 1 sits at
+12 o'clock and the rest follow clockwise, so four items land on 12, 3, 6 and 9. The layout is
+a square as wide as its column, so use `width` to cap its size.
+
+```html
+<lay-out width="sm" md="circle(ring)">
+  <a href="…">1</a>
+  <a href="…">2</a>
+  …
+</lay-out>
+```
+
+![circle(ring): seven items around a circle, item 1 at the top](assets/family-circle.png)
+
+The items size themselves from the number of children, so neighbours never overlap. The
+more items, the smaller each one gets. `cg()` sets the gap between neighbours: `xs="cg(0)"`
+lets them touch and `xs="cg(xl)"` spreads them out. Padding tokens such as `p()` pull the
+ring in from the edge.
+
+`circle(hub)` puts the first child in the centre and the rest on the ring:
+
+```html
+<lay-out width="sm" md="circle(hub)">
+  <div>Hub</div>
+  <div>1</div>
+  …
+</lay-out>
+```
+
+![circle(hub): a hub in the centre with six items around it](assets/family-circle-hub.png)
+
+Four custom properties adjust it:
+
+| Property | What it does | Default |
+|---|---|---|
+| `--layout-circle-start` | Rotates the starting point. `-0.25turn` starts at 9 o'clock | `0turn` |
+| `--layout-circle-item` | A fixed item size, such as `6rem` or `20%` | Sized from the item count |
+| `--layout-circle-ratio` | The items' aspect ratio. `auto` lets text labels take their own height | `1` |
+| `--layout-circle-hub` | The size of the centre item in `circle(hub)` | The space inside the ring |
+
+```html
+<lay-out width="sm" md="circle(ring)" style="--layout-circle-start: -0.25turn">
+```
+
+On right-to-left pages the order runs counter-clockwise from 12 o'clock, mirroring the way
+every other layout swaps sides. A circle stays a circle at larger breakpoints, so put it on
+the largest breakpoint where you want it to start, and use another layout below it:
+`xs="auto(fit)" md="circle(ring)"`.
 
 ## Other layout attributes
 

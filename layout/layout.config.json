@@ -76,6 +76,7 @@
 			"srcsetMin": "240px",
 			"layouts": [
 				"autofit",
+				"circle",
 				"stack"
 			]
 		},
@@ -103,6 +104,7 @@
 			"type": "@media",
 			"min": "540px",
 			"layouts": [
+				"circle",
 				"columns",
 				"lanes",
 				"stack",
@@ -119,6 +121,7 @@
 			"layouts": [
 				"asymmetrical",
 				"bento",
+				"circle",
 				"columns",
 				"grid",
 				"lanes",

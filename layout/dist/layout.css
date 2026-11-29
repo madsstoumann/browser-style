@@ -23,6 +23,14 @@
    Still a per-element knob: set it ON the lay-out you want to size. */
 @property --layout-w { syntax: "*"; inherits: false; }
 
+/* circle() — sibling values registered so they are counted once per item. Docs: layout/AGENTS.md § Circle */
+@property --_cn { syntax: "<integer>"; inherits: false; initial-value: 1; }
+@property --_cp { syntax: "<integer>"; inherits: false; initial-value: 0; }
+@property --_ca { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@property --_ck { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --_cs { syntax: "<length-percentage>"; inherits: false; initial-value: 0%; }
+@property --_cr { syntax: "<length-percentage>"; inherits: false; initial-value: 0%; }
+
 @layer layout.base {
 	/* Page wrapper — mark the element that DIRECTLY contains the top-level
 	   <lay-out> sections (usually <body>, sometimes <main>) with `data-layout-root`
@@ -614,11 +622,11 @@
 
 
 @layer layout.xs {
-  lay-out:is([xs*="auto("], [xs*="stack("]) {
+  lay-out:is([xs*="auto("], [xs*="circle("], [xs*="stack("]) {
     --_ga: initial;
   }
 
-  lay-out:is([xs*="auto("], [xs*="stack("]) > * {
+  lay-out:is([xs*="auto("], [xs*="circle("], [xs*="stack("]) > * {
     --layout-ga: auto;
   }
 
@@ -628,6 +636,38 @@
 
   lay-out[xs*="auto(fill)"] {
     --layout-gtc: repeat(auto-fill, minmax(min(7.5rem, 100%), 1fr));
+  }
+
+  lay-out[xs*="circle("] {
+    --layout-gtc: minmax(0, 1fr);
+    --layout-gtr: minmax(0, 1fr);
+    aspect-ratio: 1;
+  }
+
+  lay-out[xs*="circle("] > * {
+    --layout-ga: 1 / 1;
+    --_cn: sibling-count();
+    --_cp: calc(sibling-index() - 1);
+    --_ca: calc(var(--layout-circle-start, 0turn) + var(--_cp) / var(--_cn) * 1turn);
+    --_ck: sin(0.5turn / var(--_cn));
+    --_cs: var(--layout-circle-item, max(calc((var(--_ck) * 100% - var(--layout-colmg) * var(--layout-space-unit)) / (1 + var(--_ck))), (2 - min(var(--_cn), 2)) * 50%));
+    --_cr: calc((100% - var(--_cs)) / 2 * min(1, var(--_cn) - 1));
+    aspect-ratio: var(--layout-circle-ratio, 1);
+    inline-size: var(--_cs);
+    inset-block-start: calc(-1 * cos(var(--_ca)) * var(--_cr));
+    inset-inline-start: calc(sin(var(--_ca)) * var(--_cr));
+    place-self: center;
+    position: relative;
+  }
+
+  lay-out[xs*="circle(hub)"] > * {
+    --_cn: max(1, sibling-count() - 1);
+    --_cp: calc(sibling-index() - 2);
+  }
+
+  lay-out[xs*="circle(hub)"] > :first-child {
+    --_cs: var(--layout-circle-hub, max(calc(100% - 2 * (var(--_ck) * 100% - var(--layout-colmg) * var(--layout-space-unit)) / (1 + var(--_ck)) - 2 * var(--layout-colmg) * var(--layout-space-unit)), 25%));
+    --_cr: 0%;
   }
 
   lay-out[xs*="stack("] {
@@ -1242,12 +1282,44 @@
 
 @media (min-width: 540px) {
 @layer layout.md {
-  lay-out:is([md*="columns("], [md*="lanes("], [md*="stack("], [md*="grid("]) {
+  lay-out:is([md*="circle("], [md*="columns("], [md*="lanes("], [md*="stack("], [md*="grid("]) {
     --_ga: initial;
   }
 
-  lay-out:is([md*="columns("], [md*="lanes("], [md*="stack("], [md*="grid("]) > * {
+  lay-out:is([md*="circle("], [md*="columns("], [md*="lanes("], [md*="stack("], [md*="grid("]) > * {
     --layout-ga: auto;
+  }
+
+  lay-out[md*="circle("] {
+    --layout-gtc: minmax(0, 1fr);
+    --layout-gtr: minmax(0, 1fr);
+    aspect-ratio: 1;
+  }
+
+  lay-out[md*="circle("] > * {
+    --layout-ga: 1 / 1;
+    --_cn: sibling-count();
+    --_cp: calc(sibling-index() - 1);
+    --_ca: calc(var(--layout-circle-start, 0turn) + var(--_cp) / var(--_cn) * 1turn);
+    --_ck: sin(0.5turn / var(--_cn));
+    --_cs: var(--layout-circle-item, max(calc((var(--_ck) * 100% - var(--layout-colmg) * var(--layout-space-unit)) / (1 + var(--_ck))), (2 - min(var(--_cn), 2)) * 50%));
+    --_cr: calc((100% - var(--_cs)) / 2 * min(1, var(--_cn) - 1));
+    aspect-ratio: var(--layout-circle-ratio, 1);
+    inline-size: var(--_cs);
+    inset-block-start: calc(-1 * cos(var(--_ca)) * var(--_cr));
+    inset-inline-start: calc(sin(var(--_ca)) * var(--_cr));
+    place-self: center;
+    position: relative;
+  }
+
+  lay-out[md*="circle(hub)"] > * {
+    --_cn: max(1, sibling-count() - 1);
+    --_cp: calc(sibling-index() - 2);
+  }
+
+  lay-out[md*="circle(hub)"] > :first-child {
+    --_cs: var(--layout-circle-hub, max(calc(100% - 2 * (var(--_ck) * 100% - var(--layout-colmg) * var(--layout-space-unit)) / (1 + var(--_ck)) - 2 * var(--layout-colmg) * var(--layout-space-unit)), 25%));
+    --_cr: 0%;
   }
 
   lay-out[md*="columns(1)"] {
@@ -1360,11 +1432,11 @@
 
 @media (min-width: 720px) {
 @layer layout.lg {
-  lay-out:is([lg*="asym("], [lg*="bento("], [lg*="columns("], [lg*="grid("], [lg*="lanes("], [lg*="ratio("], [lg*="stack("]) {
+  lay-out:is([lg*="asym("], [lg*="bento("], [lg*="circle("], [lg*="columns("], [lg*="grid("], [lg*="lanes("], [lg*="ratio("], [lg*="stack("]) {
     --_ga: initial;
   }
 
-  lay-out:is([lg*="asym("], [lg*="bento("], [lg*="columns("], [lg*="grid("], [lg*="lanes("], [lg*="ratio("], [lg*="stack("]) > * {
+  lay-out:is([lg*="asym("], [lg*="bento("], [lg*="circle("], [lg*="columns("], [lg*="grid("], [lg*="lanes("], [lg*="ratio("], [lg*="stack("]) > * {
     --layout-ga: auto;
   }
 
@@ -1648,6 +1720,38 @@
 
   lay-out[lg*="bento(9b)"] {
     --layout-gtc: repeat(10, 1fr);
+  }
+
+  lay-out[lg*="circle("] {
+    --layout-gtc: minmax(0, 1fr);
+    --layout-gtr: minmax(0, 1fr);
+    aspect-ratio: 1;
+  }
+
+  lay-out[lg*="circle("] > * {
+    --layout-ga: 1 / 1;
+    --_cn: sibling-count();
+    --_cp: calc(sibling-index() - 1);
+    --_ca: calc(var(--layout-circle-start, 0turn) + var(--_cp) / var(--_cn) * 1turn);
+    --_ck: sin(0.5turn / var(--_cn));
+    --_cs: var(--layout-circle-item, max(calc((var(--_ck) * 100% - var(--layout-colmg) * var(--layout-space-unit)) / (1 + var(--_ck))), (2 - min(var(--_cn), 2)) * 50%));
+    --_cr: calc((100% - var(--_cs)) / 2 * min(1, var(--_cn) - 1));
+    aspect-ratio: var(--layout-circle-ratio, 1);
+    inline-size: var(--_cs);
+    inset-block-start: calc(-1 * cos(var(--_ca)) * var(--_cr));
+    inset-inline-start: calc(sin(var(--_ca)) * var(--_cr));
+    place-self: center;
+    position: relative;
+  }
+
+  lay-out[lg*="circle(hub)"] > * {
+    --_cn: max(1, sibling-count() - 1);
+    --_cp: calc(sibling-index() - 2);
+  }
+
+  lay-out[lg*="circle(hub)"] > :first-child {
+    --_cs: var(--layout-circle-hub, max(calc(100% - 2 * (var(--_ck) * 100% - var(--layout-colmg) * var(--layout-space-unit)) / (1 + var(--_ck)) - 2 * var(--layout-colmg) * var(--layout-space-unit)), 25%));
+    --_cr: 0%;
   }
 
   lay-out[lg*="columns(1)"] {

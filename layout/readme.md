@@ -320,6 +320,13 @@ Stacks all direct children into the same grid cell so they overlap. Any name wor
 
 `stack(reveal)` is reserved: it also makes the layout a sticky, full-height cage and hands an `animate-self="reveal(…)"` to its last child — the scroll-driven layer peel in [reveal-stack demo](dist/reveal-stack.html).
 
+**Circle:**
+```html
+<lay-out width="sm" md="circle(ring)">...</lay-out>
+<lay-out width="sm" md="circle(hub)">...</lay-out>
+```
+Places the children around a circle, like the numbers on a clock: item 1 at 12 o'clock, the rest clockwise. The layout is a square as wide as its column, and the items size themselves from the item count, keeping a `cg()` gap between neighbours. `circle(hub)` puts the first child in the centre. Adjust it with `--layout-circle-start` (start angle), `--layout-circle-item` (fixed item size), `--layout-circle-ratio` (item aspect ratio, `1` by default) and `--layout-circle-hub` (hub size). A circle stays a circle at larger breakpoints. [Circle demo](https://v4.browser.style/layout/dist/circle.html).
+
 See [demos](dist/index.html) for visual examples of all layouts.
 
 ### Carousels — `overflow` + `media=` controls

@@ -9,7 +9,7 @@ allowed-tools: Read, Edit, Write, Bash, Glob, Grep, AskUserQuestion
 
 ## 0. Check it does not already exist
 
-64 variants ship across 9 files. Read `layout/AGENTS.md` § *Available Layouts (Complete)*
+66 variants ship across 10 files. Read `layout/AGENTS.md` § *Available Layouts (Complete)*
 before authoring anything — `ratio()`, `asym()` and `grid()` between them already cover most
 two- and three-column asks. A new variant is justified by a genuinely new **arrangement**,
 not by a breakpoint or gap difference (those are config and spacing tokens).

@@ -424,6 +424,7 @@ const INDEX_GROUPS = [
 		['mosaic.html', 'Mosaic', '5 patterns, including hex'],
 		['lanes.html', 'Lanes', 'Masonry via display: grid-lanes'],
 		['stack.html', 'Stack', 'Overlapping layers in one cell'],
+		['circle.html', 'Circle', 'Items around a circle, like a clock face'],
 	]],
 	['Modifiers', 'Attributes that change how a layout behaves, on top of any layout token.', [
 		['overflow.html', 'Overflow', 'Horizontal scroller — preview, snap, fade, center/frame'],

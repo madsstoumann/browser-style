@@ -28,6 +28,7 @@ layout/
 │   ├── ratios.json       # Aspect ratio layouts
 │   ├── autofit.json      # Auto-fit/fill layouts
 │   ├── stack.json        # Overlapping-layer layouts
+│   ├── circle.json       # Items around a circle (circle(ring), circle(hub))
 │   └── lanes.json        # Masonry/lanes layouts (CSS grid-lanes)
 ├── dist/                 # Built output
 │   ├── layout.css        # Complete CSS bundle
@@ -137,6 +138,23 @@ Stacks every direct child into the **same grid cell** (`--layout-gtc: 1fr` on th
 `stack(reveal)` is the one reserved name: it additionally makes the layout a sticky full-height cage (`core/base.css`) and redirects an `animate-self="reveal(…)"` onto its last child (`core/animations.css`) — the scroll-driven layer-peel in `dist/reveal-stack.html`. It depends on the generic rule above for the overlap.
 
 For a badge or label over an image, prefer `<ui-media>` furniture (`ui-chip`/`ui-beacon`/`ui-sticker`/`ui-save`/`ui-play`) — it has a real 3×3 position grid and theming. `stack()` is for whole-layer composition, where the children are arbitrary.
+
+#### Circle
+
+```html
+<lay-out width="sm" md="circle(ring)">...</lay-out>
+<lay-out width="sm" md="circle(hub)">...</lay-out>
+```
+Places the children around a circle, item 1 at 12 o'clock, clockwise (counter-clockwise under `dir="rtl"`, because the offsets are logical). Like `stack()`, the body sits on the wildcard `circle(` needle, so any name works; `hub` is the one reserved name and only overrides three values. Demo: `dist/circle.html` (source `src/pages/circle.html`). User guide: `docs/04-layouts.md` § Circle.
+
+How it works (`layouts/circle.json`):
+
+- The container is a 1×1 grid (`minmax(0, 1fr)` both ways) with `aspect-ratio: 1`. Every child goes in cell `1 / 1` with `place-self: center`, then `position: relative` insets move it out: `inset-inline-start: sin(a) × R`, `inset-block-start: −cos(a) × R`, with `a = start + (sibling-index() − 1) / sibling-count() × 1turn`. Percent insets resolve against the grid area, which is square, so one radius works on both axes and the item's own shape does not matter.
+- Item size comes from the count so neighbours keep exactly the `cg()` gap: `s = (k × 100% − gap) / (1 + k)`, `k = sin(0.5turn / n)`; ring radius `R = (100% − s) / 2`. One item is centred at 50%.
+- `--_cn`, `--_cp`, `--_ca`, `--_ck`, `--_cs`, `--_cr` are `@property`-registered, non-inheriting, at the top of `core/base.css`. **Keep them registered.** An unregistered property holding `sibling-count()` is substituted as text, so every property reading it counts the siblings again; registering them counted once per item and cut first render from 406 to 226 ms on a 3,600-item stress page (Chromium 158). The trig itself cost about 30 ms of that. `translate` was rejected (its percentages are the item's own size, so non-square items land wrong) and `offset-path: circle()` too (starts at 3 o'clock in Chromium, and doubles resize cost).
+- Knobs: `--layout-circle-start` (angle, default `0turn`), `--layout-circle-item` (fixed size), `--layout-circle-ratio` (item aspect ratio, default `1`; `auto` for text labels), `--layout-circle-hub` (hub size). Custom properties, not attributes, so nothing goes through typed `attr()` or the Safari polyfill.
+- `sibling-index()`/`sibling-count()`: Chrome 138, Safari 26.2, Firefox 154, inside the support baseline, so there is no fallback. Hidden children (`display: none`, `<template>`) still count and leave a gap on the ring.
+- **One-way, like `subgrid`.** The child rule sets `position`, insets, `inline-size`, `aspect-ratio` and `place-self`, which the per-breakpoint reset does not clear, and `@media (min-width)` keeps the rule matching at larger widths. `md="circle(ring)" lg="grid(3a)"` therefore stays circular at `lg`. Generated at `xs`, `md` and `lg` in the shipped config.
 
 ### Breakpoint Spacing Tokens
 
@@ -901,6 +919,9 @@ Each layout file follows this structure:
 ### Stack (any name)
 `stack(<name>)` — overlapping layers in one grid cell. `stack(reveal)` is reserved (sticky cage + reveal redirect).
 
+### Circle (any name, plus `hub`)
+`circle(<name>)` — items around a circle, item 1 at 12 o'clock (`circle(ring)` is the documented name). `circle(hub)` puts the first child in the centre.
+
 ## File Structure (Detailed)
 
 ```
@@ -924,6 +945,7 @@ layout/
 │   ├── ratios.json       # Ratio-based (9 variants)
 │   ├── autofit.json      # Auto-fit/fill (2 variants)
 │   ├── stack.json        # Overlapping layers (stack(<name>))
+│   ├── circle.json       # Items around a circle (circle(ring), circle(hub))
 │   └── lanes.json        # Masonry/lanes (6 variants)
 ├── src/
 │   ├── builder.js        # LayoutBuilder class (~329 lines)

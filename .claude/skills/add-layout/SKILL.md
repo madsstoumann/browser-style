@@ -23,7 +23,7 @@ animations, browser quirks. Attribute-level reference: `layout/core/base.md`.
 Pick `prefix(id)` from `layout/AGENTS.md` § *Available Layouts (Complete)*: `columns(1..6)`,
 `grid(3a…6b)` (19), `bento(4a…9b)` (10), `mosaic(photo|scatter|hex|pinwheel|cornerstone)`,
 `asym(l-r|r-l|t-b|b-t|tl-br|bl-tr)`, `ratio(25:75|33:66|40:60|60:40|66:33|75:25|25:25:50|25:50:25|50:25:25)`,
-`auto(fit|fill)`, `lanes(2..6|auto)`, `stack(<any-name>)`.
+`auto(fit|fill)`, `lanes(2..6|auto)`, `stack(<any-name>)`, `circle(ring|hub)`.
 
 Check the child count against the variant's `items` in `layout/layouts/<file>.json` — a
 `grid(3a)` with five children repeats the pattern rather than failing.
