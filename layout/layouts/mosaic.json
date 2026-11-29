@@ -6,8 +6,8 @@
     {
       "id": "photo",
       "description": "Photo gallery mosaic with varied item sizes in a repeating pattern",
-      "columns": "repeat(5, 1fr)",
-      "items": 11,
+      "columns": "repeat(4, 1fr)",
+      "items": 10,
       "icon": [
         { "w": 40, "h": 40, "x": 0, "y": 0 },
         { "w": 20, "h": 20, "x": 40, "y": 0 },
@@ -21,15 +21,15 @@
         { "w": 40, "h": 20, "x": 40, "y": 80 }
       ],
       "repeatable": false,
-      "srcset": "40%,20%,20%,40%,20%,20%,40%,20%,20%,40%,20%",
+      "srcset": "50%,25%,25%,50%,25%,25%,50%,25%,25%,50%",
       "breakpoints": {
         "sm": "mosaic(photo)"
       },
       "rules": [
-        { "selector": "*:nth-child(11n+1)", "properties": { "--layout-ga": "span 2 / span 2" } },
-        { "selector": "*:nth-child(11n+4)", "properties": { "--layout-ga": "span 2 / span 2" } },
-        { "selector": "*:nth-child(11n+7)", "properties": { "--layout-ga": "span 2 / span 2" } },
-        { "selector": "*:nth-child(11n+10)", "properties": { "--layout-ga": "span 2 / span 2" } },
+        { "selector": "*:nth-child(10n+1)", "properties": { "--layout-ga": "span 2 / span 2" } },
+        { "selector": "*:nth-child(10n+4)", "properties": { "--layout-ga": "span 2 / span 2" } },
+        { "selector": "*:nth-child(10n+7)", "properties": { "--layout-ga": "span 2 / span 2", "aspect-ratio": "auto", "align-self": "stretch" } },
+        { "selector": "*:nth-child(10n+10)", "properties": { "--layout-ga": "auto / span 2", "aspect-ratio": "2 / 1" } },
         { "selector": "&", "properties": 
           { 
             "--layout-bg": "var(--_theme-bg, light-dark(#333, #EEE))",

@@ -1321,7 +1321,7 @@
   }
 
   lay-out[sm*="mosaic(photo)"] {
-    --layout-gtc: repeat(5, 1fr);
+    --layout-gtc: repeat(4, 1fr);
     --layout-bg: var(--_theme-bg, light-dark(#333, #EEE));
     --layout-colmg: 0.25;
     --layout-rg: 0.25;
@@ -1330,11 +1330,20 @@
     --layout-pi: var(--layout-colmg);
   }
 
-  lay-out[sm*="mosaic(photo)"] > *:nth-child(11n+1),
-  lay-out[sm*="mosaic(photo)"] > *:nth-child(11n+4),
-  lay-out[sm*="mosaic(photo)"] > *:nth-child(11n+7),
-  lay-out[sm*="mosaic(photo)"] > *:nth-child(11n+10) {
+  lay-out[sm*="mosaic(photo)"] > *:nth-child(10n+1),
+  lay-out[sm*="mosaic(photo)"] > *:nth-child(10n+4) {
     --layout-ga: span 2 / span 2;
+  }
+
+  lay-out[sm*="mosaic(photo)"] > *:nth-child(10n+7) {
+    --layout-ga: span 2 / span 2;
+    aspect-ratio: auto;
+    align-self: stretch;
+  }
+
+  lay-out[sm*="mosaic(photo)"] > *:nth-child(10n+10) {
+    --layout-ga: auto / span 2;
+    aspect-ratio: 2 / 1;
   }
 
   lay-out[sm*="mosaic(photo)"] > * {
