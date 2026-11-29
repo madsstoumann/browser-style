@@ -646,8 +646,13 @@
 
   lay-out[xs*="circle("] {
     --layout-gtc: minmax(0, 1fr);
-    --layout-gtr: minmax(0, 1fr);
+    --layout-gtr: auto;
+  }
+
+  lay-out[xs*="circle("]::before {
     aspect-ratio: 1;
+    content: "";
+    grid-area: 1 / 1;
   }
 
   lay-out[xs*="circle("] > * {
@@ -1298,8 +1303,13 @@
 
   lay-out[md*="circle("] {
     --layout-gtc: minmax(0, 1fr);
-    --layout-gtr: minmax(0, 1fr);
+    --layout-gtr: auto;
+  }
+
+  lay-out[md*="circle("]::before {
     aspect-ratio: 1;
+    content: "";
+    grid-area: 1 / 1;
   }
 
   lay-out[md*="circle("] > * {
@@ -1762,8 +1772,13 @@
 
   lay-out[lg*="circle("] {
     --layout-gtc: minmax(0, 1fr);
-    --layout-gtr: minmax(0, 1fr);
+    --layout-gtr: auto;
+  }
+
+  lay-out[lg*="circle("]::before {
     aspect-ratio: 1;
+    content: "";
+    grid-area: 1 / 1;
   }
 
   lay-out[lg*="circle("] > * {

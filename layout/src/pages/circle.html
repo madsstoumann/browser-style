@@ -13,10 +13,6 @@
 	<script type="module" src="../polyfills/attr-fallback.js"></script>
 	<style>
 		/* Demo-only item styling: circle() places and sizes the items, the page paints them */
-		lay-out[md*="circle("] {
-			background: light-dark(#F4F6FB, #1C2130);
-			border-radius: 50%;
-		}
 		.dot {
 			background: #2F5BD3;
 			border-radius: 50%;
@@ -46,7 +42,7 @@
 	a square as wide as its column, and the items size themselves from the item count so
 	neighbours keep a <code>cg()</code> gap between them.</p>
 	<p><code>circle(ring)</code> puts every child on the ring. <code>circle(hub)</code> puts the
-	first child in the centre. Each layout below uses <code>width="sm"</code> to cap its size.</p>
+	first child in the centre. Most layouts below use <code>width="sm"</code> to cap their size.</p>
 
 	<h2>Four items</h2>
 	<section>
@@ -158,6 +154,50 @@
 			<div class="label">Test</div>
 			<div class="label">Release</div>
 			<div class="label">Learn</div>
+		</lay-out>
+	</section>
+
+	<h2>Theme and round box</h2>
+	<section>
+		<small>A <code>theme</code> paints the layout box, which is square. Padding tokens pull the ring in from the edge.</small>
+		<p><code>&lt;lay-out width="sm" theme="blue-100" xs="p(2)" md="circle(ring)"&gt;</code></p>
+		<lay-out width="sm" theme="blue-100" xs="p(2)" md="circle(ring)">
+			<div class="dot">1</div>
+			<div class="dot">2</div>
+			<div class="dot">3</div>
+			<div class="dot">4</div>
+			<div class="dot">5</div>
+			<div class="dot">6</div>
+			<div class="dot">7</div>
+			<div class="dot">8</div>
+		</lay-out>
+		<small><code>--layout-bdrs: 50%</code> makes the box round. Equal padding on all sides keeps the same gap between the ring and the edge.</small>
+		<p><code>&lt;lay-out width="sm" theme="blue-100" xs="p(2)" md="circle(ring)" style="--layout-bdrs: 50%"&gt;</code></p>
+		<lay-out width="sm" theme="blue-100" xs="p(2)" md="circle(ring)" style="--layout-bdrs: 50%">
+			<div class="dot">1</div>
+			<div class="dot">2</div>
+			<div class="dot">3</div>
+			<div class="dot">4</div>
+			<div class="dot">5</div>
+			<div class="dot">6</div>
+			<div class="dot">7</div>
+			<div class="dot">8</div>
+		</lay-out>
+	</section>
+
+	<h2>Full-bleed band</h2>
+	<section>
+		<small>With <code>bleed</code> the band spans the page and the circle stays centred. <code>width</code> sets the circle's width; the band is as tall as the circle plus its padding.</small>
+		<p><code>&lt;lay-out bleed width="sm" theme="blue-100" xs="pb(2)" md="circle(ring)"&gt;</code></p>
+		<lay-out bleed width="sm" theme="blue-100" xs="pb(2)" md="circle(ring)">
+			<div class="dot">1</div>
+			<div class="dot">2</div>
+			<div class="dot">3</div>
+			<div class="dot">4</div>
+			<div class="dot">5</div>
+			<div class="dot">6</div>
+			<div class="dot">7</div>
+			<div class="dot">8</div>
 		</lay-out>
 	</section>
 

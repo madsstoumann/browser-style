@@ -142,8 +142,8 @@ yours to choose (`stack(hero)`, `stack(card)`), and they all behave the same way
 ## Circle
 
 `circle()` places the children around a circle, like the numbers on a clock. Item 1 sits at
-12 o'clock and the rest follow clockwise, so four items land on 12, 3, 6 and 9. The layout is
-a square as wide as its column, so use `width` to cap its size.
+12 o'clock and the rest follow clockwise, so four items land on 12, 3, 6 and 9. The circle is
+as wide as its column, so use `width` to cap its size.
 
 ```html
 <lay-out width="sm" md="circle(ring)">
@@ -159,6 +159,28 @@ The items size themselves from the number of children, so neighbours never overl
 more items, the smaller each one gets. `cg()` sets the gap between neighbours: `xs="cg(0)"`
 lets them touch and `xs="cg(xl)"` spreads them out. Padding tokens such as `p()` pull the
 ring in from the edge.
+
+### Background, round box and full-bleed band
+
+The layout paints a background only when it has a `theme`, and the themed box is square.
+Set `--layout-bdrs: 50%` to make it round. With equal padding on all sides, `p()` then keeps
+the same distance between the ring and the edge of the circle:
+
+```html
+<lay-out width="sm" theme="blue-100" xs="p(2)" md="circle(ring)" style="--layout-bdrs: 50%">
+```
+
+![A round blue box with eight items on a ring inside it](assets/family-circle-round.png)
+
+For a band across the full page with the circle in the middle, add `bleed` and set the
+circle's width with `width`. The circle is centred in the band, and `pb()`
+adds space above and below it:
+
+```html
+<lay-out bleed width="sm" theme="blue-100" xs="pb(2)" md="circle(ring)">
+```
+
+![A full-width blue band with a ring of eight items in the centre](assets/family-circle-bleed.png)
 
 `circle(hub)` puts the first child in the centre and the rest on the ring:
 

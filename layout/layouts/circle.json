@@ -7,7 +7,7 @@
       "id": "*",
       "description": "Every child on the ring, item 1 at 12 o'clock, clockwise. Any name works: circle(ring) is the documented one.",
       "columns": "minmax(0, 1fr)",
-      "rows": "minmax(0, 1fr)",
+      "rows": "auto",
       "items": 7,
       "icon": [
         { "w": 26, "h": 26, "x": 38, "y": 1, "rx": 12 },
@@ -24,8 +24,8 @@
       },
       "rules": [
         {
-          "selector": "&",
-          "properties": { "aspect-ratio": "1" }
+          "selector": "&::before",
+          "properties": { "aspect-ratio": "1", "content": "\"\"", "grid-area": "1 / 1" }
         },
         {
           "selector": "*",
