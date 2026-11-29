@@ -15,8 +15,10 @@
 		body { --layout-mi: 1rem; --layout-bleed-mw: 900px; }
 		lay-out[bleed] { --layout-bg: hsl(220 60% 95%); }
 	</style>
+	<script type="module" src="/layout/demo-images.js"></script>
 </head>
 <body>
+	<label class="demo-images"><input type="checkbox" id="demo-images" switch> Images</label>
 	<h1>Bleed Layouts</h1>
 	<p>The <strong>bleed</strong> attribute allows layouts to extend beyond their container to full viewport width.<br>
 		Useful for hero sections, banners, and full-width content within constrained containers.</p>
@@ -28,7 +30,7 @@
 		<small>Layout extends to full viewport width</small>
 		<p><code>&lt;lay-out md="columns(1)" bleed="0"&gt;</code></p>
 		<lay-out md="columns(1)" bleed="0">
-			<item-card style="clip-path:none;"></item-card>
+			<item-card style="clip-path:none;"><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/hubble.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/hubble.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/hubble.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/hubble.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/hubble.png 1080w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1440/assets/images/hubble.png 1440w" sizes="(min-width: 540px) min(100vw, 1024px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
 		</lay-out>
 	</section>
 	<section>
@@ -36,7 +38,7 @@
 		<small>Full bleed with block and inline padding</small>
 		<p><code>&lt;lay-out xs="p(1)" md="columns(1)" bleed="0"&gt;</code></p>
 		<lay-out xs="p(1)" md="columns(1)" bleed="0">
-			<item-card></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/hubble.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/hubble.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/hubble.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/hubble.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/hubble.png 1080w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1440/assets/images/hubble.png 1440w" sizes="(min-width: 540px) min(100vw, 1024px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
 		</lay-out>
 	</section>
 	<section>
@@ -44,8 +46,8 @@
 		<small>Multi-column layout at full width</small>
 		<p><code>&lt;lay-out xs="p(1)" md="columns(2)" bleed&gt;</code></p>
 		<lay-out xs="p(1)" md="columns(2)" bleed>
-			<item-card></item-card>
-			<item-card></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/hubble.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/hubble.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/hubble.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/hubble.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/hubble.png 1080w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1440/assets/images/hubble.png 1440w" sizes="(min-width: 540px) min(50vw, 512px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/gastronomy.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/gastronomy.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/gastronomy.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/gastronomy.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/gastronomy.png 1080w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1440/assets/images/gastronomy.png 1440w" sizes="(min-width: 540px) min(50vw, 512px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
 		</lay-out>
 	</section>
 
@@ -56,8 +58,8 @@
 		<small>Content constrained to md width, background bleeds</small>
 		<p><code>&lt;lay-out xs="p(1)" md="columns(2)" bleed width="md"&gt;</code></p>
 		<lay-out xs="p(1)" md="columns(2)" bleed width="md">
-			<item-card></item-card>
-			<item-card></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/hubble.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/hubble.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/hubble.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/hubble.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/hubble.png 1080w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1440/assets/images/hubble.png 1440w" sizes="(min-width: 540px) min(50vw, 512px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/gastronomy.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/gastronomy.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/gastronomy.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/gastronomy.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/gastronomy.png 1080w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1440/assets/images/gastronomy.png 1440w" sizes="(min-width: 540px) min(50vw, 512px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
 		</lay-out>
 	</section>
 	<section>
@@ -65,8 +67,8 @@
 		<small>Content constrained to lg width, background bleeds</small>
 		<p><code>&lt;lay-out xs="p(1)" md="columns(2)" bleed width="lg"&gt;</code></p>
 		<lay-out xs="p(1)" md="columns(2)" bleed width="lg">
-			<item-card></item-card>
-			<item-card></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/hubble.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/hubble.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/hubble.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/hubble.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/hubble.png 1080w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1440/assets/images/hubble.png 1440w" sizes="(min-width: 540px) min(50vw, 512px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/gastronomy.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/gastronomy.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/gastronomy.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/gastronomy.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/gastronomy.png 1080w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1440/assets/images/gastronomy.png 1440w" sizes="(min-width: 540px) min(50vw, 512px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
 		</lay-out>
 	</section>
 
@@ -77,7 +79,7 @@
 		<small>Content shifted 10% toward start</small>
 		<p><code>&lt;lay-out xs="p(1)" md="columns(1)" bleed="10"&gt;</code></p>
 		<lay-out xs="p(1)" md="columns(1)" bleed="10">
-			<item-card></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/hubble.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/hubble.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/hubble.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/hubble.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/hubble.png 1080w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1440/assets/images/hubble.png 1440w" sizes="(min-width: 540px) min(100vw, 1024px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
 		</lay-out>
 	</section>
 	<section>
@@ -85,7 +87,7 @@
 		<small>Content shifted 25% toward start</small>
 		<p><code>&lt;lay-out xs="p(1)" md="columns(1)" bleed="25"&gt;</code></p>
 		<lay-out xs="p(1)" md="columns(1)" bleed="25">
-			<item-card></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/hubble.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/hubble.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/hubble.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/hubble.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/hubble.png 1080w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1440/assets/images/hubble.png 1440w" sizes="(min-width: 540px) min(100vw, 1024px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
 		</lay-out>
 	</section>
 	<section>
@@ -93,7 +95,7 @@
 		<small>Content shifted toward end</small>
 		<p><code>&lt;lay-out xs="p(1)" md="columns(1)" bleed="-15"&gt;</code></p>
 		<lay-out xs="p(1)" md="columns(1)" bleed="-15">
-			<item-card></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/hubble.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/hubble.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/hubble.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/hubble.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/hubble.png 1080w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1440/assets/images/hubble.png 1440w" sizes="(min-width: 540px) min(100vw, 1024px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
 		</lay-out>
 	</section>
 
@@ -104,8 +106,8 @@
 		<small>Full bleed with internal padding</small>
 		<p><code>&lt;lay-out xs="pi(2) pb(1)" md="columns(2)" bleed&gt;</code></p>
 		<lay-out xs="pi(2) pb(1)" md="columns(2)" bleed>
-			<item-card></item-card>
-			<item-card></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/hubble.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/hubble.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/hubble.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/hubble.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/hubble.png 1080w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1440/assets/images/hubble.png 1440w" sizes="(min-width: 540px) min(50vw, 512px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/gastronomy.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/gastronomy.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/gastronomy.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/gastronomy.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/gastronomy.png 1080w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1440/assets/images/gastronomy.png 1440w" sizes="(min-width: 540px) min(50vw, 512px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
 		</lay-out>
 	</section>
 </body>

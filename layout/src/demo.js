@@ -21,6 +21,29 @@ function demoImage(index, srcsets) {
 const DEMO_IMAGE_TOGGLE = `
 	<label class="demo-images"><input type="checkbox" id="demo-images" switch> Images</label>`
 
+/* Pages whose empty item-cards get demo images at build time (generated overflow.html plus these static pages) */
+const DEMO_IMAGE_PAGES = new Set(['bleed.html', 'carousel.html', 'gapdeco.html', 'overflow.html', 'spacing.html', 'widths.html'])
+const BREAKPOINT_ATTRS = ['xs', 'sm', 'md', 'lg', 'xl', 'xxl']
+
+function fillDemoImages(html) {
+	html = html.replace(/<lay-out\b([^>]*)>([\s\S]*?)<\/lay-out>/g, (block, attrs, body) => {
+		const breakpoints = {}
+		for (const bp of BREAKPOINT_ATTRS) {
+			const value = attrs.match(new RegExp(`\\s${bp}="([^"]*)"`))?.[1]
+			if (value) breakpoints[bp] = value.split(' ')[0]
+		}
+		const srcsets = generateSrcsets(breakpoints, srcsetMap, srcsetConfig)
+		let index = 0
+		return `<lay-out${attrs}>` + body.replace(/<item-card([^>]*)><\/item-card>/g, (_, cardAttrs) => `<item-card${cardAttrs}>${demoImage(index++, srcsets)}</item-card>`) + '</lay-out>'
+	})
+	if (!html.includes('id="demo-images"')) {
+		html = html
+			.replace('</head>', '\t<script type="module" src="/layout/demo-images.js"></script>\n</head>')
+			.replace(/<body>\n?/, match => `<body>${DEMO_IMAGE_TOGGLE}\n`)
+	}
+	return html
+}
+
 function generateLayoutHTML(layoutName, layoutData, layoutType, iconsDir) {
 	const title = layoutType.name || `${layoutName.charAt(0).toUpperCase() + layoutName.slice(1)} Layouts`
 	const prefix = layoutType.prefix || layoutName
@@ -607,7 +630,7 @@ export function buildDemoFiles(layoutsDir, outputDir) {
 			const columnsData = JSON.parse(columnsContent)
 
 			if (columnsData.layouts && columnsData.overflowIcons) {
-				const overflowHTML = generateOverflowHTML(columnsData, iconsDir)
+				const overflowHTML = fillDemoImages(generateOverflowHTML(columnsData, iconsDir))
 				const overflowPath = path.join(outputDir, 'overflow.html')
 				fs.writeFileSync(overflowPath, overflowHTML)
 				generatedFiles.add('overflow.html')
@@ -623,8 +646,9 @@ export function buildDemoFiles(layoutsDir, outputDir) {
 	const pagesDir = path.join(path.dirname(new URL(import.meta.url).pathname), 'pages')
 	const staticPages = fs.readdirSync(pagesDir).filter(f => f.endsWith('.html'))
 	for (const page of staticPages) {
-		const pageContent = fs.readFileSync(path.join(pagesDir, page), 'utf8')
+		let pageContent = fs.readFileSync(path.join(pagesDir, page), 'utf8')
 			.replaceAll('/ui/layout/', '/layout/')
+		if (DEMO_IMAGE_PAGES.has(page)) pageContent = fillDemoImages(pageContent)
 		fs.writeFileSync(path.join(outputDir, page), pageContent)
 		generatedFiles.add(page)
 		demoCount++
