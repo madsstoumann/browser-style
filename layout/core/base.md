@@ -119,9 +119,50 @@ attributes instead — e.g. `col-gap="2"` → `xs="cg(2)"`, `pad-inline="1"` →
 - Type: token list (space-separated tokens)
 - Accepted tokens: `cols`, `rows`
 - Default: not present
-- Description: Draws rules (visual separators) in the grid gaps, via the CSS gap-decorations properties. `cols` enables `column-rule` (+ `column-rule-outset`), `rows` enables `row-rule` (+ `row-rule-outset`). Combine both for a full lattice. Styled via custom properties — shared: `--layout-rule-w` (default `1px`), `--layout-rule-s` (`solid`), `--layout-rule-c` (`var(--color-border)`, `#CCC` without base), `--layout-rule-o` (outset, `0%`); per-axis overrides: `--layout-col-rule-w/-s/-c/-o` and `--layout-row-rule-w/-s/-c/-o`.
-- Examples: `gap-decorations="cols"`, `gap-decorations="cols rows"` (demo: `dist/gapdeco.html`)
+- Description: Draws rules (lines) in the grid gaps with the CSS gap decoration properties ([spec](https://drafts.csswg.org/css-gaps-1/), [Chrome 149 release post](https://developer.chrome.com/blog/gap-decorations-stable)). `cols` draws lines in the column gaps, `rows` in the row gaps. Combine both for a full lattice.
+- Examples: `gap-decorations="cols"`, `gap-decorations="cols rows"` (demo: [gapdeco.html](https://v4.browser.style/layout/dist/gapdeco.html))
 - Note: there is **no bare `gap` attribute** — gaps themselves are set with the spacing tokens `cg(N)` / `rg(N)` in the breakpoint attributes.
+
+Custom properties. The shared `--layout-rule-*` sets both axes; `--layout-col-rule-*` and `--layout-row-rule-*` override one axis.
+
+| Shared | Per axis | Sets | Default |
+|---|---|---|---|
+| `--layout-rule-w` | `--layout-col-rule-w`, `--layout-row-rule-w` | `*-rule-width` | `1px` |
+| `--layout-rule-s` | `--layout-col-rule-s`, `--layout-row-rule-s` | `*-rule-style` | `solid` |
+| `--layout-rule-c` | `--layout-col-rule-c`, `--layout-row-rule-c` | `*-rule-color` | `var(--color-border)` (`#CCC` without base) |
+| `--layout-rule-i` | `--layout-col-rule-i`, `--layout-row-rule-i` | `*-rule-inset` | `0` |
+| `--layout-rule-b` | `--layout-col-rule-b`, `--layout-row-rule-b` | `*-rule-break` | `normal` |
+| `--layout-rule-v` | `--layout-col-rule-v`, `--layout-row-rule-v` | `*-rule-visibility-items` | `normal` |
+| `--layout-rule-overlap` | — | `rule-overlap` | `row-over-column` |
+
+- **Lists.** Width, style and colour take comma-separated lists and `repeat()`, cycled across the gaps: `--layout-row-rule-w: 1px, 3px` makes every second row rule thick.
+- **Inset** is `<cap> [/ <junction>]`. Caps are the ends at the container edge, junctions the ends where rules cross. Positive values shorten the rule, negative values extend it, and `overlap-join` makes crossing rules meet: `--layout-rule-i: 1rem / overlap-join`.
+- **Break**: `none` runs rules straight through crossings, `intersection` breaks them at every crossing.
+- **Visibility**: `all`, `around` (gaps next to at least one item) or `between` (gaps between two items). `between` keeps a short last row from drawing into its empty cell.
+- **Overlap**: `column-over-row` paints column rules on top of row rules.
+- `--layout-rule-o` and the per-axis `-o` tokens (`column-rule-outset`) were removed: the standard renamed outset to inset and reversed its sign. Replace `--layout-rule-o: 20px` with `--layout-rule-i: -20px`.
+
+#### gap-decorations fallback
+
+Gap decorations ship in Chrome and Edge 149. Safari draws no rules yet, so `polyfills/gap-decorations.css` draws them with pseudo-elements. Load it after `layout.css`:
+
+```html
+<link rel="stylesheet" href="@browser.style/layout/polyfills/gap-decorations.css">
+```
+
+The whole sheet sits inside `@supports not (row-rule: 1px solid)`, so Chrome skips it. It relies on anchor positioning with `anchor-scope`, which Safari supports from 26. (`column-rule` would not work as the test: Safari already supports it for multi-column text.)
+
+Each child of the `<lay-out>` draws its column line with `::before` and its row line with `::after`, placed with anchor positioning against the child (`anchor-name: --gd`, scoped per child). The lines are positioned against the `<lay-out>`, so a card's `overflow: hidden` does not clip them. Lines for the first column and the first row collapse to zero size, because their start edge clamps to the first child's edge.
+
+It reads the same width and colour tokens and the gaps set by `cg()` / `rg()`. Differences from the native rules:
+- Lines are always solid; `--layout-rule-s` is ignored.
+- Width and colour take single values only. A list draws no line.
+- Inset, break, visibility and overlap are ignored. Lines follow the items, like `visibility-items: around`, so no line is drawn beside an empty cell.
+- With inline padding on the `<lay-out>` (`p()`, `pi()`, `bleed`), row lines in the last column can run up to half a column gap into the padding.
+- It needs the child's `::before` and `::after`, so a child that styles its own pseudo-elements loses its lines.
+- A child with `clip-path`, `mask`, `filter`, `transform` or `contain: paint` clips its own lines. `border-radius` with `overflow: hidden` (as on `<ui-card>`) is fine.
+- `[overflow]` scrollers are skipped.
+- The first child must sit in the first column and the first row.
 
 ### overflow
 - Type: token list (space-separated tokens)
