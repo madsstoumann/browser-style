@@ -366,8 +366,13 @@ For `lanes(auto)`, the item width range is configurable via `lanes-min` and `lan
 
 | Pattern | Description |
 |---------|-------------|
-| `stack` | Single column stacked layout |
-| `stack(reveal)` | Scroll-triggered sticky reveal effect |
+| `stack(layers)` | All children in one grid cell, overlapping (any name works) |
+| `stack(pin)` | Pinned layers for a page's own scroll-driven animation |
+| `stack(reveal)` | Pinned layers; `animate-self="reveal(…)"` clips the top layer away |
+| `stack(seq)` | Pinned layers that wipe in one after another |
+| `stack(deck)` | Sticky stacking cards; the covered card shrinks and dims |
+| `stack(pan)` | Pinned panels that slide sideways as the page scrolls |
+| `stack(depth)` | Parallax layers |
 
 ### Autofit
 

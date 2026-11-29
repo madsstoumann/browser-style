@@ -48,7 +48,7 @@ project.
 |---|---|
 | `element` | The element name, `lay-out` by default |
 | `layoutContainer` | The page column: `maxWidth` becomes `--layout-bleed-mw` and `margin` becomes `--layout-mi` |
-| `core` / `common` | Static CSS files to include: `base` (the engine), `group` (`<lay-out-group>`) and `animations` (`stack(reveal)`) |
+| `core` / `common` | Static CSS files to include: `base` (the engine), `group` (`<lay-out-group>`) and `animations` (the scroll stacks: `pin`, `reveal`, `seq`, `deck`, `pan`, `depth`) |
 | `spacing` | Which spacing tokens and sizes to generate, and at which breakpoints |
 | `breakpoints` | The breakpoints, their widths, and the layouts at each one |
 

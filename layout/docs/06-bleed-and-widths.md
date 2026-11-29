@@ -28,7 +28,7 @@ possible. The background comes from `--layout-bg` or from a
 ### Edge-to-edge content: `bleed="0"`
 
 `bleed="0"` removes the inner alignment as well, so the **items** also run edge to edge.
-Use it for full-bleed images, heroes and the `stack(reveal)` effect.
+Use it for full-bleed images, heroes and the scroll stacks (`stack(reveal)`, `stack(seq)`, `stack(pan)`).
 
 ### Offset content: `bleed="10"`, `bleed="-15"`
 

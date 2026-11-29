@@ -93,6 +93,14 @@ to show the layer beneath:
 
 *Screenshot: [`reveal-stack.html`](https://v4.browser.style/layout/dist/reveal-stack.html) at 1000px, partway through `reveal(inset)`.*
 
+The reveal starts at the breakpoint that carries `stack(reveal)`. The shipped build has
+`stack()` at `xs` only; add `"stack"` to `lg` in `layout.config.json`, and
+`md="columns(2)" lg="stack(reveal)"` puts the two children side by side below `lg` and
+pins and reveals them from `lg`. To pin layers and run your own scroll-driven animation, use
+`stack(pin)` and the `--stack-run` timeline. The product scene on the reveal stack page
+works that way. The other scroll stacks (`seq`, `deck`, `pan`, `depth`) are in
+[The layouts](04-layouts.md#scroll-stacks).
+
 ## Accessibility and support
 
 - **Reduced motion.** When the visitor has asked for reduced motion, every animation is

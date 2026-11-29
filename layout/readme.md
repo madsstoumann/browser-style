@@ -311,14 +311,25 @@ Masonry-style layouts using CSS `display: grid-lanes` (6 variants available). Fa
 
 **Stack (Overlapping Layers):**
 ```html
-<lay-out xs="stack(hero)">
+<lay-out xs="stack(layers)">
   <div>Back layer</div>
   <div>Front layer</div>
 </lay-out>
 ```
-Stacks all direct children into the same grid cell so they overlap. Any name works (`stack(hero)`, `stack(overlay)`, `stack(my-thing)`) — the CSS is identical. Paint order is DOM order, last child on top; the tallest child sets the height; children keep normal grid alignment, so `place-self` and margins position them inside the shared cell.
+Stacks all direct children into the same grid cell so they overlap. Paint order is DOM order, last child on top; the tallest child sets the height; children keep normal grid alignment, so `place-self` and margins position them inside the shared cell. For text over an image inside a card, use the card's `variant="ovr(…)"`.
 
-`stack(reveal)` is reserved: it also makes the layout a sticky, full-height cage and hands an `animate-self="reveal(…)"` to its last child — the scroll-driven layer peel in [reveal-stack demo](dist/reveal-stack.html).
+**Scroll stacks:** six names turn the stack into a scroll-driven scene, from the breakpoint they are set on. The shipped `layout.config.json` generates `stack` at `xs` only; add it to other breakpoints there when a stack should start at a larger width:
+
+| Token | What it does |
+|---|---|
+| `stack(pin)` | Pins the layers for `100dvh + --layout-stack-pad` (default `200dvh`) of scroll; drive your own animations from the `--stack-run` timeline |
+| `stack(reveal)` | Pins the layers; `animate-self="reveal(…)"` clips the last child away to show the layer below |
+| `stack(seq)` | Pins the layers; each layer after the first wipes in over its own `--layout-stack-step` (default `100dvh`) of scroll |
+| `stack(deck)` | Sticky stacking cards, each `--layout-stack-offset` (`1rem`) lower; a covered card shrinks to `--layout-stack-scale` (`0.92`) and dims to `--layout-stack-dim` (`0.6`) |
+| `stack(pan)` | Pins full-width panels side by side and slides them sideways, one panel per `--layout-stack-step` of scroll |
+| `stack(depth)` | Parallax: layer n drifts `(n − 1) × --layout-stack-depth` (`3rem`) while the stack crosses the viewport |
+
+Demos: [stack](https://v4.browser.style/layout/dist/stack.html) and [reveal stack](https://v4.browser.style/layout/dist/reveal-stack.html). Guide: [docs/04-layouts.md § Scroll stacks](docs/04-layouts.md#scroll-stacks).
 
 **Circle:**
 ```html

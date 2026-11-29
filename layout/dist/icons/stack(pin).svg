@@ -1,0 +1,6 @@
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+        <rect rx="4" width="88" height="88" x="5" y="5" class="light" />
+        <text x="46" y="52%">1</text>
+        <rect rx="4" width="88" height="28" x="5" y="5" />
+        <text x="46" y="22%">2</text>
+    </svg>

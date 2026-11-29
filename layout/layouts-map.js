@@ -62,7 +62,13 @@ export const srcsetMap = {
   "ratio(75:25)": "75%,25%",
   "ratio(25:25:50)": "25%,25%,50%",
   "ratio(25:50:25)": "25%,50%,25%",
-  "ratio(50:25:25)": "50%,25%,25%"
+  "ratio(50:25:25)": "50%,25%,25%",
+  "stack(pin)": "100%",
+  "stack(reveal)": "100%",
+  "stack(seq)": "100%",
+  "stack(deck)": "100%",
+  "stack(pan)": "100%",
+  "stack(depth)": "100%"
 }
 
 export const srcsetConfig = {

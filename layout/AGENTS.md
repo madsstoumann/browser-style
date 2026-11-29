@@ -18,7 +18,7 @@ layout/
 ├── core/                 # Core CSS files
 │   ├── base.css          # Base styles
 │   ├── group.css         # <lay-out-group> section-header styles
-│   └── animations.css    # Animation utilities (stack(reveal) redirect)
+│   └── animations.css    # Scroll stacks: stack(pin|reveal|seq|deck|pan|depth)
 ├── layouts/              # Layout JSON definitions
 │   ├── columns.json      # Equal column layouts
 │   ├── grid.json         # Advanced grid patterns
@@ -27,7 +27,7 @@ layout/
 │   ├── asymmetrical.json # Asymmetric layouts
 │   ├── ratios.json       # Aspect ratio layouts
 │   ├── autofit.json      # Auto-fit/fill layouts
-│   ├── stack.json        # Overlapping-layer layouts
+│   ├── stack.json        # Overlapping layers + scroll stacks
 │   ├── circle.json       # Items around a circle (circle(ring), circle(hub))
 │   └── lanes.json        # Masonry/lanes layouts (CSS grid-lanes)
 ├── dist/                 # Built output
@@ -129,16 +129,31 @@ Config note: `lanes` is generated for `sm`/`md`/`lg` only (`layout.config.json`)
 
 #### Stack (Overlapping Layers)
 ```html
-<lay-out xs="stack(hero)">
+<lay-out xs="stack(layers)">
   <div>Back layer</div>
   <div>Front layer</div>
 </lay-out>
 ```
-Stacks every direct child into the **same grid cell** (`--layout-gtc: 1fr` on the container, `--layout-ga: 1 / 1` on the children) so they overlap. Any name works — the selector is a substring match on `stack(`, so `stack(hero)`, `stack(overlay)`, `stack(my-thing)` are the same rule. Paint order is DOM order (last child on top, no `z-index` involved), the tallest child sets the height, and children keep normal grid-item alignment, so `place-self` / margins position them within the shared cell.
+Stacks every direct child into the **same grid cell** (`--layout-gtc: 1fr` on the container, `--layout-ga: 1 / 1` on the children) so they overlap. The body sits on the wildcard `stack(` needle, so any name works; `stack(layers)` is the documented one. Paint order is DOM order (last child on top), the tallest child sets the height, and children keep normal grid-item alignment, so `place-self` / margins position them within the shared cell.
 
-`stack(reveal)` is the one reserved name: it additionally makes the layout a sticky full-height cage (`core/base.css`) and redirects an `animate-self="reveal(…)"` onto its last child (`core/animations.css`) — the scroll-driven layer-peel in `dist/reveal-stack.html`. It depends on the generic rule above for the overlap.
+Content over media inside a card is the card's `variant="ovr(…)"` (placement, scrim, ink); a badge or label over an image is `<ui-media>` furniture (`ui-chip`/`ui-beacon`/`ui-sticker`/`ui-save`/`ui-play`). `stack()` is for whole-layer composition and scroll scenes.
 
-For a badge or label over an image, prefer `<ui-media>` furniture (`ui-chip`/`ui-beacon`/`ui-sticker`/`ui-save`/`ui-play`) — it has a real 3×3 position grid and theming. `stack()` is for whole-layer composition, where the children are arbitrary.
+#### Scroll stacks — `stack(pin|reveal|seq|deck|pan|depth)`
+
+Reserved ids in `layouts/stack.json`. Demos: `dist/stack.html` (seq, deck, pan, depth), `dist/reveal-stack.html` (reveal, and pin in the product scene). User guide: `docs/04-layouts.md` § Scroll stacks.
+
+How they are built — two halves, so that a stack switches on at the breakpoint it is written on:
+
+- **Per breakpoint (`stack.json`, emitted for every configured breakpoint):** only what must switch on. `pin`/`reveal`/`seq`/`pan` share the cage: container `grid-template-rows: 1fr`, `min-block-size: calc(100dvh + var(--_spad))`, `view-timeline: --stack-run`; children `position: sticky; inset-block-start: 0; align-self: start`. `pan` adds `overflow-x: clip`, `depth` `overflow: clip` + the timeline, `deck` the timeline + sticky children with `--layout-ga: auto` (it overrides the wildcard's `1 / 1`; same specificity, later rule). The container also names its keyframes in `--_sa` (`stack-seq`, `stack-recede`, `stack-pan`, `stack-depth`); `reveal` writes `--_sra: var(--_animn)` / `--_srx: var(--_anim-exit, none)` and sets `animation-name: none, none` on an `[animate-self*="reveal("]` container.
+- **Once (`core/animations.css`, breakpoint-agnostic `:where()` lists):** everything that is inert until the breakpoint half switches it on — the runway length `--_spad`, the `:has(> :nth-child(n))` layer count `--_sn` (3–8) for `seq`/`pan`, the deck step inset, the depth offset `--_sd`, the reveal last-child `z-index`, and the animations, which read `animation-name: var(--_sa)` (reset to `none` on every `stack(` container).
+- **Why the keyframe name is the switch, not the timeline.** A CSS animation whose named timeline does not exist is not inert: Chromium holds it at time 0 with a zero duration and applies the fill (measured: below the breakpoint, a reveal's last child rendered `clip-path: circle(0%)`, i.e. invisible). So the animation itself must be absent below the breakpoint.
+- **Segments** use `sibling-index()`/`sibling-count()` inside `animation-range` (`contain calc((i − 2) / (n − 1) × 100%)` …) and inside the `stack-pan` keyframes. The runway height is not derivable from the children (a margin on a child breaks its sticky), hence the `:has()` count.
+- **Reduced motion:** `seq` runs `steps(2, jump-none)` (each layer appears at once, halfway through its segment), `pan` `steps(sibling-count(), jump-none)`; `deck`/`depth` drop their animation and keep the layout. `reveal` keeps base's behaviour (the engine drops it; the top layer stays).
+- **`pan` is physical.** `translate` has no logical form, so under `dir="rtl"` panel 2 still enters from the right (verified in Chromium). Mirroring it would need a direction sign, which base does not have (`--_dir-s`/`--_dir-e` are keywords); do not add a per-family `:dir(rtl)` arm.
+- **One-way**, like `circle()`: the per-breakpoint properties are not reset by a later breakpoint token.
+- Knobs: `--layout-stack-pad` (pin/reveal runway, default `200dvh`; `--layout-reveal-pad` still wins on reveal), `--layout-stack-step` (seq/pan per layer, `100dvh`), `--layout-stack-seq` (seq keyframes), `--layout-stack-offset` (`1rem`), `--layout-stack-scale` (`0.92`), `--layout-stack-dim` (`0.6`), `--layout-stack-depth` (`3rem`).
+- Config: the shipped `layout.config.json` lists `stack` at `xs` only (Mads, 2026-11-29), so every stack applies at all widths and the demos need nothing more; a project adds `"stack"` to a larger breakpoint when a stack should start there. Each extra breakpoint costs about 1.2 KB of `layout.min.css`; at `xs` only the scroll stacks add about 3 KB (0.5 KB gzipped).
+- Tested in Chromium only. Inferred for Safari 26.2+: scroll-driven animations and `sibling-index()` are in the baseline; `calc(sibling-index())` inside `animation-range` and `steps()` is unverified in WebKit.
 
 #### Circle
 
@@ -325,7 +340,7 @@ from individual attributes into the `media=` token attribute**: the `nav`, `arro
 
 ### Animations
 
-Scroll-driven animations via `animate-self` (container) and `animate` (children) attributes. **The engine now lives in `@browser.style/base`** (`ui/base/animate.css` + the `@keyframes` in `ui/base/animations.css`, `@layer bs-core`) so any component can use `[animate]`/`[animate-self]` — load base alongside `layout.css`. The only animation rule still in this package is **`stack(reveal)`** (`core/animations.css`, `@layer layout.animations`), which is layout-domain (keys off the `stack()` layout token + breakpoint attributes). The `--ease-*` easing tokens also moved to base (`ui/base/easings.css`). Full engine docs: `core/animations.md`.
+Scroll-driven animations via `animate-self` (container) and `animate` (children) attributes. **The engine now lives in `@browser.style/base`** (`ui/base/animate.css` + the `@keyframes` in `ui/base/animations.css`, `@layer bs-core`) so any component can use `[animate]`/`[animate-self]` — load base alongside `layout.css`. The only animation rules still in this package are the **scroll stacks** (`core/animations.css`, `@layer layout.animations`), which are layout-domain (they key off the `stack()` layout tokens + breakpoint attributes) — see § Stack. The `--ease-*` easing tokens also moved to base (`ui/base/easings.css`). Full engine docs: `core/animations.md`.
 
 #### Syntax
 
@@ -535,8 +550,8 @@ What the contract actually consists of:
    Layout renders without the carousel package — it just falls back to those literals.
 2. **Load order, not layer order.** The `[animate]`/`[animate-self]`/`[easing]` engine and
    the `@keyframes` library live in `@browser.style/base` (`@layer bs-core`); layout keeps
-   only the `stack(reveal)` redirect, which wins **because base is loaded first**. Load
-   layout before base and the redirect loses.
+   only the scroll stacks; `stack(reveal)` turns the engine's container reveal off and hands it to the
+   last child, which wins **because base is loaded first**. Load layout before base and the redirect loses.
 3. **Two more things base owns outright, both required by `overflow="fade*"`.** Since the
    scroll-edge fade was unified (v4), `core/base.css` no longer defines its own keyframes or
    mask layers — it only sets knobs and points four declarations at base's engine:
@@ -926,7 +941,7 @@ Each layout file follows this structure:
 `lanes(2)`, `lanes(3)`, `lanes(4)`, `lanes(5)`, `lanes(6)`, `lanes(auto)`
 
 ### Stack (any name)
-`stack(<name>)` — overlapping layers in one grid cell. `stack(reveal)` is reserved (sticky cage + reveal redirect).
+`stack(<name>)` — overlapping layers in one grid cell (`stack(layers)` is the documented name). Reserved scroll stacks: `stack(pin)`, `stack(reveal)`, `stack(seq)`, `stack(deck)`, `stack(pan)`, `stack(depth)`.
 
 ### Circle (any name, plus `hub`)
 `circle(<name>)` — items around a circle, item 1 at 12 o'clock (`circle(ring)` is the documented name). `circle(hub)` puts the first child in the centre.
@@ -942,7 +957,7 @@ layout/
 │   ├── base.css          # Base grid styles
 │   ├── base.md           # Base documentation (attribute reference)
 │   ├── group.css         # <lay-out-group> section-header styles
-│   ├── animations.css    # stack(reveal) redirect (engine lives in @browser.style/base)
+│   ├── animations.css    # Scroll stacks (the [animate] engine lives in @browser.style/base)
 │   ├── animations.md     # Animation engine documentation
 │   └── conveyor.md       # Conveyor notes
 ├── layouts/
@@ -953,7 +968,7 @@ layout/
 │   ├── asymmetrical.json # Asymmetric (6 variants)
 │   ├── ratios.json       # Ratio-based (9 variants)
 │   ├── autofit.json      # Auto-fit/fill (2 variants)
-│   ├── stack.json        # Overlapping layers (stack(<name>))
+│   ├── stack.json        # Overlapping layers (stack(<name>)) + scroll stacks
 │   ├── circle.json       # Items around a circle (circle(ring), circle(hub))
 │   └── lanes.json        # Masonry/lanes (6 variants)
 ├── src/

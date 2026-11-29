@@ -1,55 +1,107 @@
 @layer layout.animations {
 
-	/* ==========================================================================
-	   stack(reveal) — the ONE layout-specific animation rule.
+	/* Scroll stacks: stack(pin|reveal|seq|deck|pan|depth). The layout JSON switches each one on per breakpoint
+	   (sticky cage, the --stack-run timeline, the keyframe name in --_sa); these rules stay inert until then. Docs: docs/04-layouts.md § Scroll stacks */
 
-	   The full [animate]/[animate-self]/[easing] ENGINE and the @keyframes
-	   now live in @browser.style/base (ui/base/animate.css + ui/base/animations.css,
-	   @layer bs-core) — load base alongside layout.css. This file keeps only the
-	   stack(reveal) redirect, which is layout-domain: it keys off the layout
-	   breakpoint attributes ([xs*="stack(reveal)"] … [xxl*="stack(reveal)"]) and the
-	   layout-local --stack-reveal view-timeline. It only READS the inherited custom
-	   props (--_animn, --_anim-exit, --animtm) the base engine sets — custom-property
-	   inheritance crosses cascade layers, so it works with base loaded first.
+	:where([xs*="stack(pin)"], [sm*="stack(pin)"], [md*="stack(pin)"], [lg*="stack(pin)"], [xl*="stack(pin)"], [xxl*="stack(pin)"]) { --_spad: var(--layout-stack-pad, 200dvh); }
 
-	   Because @layer layout.animations is declared after base's bs-core (base loads
-	   first), this override wins over the engine's animation-name on the container.
-	   ========================================================================== */
+	:where([xs*="stack(reveal)"], [sm*="stack(reveal)"], [md*="stack(reveal)"], [lg*="stack(reveal)"], [xl*="stack(reveal)"], [xxl*="stack(reveal)"]) {
+		--_sra: none;
+		--_srx: none;
+		--_spad: var(--layout-reveal-pad, var(--layout-stack-pad, 200dvh));
+		& > :last-child { z-index: 1; }
 
-	@media (prefers-reduced-motion: no-preference) {
-	@supports (view-transition-name: none) {
-		/* stack(reveal): redirect the container's reveal to its last child via a
-		   named timeline (so a stacked section reveals its final card on scroll). */
-		:where(
-			[xs*="stack(reveal)"],
-			[sm*="stack(reveal)"],
-			[md*="stack(reveal)"],
-			[lg*="stack(reveal)"],
-			[xl*="stack(reveal)"],
-			[xxl*="stack(reveal)"]
-		):where([animate-self*="reveal("]) {
-			animation-name: none, none;
-			view-timeline: --stack-reveal;
+		/* animate-self="reveal(…)": the last child clips away instead of the container. Engine: @browser.style/base */
+		@media (prefers-reduced-motion: no-preference) {
+		@supports (view-transition-name: none) {
+			& > :last-child {
+				animation-name: var(--_sra, none), var(--_srx, none);
+				animation-direction: reverse, normal;
+				animation-timeline: --stack-run, --stack-run;
+				animation-timing-function: var(--animtm, linear), var(--animtm, linear);
+				animation-fill-mode: forwards, forwards;
+				animation-range:
+					cover 25% cover 60%,
+					cover 60% cover 75%;
+			}
 		}
+		}
+	}
 
-		:where(
-			[xs*="stack(reveal)"],
-			[sm*="stack(reveal)"],
-			[md*="stack(reveal)"],
-			[lg*="stack(reveal)"],
-			[xl*="stack(reveal)"],
-			[xxl*="stack(reveal)"]
-		):where([animate-self*="reveal("]) > :last-child {
-			animation-name: var(--_animn), var(--_anim-exit, none);
-			animation-direction: reverse, normal;
-			animation-timeline: --stack-reveal, --stack-reveal;
-			animation-timing-function: var(--animtm, linear), var(--animtm, linear);
-			animation-fill-mode: forwards, forwards;
+	/* the breakpoint that switches a stack on names its keyframes in --_sa; none until then */
+	:where([xs*="stack("], [sm*="stack("], [md*="stack("], [lg*="stack("], [xl*="stack("], [xxl*="stack("]) { --_sa: none; }
+
+	/* seq + pan: the runway grows with the layer count */
+	:where([xs*="stack(seq)"], [sm*="stack(seq)"], [md*="stack(seq)"], [lg*="stack(seq)"], [xl*="stack(seq)"], [xxl*="stack(seq)"],
+		[xs*="stack(pan)"], [sm*="stack(pan)"], [md*="stack(pan)"], [lg*="stack(pan)"], [xl*="stack(pan)"], [xxl*="stack(pan)"]) {
+		--_spad: calc((var(--_sn, 2) - 1) * var(--layout-stack-step, 100dvh));
+		&:has(> :nth-child(3)) { --_sn: 3; }
+		&:has(> :nth-child(4)) { --_sn: 4; }
+		&:has(> :nth-child(5)) { --_sn: 5; }
+		&:has(> :nth-child(6)) { --_sn: 6; }
+		&:has(> :nth-child(7)) { --_sn: 7; }
+		&:has(> :nth-child(8)) { --_sn: 8; }
+	}
+
+	/* seq: layer n wipes in over segment n-1 of the run; reduced motion swaps it in one step */
+	:where([xs*="stack(seq)"], [sm*="stack(seq)"], [md*="stack(seq)"], [lg*="stack(seq)"], [xl*="stack(seq)"], [xxl*="stack(seq)"]) > :not(:first-child) {
+		@supports (animation-timeline: view()) {
+			animation: var(--_sa) linear both;
+			animation-timeline: --stack-run;
 			animation-range:
-				cover 25% cover 60%,
-				cover 60% cover 75%;
+				contain calc((sibling-index() - 2) / (sibling-count() - 1) * 100%)
+				contain calc((sibling-index() - 1) / (sibling-count() - 1) * 100%);
+			@media (prefers-reduced-motion: reduce) { animation-timing-function: steps(2, jump-none); }
 		}
 	}
+
+	/* pan: every panel slides one panel-width per segment; reduced motion jumps panel to panel */
+	:where([xs*="stack(pan)"], [sm*="stack(pan)"], [md*="stack(pan)"], [lg*="stack(pan)"], [xl*="stack(pan)"], [xxl*="stack(pan)"]) > * {
+		@supports (animation-timeline: view()) {
+			animation: var(--_sa) linear both;
+			animation-timeline: --stack-run;
+			animation-range: contain 0% contain 100%;
+			@media (prefers-reduced-motion: reduce) { animation-timing-function: steps(sibling-count(), jump-none); }
+		}
 	}
 
+	/* deck: each card sticks a step lower; card n recedes while card n+1 slides over it */
+	:where([xs*="stack(deck)"], [sm*="stack(deck)"], [md*="stack(deck)"], [lg*="stack(deck)"], [xl*="stack(deck)"], [xxl*="stack(deck)"]) > * {
+		inset-block-start: calc((sibling-index() - 1) * var(--layout-stack-offset, 1rem));
+		transform-origin: 50% 0;
+		@media (prefers-reduced-motion: no-preference) {
+		@supports (animation-timeline: view()) {
+			&:not(:last-child) {
+				animation: var(--_sa) linear both;
+				animation-timeline: --stack-run;
+				animation-range:
+					contain calc((sibling-index() - 1) / (sibling-count() - 1) * 100%)
+					contain calc(sibling-index() / (sibling-count() - 1) * 100%);
+			}
+		}
+		}
+	}
+
+	/* depth: later layers drift further while the stack crosses the viewport */
+	:where([xs*="stack(depth)"], [sm*="stack(depth)"], [md*="stack(depth)"], [lg*="stack(depth)"], [xl*="stack(depth)"], [xxl*="stack(depth)"]) > * {
+		--_sd: calc((sibling-index() - 1) * var(--layout-stack-depth, 3rem));
+		@media (prefers-reduced-motion: no-preference) {
+		@supports (animation-timeline: view()) {
+			animation: var(--_sa) linear both;
+			animation-timeline: --stack-run;
+			animation-range: cover 0% cover 100%;
+		}
+		}
+	}
+
+	@keyframes stack-seq { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+	@keyframes stack-recede { to { filter: brightness(var(--layout-stack-dim, 0.6)); scale: var(--layout-stack-scale, 0.92); } }
+	@keyframes stack-pan {
+		from { translate: calc((sibling-index() - 1) * 100%) 0; }
+		to { translate: calc((sibling-index() - sibling-count()) * 100%) 0; }
+	}
+	@keyframes stack-depth {
+		from { translate: 0 var(--_sd, 0px); }
+		to { translate: 0 calc(-1 * var(--_sd, 0px)); }
+	}
 }

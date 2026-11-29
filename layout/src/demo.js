@@ -441,7 +441,7 @@ const INDEX_GROUPS = [
 		['bento.html', 'Bento', '10 dashboard-style box layouts'],
 		['mosaic.html', 'Mosaic', '5 patterns, including hex'],
 		['lanes.html', 'Lanes', 'Masonry via display: grid-lanes'],
-		['stack.html', 'Stack', 'Overlapping layers in one cell'],
+		['stack.html', 'Stack', 'Layers in one cell, and the scroll stacks seq, deck, pan and depth'],
 		['circle.html', 'Circle', 'Items around a circle, like a clock face'],
 	]],
 	['Modifiers', 'Attributes that change how a layout behaves, on top of any layout token.', [
@@ -456,7 +456,7 @@ const INDEX_GROUPS = [
 		['animate.html', 'Animate', 'animate= — the children animate, staggered'],
 		['animate-self.html', 'Animate-self', 'animate-self= — the container animates'],
 		['reveal.html', 'animate-self: reveal', 'clip-path reveals on scroll entry'],
-		['reveal-stack.html', 'Reveal stack', 'stack(reveal) — sticky, layered scroll scenes'],
+		['reveal-stack.html', 'Reveal stack', 'stack(reveal) and stack(pin) — pinned, layered scroll scenes'],
 	]],
 	['Extras', null, [
 		['icons.html', 'Icons', 'SVG preview glyph for every layout variant'],

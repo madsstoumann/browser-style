@@ -58,15 +58,10 @@
 		}
 
 		/* ═══════════════════════════════════════════════════════════════════
-		   PRODUCT SCENE — stack(reveal) as a sticky cage, own timeline.
-
-		   Every other demo on this page hands the scene to the engine:
-		   `animate-self="reveal(…)"` makes layout/core/animations.css hijack the
-		   container into the --stack-reveal timeline, where the LAST child clips
-		   itself away. This one deliberately omits that attribute, so
-		   stack(reveal) contributes only its cage — grid 1fr, children
-		   `position: sticky; top: 0`, min-height 100dvh + --layout-reveal-pad —
-		   and the scene declares its own `view-timeline`. Same token, two jobs.
+		   PRODUCT SCENE — stack(pin): the sticky cage on its own, with the
+		   page's own view-timeline. stack(pin) pins the layers (grid 1fr,
+		   children `position: sticky; top: 0`) for 100dvh + --layout-stack-pad
+		   of scroll, and this scene drives its phases from --phone-scene.
 
 		   ONE timeline, three phases, all scrubbed by scroll position:
 		     1  the phone dollies ~1024px wide → fits the panel (top only → whole device)
@@ -83,7 +78,7 @@
 		   ═══════════════════════════════════════════════════════════════════ */
 
 		.scene {
-			--layout-reveal-pad: 150dvh;   /* length of the pinned scroll runway */
+			--layout-stack-pad: 150dvh;   /* length of the pinned scroll runway */
 			/* zoomed width ≈ 22rem × 2.9 ≈ 1020px — state 1 is a ~1024px-wide
 			   device with only its top edge in view */
 			--phone-zoom: 2.9;
@@ -281,7 +276,7 @@
 				@media (width < 600px) {
 					/* a gentler dolly — at 68vw a 1.9 zoom pushes the bezel past
 					   both edges and the device stops reading as a device */
-					.scene { --layout-reveal-pad: 120dvh; --phone-zoom: 1.6; }
+					.scene { --layout-stack-pad: 120dvh; --phone-zoom: 1.6; }
 					.phone        { animation-range: contain 0% contain 48%; }
 					.screen-intro { animation-range: contain 32% contain 50%; }
 					.screen-app   { animation-range: contain 46% contain 85%; }
@@ -301,12 +296,12 @@
 	</lay-out>
 
 	<!-- =================================================================
-	     Product scene — stack(reveal) used ONLY as a sticky cage.
+	     Product scene — stack(pin): the sticky cage, no reveal.
 	     No animate-self= here on purpose: the page owns the timeline, so
 	     one pinned panel can run three sequential scroll-scrubbed phases.
 	     ================================================================= -->
 
-	<lay-out bleed="0" xs="stack(reveal)" class="scene">
+	<lay-out bleed="0" xs="stack(pin)" class="scene">
 		<section class="panel">
 			<header class="panel-bar">
 				<span class="panel-brand">Cardia&trade;</span>

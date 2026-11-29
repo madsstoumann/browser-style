@@ -86,7 +86,6 @@
 			"layouts": [
 				"autofit",
 				"lanes",
-				"stack",
 				{
 					"columns": [
 						"columns(2)"
@@ -107,7 +106,6 @@
 				"circle",
 				"columns",
 				"lanes",
-				"stack",
 				{
 					"grid": [
 						"grid(3a)"
@@ -125,15 +123,13 @@
 				"columns",
 				"grid",
 				"lanes",
-				"ratios",
-				"stack"
+				"ratios"
 			]
 		},
 		"xl": {
 			"type": "@media",
 			"min": "920px",
 			"layouts": [
-				"stack",
 				{
 					"bento": [
 						"bento(6a)"
@@ -151,7 +147,6 @@
 			"type": "@media",
 			"min": "1140px",
 			"layouts": [
-				"stack",
 				{
 					"bento": [
 						"bento(6a)"

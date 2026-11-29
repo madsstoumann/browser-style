@@ -1,11 +1,11 @@
 {
   "name": "Stack Layouts",
   "prefix": "stack",
-  "desc": "Overlapping children in the same grid cell. Use <strong>stack(name)</strong> with any custom name.",
+  "desc": "Children layered in one grid cell. <strong>stack(layers)</strong> overlaps them; <strong>pin</strong>, <strong>reveal</strong>, <strong>seq</strong>, <strong>deck</strong>, <strong>pan</strong> and <strong>depth</strong> turn the layers into scroll-driven scenes.",
   "layouts": [
     {
       "id": "*",
-      "description": "Stack all children in the same grid cell (overlapping)",
+      "description": "Stack all children in the same grid cell (overlapping). Any name works: stack(layers) is the documented one.",
       "columns": "1fr",
       "items": 2,
       "icon": [
@@ -16,7 +16,212 @@
       "rules": [
         {
           "selector": "*",
-          "properties": { "--layout-ga": "1 / 1" }
+          "properties": {
+            "--layout-ga": "1 / 1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pin",
+      "description": "A sticky, full-height cage: the layers stay pinned while the page scrolls past for --layout-stack-pad. Attach your own scroll-driven animations to the --stack-run timeline.",
+      "items": 2,
+      "icon": [
+        { "w": 90, "h": 90, "x": 5, "y": 5, "class": "light" },
+        { "w": 90, "h": 30, "x": 5, "y": 5 }
+      ],
+      "srcset": "100%",
+      "rules": [
+        {
+          "selector": "&",
+          "properties": {
+            "grid-template-rows": "1fr",
+            "min-block-size": "calc(100dvh + var(--_spad))",
+            "view-timeline": "--stack-run"
+          }
+        },
+        {
+          "selector": "*",
+          "properties": {
+            "align-self": "start",
+            "inset-block-start": "0",
+            "position": "sticky"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reveal",
+      "description": "Pinned layers; with animate-self=\"reveal(…)\" the last child clips away to show the layer underneath",
+      "items": 2,
+      "icon": [
+        { "w": 90, "h": 90, "x": 5, "y": 5, "class": "light" },
+        { "w": 50, "h": 50, "x": 25, "y": 25, "rx": 24 }
+      ],
+      "srcset": "100%",
+      "rules": [
+        {
+          "selector": "&",
+          "properties": {
+            "grid-template-rows": "1fr",
+            "min-block-size": "calc(100dvh + var(--_spad))",
+            "view-timeline": "--stack-run"
+          }
+        },
+        {
+          "selector": "*",
+          "properties": {
+            "align-self": "start",
+            "inset-block-start": "0",
+            "position": "sticky"
+          }
+        },
+        {
+          "selector": "&",
+          "properties": {
+            "--_sra": "var(--_animn)",
+            "--_srx": "var(--_anim-exit, none)"
+          }
+        },
+        {
+          "selector": "&[animate-self*=\"reveal(\"]",
+          "properties": {
+            "animation-name": "none, none"
+          }
+        }
+      ]
+    },
+    {
+      "id": "seq",
+      "description": "Pinned layers that wipe in one after another, each over its own share of the scroll. The runway grows with the layer count.",
+      "items": 3,
+      "icon": [
+        { "w": 76, "h": 76, "x": 2, "y": 2, "class": "light" },
+        { "w": 76, "h": 76, "x": 12, "y": 12, "class": "light" },
+        { "w": 76, "h": 76, "x": 22, "y": 22 }
+      ],
+      "srcset": "100%",
+      "rules": [
+        {
+          "selector": "&",
+          "properties": {
+            "grid-template-rows": "1fr",
+            "min-block-size": "calc(100dvh + var(--_spad))",
+            "view-timeline": "--stack-run"
+          }
+        },
+        {
+          "selector": "*",
+          "properties": {
+            "align-self": "start",
+            "inset-block-start": "0",
+            "position": "sticky"
+          }
+        },
+        {
+          "selector": "&",
+          "properties": {
+            "--_sa": "var(--layout-stack-seq, stack-seq)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "deck",
+      "description": "Stacking cards: each child sticks a step below the one before and slides over it; the covered card shrinks and dims",
+      "items": 3,
+      "icon": [
+        { "w": 80, "h": 50, "x": 10, "y": 2, "class": "light" },
+        { "w": 90, "h": 50, "x": 5, "y": 18, "class": "light" },
+        { "w": 100, "h": 60, "x": 0, "y": 38 }
+      ],
+      "srcset": "100%",
+      "rules": [
+        {
+          "selector": "&",
+          "properties": {
+            "view-timeline": "--stack-run"
+          }
+        },
+        {
+          "selector": "*",
+          "properties": {
+            "--layout-ga": "auto",
+            "position": "sticky"
+          }
+        },
+        {
+          "selector": "&",
+          "properties": {
+            "--_sa": "stack-recede"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pan",
+      "description": "Pinned panels side by side that slide sideways as the page scrolls down. The runway grows with the panel count.",
+      "items": 3,
+      "icon": [
+        { "w": 26, "h": 80, "x": 0, "y": 10, "class": "light" },
+        { "w": 40, "h": 100, "x": 30, "y": 0 },
+        { "w": 26, "h": 80, "x": 74, "y": 10, "class": "light" }
+      ],
+      "srcset": "100%",
+      "rules": [
+        {
+          "selector": "&",
+          "properties": {
+            "grid-template-rows": "1fr",
+            "min-block-size": "calc(100dvh + var(--_spad))",
+            "view-timeline": "--stack-run"
+          }
+        },
+        {
+          "selector": "*",
+          "properties": {
+            "align-self": "start",
+            "inset-block-start": "0",
+            "position": "sticky"
+          }
+        },
+        {
+          "selector": "&",
+          "properties": {
+            "overflow-x": "clip"
+          }
+        },
+        {
+          "selector": "&",
+          "properties": {
+            "--_sa": "stack-pan"
+          }
+        }
+      ]
+    },
+    {
+      "id": "depth",
+      "description": "Parallax: overlapping layers drift at different speeds while the stack crosses the viewport; later layers move further",
+      "items": 3,
+      "icon": [
+        { "w": 100, "h": 100, "x": 0, "y": 0, "class": "light" },
+        { "w": 44, "h": 32, "x": 8, "y": 58 },
+        { "w": 44, "h": 32, "x": 48, "y": 12 }
+      ],
+      "srcset": "100%",
+      "rules": [
+        {
+          "selector": "&",
+          "properties": {
+            "overflow": "clip",
+            "view-timeline": "--stack-run"
+          }
+        },
+        {
+          "selector": "&",
+          "properties": {
+            "--_sa": "stack-depth"
+          }
         }
       ]
     }

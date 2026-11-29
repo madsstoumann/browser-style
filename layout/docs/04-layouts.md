@@ -14,7 +14,7 @@ demo page shows all of them, with an icon for each.
 | `ratio()` | `25:75` `33:66` `40:60` `60:40` `66:33` `75:25` `25:25:50` `25:50:25` `50:25:25` | Columns with fixed proportions, such as a sidebar and main content | [`ratios.html`](https://v4.browser.style/layout/dist/ratios.html) |
 | `lanes()` | `auto` `2`–`6` | Masonry: columns of items with different heights | [`lanes.html`](https://v4.browser.style/layout/dist/lanes.html) |
 | `auto()` | `fit` `fill` | As many columns as fit, with no breakpoints needed | [`autofit.html`](https://v4.browser.style/layout/dist/autofit.html) |
-| `stack()` | any name | Children layered on top of each other | [`stack.html`](https://v4.browser.style/layout/dist/stack.html) |
+| `stack()` | `layers` `pin` `reveal` `seq` `deck` `pan` `depth` | Children layered on top of each other, and scroll-driven scenes | [`stack.html`](https://v4.browser.style/layout/dist/stack.html) |
 | `circle()` | `ring` `hub` | Items around a circle, like the numbers on a clock | [`circle.html`](https://v4.browser.style/layout/dist/circle.html) |
 
 The patterned families (`grid`, `bento`, `mosaic`, `asym`) are designed for a certain number
@@ -124,20 +124,131 @@ slots at the end of the row.
 ## Stack
 
 `stack()` puts every child in the same grid cell, so they sit on top of each other. Later
-children are painted on top, and the tallest child sets the height. The name in brackets is
-yours to choose (`stack(hero)`, `stack(card)`), and they all behave the same way.
+children are painted on top, and the tallest child sets the height. Use `stack(layers)` for
+a plain stack. Margins and `place-self` move each layer inside the shared cell.
 
 ```html
-<lay-out xs="stack(hero)">
-  <div class="image">…</div>
-  <div class="text">…</div>
+<lay-out xs="stack(layers)">
+  <div>…bottom…</div>
+  <div>…middle…</div>
+  <div>…top…</div>
 </lay-out>
 ```
 
-![stack(hero): a title and subtitle layered over an image](assets/family-stack.png)
+![stack(layers): three layers, each inset over the one below](assets/family-stack.png)
 
-`stack(reveal)` is the one reserved name: it adds a sticky, scroll-driven reveal. See
-[Animations](08-animations.md#reveal-layers-with-stackreveal).
+For text over an image inside a card, use the card's `variant="ovr(…)"`: it places the text
+on the image, adds a scrim and switches the ink. For badges and labels on an image, use
+media furniture (`ui-chip`, `ui-sticker`, `ui-beacon`).
+
+## Scroll stacks
+
+Six names turn a stack into a scroll-driven scene. They all scrub with the scroll position,
+so scrolling back plays them backwards.
+
+| Token | What it does |
+|---|---|
+| `stack(pin)` | Pins the layers while the page scrolls on for `--layout-stack-pad` (default `200dvh`). Drive your own animations from the `--stack-run` timeline |
+| `stack(reveal)` | Pins the layers, and `animate-self="reveal(…)"` clips the top layer away. See [Animations](08-animations.md#reveal-layers-with-stackreveal) |
+| `stack(seq)` | Pins the layers, and each layer after the first wipes in over its own share of the scroll |
+| `stack(deck)` | Stacking cards: each card sticks a little lower than the one before and slides over it, and the covered card shrinks and dims |
+| `stack(pan)` | Pins the panels side by side and slides them sideways while the page scrolls down |
+| `stack(depth)` | Parallax: the layers drift at different speeds while the stack crosses the viewport |
+
+The shipped build generates `stack()` at `xs` only, so a stack, plain or scrolling, applies
+at every width. To start one at a larger breakpoint, add `"stack"` to that breakpoint's
+layouts in `layout.config.json` (see [Configuration](10-configuration.md)). Then
+`lg="stack(seq)"` is a pinned scene from `lg`, and below `lg` the children follow the
+smaller breakpoint's layout with no pinning and no animation. Like `circle()`, a scroll
+stack stays on at larger breakpoints.
+
+### `stack(seq)`
+
+The layers stay pinned for one screen height per layer, and layer 2, 3 and so on wipe in from
+the bottom, one after another. Four layers give three wipes over 300dvh of scroll. The
+runway counts up to eight layers.
+
+```html
+<lay-out bleed="0" xs="stack(seq)">
+  <section>…step 1…</section>
+  <section>…step 2…</section>
+  <section>…step 3…</section>
+</lay-out>
+```
+
+![stack(seq): the purple layer has wiped in halfway over the blue one, with the pink layer coming next](assets/stack-seq.jpg)
+
+*Screenshot: [`stack.html`](https://v4.browser.style/layout/dist/stack.html) at 900px, partway through the second wipe.*
+
+`--layout-stack-step` sets the scroll per layer (default `100dvh`). To swap the wipe for
+another effect, point `--layout-stack-seq` at your own `@keyframes`, which animate from the
+hidden layer to the shown one.
+
+### `stack(deck)`
+
+The children keep their own rows and become sticky cards. Card 2 sticks `1rem` below card 1,
+card 3 `2rem` below, and so on, and the card underneath shrinks to `0.92` and darkens while
+the next card slides over it. Give the cards a height and a row gap.
+
+```html
+<lay-out xs="stack(deck) rg(md)">
+  <ui-card>…</ui-card>
+  <ui-card>…</ui-card>
+  <ui-card>…</ui-card>
+</lay-out>
+```
+
+![stack(deck): three cards stacked with a small step, the two covered ones smaller and darker](assets/stack-deck.jpg)
+
+| Custom property | Default | Sets |
+|---|---|---|
+| `--layout-stack-offset` | `1rem` | The step between stuck cards |
+| `--layout-stack-scale` | `0.92` | The size of a covered card |
+| `--layout-stack-dim` | `0.6` | The brightness of a covered card |
+
+### `stack(pan)`
+
+The panels sit side by side in a pinned, full-width strip and move one panel width to the
+left for every `100dvh` of scroll (`--layout-stack-step`). Use `bleed="0"` so each panel is
+as wide as the screen. Under `dir="rtl"` the strip still moves left.
+
+```html
+<lay-out bleed="0" xs="stack(pan)">
+  <section>…panel 1…</section>
+  <section>…panel 2…</section>
+  <section>…panel 3…</section>
+</lay-out>
+```
+
+![stack(pan): panel 2 sliding in from the right while panel 3 waits at the edge](assets/stack-pan.jpg)
+
+Links and buttons in panels that are out of view can still receive keyboard focus, so keep
+interactive content on the first panel or in every panel.
+
+### `stack(depth)`
+
+The layers overlap in one cell, and while the stack crosses the viewport, layer 2 moves 3rem,
+layer 3 moves 6rem and so on. Later layers move further, so they appear closer.
+`--layout-stack-depth` sets the step.
+
+```html
+<lay-out bleed="0" xs="stack(depth)">
+  <div class="sky"></div>
+  <div class="card">…</div>
+  <div class="card">…</div>
+</lay-out>
+```
+
+![stack(depth): white cards over a blue gradient, each at a different height](assets/stack-depth.jpg)
+
+### Reduced motion and support
+
+When the visitor asks for reduced motion, `seq` swaps each layer in at once halfway through
+its share of the scroll, and `pan` jumps from panel to panel. `deck` and `depth` keep their
+layout and drop the shrink, dim and drift.
+
+The scroll stacks use scroll-driven animations and `sibling-index()`, so they need Chrome or
+Safari 26.2+.
 
 ## Circle
 
