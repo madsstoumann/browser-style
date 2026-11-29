@@ -1,8 +1,25 @@
 import fs from 'fs'
 import path from 'path'
 import { buildIcons } from './icons.js'
-import { generateSrcsets } from './srcsets.js'
+import { generateSrcsets, calculateSizes } from './srcsets.js'
 import { srcsetMap, srcsetConfig } from '../layouts-map.js'
+
+/* Demo images: hidden until the "Images" switch is on (see demo.css and demo-images.js).
+   Lazy images inside display:none are not fetched, so pages cost nothing extra until the switch is turned on.
+   Cloudflare resizes the full-size PNGs in /assets/images, and sizes comes from the layout's srcsets attribute. */
+const DEMO_IMAGES = ['hubble.png', 'gastronomy.png', 'autumn.jpg', 'websummit.png', 'elephants.png', 'quantum.png', 'real_03.jpg', 'mindfulness.png', 'hammershus.png', 'summersalad.png', 'destinations.png', 'nordic-table-series.png']
+const DEMO_IMAGE_WIDTHS = [320, 480, 720, 1080, 1440]
+const demoImageUrl = (file, width) => `https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=${width}/assets/images/${file}`
+
+function demoImage(index, srcsets) {
+	const file = DEMO_IMAGES[index % DEMO_IMAGES.length]
+	const srcset = DEMO_IMAGE_WIDTHS.map(width => `${demoImageUrl(file, width)} ${width}w`).join(', ')
+	const sizes = srcsets ? calculateSizes(srcsets, index) : '100vw'
+	return `<img src="${demoImageUrl(file, 720)}" srcset="${srcset}" sizes="${sizes}" alt="" loading="lazy" decoding="async">`
+}
+
+const DEMO_IMAGE_TOGGLE = `
+	<label class="demo-images"><input type="checkbox" id="demo-images" switch> Images</label>`
 
 function generateLayoutHTML(layoutName, layoutData, layoutType, iconsDir) {
 	const title = layoutType.name || `${layoutName.charAt(0).toUpperCase() + layoutName.slice(1)} Layouts`
@@ -21,8 +38,9 @@ function generateLayoutHTML(layoutName, layoutData, layoutType, iconsDir) {
 	<link rel="stylesheet" href="layout.min.css">
 	<link rel="stylesheet" href="/layout/demo.css">
 	<script type="module" src="../polyfills/attr-fallback.js"></script>
+	<script type="module" src="/layout/demo-images.js"></script>
 </head>
-<body>
+<body>${DEMO_IMAGE_TOGGLE}
 	<h1>${title}</h1>`
 
 	if (layoutType.desc) {
@@ -111,10 +129,10 @@ function generateLayoutHTML(layoutName, layoutData, layoutType, iconsDir) {
 				if (layout.aspectRatios) {
 					const ratio = aspectRatios[i % aspectRatios.length]
 					html += `
-			<item-card style="aspect-ratio: ${ratio};"></item-card>`
+			<item-card style="aspect-ratio: ${ratio};">${demoImage(i, srcsets)}</item-card>`
 				} else {
 					html += `
-			<item-card></item-card>`
+			<item-card>${demoImage(i, srcsets)}</item-card>`
 				}
 			}
 
@@ -122,7 +140,7 @@ function generateLayoutHTML(layoutName, layoutData, layoutType, iconsDir) {
 				const repeatCount = Math.min(itemCount, 6)
 				for (let i = 0; i < repeatCount; i++) {
 					html += `
-			<item-card repeat></item-card>`
+			<item-card repeat>${demoImage(count + i, srcsets)}</item-card>`
 				}
 			}
 

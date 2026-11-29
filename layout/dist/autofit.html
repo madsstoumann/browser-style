@@ -11,8 +11,10 @@
 	<link rel="stylesheet" href="layout.min.css">
 	<link rel="stylesheet" href="/layout/demo.css">
 	<script type="module" src="../polyfills/attr-fallback.js"></script>
+	<script type="module" src="/layout/demo-images.js"></script>
 </head>
 <body>
+	<label class="demo-images"><input type="checkbox" id="demo-images" switch> Images</label>
 	<h1>Auto Layouts</h1>
 	<p>These layouts use the <strong>auto()</strong> layout mode. Both create as many columns as fit the row.<br>With fewer items than columns, <strong>auto(fit)</strong> stretches the items across the row, and <strong>auto(fill)</strong> keeps the empty columns.</p>
 
@@ -29,9 +31,9 @@
 		<small>Auto-fit grid: as many columns as fit, empty ones collapse so the items stretch to fill the row</small>
 		<p><code>&lt;lay-out sm="auto(fit)"&gt;</code></p>
 		<lay-out sm="auto(fit)" srcsets="380:20%@1024">
-			<item-card></item-card>
-			<item-card></item-card>
-			<item-card></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/hubble.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/hubble.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/hubble.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/hubble.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/hubble.png 1080w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1440/assets/images/hubble.png 1440w" sizes="(min-width: 380px) min(20vw, 205px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/gastronomy.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/gastronomy.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/gastronomy.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/gastronomy.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/gastronomy.png 1080w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1440/assets/images/gastronomy.png 1440w" sizes="(min-width: 380px) min(20vw, 205px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/autumn.jpg" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/autumn.jpg 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/autumn.jpg 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/autumn.jpg 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/autumn.jpg 1080w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1440/assets/images/autumn.jpg 1440w" sizes="(min-width: 380px) min(20vw, 205px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
 		</lay-out>
 	</section>
 	<section>
@@ -50,9 +52,9 @@
 		<small>Auto-fill grid: as many columns as fit, empty ones keep their space so the items keep their width</small>
 		<p><code>&lt;lay-out sm="auto(fill)"&gt;</code></p>
 		<lay-out sm="auto(fill)" srcsets="380:20%@1024">
-			<item-card></item-card>
-			<item-card></item-card>
-			<item-card></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/hubble.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/hubble.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/hubble.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/hubble.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/hubble.png 1080w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1440/assets/images/hubble.png 1440w" sizes="(min-width: 380px) min(20vw, 205px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/gastronomy.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/gastronomy.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/gastronomy.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/gastronomy.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/gastronomy.png 1080w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1440/assets/images/gastronomy.png 1440w" sizes="(min-width: 380px) min(20vw, 205px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
+			<item-card><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/autumn.jpg" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/autumn.jpg 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/autumn.jpg 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/autumn.jpg 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/autumn.jpg 1080w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1440/assets/images/autumn.jpg 1440w" sizes="(min-width: 380px) min(20vw, 205px), 100vw" alt="" loading="lazy" decoding="async"></item-card>
 		</lay-out>
 	</section>
 </body>

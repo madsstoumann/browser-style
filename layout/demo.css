@@ -1,5 +1,5 @@
 @layer layout.demo {
-	item-card:empty {
+	item-card:is(:empty, :has(> img:only-child)) {
 		background: var(--bg, #DDD);
 		max-inline-size: 100%;
 		min-block-size: 14rem;
@@ -18,6 +18,33 @@
 		&[repeat] {
 			filter: grayscale(95%) brightness(.9);
 		}
+	}
+	/* "Images" switch: generated pages put a lazy <img> in each box, hidden until the switch is on */
+	item-card > img {
+		display: none;
+	}
+	html:has(#demo-images:checked) item-card:has(> img) {
+		display: grid;
+		& > img {
+			align-self: stretch;
+			contain: size;
+			display: block;
+			inline-size: 100%;
+			justify-self: stretch;
+			object-fit: cover;
+		}
+	}
+	.demo-images {
+		align-items: center;
+		background: Canvas;
+		border-radius: 2em;
+		box-shadow: 0 .25em 1em #0003;
+		display: flex;
+		gap: 1ch;
+		inset: auto 1rem 1rem auto;
+		padding: .5em 1em;
+		position: fixed;
+		z-index: 10;
 	}
 	lay-out {
 		transition: grid-template-columns 0.35s ease;
