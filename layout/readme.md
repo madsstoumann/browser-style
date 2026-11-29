@@ -2,6 +2,12 @@
 
 Modern CSS layout system with responsive grid patterns and responsive image srcsets.
 
+> **New here? Read the guide.** [The layout system guide](https://github.com/madsstoumann/browser-style/tree/v4/layout/docs)
+> explains the system from scratch, with screenshots: breakpoints, every layout family,
+> spacing, bleed, themes, animations, carousels and custom builds. It lives in the
+> repository (`layout/docs/`) and is not part of the npm package. This readme is the
+> API reference.
+
 ---
 
 ## Quick Start
@@ -221,7 +227,7 @@ Live demo: `dist/section.html` (loads `ui-card.css` for the header typography).
 - **63 Layout Patterns** - Columns, grids, bento boxes, mosaics, lanes (masonry), and more
 - **Responsive Images** - Automatic srcset generation for optimal image loading
 - **Customizable** - Create custom layouts and breakpoints
-- **Small Bundle** - ~33 KB uncompressed, ~12 KB gzipped
+- **Small Bundle** - about 44 KB minified (7–8 KB gzipped) for the full build, less for a trimmed config
 - **Zero Config** - Works out of the box with sensible defaults
 
 ---
@@ -286,7 +292,7 @@ Asymmetric layouts (6 variants available)
 
 **Ratios:**
 ```html
-<lay-out lg="ratios(2:1)">...</lay-out>
+<lay-out lg="ratio(66:33)">...</lay-out>
 ```
 Aspect ratio layouts (9 variants available)
 
@@ -313,6 +319,13 @@ Masonry-style layouts using CSS `display: grid-lanes` (6 variants available). Fa
 Stacks all direct children into the same grid cell so they overlap. Any name works (`stack(hero)`, `stack(overlay)`, `stack(my-thing)`) — the CSS is identical. Paint order is DOM order, last child on top; the tallest child sets the height; children keep normal grid alignment, so `place-self` and margins position them inside the shared cell.
 
 `stack(reveal)` is reserved: it also makes the layout a sticky, full-height cage and hands an `animate-self="reveal(…)"` to its last child — the scroll-driven layer peel in [reveal-stack demo](dist/reveal-stack.html).
+
+**Circle:**
+```html
+<lay-out width="sm" md="circle(ring)">...</lay-out>
+<lay-out width="sm" md="circle(hub)">...</lay-out>
+```
+Places the children around a circle, like the numbers on a clock: item 1 at 12 o'clock, the rest clockwise. The layout is a square as wide as its column, and the items size themselves from the item count, keeping a `cg()` gap between neighbours. `circle(hub)` puts the first child in the centre. Adjust it with `--layout-circle-start` (start angle), `--layout-circle-item` (fixed item size), `--layout-circle-ratio` (item aspect ratio, `1` by default) and `--layout-circle-hub` (hub size). A circle stays a circle at larger breakpoints. [Circle demo](https://v4.browser.style/layout/dist/circle.html).
 
 See [demos](dist/index.html) for visual examples of all layouts.
 
@@ -686,6 +699,32 @@ with its own `spacing` array (an empty array `[]` disables its spacing tokens):
 Valid token names: `p` (all sides), `pi`, `pb`, `pbs`, `pbe`, `mbs`, `mbe`, `cg`,
 `rg`. Tokens are generated for both `<lay-out>` and `<lay-out-group>`.
 
+**Pick steps per token.** `tokens` (and a breakpoint's `spacing`) may also be an
+**object** that maps each token to the steps it needs. An array still means "every
+step in `steps`", so existing configs build unchanged. In the object form a step is
+named by its label or number, and `"*"` means the whole ladder:
+
+```json
+"spacing": {
+  "steps": [0, 0.75, 1, 2, 3, 4, {"label": "2xs", "value": 0.125}, {"label": "sm", "value": 0.5}],
+  "tokens": { "cg": ["sm", 2], "rg": ["sm"], "pb": ["2xs", 3], "p": "*" },
+  "breakpoints": ["xs", "lg"]
+},
+"breakpoints": {
+  "lg": { "min": "720px", "layouts": [...], "spacing": { "cg": [0, "2xs"] } }
+}
+```
+
+Steps must exist in `steps` (that is where a label gets its value); the builder warns
+about one that doesn't and skips it. Output order follows `steps`, not the order you
+list them in. This is the biggest lever on file size: spacing is roughly 40% of the
+generated CSS, and a project rarely uses more than a handful of steps per token.
+
+**Nesting.** The spacing rules of each breakpoint are emitted nested under one
+`:is(lay-out, lay-out-group) { &[lg*="cg(sm)"] { … } }` parent instead of repeating the
+selector, which saves about 13% of the minified file with the same specificity and
+cascade. Set `"nest": false` in the `spacing` block to emit flat selectors instead.
+
 #### `layoutContainer` (required)
 Configuration for the layout container element and CSS custom properties.
 
@@ -743,6 +782,42 @@ This includes all 6 column layouts: `columns(1)` through `columns(6)`
 This includes only those 2 specific grid layouts, keeping your CSS small.
 
 ---
+
+### Checking usage against the config
+
+A token that the config does not generate is not an error in the browser — it just does
+nothing. `build.js --check` builds as usual, then reads the breakpoint attributes of every
+`<lay-out>` and `<lay-out-group>` in the files you pass and lists each token the build has
+no rule for:
+
+```bash
+node node_modules/@browser.style/layout/build.js --config layout.config.json --check pages/*.html usage.json
+```
+
+```
+⚠ xl="grid(3c)" is used 1× but not in this build: it does nothing in the browser
+    pages/index.html
+```
+
+HTML (or any markup) is scanned for start tags; a `.json` file is an array of attribute
+objects, which is the easy shape to export from a CMS:
+
+```json
+[{ "md": "columns(2) cg(sm)", "lg": "bento(6a)" }, { "xs": "stack(layers)" }]
+```
+
+The command exits with code 1 when something is missing, so it can gate CI. Put
+`--check` and its files last, after `--config`/`--output`.
+
+### What the breakpoint reset covers
+
+Each breakpoint that has layouts resets the placement it inherits from smaller
+breakpoints (`--layout-ga` on the children), but **only when its attribute holds a token
+from a layout family configured at that breakpoint**. So `md="grid(3a)" lg="cg(sm)"`
+keeps the `md` grid at `lg`: a spacing-only (or `items()`/`subgrid`-only) value no
+longer wipes it. A layout token the breakpoint doesn't generate (for example
+`xl="grid(3c)"` when `xl` lists no grid layouts) also leaves the smaller breakpoint's
+layout in place; `--check` reports it.
 
 ## Create Custom Layouts
 
@@ -922,7 +997,7 @@ The polyfill:
 - **Lazy Loading** - Use with native `loading="lazy"` on images
 - **Cacheable** - Static CSS, fully cacheable
 - **No Layout Shift** - Grid-based, prevents CLS
-- **Small Bundle** - ~12 KB gzipped
+- **Small Bundle** - 7–8 KB gzipped for the full build
 
 ---
 

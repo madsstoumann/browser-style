@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<head>
+	<title>Circle Layouts</title>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<meta name="text-scale" content="scale">
+	<meta name="color-scheme" content="light dark">
+	<meta name="description" content="Circle Layouts — items placed around a circle, like the numbers on a clock">
+	<link rel="stylesheet" href="/ui/base/index.css">
+	<link rel="stylesheet" href="layout.min.css">
+	<link rel="stylesheet" href="/layout/demo.css">
+	<script type="module" src="../polyfills/attr-fallback.js"></script>
+	<style>
+		/* Demo-only item styling: circle() places and sizes the items, the page paints them */
+		lay-out[md*="circle("] {
+			background: light-dark(#F4F6FB, #1C2130);
+			border-radius: 50%;
+		}
+		.dot {
+			background: #2F5BD3;
+			border-radius: 50%;
+			color: #FFF;
+			display: grid;
+			font-weight: 700;
+			place-content: center;
+		}
+		.hub {
+			background: light-dark(#E3EAFB, #33405F);
+			color: light-dark(#1F3F99, #FFF);
+		}
+		.label {
+			background: #2F5BD3;
+			border-radius: 0.5rem;
+			color: #FFF;
+			font-weight: 700;
+			padding: 0.25rem 0.5rem;
+			text-align: center;
+		}
+	</style>
+</head>
+<body>
+	<h1>Circle Layouts</h1>
+	<p>The <strong>circle()</strong> layout places its children around a circle, like the
+	numbers on a clock. Item 1 sits at 12 o'clock and the rest follow clockwise. The layout is
+	a square as wide as its column, and the items size themselves from the item count so
+	neighbours keep a <code>cg()</code> gap between them.</p>
+	<p><code>circle(ring)</code> puts every child on the ring. <code>circle(hub)</code> puts the
+	first child in the centre. Each layout below uses <code>width="sm"</code> to cap its size.</p>
+
+	<h2>Four items</h2>
+	<section>
+		<small>Four items land on 12, 3, 6 and 9 o'clock.</small>
+		<p><code>&lt;lay-out width="sm" md="circle(ring)"&gt;</code></p>
+		<lay-out width="sm" md="circle(ring)">
+			<div class="dot">1</div>
+			<div class="dot">2</div>
+			<div class="dot">3</div>
+			<div class="dot">4</div>
+		</lay-out>
+	</section>
+
+	<h2>Seven items</h2>
+	<section>
+		<small>Any count works; the items get smaller as the count grows.</small>
+		<p><code>&lt;lay-out width="sm" md="circle(ring)"&gt;</code></p>
+		<lay-out width="sm" md="circle(ring)">
+			<div class="dot">1</div>
+			<div class="dot">2</div>
+			<div class="dot">3</div>
+			<div class="dot">4</div>
+			<div class="dot">5</div>
+			<div class="dot">6</div>
+			<div class="dot">7</div>
+		</lay-out>
+	</section>
+
+	<h2>Clock face</h2>
+	<section>
+		<small>Twelve items, with the first one labelled 12.</small>
+		<p><code>&lt;lay-out width="sm" md="circle(ring)"&gt;</code></p>
+		<lay-out width="sm" md="circle(ring)">
+			<div class="dot">12</div>
+			<div class="dot">1</div>
+			<div class="dot">2</div>
+			<div class="dot">3</div>
+			<div class="dot">4</div>
+			<div class="dot">5</div>
+			<div class="dot">6</div>
+			<div class="dot">7</div>
+			<div class="dot">8</div>
+			<div class="dot">9</div>
+			<div class="dot">10</div>
+			<div class="dot">11</div>
+		</lay-out>
+	</section>
+
+	<h2>Hub</h2>
+	<section>
+		<small>The first child fills the space inside the ring; the other six start at 12 o'clock.</small>
+		<p><code>&lt;lay-out width="sm" md="circle(hub)"&gt;</code></p>
+		<lay-out width="sm" md="circle(hub)">
+			<div class="dot hub">Hub</div>
+			<div class="dot">1</div>
+			<div class="dot">2</div>
+			<div class="dot">3</div>
+			<div class="dot">4</div>
+			<div class="dot">5</div>
+			<div class="dot">6</div>
+		</lay-out>
+	</section>
+
+	<h2>Spacing</h2>
+	<section>
+		<small><code>cg()</code> sets the gap between neighbours: <code>cg(0)</code> lets them touch, <code>cg(xl)</code> spreads them out.</small>
+		<p><code>&lt;lay-out width="sm" xs="cg(0)" md="circle(ring)"&gt;</code></p>
+		<lay-out width="sm" xs="cg(0)" md="circle(ring)">
+			<div class="dot">1</div>
+			<div class="dot">2</div>
+			<div class="dot">3</div>
+			<div class="dot">4</div>
+			<div class="dot">5</div>
+			<div class="dot">6</div>
+			<div class="dot">7</div>
+		</lay-out>
+		<p><code>&lt;lay-out width="sm" xs="cg(xl)" md="circle(ring)"&gt;</code></p>
+		<lay-out width="sm" xs="cg(xl)" md="circle(ring)">
+			<div class="dot">1</div>
+			<div class="dot">2</div>
+			<div class="dot">3</div>
+			<div class="dot">4</div>
+			<div class="dot">5</div>
+			<div class="dot">6</div>
+			<div class="dot">7</div>
+		</lay-out>
+	</section>
+
+	<h2>Start position</h2>
+	<section>
+		<small><code>--layout-circle-start</code> rotates the starting point. <code>-0.25turn</code> starts at 9 o'clock.</small>
+		<p><code>&lt;lay-out width="sm" md="circle(ring)" style="--layout-circle-start: -0.25turn"&gt;</code></p>
+		<lay-out width="sm" md="circle(ring)" style="--layout-circle-start: -0.25turn">
+			<div class="dot">1</div>
+			<div class="dot">2</div>
+			<div class="dot">3</div>
+			<div class="dot">4</div>
+			<div class="dot">5</div>
+		</lay-out>
+	</section>
+
+	<h2>Fixed item size and text labels</h2>
+	<section>
+		<small><code>--layout-circle-item</code> sets a fixed item size and <code>--layout-circle-ratio: auto</code> lets the items take the height of their text.</small>
+		<p><code>&lt;lay-out width="sm" md="circle(ring)" style="--layout-circle-item: 7rem; --layout-circle-ratio: auto"&gt;</code></p>
+		<lay-out width="sm" md="circle(ring)" style="--layout-circle-item: 7rem; --layout-circle-ratio: auto">
+			<div class="label">Plan</div>
+			<div class="label">Build</div>
+			<div class="label">Test</div>
+			<div class="label">Release</div>
+			<div class="label">Learn</div>
+		</lay-out>
+	</section>
+
+	<h2>Breakpoint transition</h2>
+	<section>
+		<small>A row of items on small screens and a circle from <strong>md</strong> up. Resize to see the switch.</small>
+		<p><code>&lt;lay-out width="sm" xs="auto(fit)" md="circle(ring)"&gt;</code></p>
+		<lay-out width="sm" xs="auto(fit)" md="circle(ring)">
+			<div class="dot">1</div>
+			<div class="dot">2</div>
+			<div class="dot">3</div>
+			<div class="dot">4</div>
+			<div class="dot">5</div>
+			<div class="dot">6</div>
+		</lay-out>
+	</section>
+</body>
+</html>
