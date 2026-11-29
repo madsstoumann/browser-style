@@ -65,7 +65,7 @@
 		}
 	}
 
-	/* deck: each card sticks a step lower; card n recedes while card n+1 slides over it */
+	/* deck: each card sticks a step lower and recedes one step per card that lands on it */
 	:where([xs*="stack(deck)"], [sm*="stack(deck)"], [md*="stack(deck)"], [lg*="stack(deck)"], [xl*="stack(deck)"], [xxl*="stack(deck)"]) > * {
 		inset-block-start: calc((sibling-index() - 1) * var(--layout-stack-offset, 1rem));
 		transform-origin: 50% 0;
@@ -76,7 +76,7 @@
 				animation-timeline: --stack-run;
 				animation-range:
 					contain calc((sibling-index() - 1) / (sibling-count() - 1) * 100%)
-					contain calc(sibling-index() / (sibling-count() - 1) * 100%);
+					contain 100%;
 			}
 		}
 		}
@@ -95,7 +95,13 @@
 	}
 
 	@keyframes stack-seq { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
-	@keyframes stack-recede { to { filter: brightness(var(--layout-stack-dim, 0.6)); scale: var(--layout-stack-scale, 0.92); } }
+	@keyframes stack-recede {
+		to {
+			filter: brightness(max(0.3, 1 - (sibling-count() - sibling-index()) * var(--layout-stack-dim-step, 0.2)));
+			scale: max(0.8, 1 - (sibling-count() - sibling-index()) * var(--layout-stack-scale-step, 0.05));
+			transform: perspective(var(--layout-stack-perspective, 80rem)) rotateX(min(12deg, (sibling-count() - sibling-index()) * var(--layout-stack-tilt, 3deg)));
+		}
+	}
 	@keyframes stack-pan {
 		from { translate: calc((sibling-index() - 1) * 100%) 0; }
 		to { translate: calc((sibling-index() - sibling-count()) * 100%) 0; }

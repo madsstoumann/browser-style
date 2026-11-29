@@ -139,7 +139,7 @@ so scrolling back plays them backwards.
 | `stack(pin)` | Pins the layers while the page scrolls on for `--layout-stack-pad` (default `200dvh`). Drive your own animations from the `--stack-run` timeline |
 | `stack(reveal)` | Pins the layers, and `animate-self="reveal(…)"` clips the top layer away. See [Animations](08-animations.md#reveal-layers-with-stackreveal) |
 | `stack(seq)` | Pins the layers, and each layer after the first wipes in over its own share of the scroll |
-| `stack(deck)` | Stacking cards: each card sticks a little lower than the one before and slides over it, and the covered card shrinks and dims |
+| `stack(deck)` | Stacking cards: each card sticks a little lower than the one before and slides over it, and each covered card shrinks, dims and tilts a little further back |
 | `stack(pan)` | Pins the panels side by side and slides them sideways while the page scrolls down |
 | `stack(depth)` | Parallax: the layers drift at different speeds while the stack crosses the viewport |
 
@@ -175,8 +175,8 @@ hidden layer to the shown one.
 ### `stack(deck)`
 
 The children keep their own rows and become sticky cards. Card 2 sticks `1rem` below card 1,
-card 3 `2rem` below, and so on, and the card underneath shrinks to `0.92` and darkens while
-the next card slides over it. Give the cards a height and a row gap.
+card 3 `2rem` below, and so on. Each time a card lands, every card underneath steps further
+back: a little narrower, darker and tilted away, so the deck gets depth. Give the cards a height and a row gap.
 
 ```html
 <lay-out xs="stack(deck) rg(md)">
@@ -186,13 +186,15 @@ the next card slides over it. Give the cards a height and a row gap.
 </lay-out>
 ```
 
-![stack(deck): three cards stacked with a small step, the two covered ones smaller and darker](assets/stack-deck.jpg)
+![stack(deck): four cards stacked with a small step, each covered card narrower and darker than the one in front](assets/stack-deck.jpg)
 
 | Custom property | Default | Sets |
 |---|---|---|
 | `--layout-stack-offset` | `1rem` | The step between stuck cards |
-| `--layout-stack-scale` | `0.92` | The size of a covered card |
-| `--layout-stack-dim` | `0.6` | The brightness of a covered card |
+| `--layout-stack-scale-step` | `0.05` | How much narrower each card further back gets (down to 80%) |
+| `--layout-stack-dim-step` | `0.2` | How much darker each card further back gets (down to 30%) |
+| `--layout-stack-tilt` | `3deg` | How much more each card further back tilts away (up to 12°) |
+| `--layout-stack-perspective` | `80rem` | The perspective of the tilt |
 
 ### `stack(pan)`
 
