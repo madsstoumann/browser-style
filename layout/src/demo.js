@@ -442,6 +442,7 @@ const INDEX_GROUPS = [
 		['mosaic.html', 'Mosaic', '5 patterns, including hex'],
 		['lanes.html', 'Lanes', 'Masonry via display: grid-lanes'],
 		['stack.html', 'Stack', 'Layers in one cell, and the scroll stacks seq, deck, pan and depth'],
+		['reveal-stack.html', 'Reveal stack', 'stack(reveal) and stack(pin) — pinned, layered scroll scenes'],
 		['circle.html', 'Circle', 'Items around a circle, like a clock face'],
 	]],
 	['Modifiers', 'Attributes that change how a layout behaves, on top of any layout token.', [
@@ -455,8 +456,7 @@ const INDEX_GROUPS = [
 	['Motion', 'Scroll-driven animation. The engine lives in @browser.style/base; load it alongside layout.css.', [
 		['animate.html', 'Animate', 'animate= — the children animate, staggered'],
 		['animate-self.html', 'Animate-self', 'animate-self= — the container animates'],
-		['reveal.html', 'animate-self: reveal', 'clip-path reveals on scroll entry'],
-		['reveal-stack.html', 'Reveal stack', 'stack(reveal) and stack(pin) — pinned, layered scroll scenes'],
+		['reveal.html', 'Animate-self: Reveal', 'clip-path reveals on scroll entry'],
 	]],
 	['Extras', null, [
 		['icons.html', 'Icons', 'SVG preview glyph for every layout variant'],
