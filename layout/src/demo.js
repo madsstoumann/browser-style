@@ -455,7 +455,7 @@ const INDEX_GROUPS = [
 	['Motion', 'Scroll-driven animation. The engine lives in @browser.style/base; load it alongside layout.css.', [
 		['animate.html', 'Animate', 'animate= — the children animate, staggered'],
 		['animate-self.html', 'Animate-self', 'animate-self= — the container animates'],
-		['reveal.html', 'Reveal', 'clip-path reveals on scroll entry'],
+		['reveal.html', 'animate-self: reveal', 'clip-path reveals on scroll entry'],
 		['reveal-stack.html', 'Reveal stack', 'stack(reveal) — sticky, layered scroll scenes'],
 	]],
 	['Extras', null, [

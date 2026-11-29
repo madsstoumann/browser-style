@@ -46,6 +46,9 @@ ripples in instead of appearing all at once.
 
 A number in the brackets makes the effect stronger: `fade-up(2)`, `zoom-in(3)`.
 
+Every reveal, including all 31 shapes, is on the demo page
+[`animate-self: reveal`](https://v4.browser.style/layout/dist/reveal.html).
+
 ## Speed, exit and trigger words
 
 Add plain words to the same attribute:
