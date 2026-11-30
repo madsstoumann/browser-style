@@ -6,8 +6,8 @@ This document is for a project that renders `<lay-out>` from CMS content and bui
 spacing the content uses.
 
 It is written so it can be handed to an AI coding agent as-is: paste the whole file into a
-session working in the CMS repository, or point the agent at this file in
-`node_modules/@browser.style/layout/` once a release includes it. The
+session working in the CMS repository, or point the agent at
+[this file on GitHub](https://github.com/madsstoumann/browser-style/blob/v4/layout/docs/cms-layout-config.md). The
 [configuration chapter](10-configuration.md) of the guide covers the same builder for a
 hand-written config.
 
