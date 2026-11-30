@@ -1051,6 +1051,14 @@
     --shp-cut-r-full: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
     --shp-cut-l: polygon(0% 0%, 100% 0%, 100% 100%, 0% 85%);
     --shp-cut-l-full: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+    --shp-pt-d-wipe: polygon(0% 0%, 100% 0%, 100% -15%, 50% 0%, 0% -15%);
+    --shp-pt-d-wipe-full: polygon(0% 0%, 100% 0%, 100% 100%, 50% 115%, 0% 100%);
+    --shp-pt-u-wipe: polygon(0% 100%, 100% 100%, 100% 115%, 50% 100%, 0% 115%);
+    --shp-pt-u-wipe-full: polygon(0% 100%, 100% 100%, 100% 0%, 50% -15%, 0% 0%);
+    --shp-cut-r-wipe: polygon(0% 0%, 100% 0%, 100% -15%, 0% 0%);
+    --shp-cut-r-wipe-full: polygon(0% 0%, 100% 0%, 100% 100%, 0% 115%);
+    --shp-cut-l-wipe: polygon(0% 0%, 100% 0%, 100% 0%, 0% -15%);
+    --shp-cut-l-wipe-full: polygon(0% 0%, 100% 0%, 100% 115%, 0% 100%);
     --shp-skew-r: polygon(0% 15%, 100% 0%, 100% 85%, 0% 100%);
     --shp-skew-r-full: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
     --shp-skew-l: polygon(0% 0%, 100% 15%, 100% 100%, 0% 85%);
@@ -3799,14 +3807,14 @@
   [animate-self*="reveal(pt-d)"],
   [animate*="reveal(pt-d)"] > * {
     --_animn: reveal-shape;
-    --reveal-from: var(--shp-pt-d);
-    --reveal-to: var(--shp-pt-d-full);
+    --reveal-from: var(--shp-pt-d-wipe);
+    --reveal-to: var(--shp-pt-d-wipe-full);
   }
   [animate-self*="reveal(pt-u)"],
   [animate*="reveal(pt-u)"] > * {
     --_animn: reveal-shape;
-    --reveal-from: var(--shp-pt-u);
-    --reveal-to: var(--shp-pt-u-full);
+    --reveal-from: var(--shp-pt-u-wipe);
+    --reveal-to: var(--shp-pt-u-wipe-full);
   }
   [animate-self*="reveal(pt-l)"],
   [animate*="reveal(pt-l)"] > * {
@@ -3823,14 +3831,14 @@
   [animate-self*="reveal(cut-r)"],
   [animate*="reveal(cut-r)"] > * {
     --_animn: reveal-shape;
-    --reveal-from: var(--shp-cut-r);
-    --reveal-to: var(--shp-cut-r-full);
+    --reveal-from: var(--shp-cut-r-wipe);
+    --reveal-to: var(--shp-cut-r-wipe-full);
   }
   [animate-self*="reveal(cut-l)"],
   [animate*="reveal(cut-l)"] > * {
     --_animn: reveal-shape;
-    --reveal-from: var(--shp-cut-l);
-    --reveal-to: var(--shp-cut-l-full);
+    --reveal-from: var(--shp-cut-l-wipe);
+    --reveal-to: var(--shp-cut-l-wipe-full);
   }
   [animate-self*="reveal(skew-r)"],
   [animate*="reveal(skew-r)"] > * {

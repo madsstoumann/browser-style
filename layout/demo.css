@@ -78,10 +78,11 @@
 			min-block-size: 6rem;
 		}
 		&:not([xl="mosaic(hex)"]) item-card {
-			clip-path: inset(0 0 0 0 round 1em);
+			border-radius: 1em;
+			overflow: clip;
 		}
 		&[sm="mosaic(photo)"] item-card {
-			clip-path: unset;
+			border-radius: 0;
 			min-block-size: 3rem;
 		}
 		& > h2 {

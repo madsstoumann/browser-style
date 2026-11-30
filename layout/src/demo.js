@@ -471,7 +471,7 @@ function generateIconsHTML(iconsDir) {
 /* Index groups. Each entry is [file, label, blurb]; a file listed here but not
    produced by this run is skipped, and anything produced but NOT listed falls into
    "Other" at the end. INDEX_UNLISTED pages are linked from another demo instead. */
-const INDEX_UNLISTED = ['reveal-stack.html', 'animate-shapes.html', 'animate-triggers.html', 'animate-easing.html', 'animate-stagger.html']
+const INDEX_UNLISTED = ['reveal-stack.html', 'animate-shapes.html', 'animate-triggers.html', 'animate-easing.html', 'animate-stagger.html', 'reveal.html']
 const INDEX_GROUPS = [
 	['Layouts', 'The layout tokens themselves — one demo per pattern, generated from layouts/*.json.', [
 		['columns.html', 'Columns', 'Equal-width columns, 1–6'],
@@ -496,7 +496,6 @@ const INDEX_GROUPS = [
 	['Motion', 'Scroll-driven animation. The engine lives in @browser.style/base; load it alongside layout.css.', [
 		['animate.html', 'Animate', 'animate= — the children animate, staggered'],
 		['animate-self.html', 'Animate-self', 'animate-self= — the container animates'],
-		['reveal.html', 'Animate-self: Reveal', 'clip-path reveals on scroll entry'],
 	]],
 	['Extras', null, [
 		['icons.html', 'Icons', 'SVG preview glyph for every layout variant'],

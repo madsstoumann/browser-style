@@ -1051,6 +1051,14 @@
     --shp-cut-r-full: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
     --shp-cut-l: polygon(0% 0%, 100% 0%, 100% 100%, 0% 85%);
     --shp-cut-l-full: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+    --shp-pt-d-wipe: polygon(0% 0%, 100% 0%, 100% -15%, 50% 0%, 0% -15%);
+    --shp-pt-d-wipe-full: polygon(0% 0%, 100% 0%, 100% 100%, 50% 115%, 0% 100%);
+    --shp-pt-u-wipe: polygon(0% 100%, 100% 100%, 100% 115%, 50% 100%, 0% 115%);
+    --shp-pt-u-wipe-full: polygon(0% 100%, 100% 100%, 100% 0%, 50% -15%, 0% 0%);
+    --shp-cut-r-wipe: polygon(0% 0%, 100% 0%, 100% -15%, 0% 0%);
+    --shp-cut-r-wipe-full: polygon(0% 0%, 100% 0%, 100% 100%, 0% 115%);
+    --shp-cut-l-wipe: polygon(0% 0%, 100% 0%, 100% 0%, 0% -15%);
+    --shp-cut-l-wipe-full: polygon(0% 0%, 100% 0%, 100% 115%, 0% 100%);
     --shp-skew-r: polygon(0% 15%, 100% 0%, 100% 85%, 0% 100%);
     --shp-skew-r-full: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
     --shp-skew-l: polygon(0% 0%, 100% 15%, 100% 100%, 0% 85%);
@@ -3799,14 +3807,14 @@
   [animate-self*="reveal(pt-d)"],
   [animate*="reveal(pt-d)"] > * {
     --_animn: reveal-shape;
-    --reveal-from: var(--shp-pt-d);
-    --reveal-to: var(--shp-pt-d-full);
+    --reveal-from: var(--shp-pt-d-wipe);
+    --reveal-to: var(--shp-pt-d-wipe-full);
   }
   [animate-self*="reveal(pt-u)"],
   [animate*="reveal(pt-u)"] > * {
     --_animn: reveal-shape;
-    --reveal-from: var(--shp-pt-u);
-    --reveal-to: var(--shp-pt-u-full);
+    --reveal-from: var(--shp-pt-u-wipe);
+    --reveal-to: var(--shp-pt-u-wipe-full);
   }
   [animate-self*="reveal(pt-l)"],
   [animate*="reveal(pt-l)"] > * {
@@ -3823,14 +3831,14 @@
   [animate-self*="reveal(cut-r)"],
   [animate*="reveal(cut-r)"] > * {
     --_animn: reveal-shape;
-    --reveal-from: var(--shp-cut-r);
-    --reveal-to: var(--shp-cut-r-full);
+    --reveal-from: var(--shp-cut-r-wipe);
+    --reveal-to: var(--shp-cut-r-wipe-full);
   }
   [animate-self*="reveal(cut-l)"],
   [animate*="reveal(cut-l)"] > * {
     --_animn: reveal-shape;
-    --reveal-from: var(--shp-cut-l);
-    --reveal-to: var(--shp-cut-l-full);
+    --reveal-from: var(--shp-cut-l-wipe);
+    --reveal-to: var(--shp-cut-l-wipe-full);
   }
   [animate-self*="reveal(skew-r)"],
   [animate*="reveal(skew-r)"] > * {
@@ -5958,7 +5966,7 @@
         &:not(:last-child) {
           animation: var(--_sa) linear both;
           animation-timeline: --stack-run;
-          animation-range: contain calc((sibling-index() - 1) / (sibling-count() - 1) * 100%) contain calc(sibling-index() / (sibling-count() - 1) * 100%);
+          animation-range: contain calc((sibling-index() - 1) / (sibling-count() - 1) * 100%) contain 100%;
         }
       }
     }
@@ -5983,8 +5991,9 @@
   }
   @keyframes stack-recede {
     to {
-      filter: brightness(var(--layout-stack-dim, 0.6));
-      scale: var(--layout-stack-scale, 0.92);
+      filter: brightness(max(0.3, 1 - (sibling-count() - sibling-index()) * var(--layout-stack-dim-step, 0.2)));
+      scale: max(0.8, 1 - (sibling-count() - sibling-index()) * var(--layout-stack-scale-step, 0.05));
+      transform: perspective(var(--layout-stack-perspective, 80rem)) rotateX(min(12deg, (sibling-count() - sibling-index()) * var(--layout-stack-tilt, 3deg)));
     }
   }
   @keyframes stack-pan {
@@ -6533,7 +6542,7 @@
       --layout-ga: auto / span 2;
     }
     lay-out[sm*="mosaic(photo)"] {
-      --layout-gtc: repeat(5, 1fr);
+      --layout-gtc: repeat(4, 1fr);
       --layout-bg: var(--_theme-bg, light-dark(#333, #EEE));
       --layout-colmg: 0.25;
       --layout-rg: 0.25;
@@ -6541,11 +6550,18 @@
       --layout-pbs: var(--layout-colmg);
       --layout-pi: var(--layout-colmg);
     }
-    lay-out[sm*="mosaic(photo)"] > *:nth-child(11n+1),
-    lay-out[sm*="mosaic(photo)"] > *:nth-child(11n+4),
-    lay-out[sm*="mosaic(photo)"] > *:nth-child(11n+7),
-    lay-out[sm*="mosaic(photo)"] > *:nth-child(11n+10) {
+    lay-out[sm*="mosaic(photo)"] > *:nth-child(10n+1),
+    lay-out[sm*="mosaic(photo)"] > *:nth-child(10n+4) {
       --layout-ga: span 2 / span 2;
+    }
+    lay-out[sm*="mosaic(photo)"] > *:nth-child(10n+7) {
+      --layout-ga: span 2 / span 2;
+      aspect-ratio: auto;
+      align-self: stretch;
+    }
+    lay-out[sm*="mosaic(photo)"] > *:nth-child(10n+10) {
+      --layout-ga: auto / span 2;
+      aspect-ratio: 2 / 1;
     }
     lay-out[sm*="mosaic(photo)"] > * {
       aspect-ratio: 1 / 1;

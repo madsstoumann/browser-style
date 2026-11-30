@@ -41,6 +41,15 @@
 		--shp-cut-r-full:    polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
 		--shp-cut-l:         polygon(0% 0%, 100% 0%, 100% 100%, 0% 85%);
 		--shp-cut-l-full:    polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+		/* reveal-tuned wipes for pt-d/pt-u/cut-r/cut-l: the static shape is 85% of the frame, so the reveal grows from an edge instead. Docs: layout/core/animations.md */
+		--shp-pt-d-wipe:       polygon(0% 0%, 100% 0%, 100% -15%, 50% 0%, 0% -15%);
+		--shp-pt-d-wipe-full:  polygon(0% 0%, 100% 0%, 100% 100%, 50% 115%, 0% 100%);
+		--shp-pt-u-wipe:       polygon(0% 100%, 100% 100%, 100% 115%, 50% 100%, 0% 115%);
+		--shp-pt-u-wipe-full:  polygon(0% 100%, 100% 100%, 100% 0%, 50% -15%, 0% 0%);
+		--shp-cut-r-wipe:      polygon(0% 0%, 100% 0%, 100% -15%, 0% 0%);
+		--shp-cut-r-wipe-full: polygon(0% 0%, 100% 0%, 100% 100%, 0% 115%);
+		--shp-cut-l-wipe:      polygon(0% 0%, 100% 0%, 100% 0%, 0% -15%);
+		--shp-cut-l-wipe-full: polygon(0% 0%, 100% 0%, 100% 115%, 0% 100%);
 		--shp-skew-r:        polygon(0% 15%, 100% 0%, 100% 85%, 0% 100%);
 		--shp-skew-r-full:   polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
 		--shp-skew-l:        polygon(0% 0%, 100% 15%, 100% 100%, 0% 85%);

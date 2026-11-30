@@ -61,13 +61,14 @@ The `animate` demos are split over five pages, linked from the top of each:
 | [Easing and intensity](https://v4.browser.style/layout/dist/animate-easing.html) | The `easing` attribute and the multipliers |
 | [Stagger and layouts](https://v4.browser.style/layout/dist/animate-stagger.html) | The `stagger` shorthand, and item animations in a bento layout |
 
-![The top of the Shapes page: the page title, a row of links to the five pages, and a line linking the animate-self pages](assets/animate-pages.png)
+![The top of the Shapes page: the page title, a row of links to the five pages, and a line linking the animate-self demos](assets/animate-pages.png)
 
 *Screenshot: [`animate-shapes.html`](https://v4.browser.style/layout/dist/animate-shapes.html) at 1000px.*
 
-[Animate-self](https://v4.browser.style/layout/dist/animate-self.html) and
-[Animate-self: Reveal](https://v4.browser.style/layout/dist/reveal.html) show the same
-animations on the section itself.
+The `animate-self` demos are on two pages, linked the same way:
+[Effects](https://v4.browser.style/layout/dist/animate-self.html) and
+[Reveal](https://v4.browser.style/layout/dist/reveal.html). They show the animations on the
+section itself.
 
 ## Speed, exit and trigger words
 
