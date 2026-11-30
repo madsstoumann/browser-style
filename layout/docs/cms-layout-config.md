@@ -72,7 +72,7 @@ fewer or more items than the chosen layout expects. `layouts-map.js` (exported a
 
 `stack(layers)` layers the children in one grid cell. The six scroll stacks turn a stack
 into a scroll-driven scene. The deck is tuned with custom properties on the element, which
-need no config: `--layout-stack-offset`, `--layout-stack-scale-step`,
+need no config: `--layout-stack-top`, `--layout-stack-offset`, `--layout-stack-scale-step`,
 `--layout-stack-dim-step`, `--layout-stack-tilt` and `--layout-stack-perspective`. See
 [Scroll stacks](04-layouts.md#scroll-stacks) for all of them.
 

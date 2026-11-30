@@ -49,10 +49,14 @@
 		.s3 { background: linear-gradient(135deg, #9d174d, #be185d); }
 		.s4 { background: linear-gradient(135deg, #9a3412, #c2410c); }
 
+		#deck { --layout-stack-top: 1rem; }
 		.card {
+			aspect-ratio: 3 / 2;
 			border-radius: 1.5rem;
 			box-shadow: 0 -0.5rem 2rem rgb(0 0 0 / 0.2);
-			min-block-size: 70dvh;
+			inline-size: min(100%, (100dvh - 6rem) * 1.5);
+			justify-self: center;
+			min-block-size: 0;
 		}
 
 		.depth-sky { background: linear-gradient(#0c4a6e, #1e3a8a); min-block-size: 90dvh; }
@@ -119,9 +123,10 @@
 
 <section>
 	<h3>stack(deck)</h3>
-	<p>Stacking cards. Each card sticks 1rem lower than the one before, and slides over it. The
-	covered cards step back: each one further back is narrower, darker and tilted a little more.</p>
-	<p><code>&lt;lay-out xs="stack(deck) rg(md)"&gt;</code></p>
+	<p>Stacking cards. The first card sticks 1rem from the top, each next card 1rem lower, and slides
+	over the one before. The covered cards step back: each one further back is narrower, darker and
+	tilted a little more. The cards keep a 3:2 ratio and shrink to fit short screens.</p>
+	<p><code>&lt;lay-out xs="stack(deck) rg(md)" style="--layout-stack-top: 1rem"&gt;</code></p>
 </section>
 
 <lay-out xs="stack(deck) rg(md)" id="deck">

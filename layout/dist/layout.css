@@ -634,7 +634,7 @@
 
 	/* deck: each card sticks a step lower and recedes one step per card that lands on it */
 	:where([xs*="stack(deck)"], [sm*="stack(deck)"], [md*="stack(deck)"], [lg*="stack(deck)"], [xl*="stack(deck)"], [xxl*="stack(deck)"]) > * {
-		inset-block-start: calc((sibling-index() - 1) * var(--layout-stack-offset, 1rem));
+		inset-block-start: calc(var(--layout-stack-top, 0px) + (sibling-index() - 1) * var(--layout-stack-offset, 1rem));
 		transform-origin: 50% 0;
 		@media (prefers-reduced-motion: no-preference) {
 		@supports (animation-timeline: view()) {
@@ -666,7 +666,7 @@
 		to {
 			filter: brightness(max(0.3, 1 - (sibling-count() - sibling-index()) * var(--layout-stack-dim-step, 0.2)));
 			scale: max(0.8, 1 - (sibling-count() - sibling-index()) * var(--layout-stack-scale-step, 0.05));
-			transform: perspective(var(--layout-stack-perspective, 80rem)) rotateX(min(12deg, (sibling-count() - sibling-index()) * var(--layout-stack-tilt, 3deg)));
+			transform: perspective(var(--layout-stack-perspective, 80rem)) rotateX(calc(-1 * min(12deg, (sibling-count() - sibling-index()) * var(--layout-stack-tilt, 3deg))));
 		}
 	}
 	@keyframes stack-pan {

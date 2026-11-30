@@ -325,7 +325,7 @@ Stacks all direct children into the same grid cell so they overlap. Paint order 
 | `stack(pin)` | Pins the layers for `100dvh + --layout-stack-pad` (default `200dvh`) of scroll; drive your own animations from the `--stack-run` timeline |
 | `stack(reveal)` | Pins the layers; `animate-self="reveal(…)"` clips the last child away to show the layer below |
 | `stack(seq)` | Pins the layers; each layer after the first wipes in over its own `--layout-stack-step` (default `100dvh`) of scroll |
-| `stack(deck)` | Sticky stacking cards, each `--layout-stack-offset` (`1rem`) lower; each card further back is `--layout-stack-scale-step` (`0.05`) narrower, `--layout-stack-dim-step` (`0.2`) darker and `--layout-stack-tilt` (`3deg`) more tilted, until the last card lands |
+| `stack(deck)` | Sticky stacking cards, the first at `--layout-stack-top` (`0px`), each next one `--layout-stack-offset` (`1rem`) lower; each card further back is `--layout-stack-scale-step` (`0.05`) narrower, `--layout-stack-dim-step` (`0.2`) darker and `--layout-stack-tilt` (`3deg`) more tilted, until the last card lands |
 | `stack(pan)` | Pins full-width panels side by side and slides them sideways, one panel per `--layout-stack-step` of scroll |
 | `stack(depth)` | Parallax: layer n drifts `(n − 1) × --layout-stack-depth` (`3rem`) while the stack crosses the viewport |
 

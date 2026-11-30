@@ -15,7 +15,8 @@
 		/* Demo-only item styling: circle() places and sizes the items, the page paints them */
 		.dot {
 			background: #2F5BD3;
-			border-radius: 50%;
+			border-radius: 0.5rem;
+			min-block-size: 4rem;
 			color: #FFF;
 			display: grid;
 			font-weight: 700;
@@ -26,6 +27,9 @@
 			color: light-dark(#1F3F99, #FFF);
 		}
 		html:has(#demo-images:checked) .hub { color: #FFF; }
+		@media (min-width: 540px) {
+			lay-out[md*="circle("] > .dot { border-radius: 50%; min-block-size: 0; }
+		}
 		.label {
 			background: #2F5BD3;
 			border-radius: 0.5rem;

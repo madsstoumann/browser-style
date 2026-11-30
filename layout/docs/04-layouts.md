@@ -190,10 +190,11 @@ back: a little narrower, darker and tilted away, so the deck gets depth. Give th
 
 | Custom property | Default | Sets |
 |---|---|---|
+| `--layout-stack-top` | `0px` | Where the first card sticks, measured from the top of the viewport |
 | `--layout-stack-offset` | `1rem` | The step between stuck cards |
 | `--layout-stack-scale-step` | `0.05` | How much narrower each card further back gets (down to 80%) |
 | `--layout-stack-dim-step` | `0.2` | How much darker each card further back gets (down to 30%) |
-| `--layout-stack-tilt` | `3deg` | How much more each card further back tilts away (up to 12°) |
+| `--layout-stack-tilt` | `3deg` | How much more each card further back tilts away, its bottom edge leaning back (up to 12°) |
 | `--layout-stack-perspective` | `80rem` | The perspective of the tilt |
 
 ### `stack(pan)`

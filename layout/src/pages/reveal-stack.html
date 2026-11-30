@@ -284,9 +284,12 @@
 				}
 			}
 		}
+		html:has(#demo-images:checked) .layer > img.demo-img { filter: brightness(.6); }
 	</style>
+	<script type="module" src="/layout/demo-images.js"></script>
 </head>
 <body>
+	<label class="demo-images"><input type="checkbox" id="demo-images" switch> Images</label>
 
 	<lay-out bleed="0">
 		<div class="hero">
@@ -360,10 +363,11 @@
 	     ================================================================= -->
 
 	<lay-out bleed="0" xs="stack(reveal)" animate-self="reveal(circle)">
-		<div class="layer" style="background: url('https://picsum.photos/1600/900?random=1') center/cover; color: white;">
+		<div class="layer" style="background: #1e293b; color: white;">
+			<img class="demo-img" src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/hubble.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/hubble.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/hubble.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/hubble.png 1080w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1440/assets/images/hubble.png 1440w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1920/assets/images/hubble.png 1920w" sizes="100vw" alt="" loading="lazy" decoding="async">
 			<div>
 				<h2>Revealed Layer</h2>
-				<p>This image was hidden beneath the overlay.</p>
+				<p>This layer was hidden beneath the overlay.</p>
 			</div>
 		</div>
 		<div class="layer" style="background: #0f172a; color: white;">
@@ -381,6 +385,7 @@
 
 	<lay-out bleed="0" xs="stack(reveal)" animate-self="reveal(inset)">
 		<div class="layer" style="background: linear-gradient(135deg, #667eea, #764ba2); color: white;">
+			<img class="demo-img" src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/autumn.jpg" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/autumn.jpg 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/autumn.jpg 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/autumn.jpg 1080w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1440/assets/images/autumn.jpg 1440w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1920/assets/images/autumn.jpg 1920w" sizes="100vw" alt="" loading="lazy" decoding="async">
 			<div>
 				<h2>Gradient Layer</h2>
 				<p>A rich gradient revealed by the inset reveal.</p>
@@ -401,6 +406,7 @@
 
 	<lay-out bleed="0" xs="stack(reveal)" animate-self="reveal(polygon)">
 		<div class="layer" style="background: #dc2626; color: white;">
+			<img class="demo-img" src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/elephants.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/elephants.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/elephants.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/elephants.png 1080w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1440/assets/images/elephants.png 1440w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1920/assets/images/elephants.png 1920w" sizes="100vw" alt="" loading="lazy" decoding="async">
 			<div>
 				<h2>Bold Red</h2>
 				<p>High-contrast section revealed via diamond clip.</p>
@@ -421,6 +427,7 @@
 
 	<lay-out bleed="0" xs="stack(reveal)" animate-self="reveal(circle) exit">
 		<div class="layer" style="background: #0d9488; color: white;">
+			<img class="demo-img" src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/mindfulness.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/mindfulness.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/mindfulness.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/mindfulness.png 1080w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1440/assets/images/mindfulness.png 1440w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1920/assets/images/mindfulness.png 1920w" sizes="100vw" alt="" loading="lazy" decoding="async">
 			<div>
 				<h2>Teal Section</h2>
 				<p>Scroll back up — the overlay returns.</p>
@@ -441,6 +448,7 @@
 
 	<lay-out bleed="0" xs="stack(reveal)" animate-self="reveal(circle) fade-up() slow">
 		<div class="layer" style="background: #0f172a; color: white;">
+			<img class="demo-img" src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/hammershus.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/hammershus.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/hammershus.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/hammershus.png 1080w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1440/assets/images/hammershus.png 1440w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1920/assets/images/hammershus.png 1920w" sizes="100vw" alt="" loading="lazy" decoding="async">
 			<div>
 				<h2>Combined Effect</h2>
 				<p>The container faded up while the top layer clipped away.</p>
@@ -461,6 +469,7 @@
 
 	<lay-out bleed="0" xs="stack(reveal)" animate-self="reveal(superellipse)">
 		<div class="layer" style="background: #b7245c; color: white;">
+			<img class="demo-img" src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/winter.jpg" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/winter.jpg 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/winter.jpg 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/winter.jpg 1080w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1440/assets/images/winter.jpg 1440w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1920/assets/images/winter.jpg 1920w" sizes="100vw" alt="" loading="lazy" decoding="async">
 			<div>
 				<h2>Magenta Layer</h2>
 				<p>Revealed as the overlay corners morph away.</p>
@@ -488,6 +497,7 @@
 
 	<lay-out bleed="0" xs="stack(reveal)" animate-self="reveal(hex)">
 		<div class="layer" style="background: linear-gradient(135deg, #10b981, #059669); color: white;">
+			<img class="demo-img" src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/gastronomy.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/gastronomy.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/gastronomy.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/gastronomy.png 1080w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1440/assets/images/gastronomy.png 1440w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1920/assets/images/gastronomy.png 1920w" sizes="100vw" alt="" loading="lazy" decoding="async">
 			<div>
 				<h2>Emerald Layer</h2>
 				<p>Revealed as the overlay clips into a hexagon.</p>
@@ -504,6 +514,7 @@
 
 	<lay-out bleed="0" xs="stack(reveal)" animate-self="reveal(star)">
 		<div class="layer" style="background: linear-gradient(135deg, #f59e0b, #d97706); color: white;">
+			<img class="demo-img" src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/destinations.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/destinations.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/destinations.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/destinations.png 1080w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1440/assets/images/destinations.png 1440w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1920/assets/images/destinations.png 1920w" sizes="100vw" alt="" loading="lazy" decoding="async">
 			<div>
 				<h2>Amber Layer</h2>
 				<p>A five-point star clips the overlay away.</p>
@@ -519,16 +530,17 @@
 	</lay-out>
 
 	<lay-out bleed="0" xs="stack(reveal)" animate-self="reveal(rhomb)">
-		<div class="layer" style="background: url('https://picsum.photos/1600/900?random=7') center/cover; color: white;">
+		<div class="layer" style="background: #1e293b; color: white;">
+			<img class="demo-img" src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/real_03.jpg" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/real_03.jpg 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/real_03.jpg 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/real_03.jpg 1080w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1440/assets/images/real_03.jpg 1440w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1920/assets/images/real_03.jpg 1920w" sizes="100vw" alt="" loading="lazy" decoding="async">
 			<div>
-				<h2>Photo Layer</h2>
-				<p>An image behind a diamond-clipped overlay.</p>
+				<h2>Hidden Layer</h2>
+				<p>Hidden behind a diamond-clipped overlay.</p>
 			</div>
 		</div>
 		<div class="layer" style="background: #0c4a6e; color: white;">
 			<div>
 				<h2>Rhombus Reveal</h2>
-				<p>The top layer clips into a rhombus (diamond), revealing the photo.</p>
+				<p>The top layer clips into a rhombus (diamond), revealing the layer below.</p>
 				<code>xs="stack(reveal)" animate-self="reveal(rhomb)"</code>
 			</div>
 		</div>
@@ -536,6 +548,7 @@
 
 	<lay-out bleed="0" xs="stack(reveal)" animate-self="reveal(plus) exit">
 		<div class="layer" style="background: linear-gradient(135deg, #f43f5e, #be123c); color: white;">
+			<img class="demo-img" src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/summersalad.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/summersalad.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/summersalad.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/summersalad.png 1080w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1440/assets/images/summersalad.png 1440w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1920/assets/images/summersalad.png 1920w" sizes="100vw" alt="" loading="lazy" decoding="async">
 			<div>
 				<h2>Rose Layer</h2>
 				<p>Scroll back up — the overlay returns.</p>
@@ -552,6 +565,7 @@
 
 	<lay-out bleed="0" xs="stack(reveal)" animate-self="reveal(circ)">
 		<div class="layer" style="background: linear-gradient(135deg, #6366f1, #4338ca); color: white;">
+			<img class="demo-img" src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/quantum.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/quantum.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/quantum.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/quantum.png 1080w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1440/assets/images/quantum.png 1440w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1920/assets/images/quantum.png 1920w" sizes="100vw" alt="" loading="lazy" decoding="async">
 			<div>
 				<h2>Indigo Layer</h2>
 				<p>A clean circular reveal from the shared catalog.</p>
