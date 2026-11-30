@@ -266,10 +266,17 @@ ring in from the edge.
 
 The layout paints a background only when it has a `theme`, and the themed box is square.
 Set `--layout-bdrs: 50%` to make it round. With equal padding on all sides, `p()` then keeps
-the same distance between the ring and the edge of the circle:
+the same distance between the ring and the edge of the circle. Set it at the breakpoint where
+the circle starts, since below it the items sit in a column and the box is taller than wide:
 
 ```html
-<lay-out width="sm" theme="blue-100" xs="p(2)" md="circle(ring)" style="--layout-bdrs: 50%">
+<lay-out width="sm" theme="blue-100" xs="p(2)" md="circle(ring)" class="round">
+```
+
+```css
+@media (min-width: 540px) {
+  .round { --layout-bdrs: 50%; }
+}
 ```
 
 ![A round blue box with eight items on a ring inside it](assets/family-circle-round.png)
