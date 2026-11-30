@@ -23,6 +23,10 @@ each one stands on its own.
 10. [Configuration and custom builds](10-configuration.md): shipping only the CSS your site
     uses, and checking your markup against it.
 
+For a CMS that generates its own config from stored content, see
+[Using the layout system from a CMS](cms-layout-config.md), which can also be handed to an AI
+agent as a prompt.
+
 The reference documentation sits next to the package: [`../readme.md`](../readme.md) covers
 the full API, [`../core/base.md`](../core/base.md) every attribute, and
 [`../core/animations.md`](../core/animations.md) every animation.

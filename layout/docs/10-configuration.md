@@ -164,6 +164,10 @@ from that content:
 4. Build with `--check` against the same attribute objects. A clean check means the
    generated CSS covers all the content.
 
+[Using the layout system from a CMS](cms-layout-config.md) has the full rules, including the
+families that must be listed by name and the attributes to validate, and a prompt for an AI
+agent that builds the generator.
+
 ## Adding your own layouts
 
 A layout family is a JSON file in a `layouts/` folder next to your config. Each variant
