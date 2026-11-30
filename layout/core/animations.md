@@ -46,11 +46,22 @@ pairs `media="shp(NAME)"` reads, so every media shape is also a reveal. The two 
 media-only: `shp(circle)` (`reveal(circ)` is the reveal-tuned 0%→100% circle) and `shp(inset)`
 (`reveal(circle)` and `reveal(inset)` name the container-only keyframes above).
 
-`pt-d`, `pt-u`, `cut-r` and `cut-l` reveal through their own `--shp-*-wipe` pairs. Their media
-shapes cover 85% of the frame, so a reveal between the shape and the full frame would only move
-one edge by 15%. The wipe grows the card from an edge instead, with the shape's point or slant
-on the leading edge: `pt-d`, `cut-r` and `cut-l` wipe downwards, `pt-u` upwards. `media="shp(…)"`
-keeps the original shapes.
+Thirteen shapes reveal through their own `--shp-*-wipe` pairs: `pt-d` `pt-u` `pt-l` `pt-r`
+`cut-r` `cut-l` `skew-r` `skew-l` `msg` `curve-d` `curve-u` `curve-r` `curve-l`. Their media
+shapes cover most of the frame, so a reveal between the shape and the full frame changes only
+an edge or a corner. The wipe grows the card from an edge instead, with the shape on the
+leading edge:
+
+| Shape | Wipe |
+|---|---|
+| `pt-d` `cut-r` `cut-l` `msg` `curve-d` | Downwards from the top edge |
+| `pt-u` `curve-u` | Upwards from the bottom edge |
+| `pt-l` | From the right edge to the left |
+| `pt-r` | From the left edge to the right |
+| `skew-r` `skew-l` | A slanted band that opens from the middle |
+| `curve-r` `curve-l` | A quarter ellipse that grows from the top-left or top-right corner |
+
+`media="shp(…)"` keeps the original shapes.
 
 ### Slide
 `slide-up()` `slide-down()` `slide-in()` `slide-out()`
