@@ -131,6 +131,23 @@
 		margin-block: 0 .5ch;
 		text-box: cap alphabetic;
 	}
+	/* Animation demos: sub-page links, scroll hint and closing runway. Docs: docs/08-animations.md */
+	.demo-pages {
+		display: flex;
+		flex-wrap: wrap;
+		gap: .5em 1.5em;
+		& [aria-current] { font-weight: 700; }
+	}
+	.demo-scroll-hint {
+		display: grid;
+		min-block-size: 60dvh;
+		place-items: center;
+		& p { color: GrayText; }
+	}
+	.demo-runway {
+		block-size: 50dvh;
+		&.full { block-size: 100dvh; }
+	}
 	small {
 		color: gray;
 		display: block;

@@ -49,6 +49,26 @@ A number in the brackets makes the effect stronger: `fade-up(2)`, `zoom-in(3)`.
 Every reveal, including all 31 shapes, is on the demo page
 [`Animate-self: Reveal`](https://v4.browser.style/layout/dist/reveal.html).
 
+## Demo pages
+
+The `animate` demos are split over five pages, linked from the top of each:
+
+| Page | Shows |
+|---|---|
+| [Effects](https://v4.browser.style/layout/dist/animate.html) | Fade, slide, zoom, bounce, flip and `opacity()` |
+| [Shapes](https://v4.browser.style/layout/dist/animate-shapes.html) | The 31 `reveal(<shape>)` animations on the items |
+| [Triggers](https://v4.browser.style/layout/dist/animate-triggers.html) | The `trigger` words and `deep` |
+| [Easing and intensity](https://v4.browser.style/layout/dist/animate-easing.html) | The `easing` attribute and the multipliers |
+| [Stagger and layouts](https://v4.browser.style/layout/dist/animate-stagger.html) | The `stagger` shorthand, and item animations in a bento layout |
+
+![The top of the Shapes page: the page title, a row of links to the five pages, and a line linking the animate-self pages](assets/animate-pages.png)
+
+*Screenshot: [`animate-shapes.html`](https://v4.browser.style/layout/dist/animate-shapes.html) at 1000px.*
+
+[Animate-self](https://v4.browser.style/layout/dist/animate-self.html) and
+[Animate-self: Reveal](https://v4.browser.style/layout/dist/reveal.html) show the same
+animations on the section itself.
+
 ## Speed, exit and trigger words
 
 Add plain words to the same attribute:
@@ -72,6 +92,18 @@ up the screen, and `very-slow` finishes when the section is centred.
 The `trigger` words need `timeline-trigger`, which Safari does not have yet, so Safari plays
 them on scroll at these speeds instead. The ranges are listed in
 [the animation reference](../core/animations.md#pace).
+
+The last section on a page needs room below it to finish. A section can only scroll as far
+as the page allows, so if it sits at the bottom, an entry animation stops part-way, and
+`exit`, `trigger-exit` and `trigger-up` never play. Leave about half a viewport of space
+after the last animated section, and a full viewport when it animates on exit:
+
+```html
+<footer style="min-block-size: 100dvh">…</footer>
+```
+
+The demo pages end with a spacer for this: `50dvh`, or `100dvh` on the pages with exit
+animations.
 
 The `easing` attribute picks a curve from base's easing tokens:
 `easing="ease-spring-1"`.

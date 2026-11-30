@@ -19,15 +19,15 @@
 	<p>These demos show <strong>reveal</strong> animations on the <strong>lay-out</strong> container using <strong>animate-self</strong>.<br>
 	Scroll down to see containers reveal via clip-path as they enter the viewport.</p>
 
-	<div style="height: 60vh; display: grid; place-items: center;">
-		<p style="opacity: 0.5;">&darr; Scroll down to see animations &darr;</p>
+	<div class="demo-scroll-hint">
+		<p>&darr; Scroll down to see animations &darr;</p>
 	</div>
 
 	<h2>Reveal Variants</h2>
 	<p><code>reveal(circle)</code>, <code>reveal(inset)</code>, <code>reveal(polygon)</code> and
 	<code>reveal(superellipse)</code> have an <strong><code>[animate-self]</code> arm only</strong> —
 	they cannot be applied to children. The 31 <strong>shape</strong> reveals further down have both
-	arms and also work via <code>animate=</code>; see <a href="animate.html">animate.html</a>.</p>
+	arms and also work via <code>animate=</code>; see <a href="animate-shapes.html">Animation Items: Shapes</a>.</p>
 
 	<h3>reveal(circle)</h3>
 	<section>
@@ -517,5 +517,6 @@
 		</lay-out>
 	</section>
 
+	<div class="demo-runway full" aria-hidden="true"></div>
 </body>
 </html>

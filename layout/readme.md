@@ -499,8 +499,9 @@ separate `pace` attribute: `animate="fade-up() slow exit"` (`very-slow`, `slow`,
 
 Items stagger automatically via nth-child `animation-range` offsets (up to 6 children). In browsers supporting `sibling-index()`, stagger scales to any number of children.
 
-See the [`animate`](dist/animate.html), [`animate-self`](dist/animate-self.html) and
-[`Animate-self: Reveal`](dist/reveal.html) demos for visual examples.
+See the [`animate`](dist/animate.html) demos (effects, with links to the shapes, triggers,
+easing and stagger pages), [`animate-self`](dist/animate-self.html) and
+[`Animate-self: Reveal`](dist/reveal.html) for visual examples.
 
 ---
 
