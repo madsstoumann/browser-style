@@ -168,9 +168,13 @@
 			--_rule-w: var(--layout-rule-w, 1px);
 			--_rule-s: var(--layout-rule-s, solid);
 			--_rule-c: var(--layout-rule-c, var(--color-border, #CCC));
-			--_rule-i: var(--layout-rule-i, 0);
+			--_rule-i: var(--layout-rule-i, 0 / overlap-join);
 			--_rule-b: var(--layout-rule-b, normal);
 			--_rule-v: var(--layout-rule-v, normal);
+			--_gd-bs: 0px;
+			--_gd-be: 0px;
+			--_gd-is: 0px;
+			--_gd-ie: 0px;
 			rule-overlap: var(--layout-rule-overlap, row-over-column);
 		}
 		&[gap-decorations*="cols"] {
@@ -188,6 +192,21 @@
 			row-rule-inset: var(--layout-row-rule-i, var(--_rule-i));
 			row-rule-break: var(--layout-row-rule-b, var(--_rule-b));
 			row-rule-visibility-items: var(--layout-row-rule-v, var(--_rule-v));
+		}
+		/* stretch: caps run through the padding to the box edge; --_gd-* feed the fallback too */
+		&[gap-decorations~="stretch"] {
+			--_gd-bs: calc(var(--layout-pbs) * var(--layout-space-unit));
+			--_gd-be: calc(var(--layout-pbe) * var(--layout-space-unit));
+			--_gd-is: calc(var(--layout-pi) * var(--layout-space-unit));
+			--_gd-ie: var(--_gd-is);
+			column-rule-inset-cap-start: calc(-1 * var(--_gd-bs));
+			column-rule-inset-cap-end: calc(-1 * var(--_gd-be));
+			row-rule-inset-cap-start: calc(-1 * var(--_gd-is));
+			row-rule-inset-cap-end: calc(-1 * var(--_gd-ie));
+		}
+		&[gap-decorations~="stretch"][bleed]:not([bleed="0"]) {
+			--_gd-is: max(calc(var(--layout-pi) * var(--layout-space-unit)), var(--_pi) * var(--_s, 1));
+			--_gd-ie: max(calc(var(--layout-pi) * var(--layout-space-unit)), var(--_pi) * var(--_e, 1));
 		}
 
 		/* === lanes === */

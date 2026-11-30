@@ -31,5 +31,24 @@
 			inset-block: max(calc(anchor(start) - (var(--_gd-rg) + var(--_gd-w)) / 2), anchor(--gd-first start)) calc(anchor(start) + (var(--_gd-rg) - var(--_gd-w)) / 2);
 			inset-inline: max(calc(anchor(start) - var(--_gd-cg) / 2), anchor(--gd-first start)) max(calc(anchor(end) - var(--_gd-cg) / 2), 0px);
 		}
+		/* stretch: items in the first/last row or column extend through the padding (sign() flags them) */
+		lay-out[gap-decorations~="stretch"]:not([overflow]) {
+			anchor-name: --gd-box;
+			anchor-scope: --gd-first, --gd-box;
+		}
+		lay-out[gap-decorations~="stretch"][gap-decorations*="cols"]:not([overflow]) > ::before {
+			--_gd-first: max(0, sign(0.5px - (anchor(start) - anchor(--gd-first start))));
+			--_gd-d: calc(anchor(end) - anchor(--gd-box end, 0px));
+			--_gd-last: max(0, sign(var(--_gd-be) + 0.5px - var(--_gd-d)));
+			inset-block-start: calc(max(calc(anchor(start) - var(--_gd-rg)), anchor(--gd-first start)) - var(--_gd-bs) * var(--_gd-first));
+			inset-block-end: calc(anchor(end) - var(--_gd-d) * var(--_gd-last));
+		}
+		lay-out[gap-decorations~="stretch"][gap-decorations*="rows"]:not([overflow]) > ::after {
+			--_gd-first: max(0, sign(0.5px - (anchor(start) - anchor(--gd-first start))));
+			--_gd-d: calc(anchor(end) - anchor(--gd-box end, 0px));
+			--_gd-last: max(0, sign(var(--_gd-ie) + 0.5px - var(--_gd-d)));
+			inset-inline-start: calc(max(calc(anchor(start) - var(--_gd-cg) / 2), anchor(--gd-first start)) - var(--_gd-is) * var(--_gd-first));
+			inset-inline-end: calc(max(calc(anchor(end) - var(--_gd-cg) / 2), 0px) * (1 - var(--_gd-last)) + (anchor(end) - var(--_gd-d)) * var(--_gd-last));
+		}
 	}
 }

@@ -102,10 +102,10 @@ attributes instead — e.g. `col-gap="2"` → `xs="cg(2)"`, `pad-inline="1"` →
 
 ### gap-decorations
 - Type: token list (space-separated tokens)
-- Accepted tokens: `cols`, `rows`
+- Accepted tokens: `cols`, `rows`, `stretch`
 - Default: not present
-- Description: Draws rules (lines) in the grid gaps with the CSS gap decoration properties ([spec](https://drafts.csswg.org/css-gaps-1/), [Chrome 149 release post](https://developer.chrome.com/blog/gap-decorations-stable)). `cols` draws lines in the column gaps, `rows` in the row gaps. Combine both for a full lattice.
-- Examples: `gap-decorations="cols"`, `gap-decorations="cols rows"` (demo: [gapdeco.html](https://v4.browser.style/layout/dist/gapdeco.html))
+- Description: Draws rules (lines) in the grid gaps with the CSS gap decoration properties ([spec](https://drafts.csswg.org/css-gaps-1/), [Chrome 149 release post](https://developer.chrome.com/blog/gap-decorations-stable)). `cols` draws lines in the column gaps, `rows` in the row gaps. Combine both for a full lattice. `stretch` extends the lines through the layout's padding to its outer edge (see below).
+- Examples: `gap-decorations="cols"`, `gap-decorations="cols rows"`, `gap-decorations="cols rows stretch"` (demo: [gapdeco.html](https://v4.browser.style/layout/dist/gapdeco.html))
 - Note: there is **no bare `gap` attribute** — gaps themselves are set with the spacing tokens `cg(N)` / `rg(N)` in the breakpoint attributes.
 
 Custom properties. The shared `--layout-rule-*` sets both axes; `--layout-col-rule-*` and `--layout-row-rule-*` override one axis.
@@ -115,16 +115,17 @@ Custom properties. The shared `--layout-rule-*` sets both axes; `--layout-col-ru
 | `--layout-rule-w` | `--layout-col-rule-w`, `--layout-row-rule-w` | `*-rule-width` | `1px` |
 | `--layout-rule-s` | `--layout-col-rule-s`, `--layout-row-rule-s` | `*-rule-style` | `solid` |
 | `--layout-rule-c` | `--layout-col-rule-c`, `--layout-row-rule-c` | `*-rule-color` | `var(--color-border)` (`#CCC` without base) |
-| `--layout-rule-i` | `--layout-col-rule-i`, `--layout-row-rule-i` | `*-rule-inset` | `0` |
+| `--layout-rule-i` | `--layout-col-rule-i`, `--layout-row-rule-i` | `*-rule-inset` | `0 / overlap-join` |
 | `--layout-rule-b` | `--layout-col-rule-b`, `--layout-row-rule-b` | `*-rule-break` | `normal` |
 | `--layout-rule-v` | `--layout-col-rule-v`, `--layout-row-rule-v` | `*-rule-visibility-items` | `normal` |
 | `--layout-rule-overlap` | — | `rule-overlap` | `row-over-column` |
 
 - **Lists.** Width, style and colour take comma-separated lists and `repeat()`, cycled across the gaps: `--layout-row-rule-w: 1px, 3px` makes every second row rule thick.
-- **Inset** is `<cap> [/ <junction>]`. Caps are the ends at the container edge, junctions the ends where rules cross. Positive values shorten the rule, negative values extend it, and `overlap-join` makes crossing rules meet: `--layout-rule-i: 1rem / overlap-join`.
+- **Inset** is `<cap> [/ <junction>]`. Caps are the ends at the container edge, junctions the ends where rules cross. Positive values shorten the rule, negative values extend it, and `overlap-join` makes crossing rules meet: `--layout-rule-i: 1rem / overlap-join`. The default is `0 / overlap-join`, so a rule that ends at another rule (a T-junction beside a spanning item) touches it, as in the fallback.
 - **Break**: `none` runs rules straight through crossings, `intersection` breaks them at every crossing.
 - **Visibility**: `all`, `around` (gaps next to at least one item) or `between` (gaps between two items). `between` keeps a short last row from drawing into its empty cell.
 - **Overlap**: `column-over-row` paints column rules on top of row rules.
+- **Stretch**: `stretch` sets the cap insets to minus the padding, so caps reach the padding edge: column rules use `--layout-pbs` / `--layout-pbe`, row rules `--layout-pi`, or the bleed padding on a `bleed` layout (row rules then reach the viewport edges). It sets only the cap longhands, so a junction from `--layout-rule-i` (such as `overlap-join`) still applies. The resolved padding is kept in `--_gd-bs`, `--_gd-be`, `--_gd-is` and `--_gd-ie` for the fallback.
 - `--layout-rule-o` and the per-axis `-o` tokens (`column-rule-outset`) were removed: the standard renamed outset to inset and reversed its sign. Replace `--layout-rule-o: 20px` with `--layout-rule-i: -20px`.
 
 #### gap-decorations fallback
@@ -142,7 +143,7 @@ Each child of the `<lay-out>` draws its column line with `::before` and its row 
 It reads the same width and colour tokens and the gaps set by `cg()` / `rg()`. Differences from the native rules:
 - Lines are always solid; `--layout-rule-s` is ignored.
 - Width and colour take single values only. A list draws no line.
-- Inset, break, visibility and overlap are ignored. Lines follow the items, like `visibility-items: around`, so no line is drawn beside an empty cell.
+- Inset, break, visibility and overlap are ignored. `stretch` is supported: the `<lay-out>` gets `anchor-name: --gd-box`, and a line whose item is in the first or last row (column lines) or column (row lines) extends to the box edge. The first row/column is found by comparing the item's start with the first child's, the last by comparing the item's end with the box's padding end, both within 0.5px via `sign()`. On a positioned `<lay-out>` the box anchor is invalid (it is the containing block), and the `0px` fallback in `anchor(--gd-box end, 0px)` gives the same edge. Lines follow the items, like `visibility-items: around`, so no line is drawn beside an empty cell.
 - With inline padding on the `<lay-out>` (`p()`, `pi()`, `bleed`), row lines in the last column can run up to half a column gap into the padding.
 - It needs the child's `::before` and `::after`, so a child that styles its own pseudo-elements loses its lines.
 - A child with `clip-path`, `mask`, `filter`, `transform` or `contain: paint` clips its own lines. `border-radius` with `overflow: hidden` (as on `<ui-card>`) is fine.

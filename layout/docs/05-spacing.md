@@ -109,7 +109,7 @@ For real rules in the gaps, without a background, use `gap-decorations` with `co
 `rows` or both:
 
 ```html
-<lay-out lg="grid(3a)" gap-decorations="cols rows">
+<lay-out lg="grid(3a) cg(2) rg(2)" gap-decorations="cols rows">
 ```
 
 ![grid(3a) with a vertical line between the top items and a horizontal line below them](assets/spacing-gap-decorations.png)
@@ -122,30 +122,61 @@ Width, style and colour take lists, and the values cycle across the gaps. This d
 line after every second row:
 
 ```html
-<lay-out lg="columns(2)" gap-decorations="rows" style="--layout-row-rule-w: 1px, 3px">
+<lay-out lg="columns(2) cg(2) rg(2)" gap-decorations="rows" style="--layout-row-rule-w: 1px, 3px">
 ```
 
 ![Six items in two columns, with a thin line after the first row and a thick line after the second](assets/spacing-gap-lists.png)
 
-`--layout-rule-i` shortens the lines at their ends. The first value applies at the outer
-edges and the second, after a slash, where lines cross. `overlap-join` makes crossing lines
-meet:
+`--layout-rule-s` takes the same styles as `border-style`: `solid`, `dotted`, `dashed`,
+`double`, `groove` and `ridge`. Give each axis its own style with `--layout-col-rule-s` and
+`--layout-row-rule-s`:
 
 ```html
-<lay-out lg="grid(3a)" gap-decorations="cols rows" style="--layout-rule-i: 1rem / overlap-join">
+<lay-out lg="columns(3) cg(2) rg(2)" gap-decorations="cols rows"
+         style="--layout-col-rule-s: dotted; --layout-col-rule-w: 2px; --layout-row-rule-s: double; --layout-row-rule-w: 4px">
 ```
 
-![grid(3a) with lines that stop 1rem short of the outer edges and join where they cross](assets/spacing-gap-inset.png)
+![Six items in three columns, with dotted vertical lines and double horizontal lines](assets/spacing-gap-styles.png)
+
+`--layout-rule-i` shortens the lines at their ends. The first value applies at the outer
+edges and the second, after a slash, where lines cross. `overlap-join` makes crossing lines
+meet, and it is the default where lines cross, so a line that ends at another line touches it.
+Set it per axis with `--layout-col-rule-i` or `--layout-row-rule-i`. Here only the column
+lines stop short, and the row lines run to the edges of the cards:
+
+```html
+<lay-out lg="grid(3a) cg(2) rg(2)" gap-decorations="cols rows" style="--layout-col-rule-i: 1rem / overlap-join">
+```
+
+![grid(3a) with vertical lines that stop 1rem short of the top and bottom, and horizontal lines that run edge to edge](assets/spacing-gap-inset.png)
 
 `--layout-rule-v` picks which gaps get a line: `all`, `around` (next to at least one item)
 or `between` (between two items). With `between`, a short last row draws no line into its
 empty cell:
 
 ```html
-<lay-out lg="columns(3)" gap-decorations="cols rows" style="--layout-rule-v: between">
+<lay-out lg="columns(3) cg(2) rg(2)" gap-decorations="cols rows" style="--layout-rule-v: between">
 ```
 
 ![Five items in three columns, with no lines beside the empty sixth cell](assets/spacing-gap-visibility.png)
+
+Add `stretch` and the lines run through the layout's padding to its outer edge: column lines
+through the top and bottom padding, row lines through the side padding. The padding stays
+around the items, while the lines divide the whole box:
+
+```html
+<lay-out lg="grid(3c) p(2) cg(2) rg(2)" gap-decorations="cols rows stretch" style="--layout-bg: #f2f2ee">
+```
+
+![grid(3c) on a light background: the vertical line runs from the top edge to the bottom edge, and the line between the two right items reaches the right edge](assets/spacing-gap-stretch.png)
+
+`stretch` follows every padding token (`p()`, `pi()`, `pb()`, `pbs()`, `pbe()`), and with
+`bleed` row lines reach the edges of the viewport. For an article with a sidebar, the body spans the sidebar's rows and each sidebar line
+runs into the column line:
+
+```html
+<lay-out lg="grid(4b) pb(2) cg(2) rg(2)" gap-decorations="cols rows stretch" style="--layout-gtr: auto 1fr auto">
+```
 
 *Screenshots: [`gapdeco.html`](https://v4.browser.style/layout/dist/gapdeco.html), at 1000px.*
 
