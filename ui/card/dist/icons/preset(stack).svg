@@ -1,8 +1,0 @@
-<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
-	<g transform="translate(0 2.88) scale(1)">
-		<rect rx="4" width="100" height="56.25" x="0" y="0" class="mid" fill="#999" />
-		<rect rx="2" width="85" height="8" x="0" y="63.25" />
-		<rect rx="2" width="100" height="5" x="0" y="77.25" />
-		<rect rx="2" width="60" height="5" x="0" y="85.25" />
-	</g>
-</svg>

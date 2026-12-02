@@ -31,7 +31,6 @@ A few icons stand for a choice that has no single token:
 | `ovr.svg` | the Text on media layout (pair it with a position from the `ovr()` set) |
 | `legibility(none).svg` | Text on media with no scrim or panel |
 | `glass.svg` | a glass plate: `theme="<hue> glass"` on the `<ui-content>` |
-| `preset(<id>).svg` | a preset from `data/card.presets.json` |
 | `chip.svg`, `sticker.svg`, … | a furniture element, on or off |
 | `static.svg` | a plain `<ui-card>` in the Interaction set |
 | `mrk.svg`, `arw.svg` | default dots and arrows in the Carousel set |
@@ -43,7 +42,6 @@ an editor needs first.
 
 | Set | Token | Shown when |
 |---|---|---|
-| Presets | `card-preset` | always, as shortcuts that fill in the steps below |
 | Layout | `col` `col-r` `row` `row-r` `ovr` `vis()` | always: step 1 |
 | Text position on media | `ovr()` | Text on media |
 | Text position beside media | `plc()` | Media left, Media right |
