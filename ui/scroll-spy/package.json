@@ -1,7 +1,7 @@
 {
   "name": "@browser.style/scroll-spy",
   "version": "1.0.0-next.0",
-  "description": "CSS-first \"on this page\" navigation: the active link follows the section in view through scroll timelines. A sticky bar, a side rail, or the page margin with a corner button. No JavaScript.",
+  "description": "CSS-first \"on this page\" navigation: the active link follows the section in view through scroll timelines. A sticky bar, a side rail, or the page margin with a corner button. No JavaScript needed; an opt-in script makes a jump close the list and land.",
   "type": "module",
   "style": "index.css",
   "exports": {
@@ -10,11 +10,13 @@
     },
     "./style": "./index.css",
     "./index.css": "./index.css",
-    "./ui-scroll-spy.css": "./ui-scroll-spy.css"
+    "./ui-scroll-spy.css": "./ui-scroll-spy.css",
+    "./scroll-spy.js": "./scroll-spy.js"
   },
   "files": [
     "index.css",
-    "ui-scroll-spy.css"
+    "ui-scroll-spy.css",
+    "scroll-spy.js"
   ],
   "publishConfig": {
     "access": "public",
