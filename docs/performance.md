@@ -479,9 +479,8 @@ before it is worth an `_headers` `Link:` line.
 5. **Forced reflow, ~55 ms, `[unattributed]`** — trace, don't guess (prime suspect:
    `video.min.js` custom-element upgrades at end-of-body). Re-trace post-polyfill-inline;
    if it is unavoidable upgrade cost, record that and stop.
-6. **Demo-page leftovers** — `cards.html` still pulls 24 images from `https://browser.style`
-   (v1 host, ~2 MB, cross-origin untransformable): swap to local `/assets` copies if the
-   weight matters. `media.video.html`: 14 autoplay `<video>` are the page's *content*
+6. **Demo-page leftovers** — `cards.html` was rebuilt on 2026-12-02 with local `/assets`
+   images through the CDN srcset, so its v1-host images are gone. `media.video.html`: 14 autoplay `<video>` are the page's *content*
    (accept the score); its 35 page-relative `../data/youtube-data/`/`../data/vimeo-data/`
    preview paths are correctly untransformed — root-relativize them to put them on the CDN.
 7. **Card CSS design calls, deliberately left** — nested scrim stacking

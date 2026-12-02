@@ -25,7 +25,7 @@ The systems compose cleanly **by construction**:
 
 Chain of effects: viewport width → `lay-out` picks a pattern → each cell gets a width → each card's container queries react to that width. One markup, no coordination needed.
 
-Worked example (live on `ui/card/demo/cards.html`, "Layout system" section):
+Worked example (the same mechanism is live on `ui/card/demo/cards.html`, "Editorial" section, where the wide `grid(3b)` cell turns its card into a row):
 
 ```html
 <lay-out md="columns(2)" lg="grid(3a)">

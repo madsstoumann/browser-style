@@ -85,8 +85,7 @@ estimate from a model and are report-only; the gate is KB.**
    illustration rather than subject: component readmes, `schema.html`, the layout demos, the
    card demo pages with a handful of images.
 2. **Media-heavy by design — report, do not fail.** `media.video.html` (14 autoplay videos are
-   the content), `schema.place.html` (eight map embeds, open-items § 33), `cards.html` (24
-   images from the v1 host), the carousel and lightbox galleries. The gate is *no regression
+   the content), `schema.place.html` (eight map embeds, open-items § 33), the carousel and lightbox galleries. The gate is *no regression
    against the recorded baseline*, and the new number is written back into the table.
 
 Requests are recorded, not gated, until the sweep below covers every page family. Elements
