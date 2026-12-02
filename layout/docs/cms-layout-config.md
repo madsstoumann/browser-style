@@ -17,7 +17,7 @@ Requires **`@browser.style/layout@2.0.0`** or later:
 npm install @browser.style/layout@^2.0.0 @browser.style/base
 ```
 
-Live demos of every layout: [v4.browser.style/layout/dist](https://v4.browser.style/layout/dist/).
+Live demos of every layout: [v4.browser.style/layout](https://v4.browser.style/layout/).
 
 ---
 

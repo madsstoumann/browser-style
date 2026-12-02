@@ -502,7 +502,7 @@ const INDEX_GROUPS = [
 	]],
 ]
 
-function generateMainIndexHTML(generatedFiles) {
+function generateMainIndexHTML(generatedFiles, pagePrefix = '') {
 	const title = 'Layout System Demos'
 	const listed = new Set([...INDEX_GROUPS.flatMap(([, , items]) => items.map(([f]) => f)), ...INDEX_UNLISTED])
 	const groups = INDEX_GROUPS
@@ -558,7 +558,7 @@ function generateMainIndexHTML(generatedFiles) {
 			<ol>`
 		for (const [file, label, blurb] of items) {
 			html += `
-				<li><a href="${file}">${label}</a>${blurb ? `<br><small>${blurb}</small>` : ''}</li>`
+				<li><a href="${pagePrefix}${file}">${label}</a>${blurb ? `<br><small>${blurb}</small>` : ''}</li>`
 		}
 		html += `
 			</ol>
@@ -661,11 +661,14 @@ export function buildDemoFiles(layoutsDir, outputDir) {
 	demoCount++
 	console.log(`✓ Generated icons.html`)
 
-	const indexHTML = generateMainIndexHTML(generatedFiles)
-	const indexPath = path.join(outputDir, 'index.html')
+	// The index lives one level up (layout/index.html → /layout/), linking into outputDir
+	const indexDir = path.dirname(path.resolve(outputDir))
+	const pagePrefix = path.relative(indexDir, path.resolve(outputDir)).split(path.sep).join('/') + '/'
+	const indexHTML = generateMainIndexHTML(generatedFiles, pagePrefix)
+	const indexPath = path.join(indexDir, 'index.html')
 	fs.writeFileSync(indexPath, indexHTML)
 	demoCount++
-	console.log(`✓ Generated index.html`)
+	console.log(`✓ Generated ${path.relative(process.cwd(), indexPath)}`)
 
 	console.log(`\n✅ Demo generation complete!`)
 	console.log(`   Generated ${demoCount} HTML files`)

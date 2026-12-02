@@ -32,7 +32,7 @@ The `viewport` string and the `<html>` tag are byte-identical on every page, whi
 makes a scripted head sweep safe here.
 
 **Where heads come from.** Hand-written for the 20 top-level card demos, the 10
-`layout/src/pages` and `layout/index.html`; generated for the rest by four templates in
+`layout/src/pages`; generated for the rest by four templates in
 `layout/src/demo.js` and four SSR shells under `ui/card/demo/*/build.js` that share
 `HEAD_COMMON` in `ui/card/demo/build.shared.js`. A head change is therefore a sweep **and**
 a template edit, or the next build reverts it.

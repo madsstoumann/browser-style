@@ -338,7 +338,7 @@ Demos: [stack](https://v4.browser.style/layout/dist/stack.html) and [Stack: reve
 ```
 Places the children around a circle, like the numbers on a clock: item 1 at 12 o'clock, the rest clockwise. The circle is as wide as its column, and the items size themselves from the item count, keeping a `cg()` gap between neighbours. `circle(hub)` puts the first child in the centre. Adjust it with `--layout-circle-start` (start angle), `--layout-circle-item` (fixed item size), `--layout-circle-ratio` (item aspect ratio, `1` by default) and `--layout-circle-hub` (hub size). The layout paints a background only with a `theme`; `--layout-bdrs: 50%` makes that box round, and `bleed` with `width` gives a full-width band with the circle centred. A circle stays a circle at larger breakpoints. [Circle demo](https://v4.browser.style/layout/dist/circle.html).
 
-See [demos](dist/index.html) for visual examples of all layouts.
+See [demos](https://v4.browser.style/layout/) for visual examples of all layouts.
 
 ### Carousels — `overflow` + `media=` controls
 
@@ -1017,7 +1017,7 @@ The polyfill:
 
 - [AGENTS.md](AGENTS.md) - Architecture, build system & command reference
 - [core/base.md](core/base.md) - `<lay-out>` attribute reference
-- [demos/](dist/index.html) - Visual examples
+- [Demos](https://v4.browser.style/layout/) - Visual examples
 
 ---
 
