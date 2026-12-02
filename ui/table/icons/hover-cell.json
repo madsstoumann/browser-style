@@ -1,0 +1,25 @@
+{
+	"name": "Cell",
+	"group": "Hover",
+	"token": "data-hover",
+	"desc": "Cell hover.",
+	"order": 15,
+	"icons": [
+		{
+			"id": "hover-td",
+			"label": "Fill",
+			"table": {
+				"pointer": true,
+				"hoverCell": "fill"
+			}
+		},
+		{
+			"id": "hover-td-outline",
+			"label": "Outline",
+			"table": {
+				"pointer": true,
+				"hoverCell": "outline"
+			}
+		}
+	]
+}

@@ -1,0 +1,24 @@
+{
+	"name": "Alignment",
+	"group": "Selected column",
+	"token": "data-cN",
+	"desc": "Per-column text alignment, data-c1 to data-c8.",
+	"order": 23,
+	"icons": [
+		{
+			"id": "c-start",
+			"label": "Start",
+			"table": { "align": "start" }
+		},
+		{
+			"id": "c-center",
+			"label": "Center",
+			"table": { "align": "center" }
+		},
+		{
+			"id": "c-end",
+			"label": "End",
+			"table": { "align": "end" }
+		}
+	]
+}

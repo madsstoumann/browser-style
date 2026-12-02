@@ -1,0 +1,49 @@
+{
+	"name": "Row state",
+	"group": "Selected row",
+	"token": "data-row",
+	"desc": "Per-row state, in the real light-mode colours.",
+	"order": 22,
+	"icons": [
+		{
+			"id": "row-none",
+			"label": "None",
+			"table": {}
+		},
+		{
+			"id": "row-active",
+			"label": "Active",
+			"table": { "row": "active" }
+		},
+		{
+			"id": "row-selected",
+			"label": "Selected",
+			"table": { "row": "selected" }
+		},
+		{
+			"id": "row-success",
+			"label": "Success",
+			"table": { "row": "success" }
+		},
+		{
+			"id": "row-warning",
+			"label": "Warning",
+			"table": { "row": "warning" }
+		},
+		{
+			"id": "row-error",
+			"label": "Error",
+			"table": { "row": "error" }
+		},
+		{
+			"id": "row-info",
+			"label": "Info",
+			"table": { "row": "info" }
+		},
+		{
+			"id": "row-group",
+			"label": "Group heading",
+			"table": { "row": "group" }
+		}
+	]
+}

@@ -1,0 +1,30 @@
+{
+	"name": "Row",
+	"group": "Hover",
+	"token": "data-hover",
+	"desc": "Row hover. The hover rows compose: data-hover=\"tr td\".",
+	"order": 13,
+	"icons": [
+		{
+			"id": "hover-none",
+			"label": "None",
+			"table": { "pointer": true }
+		},
+		{
+			"id": "hover-tr",
+			"label": "Fill",
+			"table": {
+				"pointer": true,
+				"hoverRow": "fill"
+			}
+		},
+		{
+			"id": "hover-tr-outline",
+			"label": "Outline",
+			"table": {
+				"pointer": true,
+				"hoverRow": "outline"
+			}
+		}
+	]
+}

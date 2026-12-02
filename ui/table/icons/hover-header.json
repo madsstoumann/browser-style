@@ -1,0 +1,17 @@
+{
+	"name": "Header cell",
+	"group": "Hover",
+	"token": "data-hover",
+	"desc": "Header cell outline, which signals sortable.",
+	"order": 16,
+	"icons": [
+		{
+			"id": "hover-th-outline",
+			"label": "Outline",
+			"table": {
+				"pointer": true,
+				"hoverHeader": "outline"
+			}
+		}
+	]
+}

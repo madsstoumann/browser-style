@@ -1,0 +1,24 @@
+{
+	"name": "Header",
+	"group": "Look",
+	"token": "data-variant",
+	"desc": "Header row background.",
+	"order": 3,
+	"icons": [
+		{
+			"id": "th-plain",
+			"label": "Plain",
+			"table": {}
+		},
+		{
+			"id": "th-light",
+			"label": "Light",
+			"table": { "header": "light" }
+		},
+		{
+			"id": "th-dark",
+			"label": "Dark",
+			"table": { "header": "dark" }
+		}
+	]
+}

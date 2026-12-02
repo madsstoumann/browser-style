@@ -1,0 +1,19 @@
+{
+	"name": "Footer row",
+	"group": "Scroll and parts",
+	"token": "<tfoot>",
+	"desc": "A totals row with a thicker rule above.",
+	"order": 21,
+	"icons": [
+		{
+			"id": "tfoot-none",
+			"label": "None",
+			"table": {}
+		},
+		{
+			"id": "tfoot",
+			"label": "Totals",
+			"table": { "footer": true }
+		}
+	]
+}

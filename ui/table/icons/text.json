@@ -1,0 +1,19 @@
+{
+	"name": "Text",
+	"group": "Size",
+	"token": "data-variant",
+	"desc": "Wrap text in cells, or keep it on one line.",
+	"order": 12,
+	"icons": [
+		{
+			"id": "wrap",
+			"label": "Wrap",
+			"table": { "text": "wrap" }
+		},
+		{
+			"id": "no-wrap",
+			"label": "One line",
+			"table": { "text": "nowrap" }
+		}
+	]
+}

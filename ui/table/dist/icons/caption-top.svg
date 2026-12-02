@@ -1,0 +1,5 @@
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<defs><clipPath id="ti-caption-top-u0"><rect rx="4" width="100" height="88" x="0" y="12" /></clipPath></defs>
+	<rect rx="2" width="55" height="6" x="0" y="0" />
+	<g clip-path="url(#ti-caption-top-u0)"><rect rx="1" width="32" height="27.33" x="0" y="12" class="light" fill="#CCC" /><rect rx="1" width="32" height="27.33" x="34" y="12" class="light" fill="#CCC" /><rect rx="1" width="32" height="27.33" x="68" y="12" class="light" fill="#CCC" /><rect rx="1" width="32" height="27.33" x="0" y="43.33" class="light" fill="#CCC" /><rect rx="1" width="32" height="27.33" x="34" y="43.33" class="light" fill="#CCC" /><rect rx="1" width="32" height="27.33" x="68" y="43.33" class="light" fill="#CCC" /><rect rx="1" width="32" height="27.33" x="0" y="72.67" class="light" fill="#CCC" /><rect rx="1" width="32" height="27.33" x="34" y="72.67" class="light" fill="#CCC" /><rect rx="1" width="32" height="27.33" x="68" y="72.67" class="light" fill="#CCC" /></g>
+</svg>

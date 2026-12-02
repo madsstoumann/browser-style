@@ -428,6 +428,18 @@ Sticky columns are declared via `sticky~="c0"` … `c8` (0-indexed: `c0` = first
 
 ---
 
+## Editor icons
+
+The package ships 72 icons for a CMS table editor, one per choice (`zebrarow-odd.svg`, `hover-tr.svg`, `row-success.svg`, …), in the same style as the layout and card icons:
+
+```js
+import iconUrl from '@browser.style/table/dist/icons/th-dark.svg'
+```
+
+Source in `icons/*.json`, built by `npm run build:icons`. Preview: [demo/icons.html](https://v4.browser.style/ui/table/demo/icons.html). Docs: [docs/icons.md](https://github.com/madsstoumann/browser-style/blob/v4/ui/table/docs/icons.md).
+
+---
+
 ## Customization
 
 ### Design tokens

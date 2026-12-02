@@ -1,0 +1,24 @@
+{
+	"name": "Separate",
+	"group": "Look",
+	"token": "data-variant",
+	"desc": "Columns or rows as separate cards.",
+	"order": 6,
+	"icons": [
+		{
+			"id": "split-none",
+			"label": "Joined",
+			"table": {}
+		},
+		{
+			"id": "split-cols",
+			"label": "Columns",
+			"table": { "split": "cols" }
+		},
+		{
+			"id": "split-rows",
+			"label": "Rows",
+			"table": { "split": "rows" }
+		}
+	]
+}

@@ -1,0 +1,25 @@
+{
+	"name": "Column",
+	"group": "Hover",
+	"token": "data-hover",
+	"desc": "Column hover. Needs <colgroup>; outline is not for split columns or rows.",
+	"order": 14,
+	"icons": [
+		{
+			"id": "hover-col",
+			"label": "Fill",
+			"table": {
+				"pointer": true,
+				"hoverCol": "fill"
+			}
+		},
+		{
+			"id": "hover-col-outline",
+			"label": "Outline",
+			"table": {
+				"pointer": true,
+				"hoverCol": "outline"
+			}
+		}
+	]
+}

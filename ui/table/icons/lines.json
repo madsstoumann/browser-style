@@ -1,0 +1,24 @@
+{
+	"name": "Lines",
+	"group": "Look",
+	"token": "data-variant",
+	"desc": "Which cell borders show. A gap between cells is a border.",
+	"order": 1,
+	"icons": [
+		{
+			"id": "lines-grid",
+			"label": "All lines",
+			"table": {}
+		},
+		{
+			"id": "block-border",
+			"label": "Row lines",
+			"table": { "lines": "rows" }
+		},
+		{
+			"id": "no-border",
+			"label": "None",
+			"table": { "lines": "none" }
+		}
+	]
+}

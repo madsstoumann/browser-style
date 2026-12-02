@@ -1,0 +1,29 @@
+{
+	"name": "Tint",
+	"group": "Fill",
+	"token": "data-tint + tinted",
+	"desc": "Graduated tint: tinted on <tbody> (down, 2d) or <colgroup> (across). Across is not for the frame.",
+	"order": 9,
+	"icons": [
+		{
+			"id": "tint-none",
+			"label": "None",
+			"table": {}
+		},
+		{
+			"id": "tint-vertical",
+			"label": "Down",
+			"table": { "tint": "vertical" }
+		},
+		{
+			"id": "tint-horizontal",
+			"label": "Across",
+			"table": { "tint": "horizontal" }
+		},
+		{
+			"id": "tint-2d",
+			"label": "Corner to corner",
+			"table": { "tint": "2d" }
+		}
+	]
+}

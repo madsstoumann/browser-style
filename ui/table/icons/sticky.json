@@ -1,0 +1,30 @@
+{
+	"name": "Sticky columns",
+	"group": "Scroll and parts",
+	"token": "sticky",
+	"desc": "Columns stuck while the table scrolls. Needs the frame.",
+	"order": 19,
+	"icons": [
+		{
+			"id": "sticky-none",
+			"label": "None",
+			"table": { "container": "frame" }
+		},
+		{
+			"id": "sticky-c0",
+			"label": "First",
+			"table": {
+				"container": "frame",
+				"sticky": 1
+			}
+		},
+		{
+			"id": "sticky-c0-c1",
+			"label": "First two",
+			"table": {
+				"container": "frame",
+				"sticky": 2
+			}
+		}
+	]
+}

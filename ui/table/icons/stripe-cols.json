@@ -1,0 +1,24 @@
+{
+	"name": "Column stripes",
+	"group": "Fill",
+	"token": "data-variant",
+	"desc": "Zebra columns. Needs <colgroup>.",
+	"order": 8,
+	"icons": [
+		{
+			"id": "zebracol-none",
+			"label": "None",
+			"table": {}
+		},
+		{
+			"id": "zebracol-odd",
+			"label": "Odd columns",
+			"table": { "stripeCols": "odd" }
+		},
+		{
+			"id": "zebracol-even",
+			"label": "Even columns",
+			"table": { "stripeCols": "even" }
+		}
+	]
+}

@@ -1,6 +1,6 @@
 {
   "name": "@browser.style/table",
-  "version": "4.0.0-next.0",
+  "version": "4.0.0-next.1",
   "description": "CSS-first table styling system with composable layout variants and hover effects",
   "type": "module",
   "module": "index.js",
@@ -12,13 +12,23 @@
     },
     "./style": "./index.css",
     "./index.css": "./index.css",
-    "./ui-table.css": "./ui-table.css"
+    "./ui-table.css": "./ui-table.css",
+    "./dist/icons/*": "./dist/icons/*",
+    "./icons/*": "./icons/*",
+    "./icons.build.js": "./icons.build.js"
   },
   "files": [
     "index.js",
     "index.css",
-    "ui-table.css"
+    "ui-table.css",
+    "dist/",
+    "icons/",
+    "icons.build.js"
   ],
+  "scripts": {
+    "build": "node icons.build.js",
+    "build:icons": "node icons.build.js"
+  },
   "publishConfig": {
     "access": "public",
     "registry": "https://registry.npmjs.org/",

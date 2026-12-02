@@ -1,0 +1,24 @@
+{
+	"name": "Density",
+	"group": "Size",
+	"token": "data-size",
+	"desc": "Compact shows more rows, spacious taller rows.",
+	"order": 10,
+	"icons": [
+		{
+			"id": "size-sm",
+			"label": "Compact",
+			"table": { "size": "sm" }
+		},
+		{
+			"id": "size-md",
+			"label": "Default",
+			"table": {}
+		},
+		{
+			"id": "size-lg",
+			"label": "Spacious",
+			"table": { "size": "lg" }
+		}
+	]
+}

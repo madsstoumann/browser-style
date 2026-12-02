@@ -1,0 +1,24 @@
+{
+	"name": "Container",
+	"group": "Scroll and parts",
+	"token": "<ui-table>",
+	"desc": "No wrapper, a scroll wrapper, or the framed wrapper with sticky header.",
+	"order": 18,
+	"icons": [
+		{
+			"id": "container-none",
+			"label": "None",
+			"table": {}
+		},
+		{
+			"id": "scroll",
+			"label": "Scroll",
+			"table": { "container": "scroll" }
+		},
+		{
+			"id": "frame",
+			"label": "Frame",
+			"table": { "container": "frame" }
+		}
+	]
+}

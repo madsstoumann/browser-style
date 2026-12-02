@@ -1,0 +1,17 @@
+{
+	"name": "All",
+	"group": "Hover",
+	"token": "data-hover",
+	"desc": "Shorthand for col, td, tr and th-outline.",
+	"order": 17,
+	"icons": [
+		{
+			"id": "hover-all",
+			"label": "All",
+			"table": {
+				"pointer": true,
+				"hoverAll": true
+			}
+		}
+	]
+}

@@ -1,0 +1,22 @@
+{
+	"name": "Figures",
+	"group": "Selected column",
+	"token": "data-cN",
+	"desc": "Tabular figures line digits up: data-c3=\"end tabular\".",
+	"order": 24,
+	"icons": [
+		{
+			"id": "c-proportional",
+			"label": "Proportional",
+			"table": { "align": "end" }
+		},
+		{
+			"id": "c-tabular",
+			"label": "Tabular",
+			"table": {
+				"align": "end",
+				"figures": "tabular"
+			}
+		}
+	]
+}

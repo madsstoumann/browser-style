@@ -273,6 +273,10 @@ Third scroll-driven animation on the overflow wrapper (alongside the two `--_has
 5. **`@property --_has-overflow { inherits: true }`.** The inner table reads the flag for its edge-border `calc()` — inheritance is required. Similarly `--cN` is declared on the wrapper and inherited to cells.
 6. **Split-cols / split-rows inside `<ui-table>`.** These variants use negative inline/block margins to align outer cells with surrounding page content. Inside a scroll container, `overflow: auto` clips the outermost 1px border of the first cell because it sits exactly on the clip edge. The wrapper adds `padding-inline-start: var(--ui-table-border-width)` (and the block equivalent) to the inner split-layout table to nudge the outer border inside the clip edge. The alignment trick is preserved.
 
+## Editor icons
+
+`icons/*.json` → `icons.build.js` → `dist/icons/<token>.svg` + `demo/icons.html` (generated, do not edit). Each icon is a list of table choices drawn by `drawTable()`, not hand-placed rects. Row state colours are fixed hex copies of the `ui/base` tokens (`STATE` in the build). Docs: `docs/icons.md`.
+
 ## Version
 
 v4 — rewrite of the v1 class-based implementation (`.--modifier`) to data-attributes (`data-variant~="modifier"`), full-readable token names, nested CSS, and CSS-only overflow detection.

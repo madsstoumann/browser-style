@@ -1,0 +1,24 @@
+{
+	"name": "Caption",
+	"group": "Scroll and parts",
+	"token": "<caption>",
+	"desc": "A caption above, or below with caption-bottom.",
+	"order": 20,
+	"icons": [
+		{
+			"id": "caption-none",
+			"label": "None",
+			"table": {}
+		},
+		{
+			"id": "caption-top",
+			"label": "Above",
+			"table": { "caption": "top" }
+		},
+		{
+			"id": "caption-bottom",
+			"label": "Below",
+			"table": { "caption": "bottom" }
+		}
+	]
+}

@@ -1,0 +1,19 @@
+{
+	"name": "Corners",
+	"group": "Look",
+	"token": "data-variant",
+	"desc": "Square or rounded table corners.",
+	"order": 5,
+	"icons": [
+		{
+			"id": "corners-square",
+			"label": "Square",
+			"table": {}
+		},
+		{
+			"id": "rounded",
+			"label": "Rounded",
+			"table": { "corners": "rounded" }
+		}
+	]
+}

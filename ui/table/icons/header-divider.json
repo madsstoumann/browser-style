@@ -1,0 +1,49 @@
+{
+	"name": "Header divider",
+	"group": "Look",
+	"token": "data-variant",
+	"desc": "The rule between thead and tbody, drawn in the header gap.",
+	"order": 4,
+	"icons": [
+		{
+			"id": "th-divide-none",
+			"label": "None",
+			"table": {}
+		},
+		{
+			"id": "th-divide-lg",
+			"label": "Thick",
+			"table": { "divider": "lg" }
+		},
+		{
+			"id": "th-divide-xl",
+			"label": "Heavy",
+			"table": { "divider": "xl" }
+		},
+		{
+			"id": "th-dotted",
+			"label": "Dotted",
+			"table": { "divider": "dotted" }
+		},
+		{
+			"id": "th-dashed",
+			"label": "Dashed",
+			"table": { "divider": "dashed" }
+		},
+		{
+			"id": "th-double",
+			"label": "Double",
+			"table": { "divider": "double" }
+		},
+		{
+			"id": "th-groove",
+			"label": "Groove",
+			"table": { "divider": "groove" }
+		},
+		{
+			"id": "th-ridge",
+			"label": "Ridge",
+			"table": { "divider": "ridge" }
+		}
+	]
+}

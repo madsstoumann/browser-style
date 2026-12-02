@@ -1,0 +1,19 @@
+{
+	"name": "Column widths",
+	"group": "Size",
+	"token": "data-variant",
+	"desc": "Widths by content (table-layout: auto) or equal (fixed).",
+	"order": 11,
+	"icons": [
+		{
+			"id": "widths-auto",
+			"label": "By content",
+			"table": { "widths": "auto" }
+		},
+		{
+			"id": "fixed",
+			"label": "Equal",
+			"table": {}
+		}
+	]
+}

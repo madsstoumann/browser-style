@@ -1,0 +1,24 @@
+{
+	"name": "Row stripes",
+	"group": "Fill",
+	"token": "data-variant",
+	"desc": "Zebra rows. Even rows also tint a plain header, as the CSS does.",
+	"order": 7,
+	"icons": [
+		{
+			"id": "zebrarow-none",
+			"label": "None",
+			"table": {}
+		},
+		{
+			"id": "zebrarow-odd",
+			"label": "Odd rows",
+			"table": { "stripeRows": "odd" }
+		},
+		{
+			"id": "zebrarow-even",
+			"label": "Even rows",
+			"table": { "stripeRows": "even" }
+		}
+	]
+}
