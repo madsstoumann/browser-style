@@ -5581,9 +5581,13 @@
       --_rule-w: var(--layout-rule-w, 1px);
       --_rule-s: var(--layout-rule-s, solid);
       --_rule-c: var(--layout-rule-c, var(--color-border, #CCC));
-      --_rule-i: var(--layout-rule-i, 0);
+      --_rule-i: var(--layout-rule-i, 0 / overlap-join);
       --_rule-b: var(--layout-rule-b, normal);
       --_rule-v: var(--layout-rule-v, normal);
+      --_gd-bs: 0px;
+      --_gd-be: 0px;
+      --_gd-is: 0px;
+      --_gd-ie: 0px;
       rule-overlap: var(--layout-rule-overlap, row-over-column);
     }
     &[gap-decorations*=cols] {
@@ -5601,6 +5605,20 @@
       row-rule-inset: var(--layout-row-rule-i, var(--_rule-i));
       row-rule-break: var(--layout-row-rule-b, var(--_rule-b));
       row-rule-visibility-items: var(--layout-row-rule-v, var(--_rule-v));
+    }
+    &[gap-decorations~=stretch] {
+      --_gd-bs: calc(var(--layout-pbs) * var(--layout-space-unit));
+      --_gd-be: calc(var(--layout-pbe) * var(--layout-space-unit));
+      --_gd-is: calc(var(--layout-pi) * var(--layout-space-unit));
+      --_gd-ie: var(--_gd-is);
+      column-rule-inset-cap-start: calc(-1 * var(--_gd-bs));
+      column-rule-inset-cap-end: calc(-1 * var(--_gd-be));
+      row-rule-inset-cap-start: calc(-1 * var(--_gd-is));
+      row-rule-inset-cap-end: calc(-1 * var(--_gd-ie));
+    }
+    &[gap-decorations~=stretch][bleed]:not([bleed="0"]) {
+      --_gd-is: max(calc(var(--layout-pi) * var(--layout-space-unit)), var(--_pi) * var(--_s, 1));
+      --_gd-ie: max(calc(var(--layout-pi) * var(--layout-space-unit)), var(--_pi) * var(--_e, 1));
     }
     &[lanes-min] {
       --layout-lanes-min: attr(lanes-min type(<length> | <custom-ident>), 10rem);
@@ -5977,7 +5995,7 @@
     }
   }
   :where([xs*="stack(deck)"], [sm*="stack(deck)"], [md*="stack(deck)"], [lg*="stack(deck)"], [xl*="stack(deck)"], [xxl*="stack(deck)"]) > * {
-    inset-block-start: calc((sibling-index() - 1) * var(--layout-stack-offset, 1rem));
+    inset-block-start: calc(var(--layout-stack-top, 0px) + (sibling-index() - 1) * var(--layout-stack-offset, 1rem));
     transform-origin: 50% 0;
     @media (prefers-reduced-motion: no-preference) {
       @supports (animation-timeline: view()) {
@@ -6011,7 +6029,7 @@
     to {
       filter: brightness(max(0.3, 1 - (sibling-count() - sibling-index()) * var(--layout-stack-dim-step, 0.2)));
       scale: max(0.8, 1 - (sibling-count() - sibling-index()) * var(--layout-stack-scale-step, 0.05));
-      transform: perspective(var(--layout-stack-perspective, 80rem)) rotateX(min(12deg, (sibling-count() - sibling-index()) * var(--layout-stack-tilt, 3deg)));
+      transform: perspective(var(--layout-stack-perspective, 80rem)) rotateX(calc(-1 * min(12deg, (sibling-count() - sibling-index()) * var(--layout-stack-tilt, 3deg))));
     }
   }
   @keyframes stack-pan {
@@ -17980,6 +17998,9 @@ ui-media[popover] > ui-carousel-controls:not(:where([data-media~=nav], [data-med
   }
   :where(ui-card[theme]) {
     --ui-content-eyebrow-ink: currentColor;
+  }
+  :where([variant*="ovr("]) {
+    --ui-content-eyebrow-ink: color-mix(in oklab, currentColor 85%, transparent);
   }
   :where(ui-card[theme]) progress {
     --ui-progress-fill: currentColor;

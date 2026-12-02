@@ -947,6 +947,8 @@ Host themes come from the shared `theme=` axis ([base/theme.md](../../base/theme
 
 On a themed card (`ui-card[theme]`) two of those follow the theme ink by default (`content.css` § themed-host relays): the **eyebrow** takes `currentColor` instead of the accent, and a bare `<progress>` bar's fill (`--ui-progress-fill`, from `@browser.style/progress`) does the same — so a light-plate goal card's bar paints in its own hue ink. An explicit token write on the card or page still overrides both.
 
+An overlay card (`variant="ovr(…)"`) does the same for the eyebrow: it takes the overlay ink at `drk` strength (85% of `currentColor`, the value `eb(drk)` writes) instead of the accent, which cannot hold contrast on a photo. Any `eb()` tone token still wins, including `eb(accent)` to bring the accent back.
+
 ```css
 :where([theme~="black"]) {
   --ui-content-muted: color-mix(in oklab, currentColor 60%, transparent);
