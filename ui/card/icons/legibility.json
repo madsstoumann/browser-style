@@ -27,8 +27,8 @@
       "label": "Solid panel",
       "icon": [
         { "x": 0, "y": 0, "w": 100, "h": 100, "class": "mid" },
-        { "x": 0, "y": 61, "w": 58, "h": 39, "class": "white" },
-        { "type": "text", "x": 6, "y": 67, "w": 46 }
+        { "x": 6, "y": 55, "w": 58, "h": 39, "class": "white" },
+        { "type": "text", "x": 12, "y": 61, "w": 46 }
       ]
     },
     {
