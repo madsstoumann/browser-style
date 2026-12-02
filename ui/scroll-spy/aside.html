@@ -5,7 +5,7 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 	<meta name="color-scheme" content="light dark">
-	<meta name="description" content="Scroll Spy in the page margin: a rail beside the column when the margin has room, a corner button that opens the list when it has not. No JavaScript needed; the opt-in script makes a jump close the list and land.">
+	<meta name="description" content="Scroll Spy in the page margin: a rail beside the column when the margin has room, a corner button that opens the list when it has not. No JavaScript.">
 	<style>@layer layout, bs-core, bs-component;</style>
 	<link rel="stylesheet" href="/ui/base/index.css">
 	<link rel="stylesheet" href="ui-scroll-spy.css">
@@ -88,7 +88,6 @@
 		<div class="spacer" aria-hidden="true"></div>
 	</article>
 </main>
-	<script type="module" src="scroll-spy.js"></script>
 	<script>
 		/* demo-only toggles */
 		document.getElementById('end').addEventListener('change', (e) => { document.getElementById('toc').dataset.variant = e.target.checked ? 'aside(te)' : 'aside(ts)'; });
