@@ -1,122 +1,127 @@
 <!DOCTYPE html>
 <html lang="en-US" dir="ltr">
 <head>
-	<title>UI: Card — Demos</title>
+	<title>Card System Demos</title>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<meta name="text-scale" content="scale">
 	<meta name="color-scheme" content="light dark">
 	<meta name="description" content="Index of the @browser.style/card demo pages: the card gallery, the media frame and its furniture, carousels, lightbox, video, the text column and typography, schema.org markup, and the render.js SSR drivers.">
+	<meta name="view-transition" content="same-origin">
 	<link rel="stylesheet" href="/ui/base/index.css">
-	<link rel="stylesheet" href="/layout/dist/layout.css">
-	<link rel="stylesheet" href="ui-card.css">
-	<link rel="stylesheet" href="demo.layout.css">
 	<style>
-		.toc ul { margin-block: 0 var(--spacing-lg); padding-inline-start: 1.25em; }
-		.toc li { margin-block-end: 0.35em; }
-		.toc li > a { font-weight: var(--font-weight-medium, 500); }
-		.note { color: var(--color-text-secondary, #666); }
-		.parked { opacity: 0.65; }
+		.index { margin-block: var(--spacing-lg); }
+		.index > section { break-inside: avoid; margin-block-end: var(--spacing-lg); }
+		.index h2 { font-size: 1rem; letter-spacing: 0.04em; margin: 0 0 0.25rem; text-transform: uppercase; }
+		.index p { color: GrayText; font-size: 0.875rem; margin: 0 0 0.5rem; }
+		.index ol { margin: 0; padding-inline-start: 1.25rem; }
+		.index li { margin-block-end: 0.25rem; }
+		.index small { color: GrayText; }
+		@media (min-width: 45rem) {
+			.index { columns: 2; column-gap: var(--spacing-xl); }
+		}
+		@media (min-width: 70rem) {
+			.index { columns: 3; }
+		}
 	</style>
 </head>
-<body data-layout-root data-page-gap="2">
-	<header>
-		<h1>UI: Card</h1>
-		<p>A CSS-first card engine. <code>&lt;ui-card&gt;</code> is the <strong>host</strong>; its two areas are the
-			<strong>media area</strong> (<code>&lt;ui-media&gt;</code>, configured with <code>media=</code>) and the
-			<strong>text area</strong> (<code>&lt;ui-content&gt;</code>, configured with <code>content=</code>).
-			Composition — arrangement, overlay, theme, corners — is <code>variant=</code> on the host.
-			Light DOM, no Shadow DOM, no JavaScript required.</p>
-		<p class="note">This page is an index. Every demo below lives in <code>demo/</code>; the prose docs live in
-			<code>docs/</code>.</p>
-	</header>
+<body>
+	<h1>Card System Demos</h1>
+	<p>Demos for <code>&lt;ui-card&gt;</code>, a CSS-first card engine. The card is the host; its two areas are the
+	media area (<code>&lt;ui-media&gt;</code>, set with <code>media=</code>) and the text area
+	(<code>&lt;ui-content&gt;</code>, set with <code>content=</code>). Arrangement, overlay, theme and corners are
+	<code>variant=</code> on the host.</p>
 
-	<div class="toc">
-
-	<lay-out md="columns(2)" lg="columns(2)">
+	<div class="index">
 		<section>
 			<h2>Start here</h2>
-			<ul>
-				<li><a href="demo/cards.html">card gallery</a> — complete cards in realistic compositions: article, hero, overlay, profile, product</li>
-				<li><a href="demo/content.html">content</a> — the text area: <code>data-part</code> parts, <code>scl()</code>, padding, gap, alignment</li>
-				<li><a href="demo/hero.html">hero promo tile</a> — text column above a floating transparent product on a gradient surface: <code>col</code> + DOM order, <code>obf(contain)</code>, <code>--ui-card-bg</code>, <code>&lt;ui-gradient-text&gt;</code> in a headline</li>
-				<li><a href="demo/content.typography.html">typography</a> — the container-driven type scale and the group sizes</li>
-				<li><a href="demo/schema.html">schema.org</a> — microdata markup per content type</li>
-				<li><a href="demo/schema.raw.html">schema mode: raw</a> — generated: <code>schema.html</code> with <code>schema=&quot;&quot;</code>, identical but for the structured data</li>
-				<li><a href="demo/schema.jsonld.html">schema mode: JSON-LD</a> — generated: the same clean markup plus one page-level <code>@graph</code></li>
-				<li><a href="demo/schema.recipe.html">recipe app</a> — the Recipe card as the teaser of a kitchen app: a static entity page (<code>recipes/build.js</code>) with a checklist, step timers, narration and a fullscreen cook-mode popover with wake lock and hands-free voice</li>
-			</ul>
-
-			<h2>Media frame</h2>
-			<ul>
-				<li><a href="demo/media.html">media</a> — <code>asr()</code> ratio, <code>rds()</code> radius, <code>obf()</code>/<code>obp()</code> fit &amp; position, <code>flp()</code> flip, <code>scm</code> scrim</li>
-				<li><a href="demo/media.furniture.html">furniture</a> — chip / sticker / beacon / save / play / marquee overlays on the 9-cell grid</li>
-				<li><a href="demo/media.hover.html">hover</a> — <code>hov()</code> zoom / pan / tilt / track / filter effects</li>
-				<li><a href="demo/media.tint.html">tint</a> — <code>tnt()</code> image tint, colour and gradient</li>
-				<li><a href="demo/media.shape.html">shapes</a> — <code>shp()</code> clip shapes plus the <code>hov(shape)</code> morph</li>
-				<li><a href="demo/media.collage.html">collage</a> — a nested <code>&lt;lay-out&gt;</code> grid of tiles inside one frame</li>
-			</ul>
+			<p>Complete cards, and the text area that every card shares.</p>
+			<ol>
+				<li><a href="demo/cards.html">Card gallery</a><br><small>Complete cards in realistic compositions: article, hero, overlay, profile, product</small></li>
+				<li><a href="demo/content.html">Content</a><br><small>The text area: data-part parts, scl(), padding, gap, alignment</small></li>
+				<li><a href="demo/content.typography.html">Typography</a><br><small>The container-driven type scale and the group sizes</small></li>
+				<li><a href="demo/hero.html">Hero promo tile</a><br><small>Text above a floating product on a gradient surface</small></li>
+				<li><a href="demo/phone.html">Phone shop</a><br><small>Product tiles with a colourway carousel and webshop furniture</small></li>
+			</ol>
 		</section>
-
+		<section>
+			<h2>Media frame</h2>
+			<p>The media= tokens on &lt;ui-media&gt;, and the furniture placed on top.</p>
+			<ol>
+				<li><a href="demo/media.html">Media</a><br><small>asr() ratio, rds() radius, obf()/obp() fit and position, flp() flip, scm scrim</small></li>
+				<li><a href="demo/media.furniture.html">Furniture</a><br><small>AI, beacon, chip, energy label, marquee, play, save and sticker on the 9-cell grid</small></li>
+				<li><a href="demo/media.ai.html">AI disclosure</a><br><small>The EU AI Act label: Generated, Modified or icon only</small></li>
+				<li><a href="demo/media.hover.html">Hover</a><br><small>hov() zoom, pan, tilt, track and filter effects</small></li>
+				<li><a href="demo/media.tint.html">Tint</a><br><small>tnt() image tint, colour and gradient</small></li>
+				<li><a href="demo/media.shape.html">Shapes</a><br><small>shp() clip shapes plus the hov(shape) morph</small></li>
+				<li><a href="demo/media.collage.html">Collage</a><br><small>A nested &lt;lay-out&gt; grid of tiles inside one frame</small></li>
+				<li><a href="demo/media.rtl.html">Direction</a><br><small>Every logical position side by side in ltr and rtl</small></li>
+			</ol>
+		</section>
 		<section>
 			<h2>Carousel, lightbox &amp; video</h2>
-			<ul>
-				<li><a href="demo/media.carousel.html">carousel</a> — the CSS-only <code>nav</code> carousel: arrows, dots, pills, thumbnails, bands</li>
-				<li><a href="demo/media.carousel.builder.html">carousel builder</a> — interactive: compose a carousel's <code>media=</code> string live</li>
-				<li><a href="demo/media.lightbox.html">lightbox</a> — popover promotion of the same frame, fullscreen in the top layer</li>
-				<li><a href="demo/media.video.html">video</a> — <code>&lt;video&gt;</code>, <code>provider=</code> embed facades and the player tools</li>
-			</ul>
-
-			<h2>Rendered — <code>render.js</code></h2>
-			<p class="note">Same engine, built at runtime from UCF JSON in <code>data/</code> instead of hand-authored markup.</p>
-			<ul>
-				<li><a href="demo/render.html">render engine</a> — every content type, one preset each; the driver page</li>
-				<li><a href="demo/carousel.render.html">carousel</a> — <code>demo/media.carousel.html</code> rebuilt from presets</li>
-				<li><a href="demo/video.render.html">video</a> — a full film &amp; exhibitions page</li>
-				<li><a href="demo/article.render.html">article</a> — cross-document view transitions</li>
-			</ul>
+			<p>The same frame as a slider, in the top layer, or playing video.</p>
+			<ol>
+				<li><a href="demo/media.carousel.html">Carousel</a><br><small>The CSS-only nav carousel: arrows, dots, pills, thumbnails, bands</small></li>
+				<li><a href="demo/media.carousel.builder.html">Carousel builder</a><br><small>Compose a carousel's media= string live</small></li>
+				<li><a href="demo/schema.quiz.html">Quiz carousel</a><br><small>One card per question; next unlocks when the question is answered</small></li>
+				<li><a href="demo/codepen/index.html">CodePen carousels</a><br><small>14 standalone CSS carousels in plain classes, one per pen</small></li>
+				<li><a href="demo/media.lightbox.html">Lightbox</a><br><small>Popover promotion of the frame, fullscreen in the top layer</small></li>
+				<li><a href="demo/media.video.html">Video</a><br><small>&lt;video&gt;, provider= embed facades and the player tools</small></li>
+			</ol>
 		</section>
-	</lay-out>
-
-	<section>
-		<h2>Docs</h2>
-		<lay-out md="columns(2)" lg="columns(3)">
-			<ul>
-				<li><a href="readme.md">readme.md</a> — public API and quick start</li>
-				<li><a href="AGENTS.md">AGENTS.md</a> — architecture orientation</li>
-				<li><a href="docs/card.md">card.md</a> — content model, presets, <code>render.js</code></li>
-				<li><a href="docs/card.model.md">card.model.md</a> — the editor-facing data model: fields, per-type <code>details</code>, dropdown values</li>
-				<li><a href="docs/media.md">media.md</a> — the <code>media=</code> DSL in full</li>
-			</ul>
-			<ul>
-				<li><a href="docs/content.md">content.md</a> — the <code>content=</code> DSL and the parts</li>
-				<li><a href="docs/typography.md">typography.md</a> — use-case guide to the type system</li>
-				<li><a href="docs/ui-card-tokens.md">ui-card-tokens.md</a> — <code>variant=</code> reference</li>
-				<li><a href="docs/tokens.md">tokens.md</a> — generated: every token, all three DSLs</li>
-			</ul>
-			<ul>
-				<li><a href="docs/carousel.md">carousel.md</a> — carousel token reference</li>
-				<li><a href="docs/media.carousel.md">media.carousel.md</a> — carousel internals</li>
-				<li><a href="docs/video.md">video.md</a> — providers, posters, facades</li>
-				<li><a href="docs/stagger.md">stagger.md</a> · <a href="docs/animations.md">animations.md</a> — the reveal engines</li>
-			</ul>
-		</lay-out>
-	</section>
-
-	<section>
-		<h2>Related packages</h2>
-		<ul>
-			<li><a href="/ui/reveal/">ui/reveal</a> — the disclosure sibling, built on the same engine</li>
-			<li><a href="/ui/carousel/">ui/carousel</a> — the shared carousel controls + Safari polyfill</li>
-			<li><a href="/layout/">layout</a> — <code>&lt;lay-out&gt;</code>, which arranges cards into sections</li>
-			<li><a href="/ui/chip/">chip</a> · <a href="/ui/sticker/">sticker</a> · <a href="/ui/beacon/">beacon</a> ·
-				<a href="/ui/save/">save</a> · <a href="/ui/play/">play</a> · <a href="/ui/lightbox/">lightbox</a> ·
-				<a href="/ui/marquee/">marquee</a> — the media furniture</li>
-		</ul>
-		<ul class="parked">
-			<li><a href="demo/_parked.quick-info.html">_parked.quick-info</a> — parked experiment, kept for reference</li>
-		</ul>
-	</section>
-
+		<section>
+			<h2>Schema.org</h2>
+			<p>Cards that carry structured data for their content type.</p>
+			<ol>
+				<li><a href="demo/schema.html">Schema.org</a><br><small>Microdata markup per content type</small></li>
+				<li><a href="demo/schema.raw.html">Schema mode: raw</a><br><small>schema.html with schema="", identical but for the structured data</small></li>
+				<li><a href="demo/schema.jsonld.html">Schema mode: JSON-LD</a><br><small>The same markup plus one page-level @graph</small></li>
+				<li><a href="demo/schema.recipe.html">Recipe app</a><br><small>The Recipe card as the teaser of a kitchen app</small></li>
+				<li><a href="demo/schema.goals.html">Personal goals</a><br><small>AchieveAction cards with progress bars and rings</small></li>
+				<li><a href="demo/schema.place.html">Place map layers</a><br><small>The Place card once per OpenStreetMap layer</small></li>
+			</ol>
+		</section>
+		<section>
+			<h2>Entity pages</h2>
+			<p>The single pages that the schema.org cards link to, generated by the build.js in each folder.</p>
+			<ol>
+				<li><a href="demo/articles/article.html">Article</a> · <a href="demo/articles/news.html">News</a> · <a href="demo/articles/news-paywall.html">Paywalled news</a><br><small>Article, NewsArticle and a paywalled NewsArticle</small></li>
+				<li><a href="demo/products/aurasound-pro.html">Product</a><br><small>Wireless headphones</small></li>
+				<li><a href="demo/products/silk-gown-crimson.html">Product group</a><br><small>A silk gown in four colourways that link to each other</small></li>
+				<li><a href="demo/recipes/recipe.html">Recipe</a><br><small>The kitchen app: checklist, step timers, narration, cook mode</small></li>
+				<li><a href="demo/realestate/havnegade-44.html">Real estate</a><br><small>A top-floor apartment listing</small></li>
+				<li><a href="demo/rentals/masseria-lucia.html">Vacation rental</a><br><small>A countryside rental</small></li>
+				<li><a href="demo/offices/copenhagen.html">Office</a><br><small>A studio location page</small></li>
+				<li><a href="demo/games/pixel-raiders.html">Game</a><br><small>A video game page</small></li>
+			</ol>
+		</section>
+		<section>
+			<h2>Related packages</h2>
+			<p>The elements the card demos use.</p>
+			<ol>
+				<li><a href="/ui/reveal/">Reveal</a><br><small>The disclosure host, built on the same engine</small></li>
+				<li><a href="/ui/ai/">AI</a> · <a href="/ui/badge/">Badge</a> · <a href="/ui/beacon/">Beacon</a> ·
+					<a href="/ui/chip/">Chip</a> · <a href="/ui/energy/">Energy</a> · <a href="/ui/lightbox/">Lightbox</a> ·
+					<a href="/ui/map/">Map</a> · <a href="/ui/marquee/">Marquee</a> · <a href="/ui/play/">Play</a> ·
+					<a href="/ui/save/">Save</a> · <a href="/ui/sticker/">Sticker</a><br><small>Media furniture</small></li>
+				<li><a href="/ui/accordion/">Accordion</a> · <a href="/ui/avatar/">Avatar</a> · <a href="/ui/breadcrumbs/">Breadcrumbs</a> ·
+					<a href="/ui/button-group/">Button group</a> · <a href="/ui/gradient-text/">Gradient text</a> ·
+					<a href="/ui/highlight/">Highlight</a> · <a href="/ui/icon/">Icon</a> · <a href="/ui/progress/">Progress</a> ·
+					<a href="/ui/progress-circular/">Progress circular</a> · <a href="/ui/quote/">Quote</a> ·
+					<a href="/ui/rating/">Rating</a> · <a href="/ui/timeline/">Timeline</a><br><small>Text-area parts</small></li>
+			</ol>
+		</section>
+		<section>
+			<h2>Rendered</h2>
+			<p>Built at runtime by render.js from UCF JSON in data/ instead of hand-written markup.</p>
+			<ol>
+				<li><a href="demo/render.html">Render engine</a><br><small>Every content type, one preset each</small></li>
+				<li><a href="demo/carousel.render.html">Carousel, from presets</a><br><small>The carousel demo rebuilt from presets</small></li>
+				<li><a href="demo/video.render.html">Video, from presets</a><br><small>A full film and exhibitions page</small></li>
+				<li><a href="demo/article.render.html">Article transitions</a><br><small>Cross-document view transitions</small></li>
+			</ol>
+		</section>
 	</div>
 </body>
 </html>
