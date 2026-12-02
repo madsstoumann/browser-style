@@ -255,7 +255,7 @@ Use the `variant` attribute for shape and display mode. Values are space-separat
 | `square` | Rounded corners (`--radius-md`) |
 | `squircle` | iOS-style superellipse (`corner-shape`) |
 
-The squircle variant uses `corners: 50% superellipse(2)`. Browsers without support fall back to the default circular shape.
+The squircle variant uses `border-radius: 50%` with `corner-shape: superellipse(2)`. Browsers without support fall back to the default circular shape.
 
 ---
 

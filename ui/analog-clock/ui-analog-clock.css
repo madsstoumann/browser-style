@@ -153,11 +153,12 @@
 	/* variants */
 	:where(ui-analog-clock[variant~="squircle"]) {
 		--_squircle-exponent: 4;
-		corners: 50% superellipse(2);
+		corner-shape: superellipse(2); /* radius stays 50%; circle without support */
 		
 		/* Push ticks mathematically to borders */
 		& > ul {
-			corners: inherit;
+			border-radius: inherit;
+			corner-shape: inherit;
 			& > li {
 				offset-path: none;
 				position: absolute;

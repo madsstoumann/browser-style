@@ -317,11 +317,11 @@
 			details:last-of-type summary { border-end-end-radius: 0; }
 		}
 
-		/* ellipse — CSS `corner` shorthand (Chrome Canary 151+); superellipse()
+		/* ellipse — border-radius + corner-shape longhands; superellipse()
 			is a log2 curvature scale: 1 = round, 2 = squircle, higher = squarer. */
 		:is(ui-tabs[variant~="ellipse"], [tabs~="ellipse"]) {
-			cq-box::after { corner: calc(var(--ui-tabs-squircle-radius) - var(--ui-tabs-indicator-offset)) superellipse(var(--ui-tabs-squircle-exp)); }
-			cq-box::before { corner: var(--ui-tabs-squircle-radius) superellipse(var(--ui-tabs-squircle-exp)); }
+			cq-box::after { border-radius: calc(var(--ui-tabs-squircle-radius) - var(--ui-tabs-indicator-offset)); corner-shape: superellipse(var(--ui-tabs-squircle-exp)); }
+			cq-box::before { border-radius: var(--ui-tabs-squircle-radius); corner-shape: superellipse(var(--ui-tabs-squircle-exp)); }
 			details:first-of-type summary { border-radius: var(--ui-tabs-squircle-radius) 0 0 var(--ui-tabs-squircle-radius); corner-shape: superellipse(var(--ui-tabs-squircle-exp)); }
 			details:last-of-type summary { border-radius: 0 var(--ui-tabs-squircle-radius) var(--ui-tabs-squircle-radius) 0; corner-shape: superellipse(var(--ui-tabs-squircle-exp)); }
 		}

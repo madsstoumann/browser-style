@@ -291,7 +291,7 @@ Use the `size` attribute: `xs`, `sm`, `md`, `lg` (default), `xl`, `2xl`.
 <ui-avatar variant="squircle"><abbr title="KC">KC</abbr></ui-avatar>
 ```
 
-The squircle variant uses `corners: 50% superellipse(2)`. Browsers without support fall back to standard rounded corners.
+The squircle variant uses `border-radius: 50%` with `corner-shape: superellipse(2)`. Browsers without support fall back to standard rounded corners.
 
 ### Group variants
 

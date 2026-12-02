@@ -68,8 +68,9 @@
 	:where(ui-avatar[variant~="square"]) { --ui-avatar-border-radius: var(--radius-md); }
 	:where(ui-avatar[variant~="squircle"]) {
 		--ui-avatar-status-inset: -2cqi;
-		corners: 50% superellipse(2); 
-		& img, &::before { corners: inherit; }
+		/* radius stays 50%; circle without corner-shape support */
+		corner-shape: superellipse(2);
+		& img, &::before { corner-shape: inherit; }
 	}
 
 	/* `status` indicator */

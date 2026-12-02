@@ -15518,10 +15518,10 @@ lay-out:has(ui-reveal[variant~=exp][variant~=pop] > details[open]) {
   }
   :where(ui-avatar[variant~=squircle]) {
     --ui-avatar-status-inset: -2cqi;
-    corners: 50% superellipse(2);
+    corner-shape: superellipse(2);
     & img,
     &::before {
-      corners: inherit;
+      corner-shape: inherit;
     }
   }
   :where(ui-avatar[status]) {

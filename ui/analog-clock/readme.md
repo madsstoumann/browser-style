@@ -107,7 +107,7 @@ Force the seconds hand mechanism to tick abruptly `steps(60)` rather than a line
 <ui-analog-clock variant="squircle"></ui-analog-clock>
 ```
 
-Applying the `squircle` variant turns the clock boundary into a superellipse using `corners: 50% superellipse(2)`. However, masking the clock visual shape isn't enough; the internal ticking boundary and numbers must respect the squircle walls perfectly.
+Applying the `squircle` variant turns the clock boundary into a superellipse using `border-radius: 50%` with `corner-shape: superellipse(2)`. However, masking the clock visual shape isn't enough; the internal ticking boundary and numbers must respect the squircle walls perfectly.
 
 **Math in CSS**:  
 Normal clocks calculate polar positions exclusively using $r \cdot \cos(\theta)$ and $r \cdot \sin(\theta)$.  

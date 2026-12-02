@@ -72,7 +72,7 @@
 			--ui-badge-border-radius: var(--radius-md);
 		}
 		&[variant~="squircle"] {
-			corners: 50% superellipse(2);
+			corner-shape: superellipse(2); /* radius stays 50%; circle without support */
 		}
 
 		/* rtl — flip X axis of translate per position */

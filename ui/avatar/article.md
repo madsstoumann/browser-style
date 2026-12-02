@@ -155,11 +155,11 @@ Circles are the default, but sometimes you want a different shape. We support th
 
 /* Squircle — iOS-style superellipse */
 :where(ui-avatar[variant~="squircle"]) {
-  corners: 50% superellipse(2);
+  corner-shape: superellipse(2); /* border-radius is already 50% */
 }
 ```
 
-The **squircle** uses `corners` with `superellipse()` — a CSS property that creates the smooth iOS-style rounded rectangle. It's a *true* superellipse, not just a big `border-radius`. Browsers that don't support it fall back to standard rounded corners.
+The **squircle** keeps the 50% `border-radius` and adds `corner-shape: superellipse(2)` (the same as the `squircle` keyword), which creates the smooth iOS-style rounded rectangle. It's a *true* superellipse, not just a big `border-radius`. Browsers that don't support `corner-shape` keep the circle.
 
 ```html
 <ui-avatar variant="square">...</ui-avatar>
@@ -488,7 +488,7 @@ Let's be honest about what's cutting-edge here:
 | `sibling-count()` / `sibling-index()` | Chrome 133+, Safari 18.4+ |
 | `random(per-element)` | Chrome 138+ |
 | `contrast-color()` | Chrome 138+ |
-| `corners: superellipse()` | Chrome 135+ |
+| `corner-shape: superellipse()` | Chromium ([support](https://web-platform-dx.github.io/web-features-explorer/features/corner-shape/)) |
 | `attr(name type(<T>))` | Chrome 133+ |
 
 The avatar *works* in all modern browsers — the advanced features degrade gracefully. Without `random()`, you get the fallback background color. Without `contrast-color()`, set `--ui-avatar-color` explicitly. Without `sibling-count()`, use the framework `overflow` approach instead of the CSS `max` attribute.
