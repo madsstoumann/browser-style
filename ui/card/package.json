@@ -1,6 +1,6 @@
 {
   "name": "@browser.style/card",
-  "version": "4.0.0-next.0",
+  "version": "4.0.0-next.1",
   "description": "CSS-first card engine built on <ui-media> + <ui-content>, with variant tokens and a container-driven font scale. Shared base for ui-reveal.",
   "type": "module",
   "main": "index.js",
