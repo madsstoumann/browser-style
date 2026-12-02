@@ -36,43 +36,13 @@
 <body>
 <main>
 	<h1>UI: Media — Lightbox</h1>
-	<p>A <code>&lt;ui-lightbox&gt;</code> furniture button (default area <strong>bottom-start</strong>) lifts the
-		<em>existing</em> <code>&lt;ui-media&gt;</code> into the <strong>top layer</strong> as a fullscreen gallery.
-		The frame carries a static <code>popover</code> attribute + an <code>id</code>; the button is a plain
-		invoker — <code>command="toggle-popover" commandfor="&lt;id&gt;"</code> — so <strong>opening and closing
-		needs zero JavaScript</strong>: the platform handles Esc, light-dismiss, focus and
-		<code>::backdrop</code>. Same DOM in both states — no re-render, no attribute churn. While open the
-		button doubles as the close affordance (the glyph morphs to an ×). Open/close is animated: a
-		clip-reveal + backdrop fade in pure CSS (<code>@starting-style</code> can only drive the
-		<code>::backdrop</code> — the frame itself is always rendered, so its entry is a keyframe and the
-		<code>overlay</code> transition carries the fade-out), upgraded to a full card ↔ fullscreen
-		<strong>View Transition morph</strong> when <code>lightbox.js</code> is loaded.</p>
-	<p>Open-state presentation is the <code>open:</code> token family: a <code>nav</code> frame opens as a
-		<strong>fullscreen carousel</strong> by default; <code>open:grid(2c|3c|4c)</code> presents the same
-		children as a scrollable <strong>grid</strong>. Marker furniture (chips, stickers, beacons, marquees,
-		save) hides while open — opt out with the bare <code>open:furniture</code> flag; <code>ui-play</code>
-		always stays. See also <a href="media.carousel.html">carousel</a> and
-		<a href="media.collage.html">collage</a>. One authoring note: give gallery images
-		<code>srcset</code> + <code>sizes="auto"</code> + <code>loading="lazy"</code> and the browser
-		re-selects a <strong>higher-resolution candidate automatically</strong> when the frame goes
-		fullscreen (a static <code>sizes</code> tuned to the card never upgrades) — the
-		<code>ui-media-srcset.js</code> Cloudflare path emits exactly this by default.</p>
+	<p>A <code>&lt;ui-lightbox&gt;</code> button opens the same <code>&lt;ui-media&gt;</code> fullscreen in the top layer, via <code>popover</code> and <code>command="toggle-popover"</code>.</p>
 
 	<!-- ============================================================
 	     1. Carousel → fullscreen carousel (zero JS)
 	     ============================================================ -->
 	<h2>Carousel → fullscreen carousel</h2>
-	<p>The <a href="media.carousel.html">carousel-page</a> card plus three things: <code>popover</code> +
-		<code>id</code> on the frame, <code>lightbox(bs)</code> in the tokens, and the invoker button. While
-		closed the button is <code>position: sticky</code>-pinned to the scrollport (plain furniture scrolls
-		away with the slides); while open the same carousel keeps snapping, swipe and keyboard — simply
-		viewport-sized. <strong>Dots and arrows are real elements here</strong>: the native
-		<code>::scroll-marker</code>/<code>::scroll-button</code> pseudos don't follow a popover into the top
-		layer (they'd paint behind the <code>::backdrop</code> — a current-Chromium limitation), so
-		<code>lightbox.js</code> injects the <code>/ui/carousel/polyfill/carousel-controls.js</code> DOM controls
-		on popover frames — in both states, so closed and open stay continuous. Opening and closing itself
-		still needs no JS; without <code>lightbox.js</code> the open carousel falls back to swipe, keyboard and
-		a thin scrollbar.</p>
+	<p><code>popover</code> + <code>id</code> on the frame, <code>lightbox(bs)</code> in the tokens, and the invoker button.</p>
 	<lay-out md="columns(2)">
 		<ui-card variant="col" media="asr(4/3) nav lightbox(bs)" content="scl(md)">
 			<cq-box>
@@ -130,16 +100,7 @@
 	     2b. Change the nav style while open — media-open=
 	     ============================================================ -->
 	<h2>Change the nav style while open — <code>media-open=</code></h2>
-	<p>The open state can switch into <strong>any existing nav style</strong>. The control stems
-		(<code>nav</code>/<code>mrk()</code>/<code>arw()</code>/<code>tmb()</code>/<code>axis()</code>) are
-		substring-matched, so their spellings can't ride inside <code>media=</code> behind an
-		<code>open:</code> prefix — instead they live in the companion <code>media-open=</code> attribute
-		(same element as <code>media=</code>), and <code>lightbox.js</code> swaps just the control words of
-		the media string on open, restoring them on close — with slide continuity across the swap. Left:
-		dots while closed → the <a href="media.carousel.html">carousel-page rail</a>
-		(<code>axis(y) nav(mrk) mrk(tmb) mrk(rail)</code>) fullscreen, thumbnails auto-derived from the
-		slides. Right: arrows-only while closed → dots + arrows while open (the controls are built as the
-		union of both states). Without JS the lightbox simply keeps the closed nav style.</p>
+	<p>Left: dots while closed, a thumbnail rail while open. Right: arrows while closed, dots and arrows while open.</p>
 	<lay-out md="columns(2)">
 		<ui-card variant="col" media="asr(4/3) nav(mrk) lightbox(bs)" media-open="axis(y) nav(mrk) mrk(tmb) mrk(rail) mrk(lg)" content="scl(sm)">
 			<cq-box>
@@ -185,15 +146,7 @@
 	     2c. The invoker follows the carousel's ink
 	     ============================================================ -->
 	<h2>The invoker follows the carousel's ink</h2>
-	<p>The button is furniture pinned <em>on</em> the media, so it takes its disc and glyph from the
-		same bundle the arrows use &mdash; <code>--ui-carousel-arrow-plate</code> and
-		<code>--ui-carousel-arrow-ink</code> &mdash; instead of the page surface. In a band
-		(<code>nav(blw)</code>) the arrows are a bare masked glyph with no circle, so the invoker drops
-		its disc too and inks itself from the card; with <code>arw(drk)</code> it takes the dark circle
-		and light glyph. Nothing here tracks <code>color-scheme</code> on its own, which is what used to
-		make a dark disc appear next to white arrows. Override per element with
-		<code>lightbox(&lt;hue&gt;)</code>, <code>ink=</code>/<code>fill=</code> or
-		<code>lightbox(non)</code>.</p>
+	<p>The button takes its disc and glyph from the carousel arrows.</p>
 	<lay-out md="columns(2)">
 		<ui-card variant="col" media="asr(4/3) nav(blw) lightbox(bs)" content="scl(sm)">
 			<cq-box>
@@ -243,10 +196,7 @@
 	     3. Collage → fullscreen collage
 	     ============================================================ -->
 	<h2>Collage → fullscreen collage</h2>
-	<p>The <a href="media.collage.html">collage</a> is a <code>&lt;lay-out&gt;</code> <em>inside</em> the frame —
-		and its breakpoints are <em>viewport</em>-keyed, so in the fullscreen lightbox (where the frame IS the
-		viewport) the same grid simply re-tiers to its largest pattern. The chip and sticker hide while open
-		(default); the per-tile <code>hov(zoom)</code> keeps working.</p>
+	<p>The collage re-tiers to its largest pattern when the frame fills the viewport.</p>
 	<lay-out width="sm">
 		<ui-card variant="bdr bdr(lgt) rds(lg)" media="chip(red-700) sticker(red-700) lightbox(bs)" content="scl(sm) pad(md)">
 			<cq-box>
@@ -280,8 +230,7 @@
 	     4. Furniture while open — default hide vs open:furniture
 	     ============================================================ -->
 	<h2>Furniture while open</h2>
-	<p>Left: default — the chip, sticker and save toggle <strong>hide</strong> in the lightbox (you rarely see
-		badges over a fullscreen gallery). Right: the bare <code>open:furniture</code> flag keeps them.</p>
+	<p>Left: chip, sticker and save hide while open. Right: <code>open:furniture</code> keeps them.</p>
 	<lay-out md="columns(2)">
 		<ui-card variant="col" media="asr(4/3) nav chip(ts) sticker(te) save(be) lightbox(bs)" content="scl(sm)">
 			<cq-box>
@@ -335,10 +284,7 @@
 	     5. Runtime layout toggle — needs lightbox.js
 	     ============================================================ -->
 	<h2>Carousel ↔ grid, at runtime</h2>
-	<p>A second invoker inside <code>&lt;ui-lightbox&gt;</code> carries the custom
-		<code>command="--lightbox-layout"</code> (handled by <code>ui/card/lightbox.js</code> — the one
-		JS-enhanced section on this page). It only shows while the lightbox is open, and flips the frame
-		between fullscreen carousel and grid via <code>data-lightbox</code>; closing resets to the tokens.</p>
+	<p>A second button flips the open frame between carousel and grid (needs <code>lightbox.js</code>).</p>
 	<lay-out width="sm">
 		<ui-card variant="col" media="asr(4/3) nav lightbox(bs)" content="scl(md)">
 			<cq-box>
@@ -371,9 +317,7 @@
 	     6. Video in the lightbox — ui-play stays
 	     ============================================================ -->
 	<h2>Video in the lightbox</h2>
-	<p>Play buttons are the exception to the furniture hiding: a video gallery keeps its
-		<code>&lt;ui-play&gt;</code> control while open (<code>video.js</code> supplies the
-		<code>play-pause</code> media-command polyfill, as on the other media pages).</p>
+	<p>The play button stays while open.</p>
 	<lay-out width="sm">
 		<!-- lightbox stays on a START corner: the sticky pin is first-child +
 		     start-edge only (end corners are the documented deferred case) -->

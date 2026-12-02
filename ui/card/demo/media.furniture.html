@@ -38,7 +38,18 @@
 <body data-layout-root data-page-gap="2">
 	<header>
 		<h1>UI: Card — Media furniture</h1>
-		<p>Overlay elements inside <code>&lt;ui-media&gt;</code>: <code>&lt;ui-ai&gt;</code>, <code>&lt;ui-beacon&gt;</code>, <code>&lt;ui-chip&gt;</code>, <code>&lt;ui-energy&gt;</code>, <code>&lt;ui-marquee&gt;</code>, <code>&lt;ui-play&gt;</code>, <code>&lt;ui-save&gt;</code>, <code>&lt;ui-sticker&gt;</code>. All configured from the parent <code>media=</code> token as <code>&lt;el&gt;(&lt;value&gt;)</code> — position on the 9-code grid (<code>ts tc te · cs cc ce · bs bc be</code>), plus hue, size etc.:</p>
+		<p>Overlay elements inside <code>&lt;ui-media&gt;</code>, set with <code>media=</code> tokens and placed on the 9-cell grid (<code>ts tc te · cs cc ce · bs bc be</code>).</p>
+	<ul>
+		<li><a href="#ai">AI — <code>&lt;ui-ai&gt;</code></a></li>
+		<li><a href="#beacon">Beacon — <code>&lt;ui-beacon&gt;</code></a></li>
+		<li><a href="#chip">Chip — <code>&lt;ui-chip&gt;</code></a></li>
+		<li><a href="#energy">Energy — <code>&lt;ui-energy&gt;</code></a></li>
+		<li><a href="#marquee">Marquee — <code>&lt;ui-marquee&gt;</code></a></li>
+		<li><a href="#play">Play — <code>&lt;ui-play&gt;</code></a></li>
+		<li><a href="#save">Save — <code>&lt;ui-save&gt;</code></a></li>
+		<li><a href="#sticker">Sticker — <code>&lt;ui-sticker&gt;</code></a></li>
+		<li><a href="#combined">Combined</a></li>
+	</ul>
 	</header>
 <main data-layout-root data-page-gap="2">
 
@@ -58,7 +69,7 @@
 	<!-- ============================================================
 	     AI — <ui-ai>
 	     ============================================================ -->
-	<h2>AI — <code>&lt;ui-ai&gt;</code></h2>
+<h2 id="ai">AI — <code>&lt;ui-ai&gt;</code></h2>
 	<p>The EU AI Act disclosure label. Position with <code>ai(&lt;pos&gt;)</code> (default <code>bc</code>), colour
 		with <code>ai(&lt;hue&gt;-&lt;step&gt;)</code> (default <code>gray-800</code>); the text is the word or a short phrase, an empty element the icon alone.</p>
 	<p>Full component: <a href="../../ai/">ui/ai</a> · every case: <a href="media.ai.html">media.ai.html</a>.</p>
@@ -85,7 +96,7 @@
 	</section>
 
 	<section>
-	<h2>Beacon — <code>&lt;ui-beacon&gt;</code></h2>
+<h2 id="beacon">Beacon — <code>&lt;ui-beacon&gt;</code></h2>
 	<p>The chip's <strong>live</strong> counterpart. Face with <code>beacon(dts|pll|sld|tck)</code>, animation with
 		<code>beacon(bln|pls|brt|non)</code>, plus <code>&lt;pos&gt;</code> / <code>&lt;hue&gt;-&lt;step&gt;</code> /
 		<code>&lt;size&gt;</code>. Over imagery prefer <code>pll</code>/<code>sld</code> — the bare dot has no
@@ -146,7 +157,7 @@
 	<!-- ============================================================
 	     Chip — <ui-chip>
 	     ============================================================ -->
-	<h2>Chip — <code>&lt;ui-chip&gt;</code></h2>
+<h2 id="chip">Chip — <code>&lt;ui-chip&gt;</code></h2>
 	<p>A small pill label. Position with <code>chip(&lt;pos&gt;)</code>, colour with <code>chip(&lt;hue&gt;-&lt;step&gt;)</code>,
 		size with <code>chip(sm|lg|xl|2xl)</code>. The <code>light</code>/<code>outline</code> variants are
 		addressable too: <code>chip(lgt)</code> (tinted surface) and <code>chip(out)</code> (bordered).</p>
@@ -177,7 +188,7 @@
 	<!-- ============================================================
 	     Energy — <ui-energy>
 	     ============================================================ -->
-	<h2>Energy — <code>&lt;ui-energy&gt;</code></h2>
+<h2 id="energy">Energy — <code>&lt;ui-energy&gt;</code></h2>
 	<p>The EU energy label's nested display, as a visual indicator. Position with <code>energy(&lt;pos&gt;)</code> (default <code>bs</code>),
 		size with <code>energy(sm|lg)</code>. There is no colour token: the class colour is product data, from the element's own
 		<code>grade=</code> on the scale its <code>type=</code> implies (<code>phone</code> → A–G, <code>oven</code> → A+++–D …).</p>
@@ -212,7 +223,7 @@
 	<!-- ============================================================
 	     Marquee — <ui-marquee>
 	     ============================================================ -->
-	<h2>Marquee — <code>&lt;ui-marquee&gt;</code></h2>
+<h2 id="marquee">Marquee — <code>&lt;ui-marquee&gt;</code></h2>
 	<p>A full-width scrolling band across <code>&lt;ui-media&gt;</code>, driven <strong>entirely from the parent <code>media=</code> token</strong> — nothing on the <code>&lt;ui-marquee&gt;</code> itself. Position <code>marquee(top)</code> (default) / <code>marquee(bot)</code>; hue <code>marquee(&lt;hue&gt;-&lt;step&gt;)</code>; size <code>marquee(sm|lg|xl|2xl)</code>; plus modes <code>marquee(rpt)</code> / <code>marquee(seam)</code> and <code>marquee(fade)</code>. Sits at <code>z-index:1</code>, <strong>below</strong> the other furniture (chip/beacon/sticker are <code>z-index:2</code>). Content here is zero-markup: <code>aria-label</code> on an empty <code>&lt;ui-marquee&gt;</code> fills <code>::before</code>/<code>::after</code> and doubles as the accessible name. Weight defaults to the component's — override with <code>--ui-marquee-font-weight</code>.</p>
 	<p>Full component: <a href="../../marquee/">ui/marquee</a>.</p>
 	<lay-out md="columns(2)" lg="columns(3)">
@@ -264,7 +275,7 @@
 	<!-- ============================================================
 	     Play — <ui-play>
 	     ============================================================ -->
-	<h2>Play — <code>&lt;ui-play&gt;</code></h2>
+<h2 id="play">Play — <code>&lt;ui-play&gt;</code></h2>
 	<p>An interactive play button, default centred (<code>cc</code>); the glyph is a <code>&lt;ui-icon type="play-pause"&gt;</code> (morphs play↔pause). <code>variant="reveal"</code> hides it until the media is hovered/focused; <code>theme=</code> and <code>size=</code> apply. Card-only (interactive — never inside a reveal <code>&lt;summary&gt;</code>). Load <code>@browser.style/play</code> for the is-playing toggle, or point its <code>&lt;button&gt;</code> at a <code>[popover]</code> for a no-JS lightbox.</p>
 	<p>Full component: <a href="../../play/">ui/play</a>.</p>
 	<lay-out md="columns(2)" lg="columns(3)">
@@ -302,7 +313,7 @@
 	<!-- ============================================================
 	     Save — <ui-save>
 	     ============================================================ -->
-	<h2>Save — <code>&lt;ui-save&gt;</code></h2>
+<h2 id="save">Save — <code>&lt;ui-save&gt;</code></h2>
 	<p>A save / favorite toggle, over the image (Amazon / IMDb style). The <code>media=</code> token
 		carries <strong>position</strong> (<code>save(&lt;pos&gt;)</code>, 9-code grid),
 		<strong>colour</strong> (<code>save(&lt;hue&gt;-&lt;step&gt;)</code> — the palette colours, aligned with
@@ -382,7 +393,7 @@
 	<!-- ============================================================
 	     Sticker — <ui-sticker>
 	     ============================================================ -->
-	<h2>Sticker — <code>&lt;ui-sticker&gt;</code></h2>
+<h2 id="sticker">Sticker — <code>&lt;ui-sticker&gt;</code></h2>
 	<p>A disc, or a starburst with <code>variant="sh:burst"</code> (good for discounts). Position + hue via <code>sticker(&lt;pos&gt;)</code> / <code>sticker(&lt;hue&gt;-&lt;step&gt;)</code>. A card can address one chip and one sticker together. The default lead ratio suits short <code>&lt;strong&gt;</code> words (<code>40%</code>, <code>NEW</code>); a 4+ letter lead overflows a disc, so tune it with the standalone <code>font-lead="md"</code> size attribute (see <a href="../../sticker/">ui/sticker</a> § typography).</p>
 	<p>Full component: <a href="../../sticker/">ui/sticker</a>.</p>
 	<lay-out md="columns(2)" lg="columns(3)">
@@ -442,7 +453,7 @@
 	<!-- ============================================================
 	     Combined — several elements on one frame
 	     ============================================================ -->
-	<h2>Combined</h2>
+<h2 id="combined">Combined</h2>
 	<p>Real cards stack several elements on one frame. Give each its own cell — the defaults collide:
 		chip and beacon share <code>ts</code>, sticker and save share <code>te</code>.</p>
 	<lay-out md="columns(2)" lg="columns(3)">

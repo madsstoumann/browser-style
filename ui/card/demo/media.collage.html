@@ -35,14 +35,13 @@
 <body>
 <main>
 	<h1>UI: Media — Collage</h1>
-	<p>A product card whose <code>&lt;ui-media&gt;</code> holds a <em>collage</em> instead of a single image: a nested <code>&lt;lay-out lg="grid(3c)"&gt;</code> with one nested <code>&lt;ui-media&gt;</code> frame per shot (a nested frame is always a plain frame — never a scroller, never absolutely-positioned into the outer box). With flush gaps (<code>cg(0) rg(0)</code>) and square frames the pattern tiles exactly: one <code>asr(1/1)</code> at <code>2fr</code> equals two stacked <code>asr(1/1)</code> at <code>1fr</code>. Each frame carries <code>hov(zoom)</code> for a per-tile hover zoom. Chip and sticker ride the <em>outer</em> frame's furniture grid: chip defaults to top-start, sticker to top-end. Price and buy-button are the stock <code>price</code> / <code>actions</code> content parts. No custom CSS on this page.</p>
-	<p>The collage is viewport-driven (<code>lay-out</code> breakpoints): <code>grid(3c)</code> from 720px, a <code>columns(3)</code> strip from 540–719px, stacked below. See the other <a href="media.html">&lt;ui-media&gt;</a> demo pages — and <a href="media.lightbox.html">the lightbox page</a> for opening a collage fullscreen via a <code>&lt;ui-lightbox&gt;</code> popover toggle.</p>
+	<p>A <code>&lt;lay-out&gt;</code> inside <code>&lt;ui-media&gt;</code>: one frame, several shots.</p>
 
 	<!-- ============================================================
 	     The pattern — one product card
 	     ============================================================ -->
 	<h2>The pattern</h2>
-	<p>This first card uses the word-size spacing tokens — <code>xs="cg(xs) rg(xs) p(xs)"</code> — for 4px gutters and a matching frame inset, and <code>theme="gray-200"</code> to paint them. A gap is a <em>hole</em>: it shows whatever paints behind it, and the nearest layer is the <code>&lt;lay-out&gt;</code> itself — so a collage that wants visible gutters themes the <strong>lay-out</strong>, never the frame. With visible gutters the tiles carry <strong>no <code>asr()</code></strong>: the large tile spans two rows <em>plus</em> the row-gap between them, which a fixed-ratio image can never fill — an aspect-less frame instead stretches to fill its grid area exactly (the frame's built-in minimum gives rows their height), so bottoms stay flush at any gap size. The flush-gap cards in the framed carousel at the foot of the page keep <code>cg(0) rg(0)</code> + <code>asr(1/1)</code>, where square tiling is exact. Every <code>grid(3c)</code> collage on this page that carries a gutter is aspect-less for the same reason.</p>
+	<p><code>grid(3c)</code> with 4px gutters: <code>xs="cg(xs) rg(xs) p(xs)"</code> on a <code>theme="gray-200"</code> lay-out.</p>
 	<lay-out width="sm">
 		<ui-card variant="bdr bdr(lgt) rds(lg)" media="chip(red-700) sticker(red-700)" content="scl(sm) pad(md)">
 			<cq-box>
@@ -69,7 +68,7 @@
 	     Even three-up — columns(3) instead of grid(3c)
 	     ============================================================ -->
 	<h2>Even three-up</h2>
-	<p>The same pattern with an <em>even</em> collage: <code>md="columns(3)"</code> gives three equal tiles instead of <code>grid(3c)</code>'s one-large-plus-two-stacked. It suits a set of shots that carry equal weight — a lookbook row rather than a hero plus details. The source images are 2:3 portraits, so <code>asr(2/3)</code> tiles them at their native ratio and nothing is cropped. Gutters here are <code>cg(3xs) rg(3xs)</code> over <code>theme="gray-800"</code> — the smallest step on the ladder, exactly 1px, which reads as a hairline rule rather than a gutter. <code>columns(3)</code> is generated from <strong>md</strong> up — this build's config ships only <code>columns(2)</code> at <code>sm</code> — so the strip stacks below 540px.</p>
+	<p><code>md="columns(3)"</code> with <code>asr(2/3)</code> tiles and a 1px <code>cg(3xs)</code> hairline.</p>
 	<lay-out width="sm">
 		<ui-card variant="bdr bdr(lgt) rds(lg)" media="chip(green-800) sticker(green-800)" content="scl(sm) pad(md)">
 			<cq-box>
@@ -96,7 +95,7 @@
 	     Two collages, one swipe — nav carousel of lay-out slides
 	     ============================================================ -->
 	<h2>Two collages, one swipe</h2>
-	<p>The frame is still a carousel host: with <code>nav</code>, each direct <code>&lt;lay-out&gt;</code> child becomes a slide — here two <code>grid(3c)</code> collages, six shots in one <code>&lt;ui-media&gt;</code>. The chip and sticker stay put while the collages swipe beneath them. Both collages carry <code>theme="gray-200"</code>, and inside a <code>nav</code> frame they have to: a scroller frame sets <code>--ui-media-bg: #0000</code> so slides fill it edge to edge, so there is nothing behind the gaps to see. Theme the lay-out and the hairline is independent of the frame. The tiles carry no <code>asr()</code>: these are <code>grid(3c)</code> collages, and a spanning tile plus a row-gap is the one combination a fixed ratio cannot fill.</p>
+	<p>Two collages in a <code>nav</code> frame. The chip and sticker stay while the collages swipe.</p>
 	<lay-out width="sm">
 		<ui-card variant="bdr bdr(lgt) rds(lg)" media="chip(red-700) sticker(red-700)" content="scl(sm) pad(md)">
 			<cq-box>
@@ -128,7 +127,7 @@
 	     Grid of product cards
 	     ============================================================ -->
 	<h2>Product grid</h2>
-	<p>Four products, <code>md="columns(2)"</code>. The eye bag has only two shots, so its collage is a plain two-up <code>sm="columns(2)"</code> instead of <code>grid(3c)</code>. One gap/theme pairing per card, to compare them side by side: <code>cg(2xs)</code> + <code>theme="gray-50"</code> (2px, barely there), <code>cg(3xs)</code> + <code>theme="gray-800"</code> (1px hairline), <code>cg(xs)</code> + <code>theme="gray-200"</code> (4px gutter), and the eye clutch flush at <code>cg(0) rg(0)</code> as the control — the only one that keeps <code>asr()</code>, because with no gutter there is no slack for a spanning tile to leave behind.</p>
+	<p>Four gap and theme pairings side by side: <code>cg(2xs)</code>, <code>cg(3xs)</code>, <code>cg(xs)</code> and flush <code>cg(0)</code>.</p>
 	<lay-out md="columns(2)">
 		<ui-card variant="bdr bdr(lgt) rds(lg)" media="chip(red-700) sticker(red-700)" content="scl(sm) pad(md)">
 			<cq-box>
@@ -211,7 +210,7 @@
 	     Ad recreation — framed peek carousel
 	     ============================================================ -->
 	<h2>Framed carousel</h2>
-	<p>The reference design: a bordered card with a small header, its products swiping one at a time between symmetric side peeks — the <code>overflow="preview-xs frame"</code> pattern from the carousel page. CSS-only. All five collages take the same treatment — <code>cg(3xs) rg(3xs)</code> over <code>theme="gray-200"</code> — so the hairline is uniform across a swipe; the three <code>grid(3c)</code> slides are aspect-less, the two <code>columns(N)</code> ones keep their <code>asr()</code>.</p>
+	<p>Five collage cards in an <code>overflow="preview-xs frame"</code> carousel.</p>
 	<lay-out bleed theme="gray-100" xs="pbs(3) pbe(3)">
 		<lay-out lg="items(start)" width="sm">
 			<ui-card variant="bdr bdr(lgt)">
