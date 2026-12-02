@@ -27,8 +27,8 @@
       "label": "Solid panel",
       "icon": [
         { "x": 0, "y": 0, "w": 100, "h": 100, "class": "mid" },
-        { "x": 2, "y": 60, "w": 58, "h": 39, "class": "white", "rx": 3 },
-        { "type": "text", "x": 8, "y": 66, "w": 46 }
+        { "x": 0, "y": 61, "w": 58, "h": 39, "class": "white" },
+        { "type": "text", "x": 6, "y": 67, "w": 46 }
       ]
     },
     {
@@ -36,8 +36,8 @@
       "label": "Glass panel",
       "icon": [
         { "x": 0, "y": 0, "w": 100, "h": 100, "class": "mid" },
-        { "x": 2, "y": 60, "w": 58, "h": 39, "rx": 3, "opacity": 0.6 },
-        { "type": "text", "x": 8, "y": 66, "w": 46, "class": "white" }
+        { "x": 0, "y": 61, "w": 58, "h": 39, "opacity": 0.6 },
+        { "type": "text", "x": 6, "y": 67, "w": 46, "class": "white" }
       ]
     }
   ]
