@@ -194,6 +194,8 @@
 
 	/* themed hosts: eyebrow + bar fill follow the theme ink; accent stays the unthemed default. Docs: docs/content.md § Theme ink */
 	:where(ui-card[theme]) { --ui-content-eyebrow-ink: currentColor; }
+	/* overlay hosts: eyebrow follows the overlay ink at drk strength — accent is unreadable on photos. Docs: docs/content.md § Theme ink */
+	:where([variant*="ovr("]) { --ui-content-eyebrow-ink: color-mix(in oklab, currentColor 85%, transparent); }
 	:where(ui-card[theme]) progress { --ui-progress-fill: currentColor; }
 
 	/* goal rings (ui/progress-circular) center in the column; auto block margins soak up

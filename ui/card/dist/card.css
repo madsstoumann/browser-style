@@ -1676,6 +1676,9 @@ ui-media[popover] > ui-carousel-controls:not(:where([data-media~=nav], [data-med
   :where(ui-card[theme]) {
     --ui-content-eyebrow-ink: currentColor;
   }
+  :where([variant*="ovr("]) {
+    --ui-content-eyebrow-ink: color-mix(in oklab, currentColor 85%, transparent);
+  }
   :where(ui-card[theme]) progress {
     --ui-progress-fill: currentColor;
   }

@@ -12,9 +12,16 @@
 	<meta name="referrer" content="no-referrer">
 	<!-- preconnect: CDN handshake parallel to the CSS download. Docs: docs/performance.md -->
 	<link rel="preconnect" href="https://v4.browser.style">
-	<link rel="stylesheet" href="/dist/demo.37a59bdb.min.css">
+	<link rel="stylesheet" href="/dist/demo.922f1296.min.css">
 	<link rel="stylesheet" href="/dist/icon-font.c6950688.min.css">
 	<style>
+		/* backdrop for the glass section — a material needs something to filter; pinned light (bright photo) */
+		.glass-stage {
+			background: url('/assets/images/autumn.jpg') center / cover no-repeat;
+			border-radius: var(--radius-lg);
+			color-scheme: light;
+			padding: var(--spacing-xl);
+		}
 
 		/* Demo-only custom themes (navy + beige) — add your own theme by feeding the
 		   resolver's base pair (--_theme-base-bg/-c); see ui/base/theme.md. No change
@@ -187,6 +194,131 @@
 	<lay-out md="columns(2)">
 		<ui-card variant="vis(content)" theme="navy"><cq-box><ui-content><small data-part="eyebrow">custom · navy</small><h2 data-part="headline">Midnight</h2><p data-part="summary">Custom surface via --ui-card-bg; ink auto-picked from the navy/cream pair with contrast-color() + if().</p><ul data-part="tags"><li><ui-chip><a href="#">Popular</a></ui-chip></li></ul><nav data-part="actions"><a class="ui-button bg-accent" href="#">Choose</a></nav></ui-content></cq-box></ui-card>
 		<ui-card variant="vis(content)" theme="beige"><cq-box><ui-content><small data-part="eyebrow">custom · beige</small><h2 data-part="headline">Parchment</h2><p data-part="summary">Beige surface, dark-navy ink — the cross-palette from the same contrast-color() rule.</p><ul data-part="tags"><li><ui-chip><a href="#">Popular</a></ui-chip></li></ul><nav data-part="actions"><a class="ui-button bg-accent" href="#">Choose</a></nav></ui-content></cq-box></ui-card>
+	</lay-out>
+
+	<!-- ============================================================
+	     Themes — glass
+	     ============================================================ -->
+	<h2>Themes — <code>theme="… glass"</code></h2>
+	<p class="note">The <code>glass</code> modifier turns any theme colour into a material: a translucent fill plus a backdrop blur and saturation boost. With no colour token it is a neutral frost that takes its hue from whatever it sits over — hence the photo behind this section. <code>glass</code> composes with <code>ink</code>, <code>dark</code> and <code>border</code> (which draws the specular rim and keeps the fill). Reach for a light step such as <code>green-100 glass</code> whenever text is involved — a bare <code>green-800 glass</code> puts the hue's ink on a translucent version of that same hue. That goes double for badges, which always show their ink. Note this stage pins <code>color-scheme: light</code>: a step is a <code>light-dark()</code> pair that follows the <em>page</em> scheme, so a region whose real backdrop is a bright photo has to say so — that is what the <code>light</code>/<code>dark</code> modifiers are for. Full docs: <a href="../../base/theme.md#glass">theme.md § Glass</a>.</p>
+	<div class="glass-stage">
+		<lay-out md="columns(2)" lg="columns(4)">
+			<ui-card variant="col" theme="glass" content="pad(md)">
+				<cq-box>
+					<ui-content>
+						<small data-part="eyebrow">No colour token</small>
+						<h2 data-part="headline">Frost</h2>
+						<p data-part="summary"><code>theme="glass"</code> — the colourless material. Set <code>--ui-theme-glass-bg</code> to <code>#0000</code> for fully clear.</p>
+					</ui-content>
+				</cq-box>
+			</ui-card>
+
+			<ui-card variant="col" theme="green-800 glass" content="pad(md)">
+				<cq-box>
+					<ui-content>
+						<small data-part="eyebrow">Coloured</small>
+						<h2 data-part="headline">Green glass</h2>
+						<p data-part="summary"><code>theme="green-800 glass"</code> — the hue at ~38% alpha over the blur.</p>
+					</ui-content>
+				</cq-box>
+			</ui-card>
+
+			<ui-card variant="col" theme="green-100 glass" content="pad(md)">
+				<cq-box>
+					<ui-content>
+						<small data-part="eyebrow">Softened</small>
+						<h2 data-part="headline">Light green glass</h2>
+						<p data-part="summary"><code>theme="green-100 glass"</code> — a light step tints first, so the gentlest form.</p>
+					</ui-content>
+				</cq-box>
+			</ui-card>
+
+			<ui-card variant="col" theme="green-300 glass" content="pad(md)">
+				<cq-box>
+					<ui-content>
+						<small data-part="eyebrow">Fainter</small>
+						<h2 data-part="headline">Mid green glass</h2>
+						<p data-part="summary"><code>theme="green-300 glass"</code> — a mid step: a stronger tint under the glass fade.</p>
+					</ui-content>
+				</cq-box>
+			</ui-card>
+
+			<ui-card variant="col" theme="blue-900 glass border" content="pad(md)">
+				<cq-box>
+					<ui-content>
+						<small data-part="eyebrow">Specular rim</small>
+						<h2 data-part="headline">Glass + border</h2>
+						<p data-part="summary"><code>theme="blue-900 glass border"</code> — the bright hairline is the existing <code>border</code> token, and the fill survives.</p>
+					</ui-content>
+				</cq-box>
+			</ui-card>
+
+			<ui-card variant="col" theme="glass border(bs) border(md)" content="pad(md)">
+				<cq-box>
+					<ui-content>
+						<small data-part="eyebrow">One edge</small>
+						<h2 data-part="headline">Top rule only</h2>
+						<p data-part="summary"><code>theme="glass border(bs) border(md)"</code> — every side/width/style arg works unchanged.</p>
+					</ui-content>
+				</cq-box>
+			</ui-card>
+
+			<ui-card variant="col" theme="gray-700 glass dark" content="pad(md)">
+				<cq-box>
+					<ui-content>
+						<small data-part="eyebrow">Dark scheme</small>
+						<h2 data-part="headline">Gray glass</h2>
+						<p data-part="summary"><code>theme="gray-700 glass dark"</code> — <code>dark</code> re-tones the descendants as usual.</p>
+					</ui-content>
+				</cq-box>
+			</ui-card>
+
+			<ui-card variant="col" theme="blue-100 glass ink" content="pad(md)">
+				<cq-box>
+					<ui-content>
+						<small data-part="eyebrow">Hue ink</small>
+						<h2 data-part="headline">Glass + ink</h2>
+						<p data-part="summary"><code>theme="blue-100 glass ink"</code> — text takes the <em>base colour</em>, never the paired white. Pair <code>ink</code> with a light step over busy imagery, or the hue sits on itself.</p>
+					</ui-content>
+				</cq-box>
+			</ui-card>
+		</lay-out>
+
+		<p style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+			<ui-chip theme="glass">frost</ui-chip>
+			<ui-chip theme="red-200 glass">red-200 glass</ui-chip>
+			<ui-chip theme="green-100 glass">green-100 glass</ui-chip>
+			<ui-chip theme="blue-100 glass border">rimmed</ui-chip>
+		</p>
+
+		<lay-out theme="glass" style="border-radius: var(--radius-md); padding: var(--spacing-md);">
+			<p>A <code>&lt;lay-out theme="glass"&gt;</code> band — the axis is the same on layouts, groups, cards, chips and stickers.</p>
+		</lay-out>
+	</div>
+
+	<!-- ============================================================
+	     bdr — card border
+	     ============================================================ -->
+
+	<h2>Card border — <code>variant="bdr"</code></h2>
+	<p>A <code>ui-card</code> uses the <code>surface</code> background, so its edges can vanish against a surface page even with the shadow. <code>bdr</code> adds an opt-in hairline. Shades: <code>bdr(lgt)</code> (super-light) · default · <code>bdr(drk)</code> (darker). Widths: <code>bdr(sm)</code> 1px · <code>bdr(md)</code> 2px · <code>bdr(lg)</code> 3px. Author overrides: <code>--ui-card-border-color</code> / <code>--ui-card-border-width</code> / <code>--ui-card-border-style</code> (e.g. dashed).</p>
+	<lay-out md="columns(2)" lg="columns(4)">
+		<ui-card variant="col bdr bdr(lgt) rds(md)" media="asr(4/3) scm" content="scl(sm) pad(md)">
+			<cq-box><ui-media><img src="/assets/images/river.png" alt="" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=240/assets/images/river.png 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/river.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/river.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/river.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1200/assets/images/river.png 1200w" sizes="auto, (min-width: 720px) min(25vw, 256px), (min-width: 540px) min(50vw, 512px), 100vw" loading="lazy" decoding="async"></ui-media>
+			<ui-content><small data-part="eyebrow">bdr(lgt)</small><h3 data-part="headline">Super-light</h3></ui-content></cq-box>
+		</ui-card>
+		<ui-card variant="col bdr rds(md)" media="asr(4/3) scm" content="scl(sm) pad(md)">
+			<cq-box><ui-media><img src="/assets/images/mindfulness.png" alt="" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=240/assets/images/mindfulness.png 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/mindfulness.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/mindfulness.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/mindfulness.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1200/assets/images/mindfulness.png 1200w" sizes="auto, (min-width: 720px) min(25vw, 256px), (min-width: 540px) min(50vw, 512px), 100vw" loading="lazy" decoding="async"></ui-media>
+			<ui-content><small data-part="eyebrow">bdr</small><h3 data-part="headline">Default</h3></ui-content></cq-box>
+		</ui-card>
+		<ui-card variant="col bdr bdr(drk) rds(md)" media="asr(4/3) scm" content="scl(sm) pad(md)">
+			<cq-box><ui-media><img src="/assets/images/gastronomy.png" alt="" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=240/assets/images/gastronomy.png 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/gastronomy.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/gastronomy.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/gastronomy.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1200/assets/images/gastronomy.png 1200w" sizes="auto, (min-width: 720px) min(25vw, 256px), (min-width: 540px) min(50vw, 512px), 100vw" loading="lazy" decoding="async"></ui-media>
+			<ui-content><small data-part="eyebrow">bdr(drk)</small><h3 data-part="headline">Darker</h3></ui-content></cq-box>
+		</ui-card>
+		<ui-card variant="col bdr bdr(md) rds(md)" media="asr(4/3) scm" content="scl(sm) pad(md)" style="--ui-card-border-style: dashed; --ui-card-border-color: var(--color-accent);">
+			<cq-box><ui-media><img src="/assets/images/world.png" alt="" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=240/assets/images/world.png 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/world.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/world.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/world.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1200/assets/images/world.png 1200w" sizes="auto, (min-width: 720px) min(25vw, 256px), (min-width: 540px) min(50vw, 512px), 100vw" loading="lazy" decoding="async"></ui-media>
+			<ui-content><small data-part="eyebrow">bdr(md) + dashed accent</small><h3 data-part="headline">Authored</h3></ui-content></cq-box>
+		</ui-card>
 	</lay-out>
 
 	<!-- ============================================================

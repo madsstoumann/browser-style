@@ -6,27 +6,26 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 	<meta name="text-scale" content="scale">
 	<meta name="color-scheme" content="light dark">
-	<meta name="description" content="CSS-first card composing &lt;ui-media&gt; + &lt;ui-content&gt;, configured with media=/content=/variant= token DSLs, a container-driven font scale, responsive layout tiers and themes.">
+	<meta name="description" content="A gallery of complete &lt;ui-card&gt; compositions: editorial, text on media, commerce, galleries, video, plans, glass and people — configured with the media=, content= and variant= token DSLs.">
 	<link rel="alternate" type="text/markdown" href="/ui/card/docs/card.md">
 	<!-- no-referrer: the zone hotlink-protects CDN srcset. Docs: docs/performance.md -->
 	<meta name="referrer" content="no-referrer">
 	<!-- preconnect: CDN handshake parallel to the CSS download. Docs: docs/performance.md -->
 	<link rel="preconnect" href="https://v4.browser.style">
-	<link rel="stylesheet" href="/dist/demo.37a59bdb.min.css">
+	<link rel="stylesheet" href="/dist/demo.922f1296.min.css">
 	<link rel="stylesheet" href="/dist/icon-font.c6950688.min.css">
 	<link rel="stylesheet" href="../demo.layout.css">
 	<style>
-		.hero { margin-block-end: var(--spacing-2xl); }
 		.note { color: var(--color-text-secondary, #666); }
-		/* backdrop for the glass section — a material needs something to filter.
-		   color-scheme is pinned because the backdrop is a bright photo whatever
-		   the page scheme is; see the note in the section. */
+		/* backdrop for the glass section — pinned light: the photo is bright in either scheme */
 		.glass-stage {
 			background: url('/assets/images/autumn.jpg') center / cover no-repeat;
 			border-radius: var(--radius-lg);
 			color-scheme: light;
 			padding: var(--spacing-xl);
 		}
+		/* two-colour save toggle: outline, then a red fill */
+		ui-save { --ui-save-c-active: var(--color-red-700); }
 	</style>
 	<style>
 		/* Page-scoped WCAG AA contrast overrides — pending a token retune in ui/base/tokens.css.
@@ -42,581 +41,452 @@
 			/* 85%: double-application (byline > dateline) still clears 4.5:1 */
 			--ui-content-muted: color-mix(in oklab, currentColor 85%, transparent);
 		}
-		ui-chip[data-type] { --ui-chip-bg: hsl(0, 0%, 95%); --ui-chip-c: hsl(0, 0%, 13%); }
 	</style>
 </head>
 <body>
 <main>
-	<h1>UI: Card</h1>
-	<p class="note">Every card composes <code>&lt;ui-media&gt;</code> + <code>&lt;ui-content&gt;</code> inside a <code>&lt;cq-box&gt;</code> grid layer. The media frame is configured with <code>media=</code>, the text column with <code>content=</code>, and the composition (arrangement, overlay, theme, corners) with <code>variant=</code>. No JavaScript.</p>
+	<h1>Card gallery</h1>
+	<p class="note">Complete cards, composed from <code>&lt;ui-media&gt;</code> and <code>&lt;ui-content&gt;</code> with the <code>variant=</code>, <code>media=</code> and <code>content=</code> tokens. Every card here renders without JavaScript.</p>
 
 	<!-- ============================================================
-	     Article cards — realistic content, stacked (col)
+	     Hero — overlay, aspect changes with the card's own width
 	     ============================================================ -->
-	<h2>Article cards</h2>
+	<lay-out>
+	<ui-card variant="ovr(bs)" media="asr(4/5) md:asr(16/9) lg:asr(21/9) obp(cc) scm(xl)" content="scl(lg) lg:scl(xl) wid(xl)">
+		<cq-box>
+			<ui-media><img src="/assets/images/hammershus.png" alt="The ruins of Hammershus on a cliff above the Baltic Sea" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=240/assets/images/hammershus.png 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/hammershus.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/hammershus.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/hammershus.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1200/assets/images/hammershus.png 1200w" sizes="(min-width: 720px) min(100vw, 1024px), 100vw" loading="eager" fetchpriority="high" decoding="async"></ui-media>
+			<ui-content>
+				<small data-part="eyebrow">Travel · Bornholm</small>
+				<h2 data-part="headline">The castle at the edge of the Baltic</h2>
+				<p data-part="summary">Northern Europe's largest medieval ruin sits on a granite cliff, seventy metres above the sea. Go in May, before the ferries fill up.</p>
+				<nav data-part="actions">
+					<a class="ui-button" data-variant="accent" data-icon="tour" href="#">Plan your trip</a>
+					<a class="ui-button" href="#">Read the guide</a>
+				</nav>
+			</ui-content>
+		</cq-box>
+	</ui-card>
+	</lay-out>
+
+	<!-- ============================================================
+	     Editorial — the wide cell turns into a row
+	     ============================================================ -->
+	<h2>Editorial</h2>
 	<lay-out md="grid(3a)" lg="grid(3b)" bleed width="lg" xs="p(1)" style="--layout-bg: var(--color-surface-alt);">
-		<ui-card variant="col" media="asr(16/9)">
+		<ui-card variant="col lg:row lg:spl(2/1)" media="asr(16/9) lg:asr(4/3) hov(zoom)" content="lg:scl(lg) lg:pad(lg)">
 			<cq-box>
-				<ui-media><img src="/assets/images/popovers.png" alt="" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=240/assets/images/popovers.png 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/popovers.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/popovers.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/popovers.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1200/assets/images/popovers.png 1200w" sizes="(min-width: 720px) min(100vw, 1024px), (min-width: 540px) min(50vw, 512px), 100vw" loading="eager" fetchpriority="high" decoding="async"></ui-media>
+				<ui-media><img src="/assets/images/popovers.png" alt="Layered interface panels floating over a dark background" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=240/assets/images/popovers.png 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/popovers.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/popovers.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/popovers.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1200/assets/images/popovers.png 1200w" sizes="auto, (min-width: 720px) min(100vw, 1024px), 100vw" loading="lazy" decoding="async"></ui-media>
 				<ui-content>
 					<small data-part="eyebrow">Web Development</small>
-					<h2 data-part="headline">Mastering Interactive Popovers in Modern Web Design</h2>
-					<p data-part="summary">Learn how to implement interactive popovers that enhance UX without compromising accessibility — best practices, patterns and real-world examples.</p>
-					<address data-part="byline"><span>Sarah Chen · <span data-part="meta">Dec 15, 2024 · 8 min read</span></span></address>
-					<ul data-part="tags">
-						<li><a href="#">UX Design</a></li>
-						<li><a href="#">Accessibility</a></li>
-					</ul>
-				</ui-content>
-			</cq-box>
-		</ui-card>
-
-		<ui-card variant="col" media="asr(16/9)">
-			<cq-box>
-				<ui-media><img src="/assets/images/quantum.png" alt="" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=240/assets/images/quantum.png 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/quantum.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/quantum.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/quantum.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1200/assets/images/quantum.png 1200w" sizes="auto, (min-width: 720px) min(100vw, 1024px), (min-width: 540px) min(50vw, 512px), 100vw" loading="lazy" decoding="async"></ui-media>
-				<ui-content>
-					<small data-part="eyebrow">Technology</small>
-					<h2 data-part="headline">The Future of Quantum Computing Takes a Major Leap Forward</h2>
-					<p data-part="summary">Scientists have made a breakthrough in quantum computing that could change everything we know about processing power.</p>
-					<address data-part="byline"><span>James Okoro · <span data-part="meta">Jul 16, 2025 · 4 min read</span></span></address>
-					<ul data-part="tags">
-						<li><a href="#">Quantum</a></li>
-						<li><a href="#">Research</a></li>
-					</ul>
-				</ui-content>
-			</cq-box>
-		</ui-card>
-
-		<ui-card variant="col" media="asr(16/9)">
-			<cq-box>
-				<ui-media><img src="/assets/images/government.png" alt="" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=240/assets/images/government.png 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/government.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/government.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/government.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1200/assets/images/government.png 1200w" sizes="auto, (min-width: 720px) min(100vw, 1024px), (min-width: 540px) min(50vw, 512px), 100vw" loading="lazy" decoding="async"></ui-media>
-				<ui-content>
-					<small data-part="eyebrow">Politics</small>
-					<h2 data-part="headline">In-depth Analysis of the New International Trade Agreement</h2>
-					<p data-part="summary">The recently signed trade agreement is set to reshape global commerce, affecting everything from local businesses to multinational corporations.</p>
+					<h3 data-part="headline"><a data-part="cover" href="#">Mastering interactive popovers</a></h3>
+					<p data-part="summary">Popovers that enhance the experience without costing accessibility: the patterns, the pitfalls and the attributes that do the work for you.</p>
 					<address data-part="byline">
-						<img src="/assets/images/janesmith.png" alt="" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=240/assets/images/janesmith.png 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/janesmith.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/janesmith.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/janesmith.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1200/assets/images/janesmith.png 1200w" sizes="auto, (min-width: 720px) min(100vw, 1024px), (min-width: 540px) min(50vw, 512px), 100vw" loading="lazy" decoding="async">
-						<span>Jane Smith · <span data-part="meta">Jul 16, 2025 · 12 min read</span></span>
+						<ui-avatar><img src="/assets/images/avatar1.png" alt="" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=64,height=64/assets/images/avatar1.png 1x, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=128,height=128/assets/images/avatar1.png 2x" loading="lazy" decoding="async"></ui-avatar>
+						<span data-part="byline-who"><span>Sarah Chen</span><span>Front-end Editor</span></span><small data-part="dateline"><time datetime="2026-11-15">Nov 15, 2026</time><span data-part="reading-time">8 min read</span></small>
 					</address>
-					<ul data-part="tags">
-						<li><a href="#">Trade</a></li>
-						<li><a href="#">Economy</a></li>
-					</ul>
 				</ui-content>
 			</cq-box>
 		</ui-card>
-	</lay-out>
 
-	<!-- ============================================================
-	     Responsive layout — row when wide, col when narrow (lg: prefix).
-	     SAME markup: variant="col lg:row lg:spl(1/1)".
-	     ============================================================ -->
-	<h2>Responsive layout — <code>lg:</code></h2>
-	<p class="note">Identical markup. Wide container → <code>lg:row</code> (media beside content); narrow grid cell → the default <code>col</code> (media above content). Driven by each card's own width.</p>
-
-	<ui-card class="hero" variant="col lg:row lg:spl(1/1)" media="asr(16/9)">
-		<cq-box>
-			<ui-media><img src="/assets/images/aurasoundpro.png" alt="" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=240/assets/images/aurasoundpro.png 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/aurasoundpro.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/aurasoundpro.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/aurasoundpro.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1200/assets/images/aurasoundpro.png 1200w" sizes="auto, 100vw" loading="lazy" decoding="async"></ui-media>
-			<ui-content>
-				<small data-part="eyebrow">Review</small>
-				<h2 data-part="headline">AuraSound Pro — premium noise-cancelling, refined</h2>
-				<p data-part="summary">Crystal-clear audio, 30-hour battery and adaptive noise-cancellation. The same card renders side-by-side here because the container is wide.</p>
-				<nav data-part="actions"><a class="ui-button" href="#">Read review</a></nav>
-			</ui-content>
-		</cq-box>
-	</ui-card>
-
-	<lay-out lg="columns(3)">
-		<ui-card variant="col lg:row lg:spl(1/1)" media="asr(16/9)">
+		<ui-card variant="col" media="asr(16/9) hov(zoom)">
 			<cq-box>
-				<ui-media><img src="/assets/images/destinations.png" alt="" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=240/assets/images/destinations.png 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/destinations.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/destinations.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/destinations.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1200/assets/images/destinations.png 1200w" sizes="auto, (min-width: 720px) min(33.33vw, 341px), 100vw" loading="lazy" decoding="async"></ui-media>
-				<ui-content>
-					<small data-part="eyebrow">Travel</small>
-					<h2 data-part="headline">12 destinations redefining slow travel</h2>
-					<p data-part="summary">Same responsive card — too narrow here, so it stays stacked.</p>
-				</ui-content>
-			</cq-box>
-		</ui-card>
-		<ui-card variant="col lg:row lg:spl(1/1)" media="asr(16/9)">
-			<cq-box>
-				<ui-media><img src="/assets/images/river.png" alt="" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=240/assets/images/river.png 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/river.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/river.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/river.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1200/assets/images/river.png 1200w" sizes="auto, (min-width: 720px) min(33.33vw, 341px), 100vw" loading="lazy" decoding="async"></ui-media>
-				<ui-content>
-					<small data-part="eyebrow">Nature</small>
-					<h2 data-part="headline">Why the world's rivers are running quieter</h2>
-					<p data-part="summary">Same responsive card — too narrow here, so it stays stacked.</p>
-				</ui-content>
-			</cq-box>
-		</ui-card>
-		<ui-card variant="col lg:row lg:spl(1/1)" media="asr(16/9)">
-			<cq-box>
-				<ui-media><img src="/assets/images/gastronomy.png" alt="" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=240/assets/images/gastronomy.png 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/gastronomy.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/gastronomy.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/gastronomy.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1200/assets/images/gastronomy.png 1200w" sizes="auto, (min-width: 720px) min(33.33vw, 341px), 100vw" loading="lazy" decoding="async"></ui-media>
-				<ui-content>
-					<small data-part="eyebrow">Dining</small>
-					<h2 data-part="headline">The new wave of farm-to-table kitchens</h2>
-					<p data-part="summary">Same responsive card — too narrow here, so it stays stacked.</p>
-				</ui-content>
-			</cq-box>
-		</ui-card>
-	</lay-out>
-
-	<!-- ============================================================
-	     Layout system — <lay-out> from /layout wrapping cards.
-	     grid(3a): two half-width cells on top, one full-width below —
-	     a pattern the old .grid classes could never express. The full-width
-	     card crosses its own lg container tier (44rem) and flips to lg:row,
-	     while the half-width copies stay stacked. Two systems, one markup.
-	     ============================================================ -->
-	<h2>Layout system — <code>&lt;lay-out&gt;</code></h2>
-	<p class="note">The section layout comes from <code>/layout</code> (<code>md="columns(2)" lg="grid(3a)"</code>, viewport-driven); each card still adapts to its own cell width via container queries. All three cards share identical <code>variant="col lg:row lg:spl(1/1)"</code> markup — only the full-width one flips to a row.</p>
-	<lay-out md="columns(2)" lg="grid(3a)">
-		<ui-card variant="col lg:row lg:spl(1/1)" media="asr(16/9)">
-			<cq-box>
-				<ui-media><img src="/assets/images/popovers.png" alt="" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=240/assets/images/popovers.png 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/popovers.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/popovers.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/popovers.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1200/assets/images/popovers.png 1200w" sizes="auto, (min-width: 720px) min(50vw, 512px), (min-width: 540px) min(50vw, 512px), 100vw" loading="lazy" decoding="async"></ui-media>
-				<ui-content>
-					<small data-part="eyebrow">Web Development</small>
-					<h2 data-part="headline">Half-width cell — stays stacked</h2>
-					<p data-part="summary">This card sits in a 1-of-2 cell, below its own <code>lg</code> tier, so the default <code>col</code> arrangement applies.</p>
-				</ui-content>
-			</cq-box>
-		</ui-card>
-		<ui-card variant="col lg:row lg:spl(1/1)" media="asr(16/9)">
-			<cq-box>
-				<ui-media><img src="/assets/images/quantum.png" alt="" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=240/assets/images/quantum.png 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/quantum.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/quantum.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/quantum.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1200/assets/images/quantum.png 1200w" sizes="auto, (min-width: 720px) min(50vw, 512px), (min-width: 540px) min(50vw, 512px), 100vw" loading="lazy" decoding="async"></ui-media>
-				<ui-content>
-					<small data-part="eyebrow">Technology</small>
-					<h2 data-part="headline">Half-width cell — stays stacked</h2>
-					<p data-part="summary">Identical markup to its neighbours; the cell width decides the arrangement.</p>
-				</ui-content>
-			</cq-box>
-		</ui-card>
-		<ui-card variant="col lg:row lg:spl(1/1)" media="asr(16/9)">
-			<cq-box>
-				<ui-media><img src="/assets/images/websummit.png" alt="" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=240/assets/images/websummit.png 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/websummit.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/websummit.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/websummit.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1200/assets/images/websummit.png 1200w" sizes="auto, (min-width: 720px) min(50vw, 512px), (min-width: 540px) min(50vw, 512px), 100vw" loading="lazy" decoding="async"></ui-media>
-				<ui-content>
-					<small data-part="eyebrow">Featured</small>
-					<h2 data-part="headline">Full-width cell — flips to a row</h2>
-					<p data-part="summary">The <code>grid(3a)</code> pattern gives this card the whole bottom row. Its own width crosses the card's <code>lg</code> container tier (44rem), so <code>lg:row lg:spl(1/1)</code> kicks in — media beside content.</p>
-					<nav data-part="actions"><a class="ui-button" href="#">Read more</a></nav>
-				</ui-content>
-			</cq-box>
-		</ui-card>
-	</lay-out>
-
-	<!-- ============================================================
-	     Hero — overlay (static). Content stacked over media with a scrim.
-	     ============================================================ -->
-	<h2>Hero — overlay</h2>
-	<p class="note">Content stacked over the media (<code>ovr(bs)</code>) with a scrim (<code>scm</code>); the headline scales to display size with <code>scl(xl)</code>. (Per-breakpoint media changes aren't responsive this round, so the overlay is applied at all widths.)</p>
-	<ui-card class="hero" variant="ovr(bs)" media="asr(16/9) obp(cc) scm" content="scl(xl)">
-		<cq-box>
-			<ui-media><img src="/assets/images/websummit.png" alt="" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=240/assets/images/websummit.png 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/websummit.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/websummit.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/websummit.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1200/assets/images/websummit.png 1200w" sizes="auto, 100vw" loading="lazy" decoding="async"></ui-media>
-			<ui-content>
-				<small data-part="eyebrow">Featured</small>
-				<strong data-part="headline">Web Innovators Summit 2025</strong>
-				<p data-part="summary">Two days exploring the future of web development and design — October 25–26, San Francisco Convention Center. Only the headline scales to display size; the eyebrow and summary stay readable.</p>
-				<nav data-part="actions"><a class="ui-button" href="#">View agenda</a></nav>
-			</ui-content>
-		</cq-box>
-	</ui-card>
-
-	<!-- ============================================================
-	     Overlay positions — realistic featured cards
-	     ============================================================ -->
-	<h2>Overlay — featured</h2>
-	<lay-out lg="columns(3)">
-		<ui-card variant="ovr(bs)" media="asr(3/4) obp(cc)" content="scl(lg)">
-			<cq-box>
-				<ui-media><img src="/assets/images/mindfulness.png" alt="" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=240/assets/images/mindfulness.png 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/mindfulness.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/mindfulness.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/mindfulness.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1200/assets/images/mindfulness.png 1200w" sizes="auto, (min-width: 720px) min(33.33vw, 341px), 100vw" loading="lazy" decoding="async"></ui-media>
-				<ui-content>
-					<small data-part="eyebrow">Wellbeing</small>
-					<strong data-part="headline">Small habits, calmer days</strong>
-				</ui-content>
-			</cq-box>
-		</ui-card>
-		<ui-card variant="ovr(cc)" media="asr(3/4) obp(cc)" content="scl(lg)">
-			<cq-box>
-				<ui-media><img src="/assets/images/hubble.png" alt="" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=240/assets/images/hubble.png 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/hubble.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/hubble.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/hubble.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1200/assets/images/hubble.png 1200w" sizes="auto, (min-width: 720px) min(33.33vw, 341px), 100vw" loading="lazy" decoding="async"></ui-media>
+				<ui-media><img src="/assets/images/quantum.png" alt="A gold quantum processor suspended above a circuit board" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=240/assets/images/quantum.png 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/quantum.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/quantum.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/quantum.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1200/assets/images/quantum.png 1200w" sizes="auto, (min-width: 720px) min(33.33vw, 341px), (min-width: 540px) min(50vw, 512px), 100vw" loading="lazy" decoding="async"></ui-media>
 				<ui-content>
 					<small data-part="eyebrow">Science</small>
-					<strong data-part="headline">What Hubble still teaches us</strong>
+					<h3 data-part="headline"><a data-part="cover" href="#">Quantum computing reaches a <ui-gradient-text>practical milestone</ui-gradient-text></a></h3>
+					<p data-part="summary">Error-corrected logical qubits ran a chemistry simulation faster than any classical machine.</p>
+					<address data-part="byline">
+						<ui-avatar><img src="/assets/images/avatar3.png" alt="" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=64,height=64/assets/images/avatar3.png 1x, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=128,height=128/assets/images/avatar3.png 2x" loading="lazy" decoding="async"></ui-avatar>
+						<span data-part="byline-who"><span>James Okoro</span><span>Science Desk</span></span><small data-part="dateline"><time datetime="2026-11-12">Nov 12, 2026</time><span data-part="reading-time">4 min read</span></small>
+					</address>
 				</ui-content>
 			</cq-box>
 		</ui-card>
-		<ui-card variant="ovr(be)" media="asr(3/4) obp(cc)" content="scl(lg)">
+
+		<ui-card variant="col" media="asr(16/9) hov(zoom) beacon(ts) beacon(red-700) beacon(ldr)">
 			<cq-box>
-				<ui-media><img src="/assets/images/brewandbean.png" alt="" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=240/assets/images/brewandbean.png 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/brewandbean.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/brewandbean.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/brewandbean.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1200/assets/images/brewandbean.png 1200w" sizes="auto, (min-width: 720px) min(33.33vw, 341px), 100vw" loading="lazy" decoding="async"></ui-media>
+				<ui-media><img src="/assets/images/government.png" alt="The parliament building seen across a public square" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=240/assets/images/government.png 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/government.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/government.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/government.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1200/assets/images/government.png 1200w" sizes="auto, (min-width: 720px) min(33.33vw, 341px), (min-width: 540px) min(50vw, 512px), 100vw" loading="lazy" decoding="async"><ui-beacon>Live</ui-beacon></ui-media>
 				<ui-content>
-					<small data-part="eyebrow">Food &amp; Drink</small>
-					<strong data-part="headline">The perfect pour-over</strong>
+					<small data-part="eyebrow">Politics</small>
+					<h3 data-part="headline"><a data-part="cover" href="#">Coalition agrees on a climate package</a></h3>
+					<p data-part="summary">A carbon border tariff and a national retrofit programme, after months of negotiation.</p>
+					<address data-part="byline">
+						<ui-avatar><img src="/assets/images/janesmith.png" alt="" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=64,height=64/assets/images/janesmith.png 1x, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=128,height=128/assets/images/janesmith.png 2x" loading="lazy" decoding="async"></ui-avatar>
+						<span data-part="byline-who"><span>Jane Smith</span><span>Political Correspondent</span></span><small data-part="dateline"><time datetime="2026-12-02">Today</time><span data-part="reading-time">3 min read</span></small>
+					</address>
 				</ui-content>
 			</cq-box>
 		</ui-card>
 	</lay-out>
 
 	<!-- ============================================================
-	     Media overlays — <ui-chip> label + <ui-sticker> callout
+	     Text on media — ovr(<cell>) places the text, scm follows it;
+	     pnl(sld) puts it on a panel; plc(<cell>) places it beside media
 	     ============================================================ -->
-	<h2>Media overlays — chip &amp; sticker</h2>
-	<p class="note">Overlay furniture lives inside <code>&lt;ui-media&gt;</code>; position and sub-theme come from the parent <code>media=</code> token (<code>chip(&lt;pos&gt;)</code> / <code>sticker(&lt;pos&gt;)</code>, <code>chip(&lt;hue&gt;-&lt;step&gt;)</code>). <code>&lt;ui-chip&gt;</code> is a pill label; <code>&lt;ui-sticker&gt;</code> is a disc, or a starburst with <code>variant="sh:burst"</code>.</p>
-	<lay-out lg="columns(3)">
-		<ui-card variant="col" media="asr(4/3) chip(be) chip(green-800) sticker(ts) sticker(red-700)">
+	<h2>Text on media</h2>
+	<lay-out md="columns(2)" lg="columns(3)">
+		<ui-card variant="ovr(ts)" media="asr(3/4) obp(cc) scm hov(zoom)" content="scl(lg)">
 			<cq-box>
-				<ui-media>
-					<img src="https://browser.style/assets/images/aurasoundpro.png" alt="" loading="lazy">
-					<ui-sticker>Featured</ui-sticker>
-					<ui-chip>New</ui-chip>
+				<ui-media><img src="/assets/images/elephants.png" alt="A herd of elephants crossing a river at sunset" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=240/assets/images/elephants.png 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/elephants.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/elephants.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/elephants.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1200/assets/images/elephants.png 1200w" sizes="auto, (min-width: 720px) min(33.33vw, 341px), (min-width: 540px) min(50vw, 512px), 100vw" loading="lazy" decoding="async"></ui-media>
+				<ui-content>
+					<small data-part="eyebrow">Wildlife</small>
+					<h3 data-part="headline"><a data-part="cover" href="#">Where the herds go at dusk</a></h3>
+					<p data-part="summary">Six weeks with the elephants of the Chobe river.</p>
+				</ui-content>
+			</cq-box>
+		</ui-card>
+
+		<ui-card variant="ovr(cc)" media="asr(3/4) obp(cc) scm(cc) scm(lg) hov(zoom)" content="scl(lg)">
+			<cq-box>
+				<ui-media><img src="/assets/images/hubble.png" alt="A pink and violet nebula full of young stars" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=240/assets/images/hubble.png 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/hubble.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/hubble.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/hubble.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1200/assets/images/hubble.png 1200w" sizes="auto, (min-width: 720px) min(33.33vw, 341px), (min-width: 540px) min(50vw, 512px), 100vw" loading="lazy" decoding="async"></ui-media>
+				<ui-content>
+					<small data-part="eyebrow">Planetarium · 21 December</small>
+					<h3 data-part="headline">A night under the stars</h3>
+					<p data-part="summary">The longest night of the year, on the biggest dome in the north.</p>
+					<nav data-part="actions"><a class="ui-button" data-icon="event-available" href="#">Book seats</a></nav>
+				</ui-content>
+			</cq-box>
+		</ui-card>
+
+		<ui-card variant="ovr(be)" media="asr(3/4) obp(cc) scm hov(zoom)" content="scl(lg)">
+			<cq-box>
+				<ui-media><img src="/assets/images/summer.jpg" alt="The sun setting over a calm sea, seen from the beach" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=240/assets/images/summer.jpg 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/summer.jpg 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/summer.jpg 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/summer.jpg 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1200/assets/images/summer.jpg 1200w" sizes="auto, (min-width: 720px) min(33.33vw, 341px), (min-width: 540px) min(50vw, 512px), 100vw" loading="lazy" decoding="async"></ui-media>
+				<ui-content>
+					<small data-part="eyebrow">West coast</small>
+					<h3 data-part="headline"><a data-part="cover" href="#">Long evenings by the sea</a></h3>
+					<p data-part="summary">Twelve beaches where the sun sets after ten.</p>
+				</ui-content>
+			</cq-box>
+		</ui-card>
+	</lay-out>
+
+	<lay-out lg="columns(2)">
+		<ui-card variant="ovr(cs)" media="asr(4/3) obp(cc) scm(lg) hov(zoom)" content="scl(lg) wid(sm) pad(lg)">
+			<cq-box>
+				<ui-media><img src="/assets/images/world.png" alt="A dark blue world map traced with glowing shipping routes" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=240/assets/images/world.png 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/world.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/world.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/world.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1200/assets/images/world.png 1200w" sizes="auto, (min-width: 720px) min(50vw, 512px), 100vw" loading="lazy" decoding="async"></ui-media>
+				<ui-content>
+					<small data-part="eyebrow">Trade</small>
+					<h3 data-part="headline"><a data-part="cover" href="#">The routes that feed the world</a></h3>
+					<p data-part="summary">Ninety per cent of everything travels by sea. We followed one container for forty days.</p>
+				</ui-content>
+			</cq-box>
+		</ui-card>
+
+		<ui-card variant="ovr(bs)" media="asr(4/3) obp(cc) hov(zoom)" content="pnl(sld) rds(md) wid(md) pad(md)" style="--ui-content-panel-m: var(--spacing-md);">
+			<cq-box>
+				<ui-media><img src="/assets/images/real_01.jpg" alt="Copenhagen rooftops and church spires at sunset" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=240/assets/images/real_01.jpg 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/real_01.jpg 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/real_01.jpg 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/real_01.jpg 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1200/assets/images/real_01.jpg 1200w" sizes="auto, (min-width: 720px) min(50vw, 512px), 100vw" loading="lazy" decoding="async"></ui-media>
+				<ui-content>
+					<small data-part="eyebrow">City guide</small>
+					<h3 data-part="headline"><a data-part="cover" href="#">48 hours in Copenhagen</a></h3>
+					<p data-part="summary">Harbour baths, smørrebrød and the best rooftop view in the city.</p>
+				</ui-content>
+			</cq-box>
+		</ui-card>
+	</lay-out>
+
+	<lay-out>
+	<ui-card variant="col md:row-r md:spl(1/1)" theme="orange-50" media="asr(4/3) obp(cc)" content="plc(bs) pad(lg) lg:pad(xl) scl(lg)">
+		<cq-box>
+			<ui-media><img src="/assets/images/carbonara.png" alt="A plate of spaghetti carbonara topped with pecorino and pepper" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=240/assets/images/carbonara.png 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/carbonara.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/carbonara.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/carbonara.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1200/assets/images/carbonara.png 1200w" sizes="auto, (min-width: 720px) min(50vw, 512px), 100vw" loading="lazy" decoding="async"></ui-media>
+			<ui-content>
+				<small data-part="eyebrow">Recipe · Rome</small>
+				<h3 data-part="headline"><a data-part="cover" href="#">Carbonara, the Roman way</a></h3>
+				<p data-part="summary">Guanciale, pecorino, egg yolks and pepper. No cream, and the pan comes off the heat before the eggs go in.</p>
+				<ul data-part="list">
+					<li data-icon="timer">25 minutes</li>
+					<li data-icon="skillet">One pan</li>
+					<li data-icon="groups">Serves 4</li>
+				</ul>
+			</ui-content>
+		</cq-box>
+	</ui-card>
+	</lay-out>
+
+	<!-- ============================================================
+	     Shop — furniture: chip top-start, sticker top-end, save bottom-end
+	     ============================================================ -->
+	<h2>Shop</h2>
+	<lay-out md="columns(2)" lg="columns(3)">
+		<ui-card variant="col" media="asr(1/1) sticker(te) sticker(red-700) sticker(xl) sticker(sh:spark) save(be)">
+			<cq-box>
+				<ui-media id="shop-aurasound">
+					<img src="/assets/images/aurasoundpro.png" alt="AuraSound Pro portable speaker in matte black" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=240/assets/images/aurasoundpro.png 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/aurasoundpro.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/aurasoundpro.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/aurasoundpro.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1200/assets/images/aurasoundpro.png 1200w" sizes="auto, (min-width: 720px) min(33.33vw, 341px), (min-width: 540px) min(50vw, 512px), 100vw" loading="lazy" decoding="async">
+					<ui-sticker><small>Save</small><strong>20%</strong></ui-sticker>
+					<ui-save><button type="button" command="--save" commandfor="shop-aurasound" aria-label="Save AuraSound Pro"><ui-icon type="shape" shape="heart" variant="outline"></ui-icon></button></ui-save>
 				</ui-media>
 				<ui-content>
 					<small data-part="eyebrow">Audio</small>
-					<h2 data-part="headline">AuraSound Pro</h2>
-					<p data-part="summary">Sticker top-left, chip bottom-right.</p>
+					<h3 data-part="headline"><a data-part="cover" href="#">AuraSound Pro</a></h3>
+					<div data-part="rating">
+						<input class="ui-rating" type="range" min="1" max="5" value="4.5" step="0.01" disabled aria-hidden="true">
+						<span data-sr>Rated 4.5 out of 5 from 1,247 reviews</span>
+						<span aria-hidden="true">4.5 (1,247)</span>
+					</div>
+					<p data-part="price">$279 <del>$349</del></p>
+					<nav data-part="actions"><button class="ui-button" type="button" data-variant="accent" data-icon="shopping-cart" aria-label="Add to cart: AuraSound Pro">Add to cart</button></nav>
 				</ui-content>
 			</cq-box>
 		</ui-card>
 
-		<ui-card variant="col" media="asr(4/3) sticker(te) sticker(red-700)">
+		<ui-card variant="col" media="asr(1/1) nav(mrk) mrk(pll) chip(ts) chip(gray-900) save(be)">
 			<cq-box>
-				<ui-media>
-					<img src="https://browser.style/assets/images/soundwavemini.png" alt="" loading="lazy">
-					<ui-sticker variant="sh:burst">-28%</ui-sticker>
+				<ui-media id="shop-bag">
+					<img src="/assets/images/dali-3.png" alt="Persistence handbag in brown leather with a gold twig handle, on a rock by the sea" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=240/assets/images/dali-3.png 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/dali-3.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/dali-3.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/dali-3.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1200/assets/images/dali-3.png 1200w" sizes="auto, (min-width: 720px) min(33.33vw, 341px), (min-width: 540px) min(50vw, 512px), 100vw" loading="lazy" decoding="async">
+					<img src="/assets/images/dali-1.png" alt="Persistence handbag, front view on a white background" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=240/assets/images/dali-1.png 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/dali-1.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/dali-1.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/dali-1.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1200/assets/images/dali-1.png 1200w" sizes="auto, (min-width: 720px) min(33.33vw, 341px), (min-width: 540px) min(50vw, 512px), 100vw" loading="lazy" decoding="async">
+					<img src="/assets/images/dali-2.png" alt="A woman in a white dress carrying the Persistence handbag" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=240/assets/images/dali-2.png 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/dali-2.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/dali-2.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/dali-2.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1200/assets/images/dali-2.png 1200w" sizes="auto, (min-width: 720px) min(33.33vw, 341px), (min-width: 540px) min(50vw, 512px), 100vw" loading="lazy" decoding="async">
+					<img src="/assets/images/dali-4.png" alt="The Persistence handbag on a seaside terrace" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=240/assets/images/dali-4.png 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/dali-4.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/dali-4.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/dali-4.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1200/assets/images/dali-4.png 1200w" sizes="auto, (min-width: 720px) min(33.33vw, 341px), (min-width: 540px) min(50vw, 512px), 100vw" loading="lazy" decoding="async">
+					<ui-chip>New in</ui-chip>
+					<ui-save><button type="button" command="--save" commandfor="shop-bag" aria-label="Save Persistence handbag"><ui-icon type="shape" shape="heart" variant="outline"></ui-icon></button></ui-save>
 				</ui-media>
 				<ui-content>
-					<small data-part="eyebrow">Speakers</small>
-					<h2 data-part="headline">SoundWave Mini</h2>
-					<p data-part="summary">Starburst discount sticker, top-right.</p>
+					<small data-part="eyebrow">Atelier collection</small>
+					<h3 data-part="headline"><a data-part="cover" href="#">Persistence handbag</a></h3>
+					<div data-part="rating">
+						<input class="ui-rating" type="range" min="1" max="5" value="4.9" step="0.01" disabled aria-hidden="true">
+						<span data-sr>Rated 4.9 out of 5 from 86 reviews</span>
+						<span aria-hidden="true">4.9 (86)</span>
+					</div>
+					<p data-part="price">$1,290</p>
+					<nav data-part="actions"><button class="ui-button" type="button" data-variant="accent" data-icon="shopping-cart" aria-label="Add to cart: Persistence handbag">Add to cart</button></nav>
 				</ui-content>
 			</cq-box>
 		</ui-card>
 
-		<ui-card variant="col" media="asr(4/3) chip(bs) chip(accent-700) sticker(te) sticker(orange-400)">
+		<ui-card variant="col" media="asr(1/1) chip(ts) chip(green-100) save(be)">
 			<cq-box>
-				<ui-media>
-					<img src="https://browser.style/assets/images/quickboil.png" alt="" loading="lazy">
-					<ui-chip>Editor's pick</ui-chip>
-					<ui-sticker>Sale</ui-sticker>
+				<ui-media id="shop-watch">
+					<img src="/assets/images/fittrackpro.png" alt="FitTrack Pro smartwatch with a black strap" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=240/assets/images/fittrackpro.png 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/fittrackpro.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/fittrackpro.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/fittrackpro.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1200/assets/images/fittrackpro.png 1200w" sizes="auto, (min-width: 720px) min(33.33vw, 341px), (min-width: 540px) min(50vw, 512px), 100vw" loading="lazy" decoding="async">
+					<ui-chip>In stock</ui-chip>
+					<ui-save><button type="button" command="--save" commandfor="shop-watch" aria-label="Save FitTrack Pro"><ui-icon type="shape" shape="heart" variant="outline"></ui-icon></button></ui-save>
 				</ui-media>
 				<ui-content>
-					<small data-part="eyebrow">Kitchen</small>
-					<h2 data-part="headline">QuickBoil Kettle</h2>
-					<p data-part="summary">Chip bottom-left (accent), sticker top-right (orange).</p>
-				</ui-content>
-			</cq-box>
-		</ui-card>
-	</lay-out>
-
-	<!-- Video + bare scroller -->
-	<h2>Video &amp; multi-source scroller</h2>
-	<p class="note"><code>&lt;ui-media&gt;</code> accepts a <code>&lt;video&gt;</code> (native controls/poster) just like an image. Add <code>media="nav"</code> for multiple sources — a flex scroll-snap row. <code>nav(non)</code> leaves it a bare swipe scroller, no JS.</p>
-	<lay-out lg="columns(2)">
-		<ui-card variant="col" media="asr(16/9) chip(ts) chip(blue-900)">
-			<cq-box>
-				<ui-media>
-					<video src="/assets/video/river.mp4" poster="https://browser.style/assets/images/river.png" controls muted loop playsinline></video>
-					<ui-chip>Video</ui-chip>
-				</ui-media>
-				<ui-content>
-					<small data-part="eyebrow">Nature</small>
-					<h2 data-part="headline">A quieter river</h2>
-					<p data-part="summary">Native <code>&lt;video&gt;</code> fills the media frame with the same <code>object-fit: cover</code> as an image.</p>
-				</ui-content>
-			</cq-box>
-		</ui-card>
-
-		<ui-card variant="col" media="asr(16/9) nav(non) chip(te) chip(accent-700)">
-			<cq-box>
-				<ui-media>
-					<img src="https://browser.style/assets/images/destinations.png" alt="" loading="lazy">
-					<img src="https://browser.style/assets/images/river.png" alt="" loading="lazy">
-					<img src="https://browser.style/assets/images/mindfulness.png" alt="" loading="lazy">
-					<img src="https://browser.style/assets/images/gastronomy.png" alt="" loading="lazy">
-					<ui-chip>4 photos</ui-chip>
-				</ui-media>
-				<ui-content>
-					<small data-part="eyebrow">Travel</small>
-					<h2 data-part="headline">Bare swipe scroller</h2>
-					<p data-part="summary">Four sources in a scroll-snap row — <code>nav(non)</code>, swipe only.</p>
-				</ui-content>
-			</cq-box>
-		</ui-card>
-	</lay-out>
-
-	<!-- Carousel — CSS-only markers + arrows -->
-	<h2>Carousel — <code>media="nav"</code></h2>
-	<p class="note">A scroll-snap row of sources, plus CSS-only navigation dots (<code>::scroll-marker</code>) and prev/next arrows (<code>::scroll-button()</code>) shown by default. No JavaScript. Chromium-only for now — elsewhere it degrades to the plain swipe scroller.</p>
-	<lay-out lg="columns(2)">
-		<ui-card variant="col" media="asr(16/9) nav" content="scl(lg)">
-			<cq-box>
-				<ui-media>
-					<img src="https://browser.style/assets/images/destinations.png" alt="" loading="lazy">
-					<img src="https://browser.style/assets/images/river.png" alt="" loading="lazy">
-					<img src="https://browser.style/assets/images/mindfulness.png" alt="" loading="lazy">
-					<img src="https://browser.style/assets/images/gastronomy.png" alt="" loading="lazy">
-				</ui-media>
-				<ui-content>
-					<small data-part="eyebrow">Travel</small>
-					<h2 data-part="headline">Slow-travel carousel</h2>
-					<p data-part="summary">Swipe, click an arrow or tap a dot — pure CSS scroll-markers.</p>
-				</ui-content>
-			</cq-box>
-		</ui-card>
-
-		<ui-card variant="row spl(1/1)" media="asr(1/1) nav" content="scl(md)">
-			<cq-box>
-				<ui-media>
-					<img src="https://browser.style/assets/images/hubble.png" alt="" loading="lazy">
-					<img src="https://browser.style/assets/images/quantum.png" alt="" loading="lazy">
-					<img src="https://browser.style/assets/images/websummit.png" alt="" loading="lazy">
-				</ui-media>
-				<ui-content>
-					<small data-part="eyebrow">Science</small>
-					<h2 data-part="headline">Carousel beside content</h2>
-					<p data-part="summary">A carousel works in any arrangement — here it's the media half of a <code>row</code> card.</p>
-					<nav data-part="actions"><a class="ui-button" href="#">Explore</a></nav>
-				</ui-content>
-			</cq-box>
-		</ui-card>
-	</lay-out>
-
-	<!-- Carousel controls — pick pieces + theme them -->
-	<h2>Carousel controls &amp; theming</h2>
-	<p class="note">Pick controls with <code>nav(mrk)</code>, <code>nav(arw)</code>, bare <code>nav</code> (both), or <code>nav(non)</code>. Colours, dot size and the arrow glyphs are all tokens.</p>
-	<lay-out lg="columns(3)">
-		<ui-card variant="col" media="asr(4/3) nav(mrk)" content="scl(sm)">
-			<cq-box>
-				<ui-media>
-					<img src="https://browser.style/assets/images/destinations.png" alt="" loading="lazy">
-					<img src="https://browser.style/assets/images/river.png" alt="" loading="lazy">
-					<img src="https://browser.style/assets/images/mindfulness.png" alt="" loading="lazy">
-				</ui-media>
-				<ui-content><small data-part="eyebrow">nav(mrk)</small><h2 data-part="headline">Markers only</h2></ui-content>
-			</cq-box>
-		</ui-card>
-
-		<ui-card variant="col" media="asr(4/3) nav(arw)" content="scl(sm)">
-			<cq-box>
-				<ui-media>
-					<img src="https://browser.style/assets/images/gastronomy.png" alt="" loading="lazy">
-					<img src="https://browser.style/assets/images/brewandbean.png" alt="" loading="lazy">
-					<img src="https://browser.style/assets/images/quickboil.png" alt="" loading="lazy">
-				</ui-media>
-				<ui-content><small data-part="eyebrow">nav(arw)</small><h2 data-part="headline">Arrows only</h2></ui-content>
-			</cq-box>
-		</ui-card>
-
-		<ui-card variant="col" media="asr(4/3) nav" content="scl(sm)"
-			style="--ui-carousel-marker-bg: rgb(0 0 0 / 0.25); --ui-carousel-marker-active: var(--color-accent); --ui-carousel-arrow-bg: var(--color-accent);">
-			<cq-box>
-				<ui-media>
-					<img src="https://browser.style/assets/images/hubble.png" alt="" loading="lazy">
-					<img src="https://browser.style/assets/images/quantum.png" alt="" loading="lazy">
-					<img src="https://browser.style/assets/images/websummit.png" alt="" loading="lazy">
-				</ui-media>
-				<ui-content><small data-part="eyebrow">themed</small><h2 data-part="headline">Accent circle via <code>--ui-carousel-arrow-bg</code></h2></ui-content>
-			</cq-box>
-		</ui-card>
-	</lay-out>
-
-	<!-- ============================================================
-	     Themes — theme=
-	     ============================================================ -->
-	<h2>Themes — <code>theme=</code></h2>
-	<p class="note">The same card in default, <code>theme="gray-800 dark"</code> and <code>theme="gray-800 dark"</code> with a <code>--ui-card-dark-bg</code> accent override (the branded surface). The shared <code>theme=</code> axis remaps surface, ink, eyebrow and tag colours; the <code>dark</code> modifier flips <code>color-scheme</code>. Full docs: <a href="../../base/theme.md">theme.md</a>.</p>
-	<lay-out lg="columns(3)">
-		<ui-card variant="col" media="asr(16/9)">
-			<cq-box>
-				<ui-media><img src="/assets/images/fittrackpro.png" alt="" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=240/assets/images/fittrackpro.png 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/fittrackpro.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/fittrackpro.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/fittrackpro.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1200/assets/images/fittrackpro.png 1200w" sizes="auto, (min-width: 720px) min(33.33vw, 341px), 100vw" loading="lazy" decoding="async"></ui-media>
-				<ui-content>
-					<small data-part="eyebrow">Membership</small>
-					<h2 data-part="headline">FitTrack Pro</h2>
-					<p data-part="summary">Everything in Starter, plus unlimited workouts, coaching and priority support.</p>
-					<ul data-part="tags"><li><a href="#">Popular</a></li></ul>
-					<nav data-part="actions"><a class="ui-button" href="#">Choose plan</a></nav>
-				</ui-content>
-			</cq-box>
-		</ui-card>
-
-		<ui-card variant="col" theme="gray-800 dark" media="asr(16/9)">
-			<cq-box>
-				<ui-media><img src="/assets/images/fittrackpro.png" alt="" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=240/assets/images/fittrackpro.png 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/fittrackpro.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/fittrackpro.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/fittrackpro.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1200/assets/images/fittrackpro.png 1200w" sizes="auto, (min-width: 720px) min(33.33vw, 341px), 100vw" loading="lazy" decoding="async"></ui-media>
-				<ui-content>
-					<small data-part="eyebrow">Membership</small>
-					<h2 data-part="headline">FitTrack Pro</h2>
-					<p data-part="summary">Everything in Starter, plus unlimited workouts, coaching and priority support.</p>
-					<ul data-part="tags"><li><a href="#">Popular</a></li></ul>
-					<nav data-part="actions"><a class="ui-button" href="#">Choose plan</a></nav>
-				</ui-content>
-			</cq-box>
-		</ui-card>
-
-		<ui-card variant="col" theme="gray-800 dark" media="asr(16/9)" style="--ui-card-dark-bg: var(--color-accent); --ui-card-dark-ink: #fff; --ui-card-dark-accent: rgb(255 255 255 / 0.75);">
-			<cq-box>
-				<ui-media><img src="/assets/images/fittrackpro.png" alt="" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=240/assets/images/fittrackpro.png 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/fittrackpro.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/fittrackpro.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/fittrackpro.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1200/assets/images/fittrackpro.png 1200w" sizes="auto, (min-width: 720px) min(33.33vw, 341px), 100vw" loading="lazy" decoding="async"></ui-media>
-				<ui-content>
-					<small data-part="eyebrow">Membership</small>
-					<h2 data-part="headline">FitTrack Pro</h2>
-					<p data-part="summary">Everything in Starter, plus unlimited workouts, coaching and priority support.</p>
-					<ul data-part="tags"><li><a href="#">Popular</a></li></ul>
-					<nav data-part="actions"><a class="ui-button" href="#">Choose plan</a></nav>
+					<small data-part="eyebrow">Wearables</small>
+					<h3 data-part="headline"><a data-part="cover" href="#">FitTrack Pro</a></h3>
+					<div data-part="rating">
+						<input class="ui-rating" type="range" min="1" max="5" value="4.2" step="0.01" disabled aria-hidden="true">
+						<span data-sr>Rated 4.2 out of 5 from 412 reviews</span>
+						<span aria-hidden="true">4.2 (412)</span>
+					</div>
+					<p data-part="price">$199</p>
+					<nav data-part="actions"><button class="ui-button" type="button" data-variant="accent" data-icon="shopping-cart" aria-label="Add to cart: FitTrack Pro">Add to cart</button></nav>
 				</ui-content>
 			</cq-box>
 		</ui-card>
 	</lay-out>
 
 	<!-- ============================================================
-	     Themes — glass
+	     Galleries — nav carousels in listing cards
 	     ============================================================ -->
-	<h2>Themes — <code>theme="… glass"</code></h2>
-	<p class="note">The <code>glass</code> modifier turns any theme colour into a material: a translucent fill plus a backdrop blur and saturation boost. With no colour token it is a neutral frost that takes its hue from whatever it sits over — hence the photo behind this section. <code>glass</code> composes with <code>ink</code>, <code>dark</code> and <code>border</code> (which draws the specular rim and keeps the fill). Reach for a light step such as <code>green-100 glass</code> whenever text is involved — a bare <code>green-800 glass</code> puts the hue's ink on a translucent version of that same hue. That goes double for badges, which always show their ink. Note this stage pins <code>color-scheme: light</code>: a step is a <code>light-dark()</code> pair that follows the <em>page</em> scheme, so a region whose real backdrop is a bright photo has to say so — that is what the <code>light</code>/<code>dark</code> modifiers are for. Full docs: <a href="../../base/theme.md#glass">theme.md § Glass</a>.</p>
+	<h2>Stays</h2>
+	<lay-out lg="columns(2)">
+		<ui-card variant="col" media="asr(4/3) nav chip(ts) chip(white) save(te)">
+			<cq-box>
+				<ui-media id="stay-masseria">
+					<img src="/assets/images/rental_01.jpg" alt="The stone farmhouse seen from the garden, with olive trees and bougainvillea" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=240/assets/images/rental_01.jpg 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/rental_01.jpg 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/rental_01.jpg 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/rental_01.jpg 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1200/assets/images/rental_01.jpg 1200w" sizes="auto, (min-width: 720px) min(50vw, 512px), 100vw" loading="lazy" decoding="async">
+					<img src="/assets/images/rental_02.jpg" alt="The pool terrace with sun loungers and palms" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=240/assets/images/rental_02.jpg 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/rental_02.jpg 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/rental_02.jpg 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/rental_02.jpg 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1200/assets/images/rental_02.jpg 1200w" sizes="auto, (min-width: 720px) min(50vw, 512px), 100vw" loading="lazy" decoding="async">
+					<img src="/assets/images/rental_03.jpg" alt="A bedroom with stone walls and a wrought-iron bed" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=240/assets/images/rental_03.jpg 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/rental_03.jpg 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/rental_03.jpg 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/rental_03.jpg 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1200/assets/images/rental_03.jpg 1200w" sizes="auto, (min-width: 720px) min(50vw, 512px), 100vw" loading="lazy" decoding="async">
+					<img src="/assets/images/rental_04.jpg" alt="A bathroom in local stone with a walk-in shower" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=240/assets/images/rental_04.jpg 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/rental_04.jpg 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/rental_04.jpg 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/rental_04.jpg 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1200/assets/images/rental_04.jpg 1200w" sizes="auto, (min-width: 720px) min(50vw, 512px), 100vw" loading="lazy" decoding="async">
+					<ui-chip>Guest favourite</ui-chip>
+					<ui-save><button type="button" command="--save" commandfor="stay-masseria" aria-label="Save Masseria Lucia"><ui-icon type="shape" shape="heart" variant="outline"></ui-icon></button></ui-save>
+				</ui-media>
+				<ui-content>
+					<small data-part="eyebrow">Puglia, Italy</small>
+					<h3 data-part="headline"><a data-part="cover" href="#">Masseria Lucia</a></h3>
+					<p data-part="summary">A restored stone farmhouse in an olive grove outside Ostuni, with a walled garden and a heated pool.</p>
+					<ul data-part="list">
+						<li data-icon="bed">3 bedrooms</li>
+						<li data-icon="bathtub">2 baths</li>
+						<li data-icon="pool">Private pool</li>
+					</ul>
+					<p data-part="price">€320 <small>per night</small></p>
+				</ui-content>
+			</cq-box>
+		</ui-card>
+
+		<ui-card variant="col" media="asr(4/3) nav(mrk) mrk(bar) chip(ts) chip(accent-700) save(te)">
+			<cq-box>
+				<ui-media id="stay-apartment">
+					<img src="/assets/images/real_02.jpg" alt="A bright living room with plants and a dining table" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=240/assets/images/real_02.jpg 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/real_02.jpg 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/real_02.jpg 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/real_02.jpg 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1200/assets/images/real_02.jpg 1200w" sizes="auto, (min-width: 720px) min(50vw, 512px), 100vw" loading="lazy" decoding="async">
+					<img src="/assets/images/real_03.jpg" alt="A white galley kitchen" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=240/assets/images/real_03.jpg 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/real_03.jpg 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/real_03.jpg 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/real_03.jpg 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1200/assets/images/real_03.jpg 1200w" sizes="auto, (min-width: 720px) min(50vw, 512px), 100vw" loading="lazy" decoding="async">
+					<img src="/assets/images/real_04.jpg" alt="Dining area with large windows" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=240/assets/images/real_04.jpg 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/real_04.jpg 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/real_04.jpg 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/real_04.jpg 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1200/assets/images/real_04.jpg 1200w" sizes="auto, (min-width: 720px) min(50vw, 512px), 100vw" loading="lazy" decoding="async">
+					<img src="/assets/images/real_06.jpg" alt="A calm bedroom with a round mirror" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=240/assets/images/real_06.jpg 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/real_06.jpg 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/real_06.jpg 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/real_06.jpg 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1200/assets/images/real_06.jpg 1200w" sizes="auto, (min-width: 720px) min(50vw, 512px), 100vw" loading="lazy" decoding="async">
+					<ui-chip>Open house Sunday</ui-chip>
+					<ui-save><button type="button" command="--save" commandfor="stay-apartment" aria-label="Save Frederiksberg apartment"><ui-icon type="shape" shape="heart" variant="outline"></ui-icon></button></ui-save>
+				</ui-media>
+				<ui-content>
+					<small data-part="eyebrow">Frederiksberg · For sale</small>
+					<h3 data-part="headline"><a data-part="cover" href="#">Light-filled flat by the park</a></h3>
+					<p data-part="summary">Four rooms on the third floor, with south-facing windows and original wooden floors.</p>
+					<ul data-part="list">
+						<li data-icon="square-foot">112 m²</li>
+						<li data-icon="bed">2 bedrooms</li>
+						<li data-icon="balcony">Balcony</li>
+					</ul>
+					<p data-part="price">DKK 6,950,000</p>
+				</ui-content>
+			</cq-box>
+		</ui-card>
+	</lay-out>
+
+	<!-- ============================================================
+	     Video — a native <video> in a row card
+	     ============================================================ -->
+	<h2>Watch</h2>
+	<lay-out>
+	<ui-card variant="col lg:row lg:spl(2/1)" theme="gray-900 dark" media="asr(16/9) chip(ts) chip(white)" content="lg:pad(lg) lg:plc(cs)">
+		<cq-box>
+			<ui-media>
+				<video src="/assets/video/river.mp4" poster="/assets/images/river.png" controls muted loop playsinline preload="none" aria-label="A forest river running over stones"></video>
+				<ui-chip data-icon="play-circle">Short film</ui-chip>
+			</ui-media>
+			<ui-content>
+				<small data-part="eyebrow">Nature · 0:16</small>
+				<h3 data-part="headline">A quieter river</h3>
+				<p data-part="summary">Sixteen seconds of a forest stream, filmed at first light. Turn the sound on.</p>
+			</ui-content>
+		</cq-box>
+	</ui-card>
+	</lay-out>
+
+	<!-- ============================================================
+	     Plans — theme= on text-only cards
+	     ============================================================ -->
+	<h2>Plans</h2>
+	<lay-out md="columns(3)">
+		<ui-card variant="vis(content) bdr" content="pad(lg)">
+			<cq-box>
+				<ui-content>
+					<small data-part="eyebrow">Starter</small>
+					<h3 data-part="headline">Free</h3>
+					<p data-part="summary">For getting into a routine.</p>
+					<ul data-part="list" data-variant="checked">
+						<li>Workout library</li>
+						<li>Step and sleep tracking</li>
+						<li>One connected device</li>
+					</ul>
+					<nav data-part="actions"><a class="ui-button" href="#">Get started</a></nav>
+				</ui-content>
+			</cq-box>
+		</ui-card>
+
+		<ui-card variant="vis(content)" theme="gray-900 dark" content="pad(lg)">
+			<cq-box>
+				<ui-content>
+					<p data-part="meta"><ui-chip theme="accent-200">Most popular</ui-chip></p>
+					<small data-part="eyebrow">Pro</small>
+					<h3 data-part="headline">$19 <small>/ month</small></h3>
+					<p data-part="summary">Coaching that adapts to you.</p>
+					<ul data-part="list" data-variant="checked">
+						<li>Everything in Starter</li>
+						<li>1:1 coaching sessions</li>
+						<li>Advanced sleep analytics</li>
+					</ul>
+					<nav data-part="actions"><a class="ui-button" data-variant="accent" data-icon="rocket-launch" href="#">Start free trial</a></nav>
+				</ui-content>
+			</cq-box>
+		</ui-card>
+
+		<ui-card variant="vis(content)" theme="accent-100" content="pad(lg)">
+			<cq-box>
+				<ui-content>
+					<small data-part="eyebrow">Team</small>
+					<h3 data-part="headline">$12 <small>/ seat</small></h3>
+					<p data-part="summary">For clubs, studios and offices.</p>
+					<ul data-part="list" data-variant="checked">
+						<li>Everything in Pro</li>
+						<li>Group challenges</li>
+						<li>Admin dashboard</li>
+					</ul>
+					<nav data-part="actions"><a class="ui-button" data-icon="call" href="#">Talk to sales</a></nav>
+				</ui-content>
+			</cq-box>
+		</ui-card>
+	</lay-out>
+
+	<!-- ============================================================
+	     Glass — theme="… glass" over a photo
+	     ============================================================ -->
+	<h2>Glass</h2>
 	<div class="glass-stage">
-		<lay-out md="columns(2)" lg="columns(4)">
-			<ui-card variant="col" theme="glass" content="pad(md)">
+		<lay-out md="columns(3)">
+			<ui-card variant="vis(content)" theme="glass border" content="pad(lg)">
 				<cq-box>
 					<ui-content>
-						<small data-part="eyebrow">No colour token</small>
-						<h2 data-part="headline">Frost</h2>
-						<p data-part="summary"><code>theme="glass"</code> — the colourless material. Set <code>--ui-theme-glass-bg</code> to <code>#0000</code> for fully clear.</p>
+						<small data-part="eyebrow">Copenhagen · Now</small>
+						<h3 data-part="headline">12° and clearing</h3>
+						<p data-part="summary">Light rain until two, then sun through the leaves.</p>
 					</ui-content>
 				</cq-box>
 			</ui-card>
-
-			<ui-card variant="col" theme="green-800 glass" content="pad(md)">
+			<ui-card variant="vis(content)" theme="glass border" content="pad(lg)">
 				<cq-box>
 					<ui-content>
-						<small data-part="eyebrow">Coloured</small>
-						<h2 data-part="headline">Green glass</h2>
-						<p data-part="summary"><code>theme="green-800 glass"</code> — the hue at ~38% alpha over the blur.</p>
+						<small data-part="eyebrow">Forest walks</small>
+						<h3 data-part="headline">Six trails within an hour</h3>
+						<p data-part="summary">Beech woods at their most golden this week.</p>
+						<nav data-part="actions"><a class="ui-button" data-icon="landscape" href="#">See the trails</a></nav>
 					</ui-content>
 				</cq-box>
 			</ui-card>
-
-			<ui-card variant="col" theme="green-100 glass" content="pad(md)">
+			<ui-card variant="vis(content)" theme="glass border" content="pad(lg)">
 				<cq-box>
 					<ui-content>
-						<small data-part="eyebrow">Softened</small>
-						<h2 data-part="headline">Light green glass</h2>
-						<p data-part="summary"><code>theme="green-100 glass"</code> — a light step tints first, so the gentlest form.</p>
+						<small data-part="eyebrow">Tonight · 18–23</small>
+						<h3 data-part="headline">Harvest market</h3>
+						<p data-part="summary">Cider, chestnuts and forty growers in the old meat market.</p>
 					</ui-content>
 				</cq-box>
 			</ui-card>
-
-			<ui-card variant="col" theme="green-300 glass" content="pad(md)">
-				<cq-box>
-					<ui-content>
-						<small data-part="eyebrow">Fainter</small>
-						<h2 data-part="headline">Mid green glass</h2>
-						<p data-part="summary"><code>theme="green-300 glass"</code> — a mid step: a stronger tint under the glass fade.</p>
-					</ui-content>
-				</cq-box>
-			</ui-card>
-
-			<ui-card variant="col" theme="blue-900 glass border" content="pad(md)">
-				<cq-box>
-					<ui-content>
-						<small data-part="eyebrow">Specular rim</small>
-						<h2 data-part="headline">Glass + border</h2>
-						<p data-part="summary"><code>theme="blue-900 glass border"</code> — the bright hairline is the existing <code>border</code> token, and the fill survives.</p>
-					</ui-content>
-				</cq-box>
-			</ui-card>
-
-			<ui-card variant="col" theme="glass border(bs) border(md)" content="pad(md)">
-				<cq-box>
-					<ui-content>
-						<small data-part="eyebrow">One edge</small>
-						<h2 data-part="headline">Top rule only</h2>
-						<p data-part="summary"><code>theme="glass border(bs) border(md)"</code> — every side/width/style arg works unchanged.</p>
-					</ui-content>
-				</cq-box>
-			</ui-card>
-
-			<ui-card variant="col" theme="gray-700 glass dark" content="pad(md)">
-				<cq-box>
-					<ui-content>
-						<small data-part="eyebrow">Dark scheme</small>
-						<h2 data-part="headline">Gray glass</h2>
-						<p data-part="summary"><code>theme="gray-700 glass dark"</code> — <code>dark</code> re-tones the descendants as usual.</p>
-					</ui-content>
-				</cq-box>
-			</ui-card>
-
-			<ui-card variant="col" theme="blue-100 glass ink" content="pad(md)">
-				<cq-box>
-					<ui-content>
-						<small data-part="eyebrow">Hue ink</small>
-						<h2 data-part="headline">Glass + ink</h2>
-						<p data-part="summary"><code>theme="blue-100 glass ink"</code> — text takes the <em>base colour</em>, never the paired white. Pair <code>ink</code> with a light step over busy imagery, or the hue sits on itself.</p>
-					</ui-content>
-				</cq-box>
-			</ui-card>
-		</lay-out>
-
-		<p style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
-			<ui-chip theme="glass">frost</ui-chip>
-			<ui-chip theme="red-200 glass">red-200 glass</ui-chip>
-			<ui-chip theme="green-100 glass">green-100 glass</ui-chip>
-			<ui-chip theme="blue-100 glass border">rimmed</ui-chip>
-		</p>
-
-		<lay-out theme="glass" style="border-radius: var(--radius-md); padding: var(--spacing-md);">
-			<p>A <code>&lt;lay-out theme="glass"&gt;</code> band — the axis is the same on layouts, groups, cards, chips and stickers.</p>
 		</lay-out>
 	</div>
 
 	<!-- ============================================================
-	     Profile + product — row, realistic
+	     People — profile row + quotation
 	     ============================================================ -->
-	<h2>Profile &amp; product</h2>
+	<h2>People</h2>
 	<lay-out lg="columns(2)">
-		<ui-card variant="row spl(1/2)" media="asr(1/1)">
+		<ui-card variant="row spl(1/2)" media="asr(3/4)" content="plc(cs)">
 			<cq-box>
-				<ui-media><img src="/assets/images/janesmith.png" alt="" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=240/assets/images/janesmith.png 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/janesmith.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/janesmith.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/janesmith.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1200/assets/images/janesmith.png 1200w" sizes="auto, (min-width: 720px) min(50vw, 512px), 100vw" loading="lazy" decoding="async"></ui-media>
+				<ui-media><img src="/assets/images/janesmith.png" alt="Portrait of Jane Smith" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=240/assets/images/janesmith.png 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/janesmith.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/janesmith.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/janesmith.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1200/assets/images/janesmith.png 1200w" sizes="auto, (min-width: 720px) min(16.67vw, 171px), 50vw" loading="lazy" decoding="async"></ui-media>
 				<ui-content>
-					<small data-part="eyebrow">Chief Political Correspondent</small>
-					<h2 data-part="headline">Jane Smith</h2>
-					<p data-part="subheadline">Global affairs desk · London</p>
-					<p data-part="summary">Covering international trade and diplomacy for over a decade. Frequent speaker and award-winning columnist.</p>
-					<nav data-part="actions"><a class="ui-button" href="#">View profile</a></nav>
+					<small data-part="eyebrow">Political Correspondent</small>
+					<h3 data-part="headline"><a data-part="cover" href="#">Jane Smith</a></h3>
+					<p data-part="summary">Fifteen years on trade and diplomacy, from Brussels to Geneva.</p>
+					<ul data-part="list">
+						<li data-icon="location-on">London</li>
+						<li data-icon="mail">jane@example.com</li>
+					</ul>
 				</ui-content>
 			</cq-box>
 		</ui-card>
 
-		<ui-card variant="row spl(1/2)" media="asr(1/1)">
+		<ui-card variant="vis(content)" theme="gray-100" content="scl(lg) pad(lg) plc(cs)">
 			<cq-box>
-				<ui-media><img src="/assets/images/ergochair.png" alt="" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=240/assets/images/ergochair.png 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/ergochair.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/ergochair.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/ergochair.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1200/assets/images/ergochair.png 1200w" sizes="auto, (min-width: 720px) min(50vw, 512px), 100vw" loading="lazy" decoding="async"></ui-media>
 				<ui-content>
-					<small data-part="eyebrow">Best seller</small>
-					<h2 data-part="headline">ErgoChair Pro</h2>
-					<p data-part="subheadline">USD 349 · free shipping</p>
-					<p data-part="summary">Adaptive lumbar support, breathable mesh and a 12-year warranty. Built for long focused days.</p>
-					<nav data-part="actions"><a class="ui-button" href="#">Add to cart</a></nav>
+					<small data-part="eyebrow">Quote of the day</small>
+					<ui-quote data-part="quote" variant="bigquote"><blockquote><q>Simplicity is the ultimate sophistication. Every element you remove makes the remaining ones stronger.</q></blockquote></ui-quote>
+					<address data-part="byline">
+						<ui-avatar><img src="/assets/images/avatar4.png" alt="" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=64,height=64/assets/images/avatar4.png 1x, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=128,height=128/assets/images/avatar4.png 2x" loading="lazy" decoding="async"></ui-avatar>
+						<span data-part="byline-who"><cite>Maria Lindgren</cite><span>Design Director</span></span>
+					</address>
 				</ui-content>
 			</cq-box>
 		</ui-card>
 	</lay-out>
 
-	<hr>
-	<h2>Card border — <code>variant="bdr"</code></h2>
-	<p>A <code>ui-card</code> uses the <code>surface</code> background, so its edges can vanish against a surface page even with the shadow. <code>bdr</code> adds an opt-in hairline. Shades: <code>bdr(lgt)</code> (super-light) · default · <code>bdr(drk)</code> (darker). Widths: <code>bdr(sm)</code> 1px · <code>bdr(md)</code> 2px · <code>bdr(lg)</code> 3px. Author overrides: <code>--ui-card-border-color</code> / <code>--ui-card-border-width</code> / <code>--ui-card-border-style</code> (e.g. dashed).</p>
-	<lay-out md="columns(2)" lg="columns(4)">
-		<ui-card variant="col bdr bdr(lgt) rds(md)" media="asr(4/3) scm" content="scl(sm) pad(md)">
-			<cq-box><ui-media><img src="/assets/images/river.png" alt="" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=240/assets/images/river.png 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/river.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/river.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/river.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1200/assets/images/river.png 1200w" sizes="auto, (min-width: 720px) min(25vw, 256px), (min-width: 540px) min(50vw, 512px), 100vw" loading="lazy" decoding="async"></ui-media>
-			<ui-content><small data-part="eyebrow">bdr(lgt)</small><h3 data-part="headline">Super-light</h3></ui-content></cq-box>
-		</ui-card>
-		<ui-card variant="col bdr rds(md)" media="asr(4/3) scm" content="scl(sm) pad(md)">
-			<cq-box><ui-media><img src="/assets/images/mindfulness.png" alt="" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=240/assets/images/mindfulness.png 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/mindfulness.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/mindfulness.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/mindfulness.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1200/assets/images/mindfulness.png 1200w" sizes="auto, (min-width: 720px) min(25vw, 256px), (min-width: 540px) min(50vw, 512px), 100vw" loading="lazy" decoding="async"></ui-media>
-			<ui-content><small data-part="eyebrow">bdr</small><h3 data-part="headline">Default</h3></ui-content></cq-box>
-		</ui-card>
-		<ui-card variant="col bdr bdr(drk) rds(md)" media="asr(4/3) scm" content="scl(sm) pad(md)">
-			<cq-box><ui-media><img src="/assets/images/gastronomy.png" alt="" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=240/assets/images/gastronomy.png 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/gastronomy.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/gastronomy.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/gastronomy.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1200/assets/images/gastronomy.png 1200w" sizes="auto, (min-width: 720px) min(25vw, 256px), (min-width: 540px) min(50vw, 512px), 100vw" loading="lazy" decoding="async"></ui-media>
-			<ui-content><small data-part="eyebrow">bdr(drk)</small><h3 data-part="headline">Darker</h3></ui-content></cq-box>
-		</ui-card>
-		<ui-card variant="col bdr bdr(md) rds(md)" media="asr(4/3) scm" content="scl(sm) pad(md)" style="--ui-card-border-style: dashed; --ui-card-border-color: var(--color-accent);">
-			<cq-box><ui-media><img src="/assets/images/world.png" alt="" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=240/assets/images/world.png 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/world.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/world.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/world.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1200/assets/images/world.png 1200w" sizes="auto, (min-width: 720px) min(25vw, 256px), (min-width: 540px) min(50vw, 512px), 100vw" loading="lazy" decoding="async"></ui-media>
-			<ui-content><small data-part="eyebrow">bdr(md) + dashed accent</small><h3 data-part="headline">Authored</h3></ui-content></cq-box>
-		</ui-card>
-	</lay-out>
 	<!-- cursor-tracked hover + loop/auto carousels (progressive enhancement) -->
 	<script type="module" src="../index.min.js"></script>
+	<!-- Safari: no ::scroll-marker/::scroll-button yet — load the real-element
+	     polyfill only where the native gate fails. `?polyfill` forces it (dev). -->
+	<script type="module">
+		if (!CSS.supports('scroll-marker-group: after') || location.search.includes('polyfill'))
+			import('/ui/carousel/polyfill/carousel.js');
+	</script>
+	<!-- Typed attr() polyfills — Safari: the card half and the layout half -->
+	<script type="module" src="/ui/base/polyfills/attr-fallback.min.js"></script>
+	<script type="module" src="/layout/polyfills/attr-fallback.js"></script>
+	<!-- Fills the heart on click. Docs: /ui/save/readme.md § Toggling -->
+	<script type="module" src="/ui/save/save.min.js"></script>
 </main>
 </body>
 </html>
