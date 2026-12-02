@@ -1,0 +1,54 @@
+{
+  "name": "Fade strength",
+  "token": "scm(shr … sld)",
+  "desc": "Shown when Fade is picked. Medium is the default.",
+  "order": 6,
+  "priority": "first",
+  "icons": [
+    {
+      "id": "scm(shr)",
+      "label": "Sheer",
+      "icon": [
+        { "x": 0, "y": 0, "w": 100, "h": 100, "class": "mid" },
+        { "type": "fade", "w": 100, "h": 100, "pos": "bs", "strength": 0.35 },
+        { "type": "text", "x": 8, "y": 66, "w": 46, "class": "white" }
+      ]
+    },
+    {
+      "id": "scm(lgt)",
+      "label": "Light",
+      "icon": [
+        { "x": 0, "y": 0, "w": 100, "h": 100, "class": "mid" },
+        { "type": "fade", "w": 100, "h": 100, "pos": "bs", "strength": 0.55 },
+        { "type": "text", "x": 8, "y": 66, "w": 46, "class": "white" }
+      ]
+    },
+    {
+      "id": "scm(med)",
+      "label": "Medium",
+      "icon": [
+        { "x": 0, "y": 0, "w": 100, "h": 100, "class": "mid" },
+        { "type": "fade", "w": 100, "h": 100, "pos": "bs" },
+        { "type": "text", "x": 8, "y": 66, "w": 46, "class": "white" }
+      ]
+    },
+    {
+      "id": "scm(drk)",
+      "label": "Dark",
+      "icon": [
+        { "x": 0, "y": 0, "w": 100, "h": 100, "class": "mid" },
+        { "type": "fade", "w": 100, "h": 100, "pos": "bs", "strength": 0.92 },
+        { "type": "text", "x": 8, "y": 66, "w": 46, "class": "white" }
+      ]
+    },
+    {
+      "id": "scm(sld)",
+      "label": "Solid",
+      "icon": [
+        { "x": 0, "y": 0, "w": 100, "h": 100, "class": "mid" },
+        { "type": "fade", "w": 100, "h": 100, "pos": "bs", "strength": 1 },
+        { "type": "text", "x": 8, "y": 66, "w": 46, "class": "white" }
+      ]
+    }
+  ]
+}

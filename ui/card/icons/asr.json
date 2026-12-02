@@ -1,0 +1,82 @@
+{
+  "name": "Media aspect",
+  "token": "asr()",
+  "desc": "Every ratio asr() ships, labelled inside like the numbers in the layout icons.",
+  "order": 9,
+  "priority": "next",
+  "rtl": "none",
+  "icons": [
+    {
+      "id": "asr(1/1)",
+      "label": "1:1",
+      "icon": [
+        { "x": 0, "y": 0, "w": 100, "h": 100, "class": "mid" },
+        { "type": "label", "x": 50, "y": 56, "text": "1:1", "size": 16 }
+      ]
+    },
+    {
+      "id": "asr(4/3)",
+      "label": "4:3",
+      "icon": [
+        { "x": 0, "y": 12.5, "w": 100, "h": 75, "class": "mid" },
+        { "type": "label", "x": 50, "y": 56, "text": "4:3", "size": 16 }
+      ]
+    },
+    {
+      "id": "asr(3/2)",
+      "label": "3:2",
+      "icon": [
+        { "x": 0, "y": 16.67, "w": 100, "h": 66.67, "class": "mid" },
+        { "type": "label", "x": 50, "y": 56, "text": "3:2", "size": 16 }
+      ]
+    },
+    {
+      "id": "asr(16/9)",
+      "label": "16:9",
+      "icon": [
+        { "x": 0, "y": 21.88, "w": 100, "h": 56.25, "class": "mid" },
+        { "type": "label", "x": 50, "y": 56, "text": "16:9", "size": 16 }
+      ]
+    },
+    {
+      "id": "asr(21/9)",
+      "label": "21:9",
+      "icon": [
+        { "x": 0, "y": 28.57, "w": 100, "h": 42.86, "class": "mid" },
+        { "type": "label", "x": 50, "y": 56, "text": "21:9", "size": 16 }
+      ]
+    },
+    {
+      "id": "asr(3/4)",
+      "label": "3:4",
+      "icon": [
+        { "x": 12.5, "y": 0, "w": 75, "h": 100, "class": "mid" },
+        { "type": "label", "x": 50, "y": 56, "text": "3:4", "size": 16 }
+      ]
+    },
+    {
+      "id": "asr(2/3)",
+      "label": "2:3",
+      "icon": [
+        { "x": 16.67, "y": 0, "w": 66.67, "h": 100, "class": "mid" },
+        { "type": "label", "x": 50, "y": 56, "text": "2:3", "size": 16 }
+      ]
+    },
+    {
+      "id": "asr(6/7)",
+      "label": "6:7",
+      "icon": [
+        { "x": 7.14, "y": 0, "w": 85.71, "h": 100, "class": "mid" },
+        { "type": "label", "x": 50, "y": 56, "text": "6:7", "size": 16 }
+      ]
+    },
+    {
+      "id": "asr(1/2)",
+      "label": "1:2",
+      "icon": [
+        { "x": 25, "y": 0, "w": 50, "h": 100, "class": "mid" },
+        { "type": "label", "x": 50, "y": 56, "text": "1:2", "size": 16 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "name": "Presets",
+  "token": "card-preset",
+  "desc": "Starting points. Picking one fills in the steps below it; the icon is the preset drawn with its own tokens.",
+  "order": 1,
+  "priority": "first",
+  "icons": [
+    {
+      "id": "preset(stack)",
+      "label": "Stack",
+      "box": [100, 94.25],
+      "icon": [
+        { "x": 0, "y": 0, "w": 100, "h": 56.25, "class": "mid" },
+        { "type": "text", "x": 0, "y": 63.25, "w": 100 }
+      ]
+    },
+    {
+      "id": "preset(split)",
+      "label": "Split",
+      "icon": [
+        { "x": 0, "y": 0, "w": 32, "h": 100, "class": "mid" },
+        { "type": "text", "x": 37, "y": 37, "w": 59 }
+      ]
+    },
+    {
+      "id": "preset(panel)",
+      "label": "Panel",
+      "icon": [
+        { "x": 0, "y": 0, "w": 100, "h": 100, "class": "light" },
+        { "type": "text", "x": 10, "y": 37, "w": 80 }
+      ]
+    },
+    {
+      "id": "preset(hero)",
+      "label": "Hero",
+      "box": [100, 75],
+      "icon": [
+        { "x": 0, "y": 0, "w": 100, "h": 75, "class": "mid" },
+        { "type": "fade", "w": 100, "h": 75, "pos": "bs" },
+        { "type": "text", "x": 8, "y": 41, "w": 46, "class": "white" }
+      ]
+    },
+    {
+      "id": "preset(poster)",
+      "label": "Poster",
+      "box": [100, 133.33],
+      "icon": [
+        { "x": 0, "y": 0, "w": 100, "h": 133.33, "class": "mid" },
+        { "type": "fade", "w": 100, "h": 133.33, "pos": "bs" },
+        { "type": "text", "x": 8, "y": 99.33, "w": 46, "class": "white" }
+      ]
+    }
+  ]
+}

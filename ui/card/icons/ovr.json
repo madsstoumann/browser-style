@@ -1,0 +1,82 @@
+{
+  "name": "Text position on media",
+  "token": "ovr()",
+  "desc": "For Text on media. The same 3×3 grid drives plc(), obp(), scm() and furniture.",
+  "order": 3,
+  "priority": "first",
+  "grid": true,
+  "icons": [
+    {
+      "id": "ovr(ts)",
+      "label": "Top start",
+      "icon": [
+        { "x": 0, "y": 0, "w": 100, "h": 100, "class": "mid" },
+        { "type": "text", "x": 8, "y": 9, "w": 46, "class": "white" }
+      ]
+    },
+    {
+      "id": "ovr(tc)",
+      "label": "Top center",
+      "icon": [
+        { "x": 0, "y": 0, "w": 100, "h": 100, "class": "mid" },
+        { "type": "text", "x": 27, "y": 9, "w": 46, "align": "center", "class": "white" }
+      ]
+    },
+    {
+      "id": "ovr(te)",
+      "label": "Top end",
+      "icon": [
+        { "x": 0, "y": 0, "w": 100, "h": 100, "class": "mid" },
+        { "type": "text", "x": 46, "y": 9, "w": 46, "align": "end", "class": "white" }
+      ]
+    },
+    {
+      "id": "ovr(cs)",
+      "label": "Center start",
+      "icon": [
+        { "x": 0, "y": 0, "w": 100, "h": 100, "class": "mid" },
+        { "type": "text", "x": 8, "y": 37.5, "w": 46, "class": "white" }
+      ]
+    },
+    {
+      "id": "ovr(cc)",
+      "label": "Center",
+      "icon": [
+        { "x": 0, "y": 0, "w": 100, "h": 100, "class": "mid" },
+        { "type": "text", "x": 27, "y": 37.5, "w": 46, "align": "center", "class": "white" }
+      ]
+    },
+    {
+      "id": "ovr(ce)",
+      "label": "Center end",
+      "icon": [
+        { "x": 0, "y": 0, "w": 100, "h": 100, "class": "mid" },
+        { "type": "text", "x": 46, "y": 37.5, "w": 46, "align": "end", "class": "white" }
+      ]
+    },
+    {
+      "id": "ovr(bs)",
+      "label": "Bottom start",
+      "icon": [
+        { "x": 0, "y": 0, "w": 100, "h": 100, "class": "mid" },
+        { "type": "text", "x": 8, "y": 66, "w": 46, "class": "white" }
+      ]
+    },
+    {
+      "id": "ovr(bc)",
+      "label": "Bottom center",
+      "icon": [
+        { "x": 0, "y": 0, "w": 100, "h": 100, "class": "mid" },
+        { "type": "text", "x": 27, "y": 66, "w": 46, "align": "center", "class": "white" }
+      ]
+    },
+    {
+      "id": "ovr(be)",
+      "label": "Bottom end",
+      "icon": [
+        { "x": 0, "y": 0, "w": 100, "h": 100, "class": "mid" },
+        { "type": "text", "x": 46, "y": 66, "w": 46, "align": "end", "class": "white" }
+      ]
+    }
+  ]
+}

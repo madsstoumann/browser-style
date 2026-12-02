@@ -1,0 +1,82 @@
+{
+  "name": "Text position beside media",
+  "token": "plc()",
+  "desc": "For Media left and Media right: where the text sits in its column.",
+  "order": 4,
+  "priority": "first",
+  "grid": true,
+  "icons": [
+    {
+      "id": "plc(ts)",
+      "label": "Top start",
+      "icon": [
+        { "x": 0, "y": 0, "w": 49, "h": 100, "class": "mid" },
+        { "type": "text", "x": 54, "y": 6, "w": 42 }
+      ]
+    },
+    {
+      "id": "plc(tc)",
+      "label": "Top center",
+      "icon": [
+        { "x": 0, "y": 0, "w": 49, "h": 100, "class": "mid" },
+        { "type": "text", "x": 54, "y": 6, "w": 42, "align": "center" }
+      ]
+    },
+    {
+      "id": "plc(te)",
+      "label": "Top end",
+      "icon": [
+        { "x": 0, "y": 0, "w": 49, "h": 100, "class": "mid" },
+        { "type": "text", "x": 54, "y": 6, "w": 42, "align": "end" }
+      ]
+    },
+    {
+      "id": "plc(cs)",
+      "label": "Center start",
+      "icon": [
+        { "x": 0, "y": 0, "w": 49, "h": 100, "class": "mid" },
+        { "type": "text", "x": 54, "y": 37, "w": 42 }
+      ]
+    },
+    {
+      "id": "plc(cc)",
+      "label": "Center",
+      "icon": [
+        { "x": 0, "y": 0, "w": 49, "h": 100, "class": "mid" },
+        { "type": "text", "x": 54, "y": 37, "w": 42, "align": "center" }
+      ]
+    },
+    {
+      "id": "plc(ce)",
+      "label": "Center end",
+      "icon": [
+        { "x": 0, "y": 0, "w": 49, "h": 100, "class": "mid" },
+        { "type": "text", "x": 54, "y": 37, "w": 42, "align": "end" }
+      ]
+    },
+    {
+      "id": "plc(bs)",
+      "label": "Bottom start",
+      "icon": [
+        { "x": 0, "y": 0, "w": 49, "h": 100, "class": "mid" },
+        { "type": "text", "x": 54, "y": 69, "w": 42 }
+      ]
+    },
+    {
+      "id": "plc(bc)",
+      "label": "Bottom center",
+      "icon": [
+        { "x": 0, "y": 0, "w": 49, "h": 100, "class": "mid" },
+        { "type": "text", "x": 54, "y": 69, "w": 42, "align": "center" }
+      ]
+    },
+    {
+      "id": "plc(be)",
+      "label": "Bottom end",
+      "icon": [
+        { "x": 0, "y": 0, "w": 49, "h": 100, "class": "mid" },
+        { "type": "text", "x": 54, "y": 69, "w": 42, "align": "end" }
+      ]
+    }
+  ]
+}

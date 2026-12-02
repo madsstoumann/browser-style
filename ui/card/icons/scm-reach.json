@@ -1,0 +1,45 @@
+{
+  "name": "Fade reach",
+  "token": "scm(sm … xl)",
+  "desc": "How far the fade reaches across the image. MD is the default.",
+  "order": 7,
+  "priority": "first",
+  "icons": [
+    {
+      "id": "scm(sm)",
+      "label": "SM",
+      "icon": [
+        { "x": 0, "y": 0, "w": 100, "h": 100, "class": "mid" },
+        { "type": "fade", "w": 100, "h": 100, "pos": "bs", "strength": 0.92, "reach": 0.5 },
+        { "type": "text", "x": 8, "y": 66, "w": 46, "class": "white" }
+      ]
+    },
+    {
+      "id": "scm(md)",
+      "label": "MD",
+      "icon": [
+        { "x": 0, "y": 0, "w": 100, "h": 100, "class": "mid" },
+        { "type": "fade", "w": 100, "h": 100, "pos": "bs", "strength": 0.92 },
+        { "type": "text", "x": 8, "y": 66, "w": 46, "class": "white" }
+      ]
+    },
+    {
+      "id": "scm(lg)",
+      "label": "LG",
+      "icon": [
+        { "x": 0, "y": 0, "w": 100, "h": 100, "class": "mid" },
+        { "type": "fade", "w": 100, "h": 100, "pos": "bs", "strength": 0.92, "reach": 1 },
+        { "type": "text", "x": 8, "y": 66, "w": 46, "class": "white" }
+      ]
+    },
+    {
+      "id": "scm(xl)",
+      "label": "XL",
+      "icon": [
+        { "x": 0, "y": 0, "w": 100, "h": 100, "class": "mid" },
+        { "type": "fade", "w": 100, "h": 100, "pos": "bs", "strength": 0.92, "reach": 1.35 },
+        { "type": "text", "x": 8, "y": 66, "w": 46, "class": "white" }
+      ]
+    }
+  ]
+}

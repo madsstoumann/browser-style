@@ -40,10 +40,15 @@
     "./video.min.js": "./video.min.js",
     "./dist/card.css": "./dist/card.css",
     "./dist/card.min.css": "./dist/card.min.css",
+    "./dist/icons/*": "./dist/icons/*",
+    "./icons/*": "./icons/*",
+    "./icons.build.js": "./icons.build.js",
     "./demo/recipes/recipe.js": "./demo/recipes/recipe.js"
   },
   "files": [
     "dist/",
+    "icons/",
+    "icons.build.js",
     "index.css",
     "ui-card.css",
     "media.css",
@@ -73,6 +78,7 @@
   ],
   "scripts": {
     "build": "node build.js",
+    "build:icons": "node icons.build.js",
     "build:tokens": "node tokens.build.js",
     "lint:tokens": "node tokens.lint.js",
     "test": "node --test render.test.js jsonld.test.js"

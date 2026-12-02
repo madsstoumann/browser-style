@@ -1,0 +1,61 @@
+{
+  "name": "Interaction",
+  "token": "ui-reveal",
+  "desc": "For reveal cards: what happens when the card opens.",
+  "order": 15,
+  "priority": "later",
+  "icons": [
+    {
+      "id": "static",
+      "label": "Static",
+      "box": [100, 94.25],
+      "icon": [
+        { "x": 0, "y": 0, "w": 100, "h": 56.25, "class": "mid" },
+        { "type": "text", "x": 0, "y": 63.25, "w": 100 }
+      ]
+    },
+    {
+      "id": "exp",
+      "label": "Expand",
+      "icon": [
+        { "x": 0, "y": 0, "w": 100, "h": 46, "class": "mid" },
+        { "type": "text", "x": 0, "y": 52, "w": 100 },
+        { "x": 0, "y": 82, "w": 100, "h": 18, "class": "light" }
+      ]
+    },
+    {
+      "id": "flp",
+      "label": "Flip",
+      "icon": [
+        { "type": "polygon", "points": "6,6 49,14 49,86 6,94", "class": "mid" },
+        { "type": "polygon", "points": "51,14 94,6 94,94 51,86", "class": "light" }
+      ]
+    },
+    {
+      "id": "sld",
+      "label": "Slide",
+      "icon": [
+        { "x": 0, "y": 0, "w": 100, "h": 100, "class": "mid" },
+        { "x": 44, "y": 0, "w": 56, "h": 100, "class": "light" },
+        { "type": "text", "x": 51, "y": 37, "w": 42 }
+      ]
+    },
+    {
+      "id": "grw",
+      "label": "Grow",
+      "icon": [
+        { "x": 0, "y": 0, "w": 100, "h": 100, "class": "light" },
+        { "type": "text", "x": 48, "y": 10, "w": 44 },
+        { "x": 0, "y": 56, "w": 40, "h": 44, "class": "mid" }
+      ]
+    },
+    {
+      "id": "pop",
+      "label": "Popup",
+      "icon": [
+        { "x": 0, "y": 0, "w": 100, "h": 100, "class": "light" },
+        { "x": 14, "y": 14, "w": 72, "h": 72, "class": "mid" }
+      ]
+    }
+  ]
+}

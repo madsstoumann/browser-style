@@ -217,6 +217,7 @@ The full rationale docs behind these were removed 2026-08-19; they live in git h
 | Doc | Read when… |
 |---|---|
 | `readme.md` | you need the public API / quick-start for `<ui-card>` |
+| `docs/icons.md` | building or changing the CMS editor icons (`icons/*.json` → `dist/icons/<token>.svg`, preview `demo/icons.html`) |
 | `docs/card.md` | working on the content model, presets, or `render.js` |
 | `docs/media.md` | working on the media frame, furniture positioning, or video |
 | `docs/media.carousel.md` | working on carousel internals (scroll-markers, dots, arrows) |
