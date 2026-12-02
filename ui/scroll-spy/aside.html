@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<head>
+	<title>Scroll Spy: aside</title>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<meta name="color-scheme" content="light dark">
+	<meta name="description" content="Scroll Spy in the page margin: a rail beside the column when the margin has room, a corner button that opens the list when it has not. No JavaScript.">
+	<style>@layer layout, bs-core, bs-component;</style>
+	<link rel="stylesheet" href="/ui/base/index.css">
+	<link rel="stylesheet" href="ui-scroll-spy.css">
+	<style>
+		/* demo-only: a centred page column, as a site's page is */
+		main { margin-inline: auto; max-inline-size: 48rem; padding-inline: var(--spacing-md); }
+		.essay {
+			font-size: var(--font-size-lg);
+			line-height: var(--line-height-relaxed);
+			& > section {
+				padding-block: var(--spacing-xl) var(--spacing-md);
+				& > h3 { font-size: 1.5em; line-height: var(--line-height-tight); margin-block: 0 var(--spacing-md); }
+				& > p:last-child { margin-block-end: 0; }
+			}
+			& > .tall { min-block-size: 220dvb; }
+		}
+		.controls { display: flex; flex-wrap: wrap; gap: var(--spacing-md); margin-block: var(--spacing-md); }
+		.spacer { block-size: 60dvb; }
+	</style>
+</head>
+<body>
+<main>
+	<nav data-scroll-spy data-variant="aside(ts)" aria-label="On this page" id="toc">
+		<div>
+			<button type="button" popovertarget="toc-list">On this page</button>
+			<ol id="toc-list" popover>
+				<li data-spy="1"><a href="#beginnings">Beginnings</a></li>
+				<li data-spy="2"><a href="#scroll-and-page">The scroll and the page</a></li>
+				<li data-spy="3"><a href="#tall">A very tall section</a></li>
+				<li data-spy="4"><a href="#margins">Designing the margins</a></li>
+				<li data-spy="5"><a href="#slowness">The return of slowness</a></li>
+				<li data-spy="6"><a href="#coda">Coda</a></li>
+			</ol>
+		</div>
+	</nav>
+
+	<h1>UI: Components</h1>
+	<h2>Scroll Spy: aside</h2>
+	<p>
+		<code>data-variant="aside(ts)"</code> puts the rail in the page's margin on the start side, <code>aside(te)</code> on
+		the end side. Where the margin is narrower than the rail (12rem), a round button in the same corner opens the list
+		instead. Resize the window to see it switch: the component measures the margin itself, with no breakpoint.
+	</p>
+	<div class="controls">
+		<label><input type="checkbox" id="end"> <code>aside(te)</code></label>
+		<label><input type="checkbox" id="rtl"> <code>dir="rtl"</code></label>
+	</div>
+
+	<article class="essay">
+			<section id="beginnings" data-spy="1">
+				<h3>Beginnings</h3>
+				<p>A printed book tells you where you are without being asked: the weight of the unread pages under your thumb is a quiet form of orientation. The page is not only a surface for words — it is an instrument.</p>
+				<p>When reading moved to screens we kept the words and lost the thumb. The scrollbar tried to stand in for that sense of place and never quite managed; it is a thin grey ghost that most readers never consciously see.</p>
+			</section>
+			<section id="scroll-and-page" data-spy="2">
+				<h3>The scroll and the page</h3>
+				<p>The codex is one of the most successful interfaces ever designed. It makes a long, linear argument feel like a navigable space: you can flip back to a half-remembered passage, dog-ear a turning point, riffle ahead to see how much remains.</p>
+				<p>The scroll is pure sequence. It is honest about the forward motion of text and silent about everything else. Where am I? How much is left? The scroll shrugs, hands you the words and withholds the geography.</p>
+				<p>This is what the little map in the margin gives back — structure, position and passage, continuously, as your eye moves down the page.</p>
+			</section>
+			<section id="tall" class="tall" data-spy="3">
+				<h3>A very tall section</h3>
+				<p>This section is deliberately taller than any viewport. It is the case that trips a naive scroll-spy: the spec's <code>exit</code> range for a subject taller than the scrollport starts when the subject's <em>bottom</em> edge reaches the viewport bottom — not when its top crosses the reference line — so its link would light up late, and the link before it would hold on for far too long.</p>
+				<p>The component binds to <code>exit-crossing</code> instead: 0% when the start edge crosses the line, 100% when the end edge does, whatever the height. Watch the rail: this entry is current from the moment its heading reaches the 30% line, and its segment fills steadily through the whole section.</p>
+				<p>Keep scrolling. The fill measures progress <em>through this section</em>, one to one, which is why it is more honest than a page-progress line drawn beside an evenly spaced list.</p>
+			</section>
+			<section id="margins" data-spy="4">
+				<h3>Designing the margins</h3>
+				<p>A navigational aside lives in the margin, and the margin is sacred ground. It must never shout. A thin rail, a line that fills as you descend, section names that brighten as you reach them and settle once you have passed. Nothing blinks; nothing competes.</p>
+			</section>
+			<section id="slowness" data-spy="5">
+				<h3>The return of slowness</h3>
+				<p>A good aside is not a productivity tool. It will not help you read faster. By showing you the shape of the whole it gives you permission to slow down — to settle into a long section because you can see that it ends.</p>
+				<p>Knowing where the ground falls away makes the walk less anxious. Attention, freed from its low-grade worry about duration, can finally do the thing it does best: stay.</p>
+			</section>
+			<section id="coda" data-spy="6">
+				<h3>Coda</h3>
+				<p>The thumb under the pages was never about the pages. It was about trust — a body's quiet confidence that it knew where it stood. Here is the whole, here is your place in it, and here is the way to anywhere else.</p>
+			</section>
+		<div class="spacer" aria-hidden="true"></div>
+	</article>
+</main>
+	<script>
+		/* demo-only toggles */
+		document.getElementById('end').addEventListener('change', (e) => { document.getElementById('toc').dataset.variant = e.target.checked ? 'aside(te)' : 'aside(ts)'; });
+		document.getElementById('rtl').addEventListener('change', (e) => { document.documentElement.dir = e.target.checked ? 'rtl' : 'ltr'; });
+	</script>
+</body>
+</html>

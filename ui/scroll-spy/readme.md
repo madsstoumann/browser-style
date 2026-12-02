@@ -1,16 +1,15 @@
 # @browser.style/scroll-spy
 
-CSS-first **scroll-spy navigation** — "on this page" links whose active state follows the section in view, driven by scroll timelines. No JavaScript, no observers, no Shadow DOM. A sticky bar by default, a side rail with `variant="rail"`, and a per-section progress fill that measures how far through *that* section the reader is.
+CSS-first **scroll-spy navigation** — "on this page" links whose active state follows the section in view, driven by scroll timelines. No JavaScript, no observers, no Shadow DOM. A sticky bar by default, a side rail with `variant="rail"`, the page's own margin with `variant="aside(ts)"` / `"aside(te)"`, and a per-section progress fill that measures how far through *that* section the reader is.
 
-**Status: standalone demo, not yet a package.** It ships no `package.json`, is not a workspace
-member and is not published — `index.html` is the whole story. Wiring it into the card demo
-pages (the real-estate listing was the candidate) is a separate step.
+**Status: a package under `next`** (`@browser.style/scroll-spy`, CSS only). Demos: `index.html` (the bar and the rail on one set of targets) and `aside.html` (the margin placement).
 
 ## Features
 
 - Pure CSS: each target publishes a `view-timeline`, each link reads it through `timeline-scope` — the active state, the crossfade and the progress fill are all scroll-linked
 - One attribute binds both sides: `data-spy="n"` on the target and on the link that tracks it
 - Two looks from one markup: the sticky **bar** (an inline scroller with the shared scroll-edge fade) and the side **rail** (track, dots, and a segment that fills as its section is read)
+- A third placement, **aside**: the rail in the page's side margin while the margin has room for it, a round button in the same top corner that opens the list (Popover API) when it has not — measured by a container query on the margin, never a breakpoint
 - Correct for sections taller than the viewport — bound to `exit-crossing`, not `exit` (see *How it works*)
 - Tokens ride the design system (`--color-accent`, `--color-text-muted`, `--color-border`), logical properties only, zero-specificity `:where()` throughout
 - Works in both baseline engines (Chrome 150+, Safari 26.5+) with nothing to polyfill
@@ -19,11 +18,15 @@ pages (the real-estate listing was the candidate) is a separate step.
 
 ## Install
 
-Not on the registry. Link the sheet from the repo, after `@browser.style/base`:
+```bash
+npm install @browser.style/scroll-spy@next
+```
+
+Link the sheet after `@browser.style/base`:
 
 ```html
-<link rel="stylesheet" href="/ui/base/index.css">
-<link rel="stylesheet" href="/ui/scroll-spy/ui-scroll-spy.css">
+<link rel="stylesheet" href="/node_modules/@browser.style/base/index.css">
+<link rel="stylesheet" href="/node_modules/@browser.style/scroll-spy/ui-scroll-spy.css">
 ```
 
 > `@browser.style/base` is a required peer — it provides the design token system (colors, spacing, borders, etc.) and the `--_dir-s`/`--_dir-e` direction resolver the progress fill uses. Load it first.
@@ -104,6 +107,39 @@ A vertical side list: a track at inline-start, a dot per entry that fills with i
 
 The page decides where and when the rail shows (a `<lay-out>` cell, a media query); the component never sets a breakpoint.
 
+### Aside — `variant="aside(ts)"` / `"aside(te)"`
+
+For a page whose content is one centred column (a site page, an article): the nav sits **first in that column's
+parent** and stands in the side margin — `ts` the start side, `te` the end side, from the shared position grid, so
+both mirror under `dir="rtl"`. It takes no room on the page and adds no gap to a grid parent.
+
+```html
+<main>
+	<nav data-scroll-spy data-variant="aside(ts)" aria-label="On this page">
+		<div>
+			<button type="button" popovertarget="on-this-page">On this page</button>
+			<ol id="on-this-page" popover>
+				<li data-spy="1"><a href="#intro">Introduction</a></li>
+				<li data-spy="2"><a href="#method">Method</a></li>
+			</ol>
+		</div>
+	</nav>
+	<section id="intro" data-spy="1">…</section>
+	<section id="method" data-spy="2">…</section>
+</main>
+```
+
+- **Room for the rail** (the margin, less `--ui-scroll-spy-margin` on each side, at least 12rem): the list shows as the
+  rail beside the column, sticky at `--ui-scroll-spy-sticky`, and the button is hidden.
+- **No room** (a laptop beside a wide column, a phone): the button shows in the same top corner, and opens the list as a
+  popover anchored below it, wearing the rail. The list is a real `popover`, so Esc and a click outside close it; a
+  jump inside it leaves it open (CSS cannot close a popover).
+- The button's text is its accessible name and is not drawn; the icon is CSS. With the `<ui-scroll-spy>` spelling the
+  inner box is the `<nav>`: `<ui-scroll-spy variant="aside(te)"><nav aria-label="…"><button …>…</button><ol popover>…</ol></nav></ui-scroll-spy>`.
+- The nav's parent is made `position: relative` (zero specificity) so the nav can cover it; the sticky box then
+  travels the parent's whole height and scrolls away with it.
+- One aside per page: the button's anchor name, `--ui-scroll-spy-button`, is page-wide (as the timelines are).
+
 ---
 
 ## Customization
@@ -111,16 +147,19 @@ The page decides where and when the rail shows (a `<lay-out>` cell, a media quer
 | Token | Default | Description |
 |---|---|---|
 | `--ui-scroll-spy-accent` | `var(--color-accent)` | Progress fill and the active dot |
+| `--ui-scroll-spy-aside-max` | `16rem` | Aside: the widest the rail (and the popover's list) grows |
 | `--ui-scroll-spy-bg` | `var(--color-surface)` (rail: `transparent`) | Bar background |
+| `--ui-scroll-spy-button` | `2.75rem` | Aside: the corner button's size |
 | `--ui-scroll-spy-c` | `var(--color-text-muted)` | Link ink at rest |
 | `--ui-scroll-spy-c-active` | `var(--color-text)` | Link ink while current |
 | `--ui-scroll-spy-dot-size` | `0.5rem` | Rail dot diameter |
 | `--ui-scroll-spy-fs` | `var(--font-size-sm)` | Font size |
 | `--ui-scroll-spy-gap` | `var(--spacing-sm)` (rail: `--spacing-xs`) | Gap between items / link padding |
+| `--ui-scroll-spy-margin` | `var(--spacing-lg)` | Aside: the space between the rail or button and the column, and the viewport's edge |
 | `--ui-scroll-spy-line` | `30%` | Reference line — read on the **targets** (`view-timeline-inset`), so set it on `:root` |
 | `--ui-scroll-spy-offset` | `0px` | Sticky-bar height — read on the **targets** (`scroll-margin-block-start`), so set it on `:root` |
 | `--ui-scroll-spy-ramp` | `3rem` (`0px` under reduced motion) | Scroll distance over which the active state crossfades |
-| `--ui-scroll-spy-sticky` | `0px` (rail: `var(--spacing-lg)`) | `inset-block-start` of the sticky nav |
+| `--ui-scroll-spy-sticky` | `0px` (rail, aside: `var(--spacing-lg)`) | `inset-block-start` of the sticky nav (aside: of its box) |
 | `--ui-scroll-spy-track` | `var(--color-border)` | Track colour (bar underline / rail line) |
 | `--ui-scroll-spy-track-size` | `var(--border-width-thick)` | Track thickness |
 
@@ -137,6 +176,10 @@ Every target declares `view-timeline: --spy-n block` with `view-timeline-inset: 
 **Why `exit-crossing` and not `exit`.** For a subject taller than the (inset-reduced) scrollport the spec defines `exit 0%` as `contain 100%` — the moment its *bottom* edge reaches the viewport bottom — so a tall section would light up late and the previous one would hold on far too long. `exit-crossing` is 0% when the start edge crosses the scrollport start and 100% when the end edge does, whatever the height.
 
 **Why ramps, not `transition`.** A change caused by an animated custom property does not start a CSS transition, so the crossfade is scroll-linked instead: a fixed length of scroll (`--ui-scroll-spy-ramp`) on both edges. Under `prefers-reduced-motion: reduce` the ramp is `0px` and the state switches instantly; the timeline bindings themselves are state, not motion, and stay on.
+
+**The bar does not size its parent.** The bar carries `contain: inline-size`: its list is one nowrap line, and in a grid parent whose column is sized by content (a `[data-layout-root]` page) it widened the whole column to the list's length.
+
+**How aside measures the margin.** The nav is an absolute overlay of its parent (`inset: 0`). Its first child, the box, is sticky, and its width is the margin on its side — `(100dvi - 100%) / 2`, the parent's width as `100%` — less `--ui-scroll-spy-margin`, never narrower than the button. The box is a size container: a container query on its width (12rem) shows the rail or the button. `100dvi` includes a space-taking scrollbar, which is why the outer edge keeps `--ui-scroll-spy-margin` from the viewport's: the box never reaches it, so it adds no horizontal scroll. The popover is placed with anchor positioning (`position-area`) against the button.
 
 **Why arms.** A timeline name is a `<dashed-ident>`; `sibling-index()` is a number and plain `attr()` a string, and no shipped engine turns either into an ident. The spec's answer is `ident()` — `view-timeline-name: ident("--spy-" attr(data-spy))` on the targets, `animation-timeline: ident("--spy-" sibling-index())` on the nav items — but `CSS.supports('view-timeline-name', 'ident("--spy-" 1)')` is `false` in Chrome 152 and Safari 26.5 (checked 2026-08-28). Until both ship it, `[data-spy="n"] { --_spy: --spy-n }` is written twelve times and everything else reads `var(--_spy)`; the sheet marks the arms so they can be deleted the day `ident()` lands.
 

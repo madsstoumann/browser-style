@@ -1,0 +1,42 @@
+{
+  "name": "@browser.style/scroll-spy",
+  "version": "1.0.0-next.0",
+  "description": "CSS-first \"on this page\" navigation: the active link follows the section in view through scroll timelines. A sticky bar, a side rail, or the page margin with a corner button. No JavaScript.",
+  "type": "module",
+  "style": "index.css",
+  "exports": {
+    ".": {
+      "style": "./index.css"
+    },
+    "./style": "./index.css",
+    "./index.css": "./index.css",
+    "./ui-scroll-spy.css": "./ui-scroll-spy.css"
+  },
+  "files": [
+    "index.css",
+    "ui-scroll-spy.css"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/",
+    "tag": "next"
+  },
+  "keywords": [
+    "browser.style",
+    "scroll-spy",
+    "table-of-contents",
+    "scroll-driven-animations",
+    "css-first"
+  ],
+  "author": "Mads Stoumann",
+  "license": "ISC",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/madsstoumann/browser-style.git",
+    "directory": "ui/scroll-spy"
+  },
+  "homepage": "https://browser.style/ui/scroll-spy",
+  "peerDependencies": {
+    "@browser.style/base": "^2.0.0-next.0"
+  }
+}

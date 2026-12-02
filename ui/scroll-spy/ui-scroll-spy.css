@@ -1,8 +1,8 @@
 /**
  * ui-scroll-spy — "on this page" links whose active state follows the section in view.
- * Sticky bar by default, side list with variant="rail" (data-variant on native <nav>). Docs: readme.md
+ * Sticky bar by default, side list with variant="rail", the page margin with aside(ts|te) (data-variant on <nav>). Docs: readme.md
  * @version 1.0.0
- * @date 2026-08-28
+ * @date 2026-12-02
  * @author Mads Stoumann
  */
 /* ALL non-inheriting on purpose — one item's clock must not leak into a sibling's pseudos */
@@ -135,8 +135,13 @@
 		@media (prefers-reduced-motion: reduce) { --ui-scroll-spy-ramp: 0px; }
 	}
 
-	/* rail — vertical side list: track at inline-start, a dot per entry, the fill runs down the track */
-	:where(ui-scroll-spy[variant~="rail"], [data-scroll-spy][data-variant~="rail"]) {
+	/* bar — its one-line list must not size a grid track (a [data-layout-root] column widened to the list) */
+	:where(ui-scroll-spy:not([variant~="rail"], [variant*="aside("]), [data-scroll-spy]:not([data-variant~="rail"], [data-variant*="aside("])) {
+		contain: inline-size;
+	}
+
+	/* rail — vertical side list: track at inline-start, a dot per entry, the fill runs down the track. aside() wears it too */
+	:where(ui-scroll-spy:is([variant~="rail"], [variant*="aside("]), [data-scroll-spy]:is([data-variant~="rail"], [data-variant*="aside("])) {
 		--ui-scroll-spy-bg: transparent;
 		--ui-scroll-spy-gap: var(--spacing-xs);
 		--ui-scroll-spy-sticky: var(--spacing-lg);
@@ -183,4 +188,105 @@
 			white-space: normal;
 		}
 	}
+
+	/* aside(ts|te) — an overlay of the parent; its sticky box is the page margin on that side. Docs: readme.md § Aside */
+	:where(:has(> :is(ui-scroll-spy[variant*="aside("], [data-scroll-spy][data-variant*="aside("]))) { position: relative; }
+
+	:where(ui-scroll-spy[variant*="aside("], [data-scroll-spy][data-variant*="aside("]) {
+		--ui-scroll-spy-aside-max: 16rem;
+		--ui-scroll-spy-button: 2.75rem;
+		--ui-scroll-spy-margin: var(--spacing-lg);
+		/* the dvi margin beside the parent; % resolves on the box, whose containing block is this overlay */
+		--_aside-m: calc((100dvi - 100%) / 2);
+
+		background: none;
+		inset: 0;
+		pointer-events: none;
+		position: absolute;
+
+		& > :where(div, nav) {
+			box-sizing: border-box;
+			container: ui-scroll-spy / inline-size;
+			display: grid;
+			inline-size: max(var(--_aside-m) - var(--ui-scroll-spy-margin), var(--ui-scroll-spy-button) + var(--ui-scroll-spy-margin));
+			inset-block-start: var(--ui-scroll-spy-sticky);
+			position: sticky;
+		}
+
+		& :where([popovertarget]) {
+			align-items: center;
+			anchor-name: --ui-scroll-spy-button;
+			background: var(--color-surface);
+			block-size: var(--ui-scroll-spy-button);
+			border: var(--border-width) solid var(--color-border);
+			border-radius: var(--radius-circle);
+			box-shadow: var(--shadow-md);
+			color: var(--ui-scroll-spy-c-active);
+			cursor: pointer;
+			display: grid;
+			font-size: 0;
+			inline-size: var(--ui-scroll-spy-button);
+			justify-items: center;
+			padding: 0;
+			pointer-events: auto;
+			&::before {
+				background: currentColor;
+				block-size: 1.25rem;
+				content: "" / "";
+				inline-size: 1.25rem;
+				mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01'/%3E%3C/svg%3E") center / contain no-repeat;
+			}
+		}
+		& :where(ol, ul) { pointer-events: auto; }
+	}
+	:where(ui-scroll-spy[variant~="aside(ts)"], [data-scroll-spy][data-variant~="aside(ts)"]) > :where(div, nav) {
+		justify-items: end;
+		margin-inline-start: calc(var(--ui-scroll-spy-margin) - var(--_aside-m));
+		padding-inline-end: var(--ui-scroll-spy-margin);
+		& > :where([popovertarget]) { justify-self: start; }
+	}
+	:where(ui-scroll-spy[variant~="aside(te)"], [data-scroll-spy][data-variant~="aside(te)"]) > :where(div, nav) {
+		justify-items: start;
+		margin-inline: auto calc(var(--ui-scroll-spy-margin) - var(--_aside-m));
+		padding-inline-start: var(--ui-scroll-spy-margin);
+		& > :where([popovertarget]) { justify-self: end; }
+	}
+
+	/* room for the rail (12rem): the list stands in the margin, the button goes. A closed popover list shows: author display beats the UA's */
+	@container ui-scroll-spy (inline-size >= 12rem) {
+		:where(ui-scroll-spy, [data-scroll-spy]) :where([popovertarget]) { display: none; }
+		:where(ui-scroll-spy, [data-scroll-spy]) :where(ol, ul) {
+			background: none;
+			block-size: auto;
+			border: 0;
+			color: inherit;
+			inline-size: auto;
+			inset: auto;
+			margin: 0;
+			max-inline-size: var(--ui-scroll-spy-aside-max);
+			overflow: visible;
+			padding: 0;
+			position: static;
+		}
+	}
+	/* no room: the button in the same corner opens the list, anchored below it (Popover API, no script) */
+	@container ui-scroll-spy (inline-size < 12rem) {
+		:where(ui-scroll-spy, [data-scroll-spy]) :where(ol, ul):where([popover]:not(:popover-open)) { display: none; }
+		:where(ui-scroll-spy, [data-scroll-spy]) :where(ol, ul):where(:popover-open) {
+			background: var(--color-surface);
+			border: 0;
+			border-radius: var(--radius-lg);
+			box-shadow: var(--shadow-lg);
+			color: inherit;
+			inset: auto;
+			margin: var(--spacing-sm) 0 0;
+			max-block-size: calc(100dvb - var(--ui-scroll-spy-sticky) - var(--ui-scroll-spy-button) - 2 * var(--spacing-md));
+			max-inline-size: min(var(--ui-scroll-spy-aside-max) + 2 * var(--spacing-lg), 100dvi - 2 * var(--ui-scroll-spy-margin));
+			overflow-y: auto;
+			padding: var(--spacing-md) var(--spacing-lg);
+			position-anchor: --ui-scroll-spy-button;
+		}
+	}
+	:where(ui-scroll-spy[variant~="aside(ts)"], [data-scroll-spy][data-variant~="aside(ts)"]) :where(:popover-open) { position-area: block-end span-inline-end; }
+	:where(ui-scroll-spy[variant~="aside(te)"], [data-scroll-spy][data-variant~="aside(te)"]) :where(:popover-open) { position-area: block-end span-inline-start; }
 }

@@ -175,14 +175,14 @@ cd layout && npm run build:all                                # CSS + maps + dem
 | **Form controls** | checkbox, radio, select, range, input-button |
 | **Data** (`ui/data/`) | grid, entry, mapper |
 | **Charts** (`ui/charts/`) | chart + demo pages |
-| **Navigation** | nav-compass, tabs, menu |
+| **Navigation** | nav-compass, tabs, menu, scroll-spy |
 | **Design tokens** (`ui/design-tokens/`) | core, editors, styles, utils |
 | **Weather** (`ui/weather/`) | widget, overview, forecast-*, feelslike |
 | **GUI** (`ui/gui/`) | app, control, group, panel, tabs, icon, icon-button |
 | **CMS editors** (`cms/editors/`) | editor-card, editor-csp, editor-manifest |
 | **Interactive** | piano-keys, rich-text, xy, color-picker, color-palette |
 
-A `ui/` directory is only a package if it has a `package.json` — 57 of ~194 do. The rest are
+A `ui/` directory is only a package if it has a `package.json` — 58 of ~194 do. The rest are
 unconverted v3 components (see § Legacy) or docs-only folders. Two packages are unconverted on
 purpose: `ui/footer` and `ui/step` keep their class-based sheets (`.ui-footer`, `.ui-step`), packaged
 because the cms and `<form-embed>` load them; converting them is the `convert-to-v4` skill.
