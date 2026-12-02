@@ -5,12 +5,14 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 	<meta name="color-scheme" content="light dark">
-	<meta name="description" content="Interactive keyless-raster map with Supercluster clustering. <ui-map> reads its points from the microdata already on the page, and the map= token DSL picks the basemap, the tint and the marker look.">
+	<!-- CARTO basemap key for <ui-map> — public by design, restricted to our hosts in the CARTO dashboard. Docs: readme.md § Tiles -->
+	<meta name="ui-map-carto-key" content="cb1_4686_1_9c49f1776476db9c9a9c7210">
+	<meta name="description" content="Interactive raster map with Supercluster clustering. <ui-map> reads its points from the microdata already on the page, and the map= token DSL picks the basemap, the tint and the marker look.">
 	<meta name="view-transition" content="same-origin">
 	<link rel="stylesheet" href="/ui/base/index.css">
 	<link rel="stylesheet" href="index.css">
 	<style>
-		.map-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); }
+		.map-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(17rem, calc(50% - 0.5rem))), 1fr)); }
 		.map-grid figcaption { font-size: 0.875rem; padding-block-start: 0.35rem; }
 		.map-tall { block-size: 26rem; }
 		#offices { columns: 16rem; font-size: 0.9rem; }
@@ -22,7 +24,7 @@
 
 	<h2>Map</h2>
 	<p>
-		<code>&lt;ui-map&gt;</code> draws an interactive map on keyless OpenStreetMap-family raster
+		<code>&lt;ui-map&gt;</code> draws an interactive map on OpenStreetMap-family raster
 		tiles, clustering its points with <a href="https://github.com/mapbox/supercluster">Supercluster</a>
 		via <a href="https://leafletjs.com">Leaflet</a>. It is configured by the <code>map=</code>
 		token DSL, and it <strong>reads its points from the microdata already on the page</strong> —
@@ -106,7 +108,7 @@
 		</li>
 	</ol>
 
-	<h3>tiles() — six keyless basemaps</h3>
+	<h3>tiles() — six basemaps</h3>
 	<p>
 		<code>positron</code>, <code>dark</code> and <code>voyager</code> are the raster twins of the
 		<a href="https://openmaptiles.org/styles/">openmaptiles.org</a> styles of the same names.

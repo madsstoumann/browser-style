@@ -73,7 +73,7 @@ no polling.
 
 ## Tiles
 
-Every provider here is **keyless**. Each record in `engine.js` carries its own attribution
+Every provider here is keyless except CARTO (`positron`, `dark`, `voyager`), which needs a key since September 2026, see below. Each record in `engine.js` carries its own attribution
 string next to its URL, so a provider cannot ship without one, and `ctl()` has no word for
 the attribution control — it must not be spellable in the DSL.
 
@@ -98,7 +98,7 @@ Voyager styles on [openmaptiles.org](https://openmaptiles.org/styles/).
 > it to your hosts in the CARTO dashboard. A host-restricted key checks the Referer, so when the
 > key is present the tiles get `referrerpolicy="strict-origin-when-cross-origin"`, which overrides
 > a page-level `no-referrer`. On browser.style the meta is hardcoded in the three schema demo
-> pages (`ui/card/demo/schema*.html`); the key is host-restricted in the CARTO dashboard.
+> pages (`ui/card/demo/schema*.html`) and the `ui/map` demo (`index.html`); the key is host-restricted in the CARTO dashboard.
 
 > **`tiles(osm)` is not a production default.** The
 > [OSMF Tile Usage Policy](https://operations.osmfoundation.org/policies/tiles/) forbids a
