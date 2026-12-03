@@ -169,6 +169,8 @@
 		--ui-scroll-spy-bg: transparent;
 		--ui-scroll-spy-gap: var(--spacing-xs);
 		--ui-scroll-spy-sticky: var(--spacing-lg);
+		/* the space between the line and the words: none when there is no line and no dot */
+		--_spy-lead: min(var(--spacing-md), (var(--ui-scroll-spy-track-size) + var(--ui-scroll-spy-dot-size)) * 1000);
 
 		& :where(ol, ul) {
 			animation: none;
@@ -208,7 +210,7 @@
 
 		& :where(a) {
 			padding-block: var(--ui-scroll-spy-gap);
-			padding-inline: var(--spacing-md) 0;
+			padding-inline: var(--_spy-lead) 0;
 			white-space: normal;
 		}
 
@@ -218,7 +220,7 @@
 			&::before, &::after { grid-row: 1 / 2; }
 		}
 		& :where(li > :is(ol, ul)) { margin-inline-start: calc(-1 * var(--ui-scroll-spy-track-size)); }
-		& :where(li li > a) { padding-inline-start: calc(var(--spacing-md) + var(--ui-scroll-spy-indent)); }
+		& :where(li li > a) { padding-inline-start: calc(var(--_spy-lead) + var(--ui-scroll-spy-indent)); }
 	}
 
 	/* aside(ts|te) — an overlay of the parent; its sticky box is the page margin on that side. Docs: readme.md § Aside */
@@ -298,9 +300,9 @@
 				inset-inline-start: auto;
 			}
 		}
-		& :where(a) { padding-inline: 0 var(--spacing-md); }
+		& :where(a) { padding-inline: 0 var(--_spy-lead); }
 		& :where(li > :is(ol, ul)) { margin-inline: 0 calc(-1 * var(--ui-scroll-spy-track-size)); }
-		& :where(li li > a) { padding-inline: 0 calc(var(--spacing-md) + var(--ui-scroll-spy-indent)); }
+		& :where(li li > a) { padding-inline: 0 calc(var(--_spy-lead) + var(--ui-scroll-spy-indent)); }
 	}
 
 	/* inset — from 60rem the parent gives up a column on that side (its padding, read on the parent) and the box stands in it. Docs: readme.md § Inset */

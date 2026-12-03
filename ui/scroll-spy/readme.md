@@ -109,6 +109,8 @@ A vertical side list: a track at inline-start, a dot per entry that fills with i
 
 The page decides where and when the rail shows (a `<lay-out>` cell, a media query); the component never sets a breakpoint.
 
+The words stand `--spacing-md` from the track. With no track and no dot (`--ui-scroll-spy-track-size` and `--ui-scroll-spy-dot-size` both `0`, a text-only look) that space goes too, so the words sit at the list's edge, and a corner list has the same padding on both sides.
+
 ### Aside — `variant="aside(ts)"` / `"aside(te)"`
 
 For a page whose content is one centred column (a site page, an article): the nav sits **first in that column's
