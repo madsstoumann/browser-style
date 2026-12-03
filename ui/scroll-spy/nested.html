@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<head>
+	<title>Scroll Spy: nested</title>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<meta name="color-scheme" content="light dark">
+	<meta name="description" content="Scroll Spy with a nested list: the sections under a section are a second level on the same line, indented, and a section stays current while you read its sub-sections. No JavaScript.">
+	<style>@layer demo, layout, bs-core, bs-component;</style>
+	<link rel="stylesheet" href="/ui/base/index.css">
+	<link rel="stylesheet" href="ui-scroll-spy.css">
+	<style>
+		/* demo-only: a centred page column, as a site's page is; layered, so inset's column can replace its padding */
+		@layer demo { main { margin-inline: auto; max-inline-size: 48rem; padding-inline: var(--spacing-md); } }
+		.guide {
+			font-size: var(--font-size-lg);
+			line-height: var(--line-height-relaxed);
+			& section { padding-block: var(--spacing-xl) var(--spacing-md); }
+			& section section { padding-block: var(--spacing-lg) 0; }
+			& h3 { font-size: 1.5em; line-height: var(--line-height-tight); margin-block: 0 var(--spacing-md); }
+			& h4 { font-size: 1.2em; line-height: var(--line-height-tight); margin-block: 0 var(--spacing-sm); }
+			& p:last-child { margin-block-end: 0; }
+			& .tall { min-block-size: 160dvb; }
+		}
+		.controls { display: flex; flex-wrap: wrap; gap: var(--spacing-md); margin-block: var(--spacing-md); }
+		.spacer { block-size: 60dvb; }
+	</style>
+</head>
+<body>
+<main>
+	<nav data-scroll-spy data-variant="aside(ts)" aria-label="On this page" id="toc">
+		<div>
+			<button type="button" popovertarget="toc-list">On this page</button>
+			<ol id="toc-list" popover>
+				<li data-spy="1"><a href="#start">Getting started</a>
+					<ol>
+						<li data-spy="2"><a href="#install">Install</a></li>
+						<li data-spy="3"><a href="#markup">Markup</a></li>
+					</ol>
+				</li>
+				<li data-spy="4"><a href="#placement">Placement</a>
+					<ol>
+						<li data-spy="5"><a href="#beside">Beside the page</a></li>
+						<li data-spy="6"><a href="#inside">Inside the page</a></li>
+						<li data-spy="7"><a href="#corner">The corner button</a></li>
+					</ol>
+				</li>
+				<li data-spy="8"><a href="#looks">Looks</a>
+					<ol>
+						<li data-spy="9"><a href="#rail">Rail</a></li>
+						<li data-spy="10"><a href="#line">Line</a></li>
+						<li data-spy="11"><a href="#text-only">Text only</a></li>
+					</ol>
+				</li>
+				<li data-spy="12"><a href="#nesting">Nesting</a></li>
+				<li data-spy="13"><a href="#accessibility">Accessibility</a></li>
+				<li data-spy="14"><a href="#support">Browser support</a></li>
+			</ol>
+		</div>
+	</nav>
+
+	<h1>UI: Components</h1>
+	<h2>Scroll Spy: nested</h2>
+	<p>
+		A list inside an entry is a second level: its entries share the line, indented by
+		<code>--ui-scroll-spy-indent</code>, and each one's line, fill and dot stay on its own row. A section's target
+		holds its sub-sections, so the section stays current while you read them, and its entry lights up with theirs.
+		The bar lists the top level only. Fourteen entries here: the component binds twenty-four.
+	</p>
+	<div class="controls">
+		<label><input type="checkbox" id="end"> <code>aside(te)</code></label>
+		<label><input type="checkbox" id="inset"> <code>inset</code></label>
+		<label><input type="checkbox" id="rtl"> <code>dir="rtl"</code></label>
+		<label>Look <select id="look">
+			<option value="">Rail</option>
+			<option value="--ui-scroll-spy-c-active: var(--color-accent-700); --ui-scroll-spy-dot-size: 0px; --ui-scroll-spy-track-size: 0px; --ui-scroll-spy-fw-active: var(--font-weight-bold)">Text only, current entry bold</option>
+			<option value="--ui-scroll-spy-accent: var(--color-gray-600); --ui-scroll-spy-dot-size: 0px; --ui-scroll-spy-track-size: var(--border-width-heavy); --ui-scroll-spy-fill-current: 1">Line, current entry filled</option>
+		</select></label>
+	</div>
+
+	<article class="guide">
+		<section id="start" data-spy="1">
+			<h3>Getting started</h3>
+			<p>The list is a plain ordered list of links in a <code>&lt;nav&gt;</code>. Nothing runs to keep it current: every section publishes a view timeline, and the entry with the same number reads it.</p>
+			<section id="install" data-spy="2">
+				<h4>Install</h4>
+				<p>Load <code>@browser.style/base</code> first, then <code>ui-scroll-spy.css</code>. The component has no script and no dependencies beyond the base tokens.</p>
+			</section>
+			<section id="markup" data-spy="3">
+				<h4>Markup</h4>
+				<p>Give a section <code>data-spy="n"</code> and give its entry the same number. A sub-section is a section inside a section, and its entry is a list item inside the section's entry: the list follows the page's own outline.</p>
+				<p>Numbers run in reading order, parents before their children, one to twenty-four.</p>
+			</section>
+		</section>
+		<section id="placement" data-spy="4">
+			<h3>Placement</h3>
+			<p>Where the list stands is a word on the nav. The same markup reads as a bar, a rail, or a list in the page's margin.</p>
+			<section id="beside" data-spy="5">
+				<h4>Beside the page</h4>
+				<p><code>aside(ts)</code> and <code>aside(te)</code> put the list in the margin at the start or the end of the page. On the end side it is mirrored: the line on the outer edge, the words against it.</p>
+			</section>
+			<section id="inside" data-spy="6" class="tall">
+				<h4>Inside the page</h4>
+				<p>Add <code>inset</code> and, from 60rem, the page gives up a column on that side for the list. The text beside it narrows; a band that bleeds still reaches both edges.</p>
+				<p>This sub-section is deliberately tall. Watch the list: Placement stays current for as long as you read inside it, and this entry's part of the line fills as you go.</p>
+			</section>
+			<section id="corner" data-spy="7">
+				<h4>The corner button</h4>
+				<p>Where the margin is narrower than the list, a round button in the same corner opens it as a popover. The nested entries come along, on the same line.</p>
+			</section>
+		</section>
+		<section id="looks" data-spy="8">
+			<h3>Looks</h3>
+			<p>Every look is custom properties on the nav, so a site keeps its looks as presets and the markup never changes.</p>
+			<section id="rail" data-spy="9">
+				<h4>Rail</h4>
+				<p>A line, a dot per entry, and a fill that runs down each entry's part of the line as its section is read.</p>
+			</section>
+			<section id="line" data-spy="10">
+				<h4>Line</h4>
+				<p>No dots. With <code>--ui-scroll-spy-fill-current: 1</code> only the current entry's part of the line is filled, as a whole.</p>
+			</section>
+			<section id="text-only" data-spy="11">
+				<h4>Text only</h4>
+				<p>No line and no dots: the words alone, the current one in a colour of its own, and in bold with <code>--ui-scroll-spy-fw-active</code>.</p>
+			</section>
+		</section>
+		<section id="nesting" data-spy="12">
+			<h3>Nesting</h3>
+			<p>One level of nesting reads well in a margin. A third level is allowed by the markup and indented once more, but a list that deep is usually a sign the page wants splitting.</p>
+		</section>
+		<section id="accessibility" data-spy="13">
+			<h3>Accessibility</h3>
+			<p>The nav is a landmark with its own label, and the nested lists are announced as lists within a list. The highlight is visual: a page that wants the current link announced adds <code>aria-current</code> with a few lines of script.</p>
+		</section>
+		<section id="support" data-spy="14">
+			<h3>Browser support</h3>
+			<p>View timelines, <code>timeline-scope</code> and container queries: Chrome and Safari both draw it. Where a browser has none of them the list is a plain list of links, and every link still jumps.</p>
+		</section>
+		<div class="spacer" aria-hidden="true"></div>
+	</article>
+</main>
+	<script>
+		/* demo-only toggles */
+		const variant = () => { document.getElementById('toc').dataset.variant = `aside(${document.getElementById('end').checked ? 'te' : 'ts'})${document.getElementById('inset').checked ? ' inset' : ''}`; };
+		for (const id of ['end', 'inset']) document.getElementById(id).addEventListener('change', variant);
+		document.getElementById('rtl').addEventListener('change', (e) => { document.documentElement.dir = e.target.checked ? 'rtl' : 'ltr'; });
+		document.getElementById('look').addEventListener('change', (e) => { document.getElementById('toc').setAttribute('style', e.target.value); });
+	</script>
+</body>
+</html>

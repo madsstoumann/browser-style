@@ -1,7 +1,7 @@
 /**
  * ui-scroll-spy — "on this page" links whose active state follows the section in view.
  * Sticky bar by default, side list with variant="rail", the page margin with aside(ts|te), a column inside the parent with aside(…) inset. Docs: readme.md
- * @version 1.0.0
+ * @version 1.0.2
  * @date 2026-12-03
  * @author Mads Stoumann
  */
@@ -17,7 +17,8 @@
 @layer bs-component {
 	/* scope — NOT additive: every --spy-n lives in this one declaration. Docs: readme.md § How it works */
 	:where(:root:has(ui-scroll-spy, [data-scroll-spy])) {
-		timeline-scope: --spy-1, --spy-2, --spy-3, --spy-4, --spy-5, --spy-6, --spy-7, --spy-8, --spy-9, --spy-10, --spy-11, --spy-12;
+		timeline-scope: --spy-1, --spy-2, --spy-3, --spy-4, --spy-5, --spy-6, --spy-7, --spy-8, --spy-9, --spy-10, --spy-11, --spy-12,
+			--spy-13, --spy-14, --spy-15, --spy-16, --spy-17, --spy-18, --spy-19, --spy-20, --spy-21, --spy-22, --spy-23, --spy-24;
 		@media (prefers-reduced-motion: no-preference) { scroll-behavior: smooth; }
 	}
 
@@ -35,6 +36,18 @@
 	:where([data-spy="10"]) { --_spy: --spy-10; }
 	:where([data-spy="11"]) { --_spy: --spy-11; }
 	:where([data-spy="12"]) { --_spy: --spy-12; }
+	:where([data-spy="13"]) { --_spy: --spy-13; }
+	:where([data-spy="14"]) { --_spy: --spy-14; }
+	:where([data-spy="15"]) { --_spy: --spy-15; }
+	:where([data-spy="16"]) { --_spy: --spy-16; }
+	:where([data-spy="17"]) { --_spy: --spy-17; }
+	:where([data-spy="18"]) { --_spy: --spy-18; }
+	:where([data-spy="19"]) { --_spy: --spy-19; }
+	:where([data-spy="20"]) { --_spy: --spy-20; }
+	:where([data-spy="21"]) { --_spy: --spy-21; }
+	:where([data-spy="22"]) { --_spy: --spy-22; }
+	:where([data-spy="23"]) { --_spy: --spy-23; }
+	:where([data-spy="24"]) { --_spy: --spy-24; }
 
 	/* targets — every data-spy outside a nav publishes its own view timeline */
 	:where([data-spy]:not(:is(ui-scroll-spy, [data-scroll-spy]) *)) {
@@ -50,8 +63,12 @@
 		--ui-scroll-spy-c: var(--color-text-muted);
 		--ui-scroll-spy-c-active: var(--color-text);
 		--ui-scroll-spy-dot-size: 0.5rem;
+		--ui-scroll-spy-fill-current: 0;
 		--ui-scroll-spy-fs: var(--font-size-sm);
+		--ui-scroll-spy-fw: var(--font-weight-normal);
+		--ui-scroll-spy-fw-active: var(--ui-scroll-spy-fw);
 		--ui-scroll-spy-gap: var(--spacing-sm);
+		--ui-scroll-spy-indent: var(--spacing-md);
 		--ui-scroll-spy-ramp: 3rem;
 		--ui-scroll-spy-sticky: 0px;
 		--ui-scroll-spy-track: var(--color-border);
@@ -60,6 +77,7 @@
 		background: var(--ui-scroll-spy-bg);
 		display: block;
 		font-size: var(--ui-scroll-spy-fs);
+		font-weight: var(--ui-scroll-spy-fw);
 		inset-block-start: var(--ui-scroll-spy-sticky);
 		position: sticky;
 		z-index: var(--z-index-2);
@@ -102,6 +120,8 @@
 			animation-range: exit-crossing 0% exit-crossing var(--ui-scroll-spy-ramp), exit-crossing 100% exit-crossing calc(100% + var(--ui-scroll-spy-ramp));
 			animation-timeline: var(--_spy), var(--_spy);
 			color: color-mix(in oklab, var(--ui-scroll-spy-c) calc(100% - var(--_spy-on) * 100%), var(--ui-scroll-spy-c-active));
+			/* snaps at the ramp's midpoint: one layout per switch, not one per frame. Docs: readme.md § Customization */
+			font-weight: calc(var(--ui-scroll-spy-fw) + (var(--ui-scroll-spy-fw-active) - var(--ui-scroll-spy-fw)) * round(var(--_spy-on), 1));
 
 			/* progress fill: ONE composited scale over the track; origin through base's --_dir-s */
 			&::after {
@@ -113,13 +133,15 @@
 				content: "";
 				inset-block-end: calc(-1 * var(--ui-scroll-spy-track-size));
 				inset-inline: 0;
+				/* fill-current 1: the whole segment, faded by the entry's state, instead of the reading progress */
+				opacity: calc(1 - var(--ui-scroll-spy-fill-current) * (1 - var(--_spy-on)));
 				position: absolute;
-				scale: var(--_spy-prog) 1;
+				scale: calc(var(--_spy-prog) + (1 - var(--_spy-prog)) * var(--ui-scroll-spy-fill-current)) 1;
 				transform-origin: var(--_dir-s);
 			}
 			/* first: on from the target's first visible pixel — last: never ramps out */
 			&[data-spy="1"] { animation-range: cover 0% cover 0%, exit-crossing 100% exit-crossing calc(100% + var(--ui-scroll-spy-ramp)); }
-			&:last-child { animation-name: ui-scroll-spy-in, none; }
+			&:last-child:not(li:not(:last-child) *) { animation-name: ui-scroll-spy-in, none; }
 		}
 
 		& :where(a) {
@@ -138,6 +160,8 @@
 	/* bar — its one-line list must not size a grid track (a [data-layout-root] column widened to the list) */
 	:where(ui-scroll-spy:not([variant~="rail"], [variant*="aside("]), [data-scroll-spy]:not([data-variant~="rail"], [data-variant*="aside("])) {
 		contain: inline-size;
+		/* the bar lists the top level only. Docs: readme.md § Nested */
+		& :where(li > :is(ol, ul)) { display: none; }
 	}
 
 	/* rail — vertical side list: track at inline-start, a dot per entry, the fill runs down the track. aside() wears it too */
@@ -145,6 +169,8 @@
 		--ui-scroll-spy-bg: transparent;
 		--ui-scroll-spy-gap: var(--spacing-xs);
 		--ui-scroll-spy-sticky: var(--spacing-lg);
+		/* the space between the line and the words: none when there is no line and no dot */
+		--_spy-lead: min(var(--spacing-md), (var(--ui-scroll-spy-track-size) + var(--ui-scroll-spy-dot-size)) * 1000);
 
 		& :where(ol, ul) {
 			animation: none;
@@ -164,15 +190,15 @@
 				inline-size: var(--ui-scroll-spy-track-size);
 				inset-block: 0;
 				inset-inline: calc(-1 * var(--ui-scroll-spy-track-size)) auto;
-				scale: 1 var(--_spy-prog);
+				scale: 1 calc(var(--_spy-prog) + (1 - var(--_spy-prog)) * var(--ui-scroll-spy-fill-current));
 				transform-origin: 50% 0;
 			}
-			/* the dot fills with the entry's state; the surface ring lifts it off the track */
+			/* the dot fills with the entry's state; the surface ring lifts it off the track, and is 0 with no dot */
 			&::before {
 				background: color-mix(in oklab, var(--ui-scroll-spy-track) calc(100% - var(--_spy-on) * 100%), var(--ui-scroll-spy-accent));
 				block-size: var(--ui-scroll-spy-dot-size);
 				border-radius: var(--radius-circle);
-				box-shadow: 0 0 0 var(--ui-scroll-spy-track-size) var(--color-surface);
+				box-shadow: 0 0 0 min(var(--ui-scroll-spy-track-size), var(--ui-scroll-spy-dot-size) * 1000) var(--color-surface);
 				content: "";
 				inline-size: var(--ui-scroll-spy-dot-size);
 				inset-block-start: calc(50% - var(--ui-scroll-spy-dot-size) / 2);
@@ -184,9 +210,17 @@
 
 		& :where(a) {
 			padding-block: var(--ui-scroll-spy-gap);
-			padding-inline: var(--spacing-md) 0;
+			padding-inline: var(--_spy-lead) 0;
 			white-space: normal;
 		}
+
+		/* nested: the entries under a section share the track, indented; an entry's line, fill and dot stay on its own row. Docs: readme.md § Nested */
+		& :where(li:has(> :is(ol, ul))) {
+			display: grid;
+			&::before, &::after { grid-row: 1 / 2; }
+		}
+		& :where(li > :is(ol, ul)) { margin-inline-start: calc(-1 * var(--ui-scroll-spy-track-size)); }
+		& :where(li li > a) { padding-inline-start: calc(var(--_spy-lead) + var(--ui-scroll-spy-indent)); }
 	}
 
 	/* aside(ts|te) — an overlay of the parent; its sticky box is the page margin on that side. Docs: readme.md § Aside */
@@ -252,6 +286,25 @@
 		& > :where([popovertarget]) { justify-self: end; }
 	}
 
+	/* aside(te) mirrors the rail: the track on the outer edge, the text against it. Docs: readme.md § Aside */
+	:where(ui-scroll-spy[variant~="aside(te)"], [data-scroll-spy][data-variant~="aside(te)"]) {
+		& :where(li) {
+			border-inline-end: var(--ui-scroll-spy-track-size) solid var(--ui-scroll-spy-track);
+			border-inline-start: 0;
+			text-align: end;
+		}
+		& :where(li[data-spy]) {
+			&::after { inset-inline: auto calc(-1 * var(--ui-scroll-spy-track-size)); }
+			&::before {
+				inset-inline-end: calc(-1 * (var(--ui-scroll-spy-dot-size) + var(--ui-scroll-spy-track-size)) / 2);
+				inset-inline-start: auto;
+			}
+		}
+		& :where(a) { padding-inline: 0 var(--_spy-lead); }
+		& :where(li > :is(ol, ul)) { margin-inline: 0 calc(-1 * var(--ui-scroll-spy-track-size)); }
+		& :where(li li > a) { padding-inline: 0 calc(var(--_spy-lead) + var(--ui-scroll-spy-indent)); }
+	}
+
 	/* inset — from 60rem the parent gives up a column on that side (its padding, read on the parent) and the box stands in it. Docs: readme.md § Inset */
 	@media (width >= 60rem) {
 		:where(:has(> :is(ui-scroll-spy[variant~="inset"][variant~="aside(ts)"], [data-scroll-spy][data-variant~="inset"][data-variant~="aside(ts)"]))) { padding-inline-start: var(--ui-scroll-spy-inset, 16rem); }
@@ -261,13 +314,16 @@
 			justify-items: start;
 			margin-inline: 0;
 		}
-		:where(ui-scroll-spy[variant~="inset"][variant~="aside(te)"], [data-scroll-spy][data-variant~="inset"][data-variant~="aside(te)"]) > :where(div, nav) { margin-inline-start: auto; }
+		:where(ui-scroll-spy[variant~="inset"][variant~="aside(te)"], [data-scroll-spy][data-variant~="inset"][data-variant~="aside(te)"]) > :where(div, nav) {
+			justify-items: end;
+			margin-inline-start: auto;
+		}
 	}
 
 	/* room for the rail (12rem): the list stands in the margin, the button goes. A closed popover list shows: author display beats the UA's */
 	@container ui-scroll-spy (inline-size >= 12rem) {
 		:where(ui-scroll-spy, [data-scroll-spy]) :where([popovertarget]) { display: none; }
-		:where(ui-scroll-spy, [data-scroll-spy]) :where(ol, ul) {
+		:where(ui-scroll-spy, [data-scroll-spy]) :where(ol, ul):where(:not(li > *)) {
 			background: none;
 			block-size: auto;
 			border: 0;
