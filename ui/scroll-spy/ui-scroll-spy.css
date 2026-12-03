@@ -1,7 +1,7 @@
 /**
  * ui-scroll-spy — "on this page" links whose active state follows the section in view.
  * Sticky bar by default, side list with variant="rail", the page margin with aside(ts|te), a column inside the parent with aside(…) inset. Docs: readme.md
- * @version 1.0.1
+ * @version 1.0.2
  * @date 2026-12-03
  * @author Mads Stoumann
  */
@@ -17,7 +17,8 @@
 @layer bs-component {
 	/* scope — NOT additive: every --spy-n lives in this one declaration. Docs: readme.md § How it works */
 	:where(:root:has(ui-scroll-spy, [data-scroll-spy])) {
-		timeline-scope: --spy-1, --spy-2, --spy-3, --spy-4, --spy-5, --spy-6, --spy-7, --spy-8, --spy-9, --spy-10, --spy-11, --spy-12;
+		timeline-scope: --spy-1, --spy-2, --spy-3, --spy-4, --spy-5, --spy-6, --spy-7, --spy-8, --spy-9, --spy-10, --spy-11, --spy-12,
+			--spy-13, --spy-14, --spy-15, --spy-16, --spy-17, --spy-18, --spy-19, --spy-20, --spy-21, --spy-22, --spy-23, --spy-24;
 		@media (prefers-reduced-motion: no-preference) { scroll-behavior: smooth; }
 	}
 
@@ -35,6 +36,18 @@
 	:where([data-spy="10"]) { --_spy: --spy-10; }
 	:where([data-spy="11"]) { --_spy: --spy-11; }
 	:where([data-spy="12"]) { --_spy: --spy-12; }
+	:where([data-spy="13"]) { --_spy: --spy-13; }
+	:where([data-spy="14"]) { --_spy: --spy-14; }
+	:where([data-spy="15"]) { --_spy: --spy-15; }
+	:where([data-spy="16"]) { --_spy: --spy-16; }
+	:where([data-spy="17"]) { --_spy: --spy-17; }
+	:where([data-spy="18"]) { --_spy: --spy-18; }
+	:where([data-spy="19"]) { --_spy: --spy-19; }
+	:where([data-spy="20"]) { --_spy: --spy-20; }
+	:where([data-spy="21"]) { --_spy: --spy-21; }
+	:where([data-spy="22"]) { --_spy: --spy-22; }
+	:where([data-spy="23"]) { --_spy: --spy-23; }
+	:where([data-spy="24"]) { --_spy: --spy-24; }
 
 	/* targets — every data-spy outside a nav publishes its own view timeline */
 	:where([data-spy]:not(:is(ui-scroll-spy, [data-scroll-spy]) *)) {
@@ -55,6 +68,7 @@
 		--ui-scroll-spy-fw: var(--font-weight-normal);
 		--ui-scroll-spy-fw-active: var(--ui-scroll-spy-fw);
 		--ui-scroll-spy-gap: var(--spacing-sm);
+		--ui-scroll-spy-indent: var(--spacing-md);
 		--ui-scroll-spy-ramp: 3rem;
 		--ui-scroll-spy-sticky: 0px;
 		--ui-scroll-spy-track: var(--color-border);
@@ -127,7 +141,7 @@
 			}
 			/* first: on from the target's first visible pixel — last: never ramps out */
 			&[data-spy="1"] { animation-range: cover 0% cover 0%, exit-crossing 100% exit-crossing calc(100% + var(--ui-scroll-spy-ramp)); }
-			&:last-child { animation-name: ui-scroll-spy-in, none; }
+			&:last-child:not(li:not(:last-child) *) { animation-name: ui-scroll-spy-in, none; }
 		}
 
 		& :where(a) {
@@ -146,6 +160,8 @@
 	/* bar — its one-line list must not size a grid track (a [data-layout-root] column widened to the list) */
 	:where(ui-scroll-spy:not([variant~="rail"], [variant*="aside("]), [data-scroll-spy]:not([data-variant~="rail"], [data-variant*="aside("])) {
 		contain: inline-size;
+		/* the bar lists the top level only. Docs: readme.md § Nested */
+		& :where(li > :is(ol, ul)) { display: none; }
 	}
 
 	/* rail — vertical side list: track at inline-start, a dot per entry, the fill runs down the track. aside() wears it too */
@@ -195,6 +211,14 @@
 			padding-inline: var(--spacing-md) 0;
 			white-space: normal;
 		}
+
+		/* nested: the entries under a section share the track, indented; an entry's line, fill and dot stay on its own row. Docs: readme.md § Nested */
+		& :where(li:has(> :is(ol, ul))) {
+			display: grid;
+			&::before, &::after { grid-row: 1 / 2; }
+		}
+		& :where(li > :is(ol, ul)) { margin-inline-start: calc(-1 * var(--ui-scroll-spy-track-size)); }
+		& :where(li li > a) { padding-inline-start: calc(var(--spacing-md) + var(--ui-scroll-spy-indent)); }
 	}
 
 	/* aside(ts|te) — an overlay of the parent; its sticky box is the page margin on that side. Docs: readme.md § Aside */
@@ -275,6 +299,8 @@
 			}
 		}
 		& :where(a) { padding-inline: 0 var(--spacing-md); }
+		& :where(li > :is(ol, ul)) { margin-inline: 0 calc(-1 * var(--ui-scroll-spy-track-size)); }
+		& :where(li li > a) { padding-inline: 0 calc(var(--spacing-md) + var(--ui-scroll-spy-indent)); }
 	}
 
 	/* inset — from 60rem the parent gives up a column on that side (its padding, read on the parent) and the box stands in it. Docs: readme.md § Inset */
@@ -295,7 +321,7 @@
 	/* room for the rail (12rem): the list stands in the margin, the button goes. A closed popover list shows: author display beats the UA's */
 	@container ui-scroll-spy (inline-size >= 12rem) {
 		:where(ui-scroll-spy, [data-scroll-spy]) :where([popovertarget]) { display: none; }
-		:where(ui-scroll-spy, [data-scroll-spy]) :where(ol, ul) {
+		:where(ui-scroll-spy, [data-scroll-spy]) :where(ol, ul):where(:not(li > *)) {
 			background: none;
 			block-size: auto;
 			border: 0;

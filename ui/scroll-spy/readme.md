@@ -2,7 +2,7 @@
 
 CSS-first **scroll-spy navigation** — "on this page" links whose active state follows the section in view, driven by scroll timelines. No JavaScript, no observers, no Shadow DOM. A sticky bar by default, a side rail with `variant="rail"`, the page's own margin with `variant="aside(ts)"` / `"aside(te)"`, and a per-section progress fill that measures how far through *that* section the reader is.
 
-**Status: a package under `next`** (`@browser.style/scroll-spy`, CSS only). Demos: `index.html` (the bar and the rail on one set of targets) and `aside.html` (the margin placement).
+**Status: a package under `next`** (`@browser.style/scroll-spy`, CSS only). Demos: `index.html` (the bar and the rail on one set of targets), `aside.html` (the margin placement) and `nested.html` (a second level of entries, indented).
 
 ## Features
 
@@ -10,6 +10,7 @@ CSS-first **scroll-spy navigation** — "on this page" links whose active state 
 - One attribute binds both sides: `data-spy="n"` on the target and on the link that tracks it
 - Two looks from one markup: the sticky **bar** (an inline scroller with the shared scroll-edge fade) and the side **rail** (track, dots, and a segment that fills as its section is read)
 - A third placement, **aside**: the rail in the page's side margin while the margin has room for it, a round button in the same top corner that opens the list (Popover API) when it has not — measured by a container query on the margin, never a breakpoint
+- **Nested**: a list inside an entry is a second level on the same line, indented, and a section stays current while its sub-sections are read
 - **Inset**, a word beside aside: the rail in a column **inside** the parent instead, which narrows the content beside it — from 60rem wide, where the margin of a full-width page is too narrow for the rail
 - Correct for sections taller than the viewport — bound to `exit-crossing`, not `exit` (see *How it works*)
 - Tokens ride the design system (`--color-accent`, `--color-text-muted`, `--color-border`), logical properties only, zero-specificity `:where()` throughout
@@ -62,9 +63,9 @@ Or via CSS `@import`:
 
 ### The binding contract
 
-- **Number the targets in reading order** with `data-spy="1"` … `data-spy="12"`. A target is any element at any depth — a `<section>`, a `<lay-out>` band, a `<ui-card>`. It needs an `id` for the link and `data-spy` for the timeline.
+- **Number the targets in reading order** with `data-spy="1"` … `data-spy="24"`, parents before their children. A target is any element at any depth — a `<section>`, a `<lay-out>` band, a `<ui-card>`. It needs an `id` for the link and `data-spy` for the timeline.
 - **Put the same `data-spy="n"` on the nav item** (the `<li>`) that tracks target *n*. Order in the list does not matter; the number does.
-- **Up to 12 targets.** Timeline names are idents and `sibling-index()` is a number — no shipped engine turns one into the other (the spec's `ident()` is not in Chrome 152 or Safari 26.5), so the binding is twelve one-line arms in the sheet. Need more? Add a `[data-spy="13"]` arm and the name to the `timeline-scope` list.
+- **Up to 24 targets.** Timeline names are idents and `sibling-index()` is a number — no shipped engine turns one into the other (the spec's `ident()` is not in Chrome 152 or Safari 26.5), so the binding is twenty-four one-line arms in the sheet. Need more? Add a `[data-spy="25"]` arm and the name to the `timeline-scope` list.
 - **One spy per page.** Every page declares one scope; two navs may *read* the same targets (the demo shows a bar and a rail side by side), but two sets of targets would declare duplicate names.
 - **Separate targets with padding, not margin.** The state hands over when one target's end edge crosses the line and the next one's start edge does; a margin between them is a gap where nothing is current.
 
@@ -165,6 +166,35 @@ beside it narrows; narrower than that it is aside again (the button in the corne
   up with the narrowed column.
 - 60rem is a media query: a custom property cannot set one. Below it nothing is reserved.
 
+### Nested — a list inside an entry
+
+A sub-section is a target inside a target, and its entry is a list inside the section's entry. Number them in reading
+order, parents first.
+
+```html
+<li data-spy="4"><a href="#placement">Placement</a>
+	<ol>
+		<li data-spy="5"><a href="#beside">Beside the page</a></li>
+		<li data-spy="6"><a href="#inside">Inside the page</a></li>
+	</ol>
+</li>
+…
+<section id="placement" data-spy="4">
+	<h3>Placement</h3>
+	<section id="beside" data-spy="5">…</section>
+	<section id="inside" data-spy="6">…</section>
+</section>
+```
+
+- The rail, aside and inset draw the second level on the **same line**, its words indented by `--ui-scroll-spy-indent`
+  (away from the line on either side, so `aside(te)` mirrors it too). Each entry's part of the line, its fill and its
+  dot stay on its own row: an entry with a list is a two-row grid, and its `::before` and `::after` sit in row 1.
+- The section's target holds its sub-sections, so the section is current from its first line to its last, and its
+  entry lights up **with** the sub-section's. Its fill measures the whole section, drawn on its own row.
+- Only the very last entry of the list never ramps out; the last entry of a nested list ramps out like any other.
+- The **bar** lists the top level only: a nested list is hidden there.
+- The corner button's list carries the nested entries too.
+
 ---
 
 ## Customization
@@ -182,6 +212,7 @@ beside it narrows; narrower than that it is aside again (the button in the corne
 | `--ui-scroll-spy-fs` | `var(--font-size-sm)` | Font size |
 | `--ui-scroll-spy-fw` | `var(--font-weight-normal)` | Link weight at rest |
 | `--ui-scroll-spy-fw-active` | `var(--ui-scroll-spy-fw)` | Link weight while current; it switches at the middle of the crossfade |
+| `--ui-scroll-spy-indent` | `var(--spacing-md)` | Nested: how far a second-level entry's words stand in from its parent's |
 | `--ui-scroll-spy-inset` | `16rem` | Inset: the column the parent gives up — read on the **parent**, so set it there or on `:root` |
 | `--ui-scroll-spy-gap` | `var(--spacing-sm)` (rail: `--spacing-xs`) | Gap between items / link padding |
 | `--ui-scroll-spy-margin` | `var(--spacing-lg)` | Aside: the space between the rail or button and the column, and the viewport's edge |
@@ -200,7 +231,7 @@ beside it narrows; narrower than that it is aside again (the button in the corne
 
 ## How it works
 
-Every target declares `view-timeline: --spy-n block` with `view-timeline-inset: <line> 0`, and `timeline-scope` on `:root` hoists the twelve names so the nav — anywhere in the document — can read them. A nav item runs two tiny animations on target *n*'s timeline: `in` (0→1) over the first `--ui-scroll-spy-ramp` of the target's **`exit-crossing`** range, `out` (1→0) over the same distance past its end. The item is current while `in × out` is 1; the colour is a `color-mix()` of that product, and the fill is one composited `scale` over the full `exit-crossing` range.
+Every target declares `view-timeline: --spy-n block` with `view-timeline-inset: <line> 0`, and `timeline-scope` on `:root` hoists the twenty-four names so the nav — anywhere in the document — can read them. A nav item runs two tiny animations on target *n*'s timeline: `in` (0→1) over the first `--ui-scroll-spy-ramp` of the target's **`exit-crossing`** range, `out` (1→0) over the same distance past its end. The item is current while `in × out` is 1; the colour is a `color-mix()` of that product, and the fill is one composited `scale` over the full `exit-crossing` range.
 
 **Weight and the current-only fill.** `font-weight` cannot be a crossfade without a layout on every frame of the ramp, so `--ui-scroll-spy-fw-active` applies through `round(in × out)`: the weight switches once, at the ramp's middle, and the colour still fades. Bold is wider, so a bar's items shift and a rail entry may wrap differently at that moment. `--ui-scroll-spy-fill-current: 1` holds the fill's `scale` at 1 and puts the state on its `opacity` instead: both composite, so the current-only look costs what the progress fill costs.
 
@@ -212,7 +243,7 @@ Every target declares `view-timeline: --spy-n block` with `view-timeline-inset: 
 
 **How aside measures the margin.** The nav is an absolute overlay of its parent (`inset: 0`). Its first child, the box, is sticky, and its width is the margin on its side — `(100dvi - 100%) / 2`, the parent's width as `100%` — less `--ui-scroll-spy-margin`, never narrower than the button. The box is a size container: a container query on its width (12rem) shows the rail or the button. `100dvi` includes a space-taking scrollbar, which is why the outer edge keeps `--ui-scroll-spy-margin` from the viewport's: the box never reaches it, so it adds no horizontal scroll. The popover is placed with anchor positioning (`position-area`) against the button.
 
-**Why arms.** A timeline name is a `<dashed-ident>`; `sibling-index()` is a number and plain `attr()` a string, and no shipped engine turns either into an ident. The spec's answer is `ident()` — `view-timeline-name: ident("--spy-" attr(data-spy))` on the targets, `animation-timeline: ident("--spy-" sibling-index())` on the nav items — but `CSS.supports('view-timeline-name', 'ident("--spy-" 1)')` is `false` in Chrome 152 and Safari 26.5 (checked 2026-08-28). Until both ship it, `[data-spy="n"] { --_spy: --spy-n }` is written twelve times and everything else reads `var(--_spy)`; the sheet marks the arms so they can be deleted the day `ident()` lands.
+**Why arms.** A timeline name is a `<dashed-ident>`; `sibling-index()` is a number and plain `attr()` a string, and no shipped engine turns either into an ident. The spec's answer is `ident()` — `view-timeline-name: ident("--spy-" attr(data-spy))` on the targets, `animation-timeline: ident("--spy-" sibling-index())` on the nav items — but `CSS.supports('view-timeline-name', 'ident("--spy-" 1)')` is `false` in Chrome 152 and Safari 26.5 (checked 2026-08-28). Until both ship it, `[data-spy="n"] { --_spy: --spy-n }` is written twenty-four times and everything else reads `var(--_spy)`; the sheet marks the arms so they can be deleted the day `ident()` lands.
 
 ---
 
