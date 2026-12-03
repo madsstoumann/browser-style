@@ -175,12 +175,12 @@
 				scale: 1 calc(var(--_spy-prog) + (1 - var(--_spy-prog)) * var(--ui-scroll-spy-fill-current));
 				transform-origin: 50% 0;
 			}
-			/* the dot fills with the entry's state; the surface ring lifts it off the track */
+			/* the dot fills with the entry's state; the surface ring lifts it off the track, and is 0 with no dot */
 			&::before {
 				background: color-mix(in oklab, var(--ui-scroll-spy-track) calc(100% - var(--_spy-on) * 100%), var(--ui-scroll-spy-accent));
 				block-size: var(--ui-scroll-spy-dot-size);
 				border-radius: var(--radius-circle);
-				box-shadow: 0 0 0 var(--ui-scroll-spy-track-size) var(--color-surface);
+				box-shadow: 0 0 0 min(var(--ui-scroll-spy-track-size), var(--ui-scroll-spy-dot-size) * 1000) var(--color-surface);
 				content: "";
 				inline-size: var(--ui-scroll-spy-dot-size);
 				inset-block-start: calc(50% - var(--ui-scroll-spy-dot-size) / 2);

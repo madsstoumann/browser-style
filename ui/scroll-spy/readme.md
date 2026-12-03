@@ -177,7 +177,7 @@ beside it narrows; narrower than that it is aside again (the button in the corne
 | `--ui-scroll-spy-button` | `2.75rem` | Aside: the corner button's size |
 | `--ui-scroll-spy-c` | `var(--color-text-muted)` | Link ink at rest |
 | `--ui-scroll-spy-c-active` | `var(--color-text)` | Link ink while current |
-| `--ui-scroll-spy-dot-size` | `0.5rem` | Rail dot diameter |
+| `--ui-scroll-spy-dot-size` | `0.5rem` | Rail dot diameter; `0` leaves the line whole (no dot, no ring cut into it) |
 | `--ui-scroll-spy-fill-current` | `0` | `0`: an entry's fill grows as its section is read. `1`: the fill covers the current entry's whole segment, and fades with its state |
 | `--ui-scroll-spy-fs` | `var(--font-size-sm)` | Font size |
 | `--ui-scroll-spy-fw` | `var(--font-weight-normal)` | Link weight at rest |
