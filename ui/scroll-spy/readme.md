@@ -10,6 +10,7 @@ CSS-first **scroll-spy navigation** — "on this page" links whose active state 
 - One attribute binds both sides: `data-spy="n"` on the target and on the link that tracks it
 - Two looks from one markup: the sticky **bar** (an inline scroller with the shared scroll-edge fade) and the side **rail** (track, dots, and a segment that fills as its section is read)
 - A third placement, **aside**: the rail in the page's side margin while the margin has room for it, a round button in the same top corner that opens the list (Popover API) when it has not — measured by a container query on the margin, never a breakpoint
+- **Inset**, a word beside aside: the rail in a column **inside** the parent instead, which narrows the content beside it — from 60rem wide, where the margin of a full-width page is too narrow for the rail
 - Correct for sections taller than the viewport — bound to `exit-crossing`, not `exit` (see *How it works*)
 - Tokens ride the design system (`--color-accent`, `--color-text-muted`, `--color-border`), logical properties only, zero-specificity `:where()` throughout
 - Works in both baseline engines (Chrome 150+, Safari 26.5+) with nothing to polyfill
@@ -140,6 +141,28 @@ both mirror under `dir="rtl"`. It takes no room on the page and adds no gap to a
   travels the parent's whole height and scrolls away with it.
 - One aside per page: the button's anchor name, `--ui-scroll-spy-button`, is page-wide (as the timelines are).
 
+### Inset — `variant="aside(ts) inset"` / `"aside(te) inset"`
+
+Aside stands in the margin, so a page whose column fills the window has no room for the rail and shows the button.
+`inset` moves the rail **inside** the parent: from 60rem wide the parent gives up a column on that side and the content
+beside it narrows; narrower than that it is aside again (the button in the corner).
+
+```html
+<main>
+	<nav data-scroll-spy data-variant="aside(ts) inset" aria-label="On this page">…</nav>
+	…
+</main>
+```
+
+- The column is the parent's `padding-inline-start` (`ts`) or `-end` (`te`): `--ui-scroll-spy-inset`, `16rem`, read on
+  the **parent**, so set it there or on `:root`. The rail stands in it at the start, `--ui-scroll-spy-margin` from the
+  content.
+- It replaces the parent's own padding on that side. A parent with unlayered padding keeps its own; put that padding in
+  a layer below `bs-component` (the demo does).
+- A `bleed` band inside the parent still reaches both edges (its colour is a `border-image` outset); its content lines
+  up with the narrowed column.
+- 60rem is a media query: a custom property cannot set one. Below it nothing is reserved.
+
 ---
 
 ## Customization
@@ -154,6 +177,7 @@ both mirror under `dir="rtl"`. It takes no room on the page and adds no gap to a
 | `--ui-scroll-spy-c-active` | `var(--color-text)` | Link ink while current |
 | `--ui-scroll-spy-dot-size` | `0.5rem` | Rail dot diameter |
 | `--ui-scroll-spy-fs` | `var(--font-size-sm)` | Font size |
+| `--ui-scroll-spy-inset` | `16rem` | Inset: the column the parent gives up — read on the **parent**, so set it there or on `:root` |
 | `--ui-scroll-spy-gap` | `var(--spacing-sm)` (rail: `--spacing-xs`) | Gap between items / link padding |
 | `--ui-scroll-spy-margin` | `var(--spacing-lg)` | Aside: the space between the rail or button and the column, and the viewport's edge |
 | `--ui-scroll-spy-line` | `30%` | Reference line — read on the **targets** (`view-timeline-inset`), so set it on `:root` |
