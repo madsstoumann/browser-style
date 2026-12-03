@@ -5,13 +5,13 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 	<meta name="color-scheme" content="light dark">
-	<meta name="description" content="Scroll Spy in the page margin: a rail beside the column when the margin has room, a corner button that opens the list when it has not. No JavaScript.">
-	<style>@layer layout, bs-core, bs-component;</style>
+	<meta name="description" content="Scroll Spy in the page margin: a rail beside the column when the margin has room, a corner button that opens the list when it has not, or a column inside the page with inset. No JavaScript.">
+	<style>@layer demo, layout, bs-core, bs-component;</style>
 	<link rel="stylesheet" href="/ui/base/index.css">
 	<link rel="stylesheet" href="ui-scroll-spy.css">
 	<style>
-		/* demo-only: a centred page column, as a site's page is */
-		main { margin-inline: auto; max-inline-size: 48rem; padding-inline: var(--spacing-md); }
+		/* demo-only: a centred page column, as a site's page is; layered, so inset's column can replace its padding */
+		@layer demo { main { margin-inline: auto; max-inline-size: 48rem; padding-inline: var(--spacing-md); } }
 		.essay {
 			font-size: var(--font-size-lg);
 			line-height: var(--line-height-relaxed);
@@ -48,9 +48,11 @@
 		<code>data-variant="aside(ts)"</code> puts the rail in the page's margin on the start side, <code>aside(te)</code> on
 		the end side. Where the margin is narrower than the rail (12rem), a round button in the same corner opens the list
 		instead. Resize the window to see it switch: the component measures the margin itself, with no breakpoint.
+		Add <code>inset</code> and the rail takes a column inside the page from 60rem wide, narrowing the text beside it.
 	</p>
 	<div class="controls">
 		<label><input type="checkbox" id="end"> <code>aside(te)</code></label>
+		<label><input type="checkbox" id="inset"> <code>inset</code></label>
 		<label><input type="checkbox" id="rtl"> <code>dir="rtl"</code></label>
 	</div>
 
@@ -90,7 +92,8 @@
 </main>
 	<script>
 		/* demo-only toggles */
-		document.getElementById('end').addEventListener('change', (e) => { document.getElementById('toc').dataset.variant = e.target.checked ? 'aside(te)' : 'aside(ts)'; });
+		const variant = () => { document.getElementById('toc').dataset.variant = `aside(${document.getElementById('end').checked ? 'te' : 'ts'})${document.getElementById('inset').checked ? ' inset' : ''}`; };
+		for (const id of ['end', 'inset']) document.getElementById(id).addEventListener('change', variant);
 		document.getElementById('rtl').addEventListener('change', (e) => { document.documentElement.dir = e.target.checked ? 'rtl' : 'ltr'; });
 	</script>
 </body>

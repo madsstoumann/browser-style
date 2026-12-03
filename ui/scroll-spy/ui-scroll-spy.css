@@ -1,8 +1,8 @@
 /**
  * ui-scroll-spy — "on this page" links whose active state follows the section in view.
- * Sticky bar by default, side list with variant="rail", the page margin with aside(ts|te) (data-variant on <nav>). Docs: readme.md
+ * Sticky bar by default, side list with variant="rail", the page margin with aside(ts|te), a column inside the parent with aside(…) inset. Docs: readme.md
  * @version 1.0.0
- * @date 2026-12-02
+ * @date 2026-12-03
  * @author Mads Stoumann
  */
 /* ALL non-inheriting on purpose — one item's clock must not leak into a sibling's pseudos */
@@ -250,6 +250,18 @@
 		margin-inline: auto calc(var(--ui-scroll-spy-margin) - var(--_aside-m));
 		padding-inline-start: var(--ui-scroll-spy-margin);
 		& > :where([popovertarget]) { justify-self: end; }
+	}
+
+	/* inset — from 60rem the parent gives up a column on that side (its padding, read on the parent) and the box stands in it. Docs: readme.md § Inset */
+	@media (width >= 60rem) {
+		:where(:has(> :is(ui-scroll-spy[variant~="inset"][variant~="aside(ts)"], [data-scroll-spy][data-variant~="inset"][data-variant~="aside(ts)"]))) { padding-inline-start: var(--ui-scroll-spy-inset, 16rem); }
+		:where(:has(> :is(ui-scroll-spy[variant~="inset"][variant~="aside(te)"], [data-scroll-spy][data-variant~="inset"][data-variant~="aside(te)"]))) { padding-inline-end: var(--ui-scroll-spy-inset, 16rem); }
+		:where(ui-scroll-spy[variant~="inset"], [data-scroll-spy][data-variant~="inset"]) > :where(div, nav) {
+			inline-size: var(--ui-scroll-spy-inset, 16rem);
+			justify-items: start;
+			margin-inline: 0;
+		}
+		:where(ui-scroll-spy[variant~="inset"][variant~="aside(te)"], [data-scroll-spy][data-variant~="inset"][data-variant~="aside(te)"]) > :where(div, nav) { margin-inline-start: auto; }
 	}
 
 	/* room for the rail (12rem): the list stands in the margin, the button goes. A closed popover list shows: author display beats the UA's */
