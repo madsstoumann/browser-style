@@ -49,11 +49,18 @@
 		the end side. Where the margin is narrower than the rail (12rem), a round button in the same corner opens the list
 		instead. Resize the window to see it switch: the component measures the margin itself, with no breakpoint.
 		Add <code>inset</code> and the rail takes a column inside the page from 60rem wide, narrowing the text beside it.
+		The looks are tokens on the nav: <code>--ui-scroll-spy-fw-active</code> makes the current entry bold, and
+		<code>--ui-scroll-spy-fill-current: 1</code> fills only the current entry's part of the line.
 	</p>
 	<div class="controls">
 		<label><input type="checkbox" id="end"> <code>aside(te)</code></label>
 		<label><input type="checkbox" id="inset"> <code>inset</code></label>
 		<label><input type="checkbox" id="rtl"> <code>dir="rtl"</code></label>
+		<label>Look <select id="look">
+			<option value="">Rail</option>
+			<option value="--ui-scroll-spy-c-active: var(--color-accent-700); --ui-scroll-spy-dot-size: 0px; --ui-scroll-spy-track-size: 0px; --ui-scroll-spy-fw-active: var(--font-weight-bold)">Text only, current entry bold</option>
+			<option value="--ui-scroll-spy-accent: var(--color-gray-600); --ui-scroll-spy-dot-size: 0px; --ui-scroll-spy-track-size: var(--border-width-heavy); --ui-scroll-spy-fill-current: 1">Line, current entry filled</option>
+		</select></label>
 	</div>
 
 	<article class="essay">
@@ -95,6 +102,7 @@
 		const variant = () => { document.getElementById('toc').dataset.variant = `aside(${document.getElementById('end').checked ? 'te' : 'ts'})${document.getElementById('inset').checked ? ' inset' : ''}`; };
 		for (const id of ['end', 'inset']) document.getElementById(id).addEventListener('change', variant);
 		document.getElementById('rtl').addEventListener('change', (e) => { document.documentElement.dir = e.target.checked ? 'rtl' : 'ltr'; });
+		document.getElementById('look').addEventListener('change', (e) => { document.getElementById('toc').setAttribute('style', e.target.value); });
 	</script>
 </body>
 </html>

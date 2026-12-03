@@ -140,6 +140,8 @@ both mirror under `dir="rtl"`. It takes no room on the page and adds no gap to a
 - The nav's parent is made `position: relative` (zero specificity) so the nav can cover it; the sticky box then
   travels the parent's whole height and scrolls away with it.
 - One aside per page: the button's anchor name, `--ui-scroll-spy-button`, is page-wide (as the timelines are).
+- `te` mirrors the rail: the track and its dots on the outer edge, the text aligned against them. Either side, the
+  nearest text is `--ui-scroll-spy-margin` from the column and the track is on the side away from it.
 
 ### Inset — `variant="aside(ts) inset"` / `"aside(te) inset"`
 
@@ -155,8 +157,8 @@ beside it narrows; narrower than that it is aside again (the button in the corne
 ```
 
 - The column is the parent's `padding-inline-start` (`ts`) or `-end` (`te`): `--ui-scroll-spy-inset`, `16rem`, read on
-  the **parent**, so set it there or on `:root`. The rail stands in it at the start, `--ui-scroll-spy-margin` from the
-  content.
+  the **parent**, so set it there or on `:root`. The rail stands in it at the column's outer edge (the parent's edge, on
+  either side), at least `--ui-scroll-spy-margin` from the content.
 - It replaces the parent's own padding on that side. A parent with unlayered padding keeps its own; put that padding in
   a layer below `bs-component` (the demo does).
 - A `bleed` band inside the parent still reaches both edges (its colour is a `border-image` outset); its content lines
@@ -176,7 +178,10 @@ beside it narrows; narrower than that it is aside again (the button in the corne
 | `--ui-scroll-spy-c` | `var(--color-text-muted)` | Link ink at rest |
 | `--ui-scroll-spy-c-active` | `var(--color-text)` | Link ink while current |
 | `--ui-scroll-spy-dot-size` | `0.5rem` | Rail dot diameter |
+| `--ui-scroll-spy-fill-current` | `0` | `0`: an entry's fill grows as its section is read. `1`: the fill covers the current entry's whole segment, and fades with its state |
 | `--ui-scroll-spy-fs` | `var(--font-size-sm)` | Font size |
+| `--ui-scroll-spy-fw` | `var(--font-weight-normal)` | Link weight at rest |
+| `--ui-scroll-spy-fw-active` | `var(--ui-scroll-spy-fw)` | Link weight while current; it switches at the middle of the crossfade |
 | `--ui-scroll-spy-inset` | `16rem` | Inset: the column the parent gives up — read on the **parent**, so set it there or on `:root` |
 | `--ui-scroll-spy-gap` | `var(--spacing-sm)` (rail: `--spacing-xs`) | Gap between items / link padding |
 | `--ui-scroll-spy-margin` | `var(--spacing-lg)` | Aside: the space between the rail or button and the column, and the viewport's edge |
@@ -196,6 +201,8 @@ beside it narrows; narrower than that it is aside again (the button in the corne
 ## How it works
 
 Every target declares `view-timeline: --spy-n block` with `view-timeline-inset: <line> 0`, and `timeline-scope` on `:root` hoists the twelve names so the nav — anywhere in the document — can read them. A nav item runs two tiny animations on target *n*'s timeline: `in` (0→1) over the first `--ui-scroll-spy-ramp` of the target's **`exit-crossing`** range, `out` (1→0) over the same distance past its end. The item is current while `in × out` is 1; the colour is a `color-mix()` of that product, and the fill is one composited `scale` over the full `exit-crossing` range.
+
+**Weight and the current-only fill.** `font-weight` cannot be a crossfade without a layout on every frame of the ramp, so `--ui-scroll-spy-fw-active` applies through `round(in × out)`: the weight switches once, at the ramp's middle, and the colour still fades. Bold is wider, so a bar's items shift and a rail entry may wrap differently at that moment. `--ui-scroll-spy-fill-current: 1` holds the fill's `scale` at 1 and puts the state on its `opacity` instead: both composite, so the current-only look costs what the progress fill costs.
 
 **Why `exit-crossing` and not `exit`.** For a subject taller than the (inset-reduced) scrollport the spec defines `exit 0%` as `contain 100%` — the moment its *bottom* edge reaches the viewport bottom — so a tall section would light up late and the previous one would hold on far too long. `exit-crossing` is 0% when the start edge crosses the scrollport start and 100% when the end edge does, whatever the height.
 
