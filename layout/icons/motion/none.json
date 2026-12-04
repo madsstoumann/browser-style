@@ -1,0 +1,14 @@
+{
+  "name": "None",
+  "desc": "No motion. One icon for both pickers.",
+  "order": 1,
+  "icons": [
+    {
+      "id": "none", "label": "None",
+      "icon": [
+        { "type": "circle", "cx": 50, "cy": 50, "r": 30, "stroke": 7 },
+        { "type": "path", "d": "M29 71L71 29", "stroke": 7 }
+      ]
+    }
+  ]
+}

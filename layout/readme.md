@@ -906,7 +906,7 @@ See `layouts/` folder for examples.
 npm run build         # Build CSS
 npm run build:maps    # Generate layouts-map.js
 npm run build:demo    # Generate HTML demos
-npm run build:icons   # Generate SVG icons
+npm run build:icons   # Generate SVG icons, the layout and the motion ones (docs/icons.md)
 npm run build:all     # Build everything
 ```
 

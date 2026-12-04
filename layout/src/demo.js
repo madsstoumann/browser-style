@@ -1,6 +1,7 @@
 import fs from 'fs'
 import path from 'path'
 import { buildIcons } from './icons.js'
+import { loadMotionSets, motionFileName, motionSpelling } from './motion-icons.js'
 import { generateSrcsets, calculateSizes } from './srcsets.js'
 import { srcsetMap, srcsetConfig } from '../layouts-map.js'
 
@@ -468,6 +469,84 @@ function generateIconsHTML(iconsDir) {
 	return html
 }
 
+/* The motion icons, by set: icons/motion/*.json, built to icons/motion/<name>.svg */
+function generateMotionIconsHTML(iconsDir) {
+	const title = 'Motion Icons'
+	const escHTML = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
+	const motionDir = path.join(iconsDir, 'motion')
+	const sets = loadMotionSets()
+	const total = sets.reduce((sum, set) => sum + set.icons.length, 0)
+
+	let html = `<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<head>
+	<title>${title}</title>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<meta name="text-scale" content="scale">
+	<meta name="color-scheme" content="light dark">
+	<meta name="description" content="All motion icons: one for every animate= and animate-self= effect">
+	<link rel="stylesheet" href="/ui/base/index.css">
+	<link rel="stylesheet" href="layout.min.css">
+	<link rel="stylesheet" href="/layout/demo.css">
+	<style>
+		.icon-list {
+			display: grid;
+			grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+			gap: 1rem;
+		}
+		.icon-item {
+			padding: 1rem;
+			border: 1px solid #ccc;
+			border-radius: 4px;
+			text-align: center;
+		}
+		.icon-item svg {
+			fill: currentColor;
+			width: 100%;
+			max-width: 150px;
+			height: auto;
+		}
+		.icon-name {
+			font-family: monospace;
+			font-size: 0.875rem;
+			margin-top: 0.5rem;
+		}
+	</style>
+</head>
+<body>
+	<h1>${title}</h1>
+	<p>${total} icons, one for each animation in <code>animate=</code> and <code>animate-self=</code> (the engine in @browser.style/base). Generated from <code>icons/motion/*.json</code> to <code>dist/icons/motion/</code>; the name under each is the file name, then the attribute it stands for.</p>`
+
+	for (const set of sets) {
+		html += `
+
+	<h2>${escHTML(set.name)}</h2>
+	<p>${escHTML(set.desc)}</p>
+	<section class="icon-list">`
+		for (const icon of set.icons) {
+			const file = motionFileName(set, icon)
+			const iconPath = path.join(motionDir, file)
+			if (!fs.existsSync(iconPath)) continue
+			const spelling = motionSpelling(set, icon)
+			html += `
+		<div class="icon-item" title="${escHTML(icon.label ?? icon.id)}">
+			${fs.readFileSync(iconPath, 'utf8').trim()}
+			<div class="icon-name">${escHTML(file.replace('.svg', ''))}</div>${spelling ? `
+			<div class="icon-name"><small>${escHTML(spelling)}</small></div>` : ''}
+		</div>`
+		}
+		html += `
+	</section>`
+	}
+
+	html += `
+</body>
+</html>`
+
+	return html
+}
+
 /* Index groups. Each entry is [file, label, blurb]; a file listed here but not
    produced by this run is skipped, and anything produced but NOT listed falls into
    "Other" at the end. INDEX_UNLISTED pages are linked from another demo instead. */
@@ -497,8 +576,9 @@ const INDEX_GROUPS = [
 		['animate.html', 'Animate', 'animate= — the children animate, staggered'],
 		['animate-self.html', 'Animate-self', 'animate-self= — the container animates'],
 	]],
-	['Extras', null, [
-		['icons.html', 'Icons', 'SVG preview glyph for every layout variant'],
+	['Icons', null, [
+		['icons.html', 'Layouts', 'SVG preview glyph for every layout variant'],
+		['icons-motion.html', 'Motions', 'One icon for every animate= and animate-self= effect'],
 	]],
 ]
 
@@ -660,6 +740,11 @@ export function buildDemoFiles(layoutsDir, outputDir) {
 	generatedFiles.add('icons.html')
 	demoCount++
 	console.log(`✓ Generated icons.html`)
+
+	fs.writeFileSync(path.join(outputDir, 'icons-motion.html'), generateMotionIconsHTML(iconsDir))
+	generatedFiles.add('icons-motion.html')
+	demoCount++
+	console.log(`✓ Generated icons-motion.html`)
 
 	// The index lives one level up (layout/index.html → /layout/), linking into outputDir
 	const indexDir = path.dirname(path.resolve(outputDir))

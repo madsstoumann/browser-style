@@ -1,0 +1,7 @@
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="0" y="27" width="26" height="46" rx="4"/>
+	<rect x="37" y="27" width="26" height="46" rx="4" fill-opacity="0.18"/>
+	<polygon points="50,37.65 52.72,46.3 61.86,46.3 54.45,51.73 57.16,60.13 50,54.94 42.84,60.13 45.55,51.73 38.14,46.3 47.28,46.3"/>
+	<rect x="74" y="27" width="26" height="46" rx="4" fill-opacity="0.18"/>
+	<polygon points="87,43.5 88.43,48.05 93.24,48.05 89.34,50.91 90.77,55.33 87,52.6 83.23,55.33 84.66,50.91 80.76,48.05 85.57,48.05"/>
+</svg>

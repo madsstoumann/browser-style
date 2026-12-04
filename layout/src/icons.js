@@ -1,5 +1,6 @@
 import fs from 'fs'
 import path from 'path'
+import { buildMotionIcons } from './motion-icons.js'
 
 export function renderIcons(layouts, gap = 2, borderRadius = 4) {
 	return layouts.map(layout => {
@@ -21,8 +22,9 @@ export function renderIcons(layouts, gap = 2, borderRadius = 4) {
 export function buildIcons(layoutsDir, outputDir, gap = 2, borderRadius = 4) {
 	try {
 		if (fs.existsSync(outputDir)) {
-			fs.readdirSync(outputDir).forEach(file => {
-				fs.unlinkSync(path.join(outputDir, file))
+			/* files only: motion/ is buildMotionIcons' own folder */
+			fs.readdirSync(outputDir, { withFileTypes: true }).filter(entry => entry.isFile()).forEach(entry => {
+				fs.unlinkSync(path.join(outputDir, entry.name))
 			})
 		} else {
 			fs.mkdirSync(outputDir, { recursive: true })
@@ -71,6 +73,8 @@ export function buildIcons(layoutsDir, outputDir, gap = 2, borderRadius = 4) {
 				console.log(`✓ Generated ${icons.length} icons from ${jsonFile}`)
 			}
 		})
+
+		totalIcons += buildMotionIcons(path.join(outputDir, 'motion'))
 
 		console.log(`\n✓ Total: Generated ${totalIcons} SVG icon files\n`)
 		return totalIcons
