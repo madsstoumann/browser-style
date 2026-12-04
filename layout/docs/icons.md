@@ -14,6 +14,14 @@ the motion icons on [dist/icons-motion.html](https://v4.browser.style/layout/dis
 `npm run build:demo` and `build:all` run it too. The build is idempotent and fails on two
 motion icons with the same file name. Import a file as `@browser.style/layout/icons/motion/items-fade-up.svg`.
 
+## Layout icons
+
+A layout's `icon` is a list of boxes, `{ "x": 0, "y": 0, "w": 50, "h": 50 }`, drawn in that order
+and numbered like the items they stand for. The builder takes a 2-unit gap off each box's width
+and height. A box is a rounded rect by default (`rx`, 4); `"shape": "hex"` draws a pointy-top
+hexagon that fills the box instead, with 2-unit corners, as in `mosaic(hex)`. `"label": false`
+leaves the number out, and `"class": "light"` or `"mid"` draws a rect in a lighter grey.
+
 ## Motion icons
 
 126 icons in three sets. The engine they stand for is `@browser.style/base`'s

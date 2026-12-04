@@ -2,6 +2,17 @@ import fs from 'fs'
 import path from 'path'
 import { buildMotionIcons } from './motion-icons.js'
 
+/* Pointy-top hexagon filling the box, corners rounded by r */
+function hexPath(x, y, w, h, r) {
+	const v = [[x + w / 2, y], [x + w, y + h / 4], [x + w, y + h * 3 / 4], [x + w / 2, y + h], [x, y + h * 3 / 4], [x, y + h / 4]]
+	const n = (a, b) => { const d = Math.hypot(b[0] - a[0], b[1] - a[1]); return [a[0] + (b[0] - a[0]) * r / d, a[1] + (b[1] - a[1]) * r / d] }
+	const f = num => +num.toFixed(2)
+	return v.map((p, i) => {
+		const a = n(p, v[(i + 5) % 6]), b = n(p, v[(i + 1) % 6])
+		return `${i ? 'L' : 'M'}${f(a[0])} ${f(a[1])}Q${f(p[0])} ${f(p[1])} ${f(b[0])} ${f(b[1])}`
+	}).join('') + 'Z'
+}
+
 export function renderIcons(layouts, gap = 2, borderRadius = 4) {
 	return layouts.map(layout => {
 		if (!layout.icon) return null
@@ -10,8 +21,11 @@ export function renderIcons(layouts, gap = 2, borderRadius = 4) {
 			layout.icon.map((rect, index) => {
 				const tX = rect.x + (rect.w / 2) - 4
 				const tY = rect.y + (rect.h / 2) + 2
+				const shape = rect.shape === 'hex'
+					? `<path d="${hexPath(rect.x, rect.y, rect.w - gap, rect.h - gap, rect.rx ?? borderRadius / 2)}"${rect.class ? ` class="${rect.class}"` : ''} />`
+					: null
 				return `
-        <rect rx="${rect.rx ?? borderRadius}" width="${rect.w - gap}" height="${rect.h - gap}" x="${rect.x}" y="${rect.y}"${rect.class ? ` class="${rect.class}"` : ''} />${rect.label === false ? '' : `
+        ${shape ?? `<rect rx="${rect.rx ?? borderRadius}" width="${rect.w - gap}" height="${rect.h - gap}" x="${rect.x}" y="${rect.y}"${rect.class ? ` class="${rect.class}"` : ''} />`}${rect.label === false ? '' : `
         <text x="${tX}" y="${tY}%">${index + 1}</text>`}`
 			}).join('')
 		}${layout.text ? `<text x="50%" y="90%" class="text">${layout.text}</text>` : ''}
