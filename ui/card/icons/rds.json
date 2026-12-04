@@ -10,35 +10,35 @@
       "id": "rds(non)",
       "label": "None",
       "icon": [
-        { "x": 4, "y": 4, "w": 92, "h": 92, "class": "mid", "rx": 0 }
+        { "x": 4, "y": 4, "w": 92, "h": 92, "rx": 0 }
       ]
     },
     {
       "id": "rds(sm)",
       "label": "Small",
       "icon": [
-        { "x": 4, "y": 4, "w": 92, "h": 92, "class": "mid", "rx": 6 }
+        { "x": 4, "y": 4, "w": 92, "h": 92, "rx": 6 }
       ]
     },
     {
       "id": "rds(lg)",
       "label": "Large",
       "icon": [
-        { "x": 4, "y": 4, "w": 92, "h": 92, "class": "mid", "rx": 16 }
+        { "x": 4, "y": 4, "w": 92, "h": 92, "rx": 16 }
       ]
     },
     {
       "id": "rds(2xl)",
       "label": "2XL",
       "icon": [
-        { "x": 4, "y": 4, "w": 92, "h": 92, "class": "mid", "rx": 28 }
+        { "x": 4, "y": 4, "w": 92, "h": 92, "rx": 28 }
       ]
     },
     {
       "id": "rds(full)",
       "label": "Full",
       "icon": [
-        { "x": 4, "y": 4, "w": 92, "h": 92, "class": "mid", "rx": 46 }
+        { "x": 4, "y": 4, "w": 92, "h": 92, "rx": 46 }
       ]
     }
   ]

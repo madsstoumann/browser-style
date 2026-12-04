@@ -9,7 +9,7 @@
       "id": "mrk",
       "label": "Dots",
       "icon": [
-        { "x": 0, "y": 0, "w": 100, "h": 78, "class": "mid" },
+        { "x": 0, "y": 0, "w": 100, "h": 78 },
         { "type": "circle", "cx": 38, "cy": 90, "r": 4.5 },
         { "type": "circle", "cx": 50, "cy": 90, "r": 4.5, "class": "light" },
         { "type": "circle", "cx": 62, "cy": 90, "r": 4.5, "class": "light" }
@@ -19,7 +19,7 @@
       "id": "mrk(pll)",
       "label": "Pill",
       "icon": [
-        { "x": 0, "y": 0, "w": 100, "h": 78, "class": "mid" },
+        { "x": 0, "y": 0, "w": 100, "h": 78 },
         { "x": 28, "y": 86, "w": 20, "h": 9, "rx": 4.5 },
         { "type": "circle", "cx": 56, "cy": 90, "r": 4.5, "class": "light" },
         { "type": "circle", "cx": 68, "cy": 90, "r": 4.5, "class": "light" }
@@ -29,7 +29,7 @@
       "id": "mrk(bar)",
       "label": "Bar",
       "icon": [
-        { "x": 0, "y": 0, "w": 100, "h": 80, "class": "mid" },
+        { "x": 0, "y": 0, "w": 100, "h": 80 },
         { "x": 10, "y": 88, "w": 80, "h": 5, "class": "light", "rx": 2.5 },
         { "x": 10, "y": 88, "w": 30, "h": 5, "rx": 2.5 }
       ]
@@ -38,29 +38,28 @@
       "id": "mrk(tmb)",
       "label": "Thumbnails",
       "icon": [
-        { "x": 0, "y": 0, "w": 100, "h": 72, "class": "mid" },
+        { "x": 0, "y": 0, "w": 100, "h": 72 },
         { "x": 0, "y": 76, "w": 24, "h": 24, "rx": 3 },
-        { "x": 2, "y": 78, "w": 20, "h": 20, "class": "mid", "rx": 2 },
-        { "x": 26, "y": 76, "w": 24, "h": 24, "class": "mid", "rx": 3 },
-        { "x": 51, "y": 76, "w": 24, "h": 24, "class": "mid", "rx": 3 },
-        { "x": 76, "y": 76, "w": 24, "h": 24, "class": "mid", "rx": 3 }
+        { "x": 26, "y": 76, "w": 24, "h": 24, "class": "light", "rx": 3 },
+        { "x": 51, "y": 76, "w": 24, "h": 24, "class": "light", "rx": 3 },
+        { "x": 76, "y": 76, "w": 24, "h": 24, "class": "light", "rx": 3 }
       ]
     },
     {
       "id": "arw",
       "label": "Arrows",
       "icon": [
-        { "x": 0, "y": 0, "w": 100, "h": 100, "class": "mid" },
-        { "type": "circle", "cx": 13, "cy": 50, "r": 9, "class": "white" },
-        { "type": "circle", "cx": 87, "cy": 50, "r": 9, "class": "white" },
-        { "type": "path", "d": "M15 45l-5 5 5 5M85 45l5 5-5 5", "stroke": 2.5 }
+        { "x": 0, "y": 0, "w": 100, "h": 100 },
+        { "type": "circle", "cx": 18, "cy": 50, "r": 9, "class": "white" },
+        { "type": "circle", "cx": 82, "cy": 50, "r": 9, "class": "white" },
+        { "type": "path", "d": "M20 45l-5 5 5 5M80 45l5 5-5 5", "stroke": 2.5 }
       ]
     },
     {
       "id": "mrk(bc)",
       "label": "Dots on media",
       "icon": [
-        { "x": 0, "y": 0, "w": 100, "h": 100, "class": "mid" },
+        { "x": 0, "y": 0, "w": 100, "h": 100 },
         { "type": "circle", "cx": 38, "cy": 88, "r": 4.5, "class": "white" },
         { "type": "circle", "cx": 50, "cy": 88, "r": 4.5, "class": "white", "opacity": 0.5 },
         { "type": "circle", "cx": 62, "cy": 88, "r": 4.5, "class": "white", "opacity": 0.5 }

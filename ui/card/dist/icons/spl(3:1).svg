@@ -1,6 +1,8 @@
 <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
-	<rect rx="4" width="74" height="100" x="0" y="0" class="mid" fill="#999" />
-	<rect rx="2" width="14.45" height="8" x="79" y="37" />
-	<rect rx="2" width="17" height="5" x="79" y="51" />
-	<rect rx="2" width="10.2" height="5" x="79" y="59" />
+	<rect rx="4" width="74" height="100" x="0" y="0" />
+	<circle cx="44.33" cy="42.01" r="3.66" class="white" fill="#fff" />
+	<polygon points="20.35,60.66 32.34,45.34 40.33,54.66 44.33,50.67 53.65,60.66" class="white" fill="#fff" />
+	<rect rx="2" width="13.6" height="8" x="80" y="36.5" />
+	<rect rx="2" width="16" height="5" x="80" y="50.5" />
+	<rect rx="2" width="9.6" height="5" x="80" y="58.5" />
 </svg>

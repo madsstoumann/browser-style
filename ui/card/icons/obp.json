@@ -10,7 +10,7 @@
       "id": "obp(ts)",
       "label": "Top start",
       "icon": [
-        { "x": 0, "y": 0, "w": 100, "h": 100, "class": "mid" },
+        { "x": 0, "y": 0, "w": 100, "h": 100 },
         { "type": "circle", "cx": 14, "cy": 14, "r": 9, "class": "white" },
         { "type": "circle", "cx": 14, "cy": 14, "r": 3.5 }
       ]
@@ -19,7 +19,7 @@
       "id": "obp(tc)",
       "label": "Top center",
       "icon": [
-        { "x": 0, "y": 0, "w": 100, "h": 100, "class": "mid" },
+        { "x": 0, "y": 0, "w": 100, "h": 100 },
         { "type": "circle", "cx": 50, "cy": 14, "r": 9, "class": "white" },
         { "type": "circle", "cx": 50, "cy": 14, "r": 3.5 }
       ]
@@ -28,7 +28,7 @@
       "id": "obp(te)",
       "label": "Top end",
       "icon": [
-        { "x": 0, "y": 0, "w": 100, "h": 100, "class": "mid" },
+        { "x": 0, "y": 0, "w": 100, "h": 100 },
         { "type": "circle", "cx": 86, "cy": 14, "r": 9, "class": "white" },
         { "type": "circle", "cx": 86, "cy": 14, "r": 3.5 }
       ]
@@ -37,7 +37,7 @@
       "id": "obp(cs)",
       "label": "Center start",
       "icon": [
-        { "x": 0, "y": 0, "w": 100, "h": 100, "class": "mid" },
+        { "x": 0, "y": 0, "w": 100, "h": 100 },
         { "type": "circle", "cx": 14, "cy": 50, "r": 9, "class": "white" },
         { "type": "circle", "cx": 14, "cy": 50, "r": 3.5 }
       ]
@@ -46,7 +46,7 @@
       "id": "obp(cc)",
       "label": "Center",
       "icon": [
-        { "x": 0, "y": 0, "w": 100, "h": 100, "class": "mid" },
+        { "x": 0, "y": 0, "w": 100, "h": 100 },
         { "type": "circle", "cx": 50, "cy": 50, "r": 9, "class": "white" },
         { "type": "circle", "cx": 50, "cy": 50, "r": 3.5 }
       ]
@@ -55,7 +55,7 @@
       "id": "obp(ce)",
       "label": "Center end",
       "icon": [
-        { "x": 0, "y": 0, "w": 100, "h": 100, "class": "mid" },
+        { "x": 0, "y": 0, "w": 100, "h": 100 },
         { "type": "circle", "cx": 86, "cy": 50, "r": 9, "class": "white" },
         { "type": "circle", "cx": 86, "cy": 50, "r": 3.5 }
       ]
@@ -64,7 +64,7 @@
       "id": "obp(bs)",
       "label": "Bottom start",
       "icon": [
-        { "x": 0, "y": 0, "w": 100, "h": 100, "class": "mid" },
+        { "x": 0, "y": 0, "w": 100, "h": 100 },
         { "type": "circle", "cx": 14, "cy": 86, "r": 9, "class": "white" },
         { "type": "circle", "cx": 14, "cy": 86, "r": 3.5 }
       ]
@@ -73,7 +73,7 @@
       "id": "obp(bc)",
       "label": "Bottom center",
       "icon": [
-        { "x": 0, "y": 0, "w": 100, "h": 100, "class": "mid" },
+        { "x": 0, "y": 0, "w": 100, "h": 100 },
         { "type": "circle", "cx": 50, "cy": 86, "r": 9, "class": "white" },
         { "type": "circle", "cx": 50, "cy": 86, "r": 3.5 }
       ]
@@ -82,7 +82,7 @@
       "id": "obp(be)",
       "label": "Bottom end",
       "icon": [
-        { "x": 0, "y": 0, "w": 100, "h": 100, "class": "mid" },
+        { "x": 0, "y": 0, "w": 100, "h": 100 },
         { "type": "circle", "cx": 86, "cy": 86, "r": 9, "class": "white" },
         { "type": "circle", "cx": 86, "cy": 86, "r": 3.5 }
       ]

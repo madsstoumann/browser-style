@@ -9,23 +9,23 @@
       "id": "chip",
       "label": "Chip",
       "icon": [
-        { "x": 0, "y": 0, "w": 100, "h": 100, "class": "mid" },
-        { "x": 8, "y": 8, "w": 38, "h": 13, "rx": 6.5 }
+        { "x": 0, "y": 0, "w": 100, "h": 100 },
+        { "x": 8, "y": 8, "w": 38, "h": 13, "class": "white", "rx": 6.5 }
       ]
     },
     {
       "id": "sticker",
       "label": "Sticker",
       "icon": [
-        { "x": 0, "y": 0, "w": 100, "h": 100, "class": "mid" },
-        { "type": "circle", "cx": 74, "cy": 26, "r": 18 }
+        { "x": 0, "y": 0, "w": 100, "h": 100 },
+        { "type": "circle", "cx": 74, "cy": 26, "r": 18, "class": "white" }
       ]
     },
     {
       "id": "save",
       "label": "Save",
       "icon": [
-        { "x": 0, "y": 0, "w": 100, "h": 100, "class": "mid" },
+        { "x": 0, "y": 0, "w": 100, "h": 100 },
         { "type": "circle", "cx": 80, "cy": 80, "r": 12, "class": "white" },
         { "type": "path", "d": "M80 87l-6-6a3.6 3.6 0 0 1 6-4 3.6 3.6 0 0 1 6 4z" }
       ]
@@ -34,7 +34,7 @@
       "id": "play",
       "label": "Play",
       "icon": [
-        { "x": 0, "y": 0, "w": 100, "h": 100, "class": "mid" },
+        { "x": 0, "y": 0, "w": 100, "h": 100 },
         { "type": "circle", "cx": 50, "cy": 50, "r": 18, "class": "white" },
         { "type": "polygon", "points": "45,40 60,50 45,60" }
       ]
@@ -43,7 +43,7 @@
       "id": "beacon",
       "label": "Beacon",
       "icon": [
-        { "x": 0, "y": 0, "w": 100, "h": 100, "class": "mid" },
+        { "x": 0, "y": 0, "w": 100, "h": 100 },
         { "type": "circle", "cx": 18, "cy": 18, "r": 10, "class": "white", "opacity": 0.45 },
         { "type": "circle", "cx": 18, "cy": 18, "r": 5, "class": "white" }
       ]
@@ -52,7 +52,7 @@
       "id": "lightbox",
       "label": "Lightbox",
       "icon": [
-        { "x": 0, "y": 0, "w": 100, "h": 100, "class": "mid" },
+        { "x": 0, "y": 0, "w": 100, "h": 100 },
         { "x": 8, "y": 74, "w": 20, "h": 18, "class": "white" },
         { "x": 12, "y": 78, "w": 5, "h": 4, "rx": 1 },
         { "x": 19, "y": 78, "w": 5, "h": 4, "rx": 1 },
@@ -64,18 +64,18 @@
       "id": "energy",
       "label": "Energy",
       "icon": [
-        { "x": 0, "y": 0, "w": 100, "h": 100, "class": "mid" },
-        { "type": "polygon", "points": "60,72 84,72 94,82 84,92 60,92" }
+        { "x": 0, "y": 0, "w": 100, "h": 100 },
+        { "type": "polygon", "points": "60,72 84,72 94,82 84,92 60,92", "class": "white" }
       ]
     },
     {
       "id": "marquee",
       "label": "Marquee",
       "icon": [
-        { "x": 0, "y": 0, "w": 100, "h": 100, "class": "mid" },
-        { "x": 0, "y": 76, "w": 100, "h": 24 },
-        { "x": 8, "y": 85, "w": 30, "h": 5, "class": "white", "rx": 2 },
-        { "x": 44, "y": 85, "w": 30, "h": 5, "class": "white", "rx": 2 }
+        { "x": 0, "y": 0, "w": 100, "h": 100 },
+        { "x": 0, "y": 76, "w": 100, "h": 24, "class": "light" },
+        { "x": 8, "y": 85, "w": 30, "h": 5, "rx": 2 },
+        { "x": 44, "y": 85, "w": 30, "h": 5, "rx": 2 }
       ]
     }
   ]

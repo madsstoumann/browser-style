@@ -1,5 +1,5 @@
 <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
-	<rect rx="4" width="100" height="100" x="0" y="0" class="mid" fill="#999" />
+	<rect rx="4" width="100" height="100" x="0" y="0" />
 	<circle cx="80" cy="80" r="12" class="white" fill="#fff" />
 	<path d="M80 87l-6-6a3.6 3.6 0 0 1 6-4 3.6 3.6 0 0 1 6 4z" />
 </svg>

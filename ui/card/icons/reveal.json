@@ -8,18 +8,22 @@
     {
       "id": "static",
       "label": "Static",
-      "box": [100, 94.25],
+      "box": [100, 96.25],
       "icon": [
-        { "x": 0, "y": 0, "w": 100, "h": 56.25, "class": "mid" },
-        { "type": "text", "x": 0, "y": 63.25, "w": 100 }
+        { "x": 0, "y": 0, "w": 100, "h": 56.25 },
+        { "type": "circle", "cx": 55.57, "cy": 22.05, "r": 2.78, "class": "white" },
+        { "type": "polygon", "points": "37.34,36.23 46.46,24.58 52.53,31.67 55.57,28.63 62.66,36.23", "class": "white" },
+        { "type": "text", "x": 0, "y": 63.75, "w": 100 }
       ]
     },
     {
       "id": "exp",
       "label": "Expand",
       "icon": [
-        { "x": 0, "y": 0, "w": 100, "h": 46, "class": "mid" },
-        { "type": "text", "x": 0, "y": 52, "w": 100 },
+        { "x": 0, "y": 0, "w": 100, "h": 44 },
+        { "type": "circle", "cx": 54.36, "cy": 17.25, "r": 2.18, "class": "white" },
+        { "type": "polygon", "points": "40.1,28.34 47.23,19.23 51.98,24.77 54.36,22.4 59.9,28.34", "class": "white" },
+        { "type": "text", "x": 0, "y": 49.5, "w": 100 },
         { "x": 0, "y": 82, "w": 100, "h": 18, "class": "light" }
       ]
     },
@@ -27,7 +31,7 @@
       "id": "flp",
       "label": "Flip",
       "icon": [
-        { "type": "polygon", "points": "6,6 49,14 49,86 6,94", "class": "mid" },
+        { "type": "polygon", "points": "6,6 49,14 49,86 6,94" },
         { "type": "polygon", "points": "51,14 94,6 94,94 51,86", "class": "light" }
       ]
     },
@@ -35,7 +39,7 @@
       "id": "sld",
       "label": "Slide",
       "icon": [
-        { "x": 0, "y": 0, "w": 100, "h": 100, "class": "mid" },
+        { "x": 0, "y": 0, "w": 100, "h": 100 },
         { "type": "path", "d": "M44 0H96a4 4 0 0 1 4 4V96a4 4 0 0 1-4 4H44Z", "class": "light" },
         { "type": "text", "x": 51, "y": 37, "w": 42 }
       ]
@@ -46,7 +50,7 @@
       "icon": [
         { "x": 0, "y": 0, "w": 100, "h": 100, "class": "light" },
         { "type": "text", "x": 48, "y": 10, "w": 44 },
-        { "x": 0, "y": 56, "w": 40, "h": 44, "class": "mid" }
+        { "x": 0, "y": 56, "w": 40, "h": 44 }
       ]
     },
     {
@@ -54,7 +58,7 @@
       "label": "Popup",
       "icon": [
         { "x": 0, "y": 0, "w": 100, "h": 100, "class": "light" },
-        { "x": 14, "y": 14, "w": 72, "h": 72, "class": "mid" }
+        { "x": 14, "y": 14, "w": 72, "h": 72 }
       ]
     }
   ]

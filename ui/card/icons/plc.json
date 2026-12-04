@@ -10,72 +10,90 @@
       "id": "plc(ts)",
       "label": "Top start",
       "icon": [
-        { "x": 0, "y": 0, "w": 49, "h": 100, "class": "mid" },
-        { "type": "text", "x": 54, "y": 6, "w": 42 }
+        { "x": 0, "y": 0, "w": 49, "h": 100 },
+        { "type": "circle", "cx": 29.35, "cy": 44.71, "r": 2.43, "class": "white" },
+        { "type": "polygon", "points": "13.48,57.06 21.41,46.91 26.71,53.09 29.35,50.44 35.53,57.06", "class": "white" },
+        { "type": "text", "x": 55, "y": 6, "w": 41 }
       ]
     },
     {
       "id": "plc(tc)",
       "label": "Top center",
       "icon": [
-        { "x": 0, "y": 0, "w": 49, "h": 100, "class": "mid" },
-        { "type": "text", "x": 54, "y": 6, "w": 42, "align": "center" }
+        { "x": 0, "y": 0, "w": 49, "h": 100 },
+        { "type": "circle", "cx": 29.35, "cy": 44.71, "r": 2.43, "class": "white" },
+        { "type": "polygon", "points": "13.48,57.06 21.41,46.91 26.71,53.09 29.35,50.44 35.53,57.06", "class": "white" },
+        { "type": "text", "x": 55, "y": 6, "w": 41, "align": "center" }
       ]
     },
     {
       "id": "plc(te)",
       "label": "Top end",
       "icon": [
-        { "x": 0, "y": 0, "w": 49, "h": 100, "class": "mid" },
-        { "type": "text", "x": 54, "y": 6, "w": 42, "align": "end" }
+        { "x": 0, "y": 0, "w": 49, "h": 100 },
+        { "type": "circle", "cx": 29.35, "cy": 44.71, "r": 2.43, "class": "white" },
+        { "type": "polygon", "points": "13.48,57.06 21.41,46.91 26.71,53.09 29.35,50.44 35.53,57.06", "class": "white" },
+        { "type": "text", "x": 55, "y": 6, "w": 41, "align": "end" }
       ]
     },
     {
       "id": "plc(cs)",
       "label": "Center start",
       "icon": [
-        { "x": 0, "y": 0, "w": 49, "h": 100, "class": "mid" },
-        { "type": "text", "x": 54, "y": 37, "w": 42 }
+        { "x": 0, "y": 0, "w": 49, "h": 100 },
+        { "type": "circle", "cx": 29.35, "cy": 44.71, "r": 2.43, "class": "white" },
+        { "type": "polygon", "points": "13.48,57.06 21.41,46.91 26.71,53.09 29.35,50.44 35.53,57.06", "class": "white" },
+        { "type": "text", "x": 55, "y": 36.5, "w": 41 }
       ]
     },
     {
       "id": "plc(cc)",
       "label": "Center",
       "icon": [
-        { "x": 0, "y": 0, "w": 49, "h": 100, "class": "mid" },
-        { "type": "text", "x": 54, "y": 37, "w": 42, "align": "center" }
+        { "x": 0, "y": 0, "w": 49, "h": 100 },
+        { "type": "circle", "cx": 29.35, "cy": 44.71, "r": 2.43, "class": "white" },
+        { "type": "polygon", "points": "13.48,57.06 21.41,46.91 26.71,53.09 29.35,50.44 35.53,57.06", "class": "white" },
+        { "type": "text", "x": 55, "y": 36.5, "w": 41, "align": "center" }
       ]
     },
     {
       "id": "plc(ce)",
       "label": "Center end",
       "icon": [
-        { "x": 0, "y": 0, "w": 49, "h": 100, "class": "mid" },
-        { "type": "text", "x": 54, "y": 37, "w": 42, "align": "end" }
+        { "x": 0, "y": 0, "w": 49, "h": 100 },
+        { "type": "circle", "cx": 29.35, "cy": 44.71, "r": 2.43, "class": "white" },
+        { "type": "polygon", "points": "13.48,57.06 21.41,46.91 26.71,53.09 29.35,50.44 35.53,57.06", "class": "white" },
+        { "type": "text", "x": 55, "y": 36.5, "w": 41, "align": "end" }
       ]
     },
     {
       "id": "plc(bs)",
       "label": "Bottom start",
       "icon": [
-        { "x": 0, "y": 0, "w": 49, "h": 100, "class": "mid" },
-        { "type": "text", "x": 54, "y": 69, "w": 42 }
+        { "x": 0, "y": 0, "w": 49, "h": 100 },
+        { "type": "circle", "cx": 29.35, "cy": 44.71, "r": 2.43, "class": "white" },
+        { "type": "polygon", "points": "13.48,57.06 21.41,46.91 26.71,53.09 29.35,50.44 35.53,57.06", "class": "white" },
+        { "type": "text", "x": 55, "y": 67, "w": 41 }
       ]
     },
     {
       "id": "plc(bc)",
       "label": "Bottom center",
       "icon": [
-        { "x": 0, "y": 0, "w": 49, "h": 100, "class": "mid" },
-        { "type": "text", "x": 54, "y": 69, "w": 42, "align": "center" }
+        { "x": 0, "y": 0, "w": 49, "h": 100 },
+        { "type": "circle", "cx": 29.35, "cy": 44.71, "r": 2.43, "class": "white" },
+        { "type": "polygon", "points": "13.48,57.06 21.41,46.91 26.71,53.09 29.35,50.44 35.53,57.06", "class": "white" },
+        { "type": "text", "x": 55, "y": 67, "w": 41, "align": "center" }
       ]
     },
     {
       "id": "plc(be)",
       "label": "Bottom end",
       "icon": [
-        { "x": 0, "y": 0, "w": 49, "h": 100, "class": "mid" },
-        { "type": "text", "x": 54, "y": 69, "w": 42, "align": "end" }
+        { "x": 0, "y": 0, "w": 49, "h": 100 },
+        { "type": "circle", "cx": 29.35, "cy": 44.71, "r": 2.43, "class": "white" },
+        { "type": "polygon", "points": "13.48,57.06 21.41,46.91 26.71,53.09 29.35,50.44 35.53,57.06", "class": "white" },
+        { "type": "text", "x": 55, "y": 67, "w": 41, "align": "end" }
       ]
     }
   ]

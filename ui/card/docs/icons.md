@@ -58,11 +58,17 @@ direction is never asked: a bare `scm` already fades from the corner the `ovr()`
 
 ## Drawing rules
 
-- **Media** is a mid-grey rect (`class="mid"`, `#999`).
-- **Text** is a block of three bars, the headline bar first, then two body lines. The bars
-  are dark (`currentColor`), and white (`class="white"`) when the text sits on the media.
-- **Card surface** and secondary parts are light grey (`class="light"`, `#CCC`).
-- **Fades** are a dark linear gradient over the media, from the text corner.
+- **Media** is a near-black rect (`currentColor`), like the blocks in the layout icons. Where
+  the media sits next to text lines (the arrangement, split, `plc()` and alignment icons) or
+  stands alone (`vis(media)`), it carries a white image glyph, a mountain and sun, centred.
+  The glyph is left out when the block is narrower than 30 units.
+- **Text** is three bars, the headline bar first, then two body lines. Next to the media the
+  bars are near-black with nothing behind them. On the media they are white (`class="white"`).
+- **Fade and legibility icons** use mid-grey media (`class="mid"`, `#999`), because a dark
+  fade or panel would not show on near-black. Fades are a dark linear gradient from the text
+  corner.
+- **Furniture and controls** are drawn in white on the media. Secondary parts are light grey
+  (`class="light"`, `#CCC`).
 
 Every shape gets its fill as a presentation attribute and as a class. The SVG files show the
 right greys on their own, and CSS can restyle them the way the layout demo restyles

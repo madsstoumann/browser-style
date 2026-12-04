@@ -83,7 +83,7 @@
   "peerDependencies": {
     "@browser.style/base": "^2.0.0-next.0",
     "@browser.style/carousel": "^1.1.0-next.0",
-    "@browser.style/card": "^4.0.0-next.1"
+    "@browser.style/card": "^4.0.0-next.2"
   },
   "peerDependenciesMeta": {
     "@browser.style/carousel": {

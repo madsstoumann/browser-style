@@ -3,5 +3,5 @@
 	<rect rx="2" width="37.4" height="8" x="48" y="10" />
 	<rect rx="2" width="44" height="5" x="48" y="24" />
 	<rect rx="2" width="26.4" height="5" x="48" y="32" />
-	<rect rx="4" width="40" height="44" x="0" y="56" class="mid" fill="#999" />
+	<rect rx="4" width="40" height="44" x="0" y="56" />
 </svg>
