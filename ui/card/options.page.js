@@ -53,6 +53,7 @@ const join = (...t) => t.flat().filter(Boolean).join(' ')
 const attrs = o => Object.entries(o).filter(([, v]) => v).map(([a, v]) => ` ${a}="${v}"`).join('')
 
 function img(file, esc, extra = '') {
+	if (file.endsWith('.svg')) return `<img src="/assets/images/${esc(file)}" alt="" loading="lazy" decoding="async"${extra}>`
 	const srcset = WIDTHS.map(w => `${CDN},width=${w}/assets/images/${file} ${w}w`).join(', ')
 	return `<img src="/assets/images/${esc(file)}" alt="" srcset="${srcset}" sizes="auto, (min-width: 720px) 24rem, 100vw" loading="lazy" decoding="async"${extra}>`
 }
@@ -71,7 +72,7 @@ export function spec(set, icon) {
 			if (id === 'vis(content)') k.content.push('pad(md)'), k.variant.push('bdr'), k.media = []
 			break
 		case 'ovr.json': pick(k, 'variant', id); k.media.push('scm'); break
-		case 'plc.json': k.variant.push('row'); k.media = ['asr(1/1)']; pick(k, 'content', id); break
+		case 'plc.json': k.variant.push('row'); k.media = ['asr(1/1)']; pick(k, 'content', id); k.content.push({ c: 'tal(ctr)', e: 'tal(end)' }[id.at(-2)]); break
 		case 'legibility.json':
 			k.variant.push('ovr(bs)')
 			if (id === 'scm') pick(k, 'media', 'scm')
@@ -137,7 +138,7 @@ function furniture(k, id) {
 	pick(k, 'media', ...tokens.split(' '))
 	k.furniture = html
 	if (id === 'lightbox') k.slides = SLIDES, k.popover = true
-	if (id === 'energy') { k.photo = 'phone-blue.svg'; k.media[0] = 'asr(1/1)'; k.mediaStyle = '--ui-media-bg: hsl(220, 20%, 96%)' }
+	if (id === 'energy') { k.photo = 'phone-blue.svg'; k.media[0] = 'asr(3/4)'; k.copy = { eyebrow: 'Phones', headline: 'Nova X, blue' }; k.mediaStyle = '--ui-media-bg: hsl(220, 20%, 96%)' }
 }
 
 function reveal(k, id) {
@@ -194,7 +195,7 @@ function card(set, icon, esc) {
 	const id = `co-${slug(icon.id)}`
 	const photo = k.photo ?? PHOTO[set.file]
 	const host = { id: typeof k.furniture === 'function' ? id : '', variant: join(k.variant), theme: k.theme, media: join(k.media), content: join(k.content) }
-	const base = COPY[set.file]
+	const base = k.copy ?? COPY[set.file]
 	const t = base ? { ...base, summary: k.text === 'full' ? base.summary : '' } : TEXT[k.text]
 	const text = (heading = 'h4') => [
 		t.eyebrow && `<small data-part="eyebrow">${esc(t.eyebrow)}</small>`,
