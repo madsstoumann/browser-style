@@ -3,6 +3,7 @@
   "token": "tal()",
   "desc": "For Stacked, Text first and Text only.",
   "order": 10,
+  "page": "layout",
   "priority": "next",
   "icons": [
     {

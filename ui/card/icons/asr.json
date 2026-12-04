@@ -3,6 +3,7 @@
   "token": "asr()",
   "desc": "Every ratio asr() ships, labelled inside like the numbers in the layout icons.",
   "order": 9,
+  "page": "media",
   "priority": "next",
   "rtl": "none",
   "icons": [

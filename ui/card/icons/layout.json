@@ -3,6 +3,7 @@
   "token": "variant=",
   "desc": "Step 1: where the media and the text go.",
   "order": 2,
+  "page": "layout",
   "priority": "first",
   "icons": [
     {

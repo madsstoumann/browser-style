@@ -3,6 +3,7 @@
   "token": "scm(shr … sld)",
   "desc": "Shown when Fade is picked. Medium is the default.",
   "order": 6,
+  "page": "layout",
   "priority": "first",
   "icons": [
     {

@@ -1,0 +1,58 @@
+{
+  "name": "Theme",
+  "token": "theme=",
+  "desc": "The card surface. The colour itself comes from a palette picker.",
+  "order": 22,
+  "page": "media",
+  "icons": [
+    {
+      "id": "theme(none)",
+      "label": "No surface",
+      "icon": [
+        { "x": 0, "y": 0, "w": 100, "h": 46 },
+        { "type": "circle", "cx": 55.57, "cy": 24.65, "r": 2.78, "class": "white" },
+        { "type": "polygon", "points": "37.34,38.83 46.46,27.18 52.53,34.27 55.57,31.23 62.66,38.83", "class": "white" },
+        { "x": 0, "y": 62, "w": 85, "h": 8, "rx": 2 },
+        { "x": 0, "y": 76, "w": 100, "h": 5, "rx": 2 },
+        { "x": 0, "y": 84, "w": 60, "h": 5, "rx": 2 }
+      ]
+    },
+    {
+      "id": "theme(tint)",
+      "label": "Tinted",
+      "icon": [
+        { "x": 0, "y": 0, "w": 100, "h": 100, "class": "light" },
+        { "x": 8, "y": 8, "w": 84, "h": 46 },
+        { "type": "circle", "cx": 55.57, "cy": 24.65, "r": 2.78, "class": "white" },
+        { "type": "polygon", "points": "37.34,38.83 46.46,27.18 52.53,34.27 55.57,31.23 62.66,38.83", "class": "white" },
+        { "x": 8, "y": 62, "w": 71.39999999999999, "h": 8, "rx": 2 },
+        { "x": 8, "y": 76, "w": 84, "h": 5, "rx": 2 },
+        { "x": 8, "y": 84, "w": 50.4, "h": 5, "rx": 2 }
+      ]
+    },
+    {
+      "id": "theme(dark)",
+      "label": "Dark",
+      "icon": [
+        { "x": 0, "y": 0, "w": 100, "h": 100 },
+        { "x": 8, "y": 8, "w": 84, "h": 46, "class": "mid" },
+        { "type": "circle", "cx": 55.57, "cy": 24.65, "r": 2.78, "class": "white" },
+        { "type": "polygon", "points": "37.34,38.83 46.46,27.18 52.53,34.27 55.57,31.23 62.66,38.83", "class": "white" },
+        { "x": 8, "y": 62, "w": 71.39999999999999, "h": 8, "rx": 2, "class": "white" },
+        { "x": 8, "y": 76, "w": 84, "h": 5, "rx": 2, "class": "white" },
+        { "x": 8, "y": 84, "w": 50.4, "h": 5, "rx": 2, "class": "white" }
+      ]
+    },
+    {
+      "id": "theme(glass)",
+      "label": "Glass",
+      "icon": [
+        { "x": 0, "y": 0, "w": 100, "h": 100, "class": "mid" },
+        { "x": 10, "y": 22, "w": 80, "h": 56, "class": "white", "opacity": 0.45 },
+        { "x": 18, "y": 34, "w": 54.4, "h": 8, "rx": 2, "class": "white" },
+        { "x": 18, "y": 48, "w": 64, "h": 5, "rx": 2, "class": "white" },
+        { "x": 18, "y": 56, "w": 38.4, "h": 5, "rx": 2, "class": "white" }
+      ]
+    }
+  ]
+}

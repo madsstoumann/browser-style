@@ -1,0 +1,11 @@
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect rx="2" width="31.33" height="31.33" x="0" y="0" />
+	<rect rx="2" width="31.33" height="31.33" x="34.33" y="0" class="mid" fill="#999" />
+	<rect rx="2" width="31.33" height="31.33" x="68.67" y="0" />
+	<rect rx="2" width="31.33" height="31.33" x="0" y="34.33" class="mid" fill="#999" />
+	<rect rx="2" width="31.33" height="31.33" x="34.33" y="34.33" />
+	<rect rx="2" width="31.33" height="31.33" x="68.67" y="34.33" class="mid" fill="#999" />
+	<rect rx="2" width="31.33" height="31.33" x="0" y="68.67" />
+	<rect rx="2" width="31.33" height="31.33" x="34.33" y="68.67" class="mid" fill="#999" />
+	<rect rx="2" width="31.33" height="31.33" x="68.67" y="68.67" />
+</svg>

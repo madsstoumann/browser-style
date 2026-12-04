@@ -3,6 +3,7 @@
   "token": "spl()",
   "desc": "For Media left and Media right: the media to text ratio.",
   "order": 8,
+  "page": "layout",
   "priority": "first",
   "icons": [
     {

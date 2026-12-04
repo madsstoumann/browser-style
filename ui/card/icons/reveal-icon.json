@@ -1,0 +1,45 @@
+{
+  "name": "Reveal toggle",
+  "token": "ico()",
+  "desc": "For reveal cards: the corner of the open/close button.",
+  "order": 24,
+  "page": "furniture",
+  "icons": [
+    {
+      "id": "ico(ts)",
+      "label": "Top start",
+      "icon": [
+        { "x": 0, "y": 0, "w": 100, "h": 100 },
+        { "class": "white", "type": "circle", "cx": 16, "cy": 16, "r": 9 },
+        { "type": "path", "d": "M12 16h8M16 12v8", "stroke": 2.5 }
+      ]
+    },
+    {
+      "id": "ico(te)",
+      "label": "Top end",
+      "icon": [
+        { "x": 0, "y": 0, "w": 100, "h": 100 },
+        { "class": "white", "type": "circle", "cx": 84, "cy": 16, "r": 9 },
+        { "type": "path", "d": "M80 16h8M84 12v8", "stroke": 2.5 }
+      ]
+    },
+    {
+      "id": "ico(bs)",
+      "label": "Bottom start",
+      "icon": [
+        { "x": 0, "y": 0, "w": 100, "h": 100 },
+        { "class": "white", "type": "circle", "cx": 16, "cy": 84, "r": 9 },
+        { "type": "path", "d": "M12 84h8M16 80v8", "stroke": 2.5 }
+      ]
+    },
+    {
+      "id": "ico(be)",
+      "label": "Bottom end",
+      "icon": [
+        { "x": 0, "y": 0, "w": 100, "h": 100 },
+        { "class": "white", "type": "circle", "cx": 84, "cy": 84, "r": 9 },
+        { "type": "path", "d": "M80 84h8M84 80v8", "stroke": 2.5 }
+      ]
+    }
+  ]
+}

@@ -3,6 +3,7 @@
   "token": "ui-reveal",
   "desc": "For reveal cards: what happens when the card opens.",
   "order": 15,
+  "page": "furniture",
   "priority": "later",
   "icons": [
     {

@@ -3,6 +3,7 @@
   "token": "ovr()",
   "desc": "For Text on media. The same 3×3 grid drives plc(), obp(), scm() and furniture.",
   "order": 3,
+  "page": "layout",
   "priority": "first",
   "grid": true,
   "icons": [

@@ -3,6 +3,7 @@
   "token": "shp()",
   "desc": "All shp() shapes, drawn from the clip-paths in ui/base/shapes.css and media.shapes.css.",
   "order": 13,
+  "page": "media",
   "priority": "next",
   "icons": [
     {

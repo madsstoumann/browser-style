@@ -49,6 +49,7 @@
     "dist/",
     "icons/",
     "icons.build.js",
+    "options.page.js",
     "index.css",
     "ui-card.css",
     "media.css",

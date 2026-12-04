@@ -3,6 +3,7 @@
   "token": "nav() mrk() arw()",
   "desc": "Only for media with several slides.",
   "order": 16,
+  "page": "furniture",
   "priority": "later",
   "icons": [
     {
@@ -50,9 +51,9 @@
       "label": "Arrows",
       "icon": [
         { "x": 0, "y": 0, "w": 100, "h": 100 },
-        { "type": "circle", "cx": 18, "cy": 50, "r": 9, "class": "white" },
-        { "type": "circle", "cx": 82, "cy": 50, "r": 9, "class": "white" },
-        { "type": "path", "d": "M20 45l-5 5 5 5M80 45l5 5-5 5", "stroke": 2.5 }
+        { "class": "white", "type": "circle", "cx": 18, "cy": 50, "r": 9 },
+        { "class": "white", "type": "circle", "cx": 82, "cy": 50, "r": 9 },
+        { "type": "path", "d": "M19 45l-5 5 5 5M81 45l5 5-5 5", "stroke": 2.5 }
       ]
     },
     {
@@ -63,6 +64,110 @@
         { "type": "circle", "cx": 38, "cy": 88, "r": 4.5, "class": "white" },
         { "type": "circle", "cx": 50, "cy": 88, "r": 4.5, "class": "white", "opacity": 0.5 },
         { "type": "circle", "cx": 62, "cy": 88, "r": 4.5, "class": "white", "opacity": 0.5 }
+      ]
+    },
+    {
+      "id": "nav(blw)",
+      "label": "Band below",
+      "icon": [
+        { "x": 0, "y": 0, "w": 100, "h": 74 },
+        { "type": "circle", "cx": 38, "cy": 88, "r": 4 },
+        { "type": "circle", "cx": 50, "cy": 88, "r": 4, "class": "light" },
+        { "type": "circle", "cx": 62, "cy": 88, "r": 4, "class": "light" },
+        { "type": "path", "d": "M12 82l-6 6 6 6M88 82l6 6-6 6", "stroke": 2.5 }
+      ]
+    },
+    {
+      "id": "nav(abv)",
+      "label": "Band above",
+      "icon": [
+        { "x": 0, "y": 26, "w": 100, "h": 74 },
+        { "type": "circle", "cx": 38, "cy": 12, "r": 4 },
+        { "type": "circle", "cx": 50, "cy": 12, "r": 4, "class": "light" },
+        { "type": "circle", "cx": 62, "cy": 12, "r": 4, "class": "light" },
+        { "type": "path", "d": "M12 6l-6 6 6 6M88 6l6 6-6 6", "stroke": 2.5 }
+      ]
+    },
+    {
+      "id": "mrk(hyb)",
+      "label": "Hybrid",
+      "icon": [
+        { "x": 0, "y": 0, "w": 100, "h": 100 },
+        { "class": "white", "x": 30, "y": 84, "w": 18, "h": 8, "rx": 4 },
+        { "class": "white", "type": "circle", "cx": 58, "cy": 88, "r": 4, "opacity": 0.5 },
+        { "class": "white", "type": "circle", "cx": 69, "cy": 88, "r": 4, "opacity": 0.5 }
+      ]
+    },
+    {
+      "id": "mrk(dyn)",
+      "label": "Dynamic dots",
+      "icon": [
+        { "x": 0, "y": 0, "w": 100, "h": 100 },
+        { "class": "white", "type": "circle", "cx": 26, "cy": 88, "r": 2.2, "opacity": 0.4 },
+        { "class": "white", "type": "circle", "cx": 38, "cy": 88, "r": 3.4, "opacity": 0.5 },
+        { "class": "white", "type": "circle", "cx": 50, "cy": 88, "r": 4.6, "opacity": 1 },
+        { "class": "white", "type": "circle", "cx": 62, "cy": 88, "r": 3.4, "opacity": 0.5 },
+        { "class": "white", "type": "circle", "cx": 74, "cy": 88, "r": 2.2, "opacity": 0.4 }
+      ]
+    },
+    {
+      "id": "mrk(lbl)",
+      "label": "Labels",
+      "icon": [
+        { "x": 0, "y": 0, "w": 100, "h": 74 },
+        { "x": 4, "y": 82, "w": 28, "h": 12, "rx": 6 },
+        { "x": 36, "y": 82, "w": 28, "h": 12, "rx": 6, "class": "light" },
+        { "x": 68, "y": 82, "w": 28, "h": 12, "rx": 6, "class": "light" }
+      ]
+    },
+    {
+      "id": "mrk(tml)",
+      "label": "Timeline",
+      "icon": [
+        { "x": 0, "y": 0, "w": 100, "h": 74 },
+        { "x": 6, "y": 87, "w": 88, "h": 2, "rx": 1, "class": "light" },
+        { "type": "circle", "cx": 16, "cy": 88, "r": 5 },
+        { "type": "circle", "cx": 50, "cy": 88, "r": 5, "class": "light" },
+        { "type": "circle", "cx": 84, "cy": 88, "r": 5, "class": "light" }
+      ]
+    },
+    {
+      "id": "arw(bare)",
+      "label": "Bare arrows",
+      "icon": [
+        { "x": 0, "y": 0, "w": 100, "h": 100 },
+        { "class": "white", "type": "polygon", "points": "22,38 10,50 22,62 26.5,57.5 19,50 26.5,42.5" },
+        { "class": "white", "type": "polygon", "points": "78,38 90,50 78,62 73.5,57.5 81,50 73.5,42.5" }
+      ]
+    },
+    {
+      "id": "arw(set)",
+      "label": "Arrow pair",
+      "icon": [
+        { "x": 0, "y": 0, "w": 100, "h": 100 },
+        { "class": "white", "type": "circle", "cx": 66, "cy": 84, "r": 8 },
+        { "class": "white", "type": "circle", "cx": 86, "cy": 84, "r": 8 },
+        { "type": "path", "d": "M66.8 80l-4 4 4 4M85.2 80l4 4-4 4", "stroke": 2.2 }
+      ]
+    },
+    {
+      "id": "arw(out)",
+      "label": "Arrows outside",
+      "icon": [
+        { "x": 18, "y": 10, "w": 64, "h": 80 },
+        { "type": "circle", "cx": 8, "cy": 50, "r": 7, "class": "light" },
+        { "type": "circle", "cx": 92, "cy": 50, "r": 7, "class": "light" },
+        { "type": "path", "d": "M8.8 46l-4 4 4 4M91.2 46l4 4-4 4", "stroke": 2.2 }
+      ]
+    },
+    {
+      "id": "axis(y)",
+      "label": "Vertical",
+      "icon": [
+        { "x": 0, "y": 0, "w": 100, "h": 100 },
+        { "class": "white", "type": "circle", "cx": 50, "cy": 14, "r": 8 },
+        { "class": "white", "type": "circle", "cx": 50, "cy": 86, "r": 8 },
+        { "type": "path", "d": "M46 14.8l4-4 4 4M46 85.2l4 4 4-4", "stroke": 2.2 }
       ]
     }
   ]

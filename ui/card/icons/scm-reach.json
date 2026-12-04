@@ -3,6 +3,7 @@
   "token": "scm(sm … xl)",
   "desc": "How far the fade reaches across the image. MD is the default.",
   "order": 7,
+  "page": "layout",
   "priority": "first",
   "icons": [
     {

@@ -1,0 +1,7 @@
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect rx="4" width="100" height="100" x="0" y="0" />
+	<circle cx="66.15" cy="27.79" r="8.06" class="white" fill="#fff" />
+	<polygon points="13.29,68.91 39.73,35.12 57.34,55.68 66.15,46.87 86.71,68.91" class="white" fill="#fff" />
+	<path d="M10 26V10h16M74 10h16v16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+	<polygon points="68,62 68,90 75,83 80,94 85,92 80,81 89,81" class="white" fill="#fff" />
+</svg>

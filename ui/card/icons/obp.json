@@ -3,6 +3,7 @@
   "token": "obp()",
   "desc": "The part of the image that stays in view when it crops.",
   "order": 11,
+  "page": "media",
   "priority": "next",
   "grid": true,
   "icons": [

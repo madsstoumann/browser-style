@@ -3,6 +3,7 @@
   "token": "plc()",
   "desc": "For Media left and Media right: where the text sits in its column.",
   "order": 4,
+  "page": "layout",
   "priority": "first",
   "grid": true,
   "icons": [

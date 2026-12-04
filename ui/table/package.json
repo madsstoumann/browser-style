@@ -23,7 +23,8 @@
     "ui-table.css",
     "dist/",
     "icons/",
-    "icons.build.js"
+    "icons.build.js",
+    "options.page.js"
   ],
   "scripts": {
     "build": "node icons.build.js",

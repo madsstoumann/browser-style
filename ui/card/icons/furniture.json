@@ -3,6 +3,7 @@
   "token": "chip() sticker() save() …",
   "desc": "On/off per card. The position comes from the preset, on the same 3×3 grid.",
   "order": 14,
+  "page": "furniture",
   "priority": "later",
   "icons": [
     {
@@ -76,6 +77,15 @@
         { "type": "path", "d": "M0 76h100v20a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4z", "class": "light" },
         { "x": 8, "y": 85, "w": 30, "h": 5, "rx": 2 },
         { "x": 44, "y": 85, "w": 30, "h": 5, "rx": 2 }
+      ]
+    },
+    {
+      "id": "ai",
+      "label": "AI label",
+      "icon": [
+        { "x": 0, "y": 0, "w": 100, "h": 100 },
+        { "class": "white", "type": "circle", "cx": 22, "cy": 78, "r": 14 },
+        { "type": "label", "x": 22, "y": 83.2, "text": "AI", "size": 14, "class": "ink" }
       ]
     }
   ]

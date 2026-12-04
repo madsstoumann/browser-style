@@ -2,20 +2,33 @@
 
 The card system ships editor icons for picking card options in a CMS. They use the same
 style as the [layout icons](https://v4.browser.style/layout/dist/icons.html): a 100×100 viewBox, 4-unit
-corners and the same greys. Preview of every icon: [demo/icons.html](https://v4.browser.style/ui/card/demo/icons.html).
+corners and the same greys. The icons and the options they stand for are split over three page pairs:
+
+| Group | Icons | Options, with a live card each |
+|---|---|---|
+| Layout and text | [icons.html](https://v4.browser.style/ui/card/demo/icons.html) | [options.html](https://v4.browser.style/ui/card/demo/options.html) |
+| Media and surface | [icons-media.html](https://v4.browser.style/ui/card/demo/icons-media.html) | [options-media.html](https://v4.browser.style/ui/card/demo/options-media.html) |
+| Furniture and interaction | [icons-furniture.html](https://v4.browser.style/ui/card/demo/icons-furniture.html) | [options-furniture.html](https://v4.browser.style/ui/card/demo/options-furniture.html) |
 
 ## Files
 
 | Path | What it is |
 |---|---|
 | `icons/*.json` | The source, one file per set |
-| `icons.build.js` | Renders the JSON to SVG files and the preview page |
+| `icons.build.js` | Renders the JSON to SVG files and the demo pages; `PAGES` lists the page pairs |
 | `dist/icons/<token>.svg` | The built icons, one file per token |
-| `demo/icons.html` | The generated preview page, grouped by set (do not edit) |
+| `demo/icons*.html` | The generated icon pages, grouped by set (do not edit) |
+| `options.page.js` | Maps each icon to the card it stands for, and renders the options pages |
+| `demo/options*.html` | The generated options pages: icon, markup and a live card per option (do not edit) |
 
 Build with `npm run build:icons` in `ui/card`, or `node ui/card/icons.build.js` from the
 repo root. `npm run build` runs it as well. The build is idempotent and fails on two icons
-with the same file name.
+with the same file name, and on a set whose `page` is not one of `layout`, `media` or
+`furniture`.
+
+The options page links the content-hashed demo bundle, so the build reads the current
+`dist/demo.<hash>.min.css` name from the repo root. Without one it skips the options pages
+and says so (`npm run build:demo-css` makes one).
 
 ## File names are tokens
 
@@ -34,11 +47,15 @@ A few icons stand for a choice that has no single token:
 | `chip.svg`, `sticker.svg`, … | a furniture element, on or off |
 | `static.svg` | a plain `<ui-card>` in the Interaction set |
 | `mrk.svg`, `arw.svg` | default dots and arrows in the Carousel set |
+| `squircle.svg` | the `-sq` form of the picked radius: `rds(lg)` becomes `rds(lg-sq)` |
+| `hov(none).svg` | no hover effect |
+| `tnt.svg` | a tint on; the colour comes from a palette picker (`tnt(<hue>-<step>)`) |
+| `theme(none).svg`, `theme(tint).svg`, `theme(dark).svg`, `theme(glass).svg` | the card surface look; the colour comes from a palette picker (`theme="accent-100"`, `theme="gray-900 dark"`, `theme="glass border"`) |
 
 ## The sets
 
-The JSON `order` field sets the order on the preview page, and `priority` marks which sets
-an editor needs first.
+The JSON `order` field sets the order on a page, `page` picks the page pair, and `priority`
+marks which sets an editor needs first.
 
 | Set | Token | Shown when |
 |---|---|---|
@@ -50,8 +67,11 @@ an editor needs first.
 | Split | `spl()` | Media left, Media right |
 | Media aspect | `asr()` | Stacked, Text first, Text on media, Media only |
 | Text alignment | `tal()` | Stacked, Text first, Text only |
-| Focal point, Corners, Shape | `obp()`, `rds()`, `shp()` | any layout with media |
-| Furniture, Interaction, Carousel controls | `chip()` …, reveal tokens, `mrk()` `arw()` | on demand |
+| Text size, Text width | `scl()`, `wid()` | any layout with text |
+| Focal point, Shape, Fit/mirror/tint, Hover | `obp()`, `shp()`, `obf()` `flp()` `tnt()`, `hov()` | any layout with media |
+| Corners, Card frame, Theme | `rds()`, `shd()` `bdr()`, `theme=` | always |
+| Furniture, Interaction, Reveal toggle | `chip()` … `ai()`, reveal tokens, `ico()` | on demand |
+| Carousel controls, Lightbox grid | `nav()` `mrk()` `arw()` `axis()`, `open:grid()` | media with several slides; a lightbox |
 
 The CMS should ask for the layout first and show only the sets that apply to it. The fade
 direction is never asked: a bare `scm` already fades from the corner the `ovr()` text sits in.
@@ -68,7 +88,10 @@ direction is never asked: a bare `scm` already fades from the corner the `ovr()`
   fade or panel would not show on near-black. Fades are a dark linear gradient from the text
   corner.
 - **Furniture and controls** are drawn in white on the media. Secondary parts are light grey
-  (`class="light"`, `#CCC`).
+  (`class="light"`, `#CCC`). A chevron inside a circle sits about 1.2 units off centre, toward
+  the way it points, so it looks centred.
+- **Hover** icons put a white pointer on the media. **Shadow** icons draw a light grey card
+  over stacked low-opacity rects that spread and drop with each step, read as a blur.
 
 Every shape gets its fill as a presentation attribute and as a class. The SVG files show the
 right greys on their own, and CSS can restyle them the way the layout demo restyles

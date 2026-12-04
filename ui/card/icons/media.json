@@ -1,0 +1,48 @@
+{
+  "name": "Fit, mirror and tint",
+  "token": "obf() flp() tnt()",
+  "desc": "How the image fills the frame, a mirror, and a colour wash. The tint colour comes from a palette picker.",
+  "order": 19,
+  "page": "media",
+  "icons": [
+    {
+      "id": "obf(cover)",
+      "label": "Cover",
+      "icon": [
+        { "x": 0, "y": 0, "w": 100, "h": 100 },
+        { "type": "circle", "cx": 62.25, "cy": 33.63, "r": 6.12, "class": "white" },
+        { "type": "polygon", "points": "22.15,64.83 42.21,39.20 55.57,54.79 62.25,48.11 77.85,64.83", "class": "white" }
+      ]
+    },
+    {
+      "id": "obf(contain)",
+      "label": "Contain",
+      "icon": [
+        { "x": 0, "y": 0, "w": 100, "h": 100, "class": "light" },
+        { "x": 0, "y": 22, "w": 100, "h": 56, "rx": 0 },
+        { "type": "circle", "cx": 58.91, "cy": 38.64, "r": 4.45, "class": "white" },
+        { "type": "polygon", "points": "29.74,61.33 44.34,42.69 54.05,54.03 58.91,49.17 70.26,61.33", "class": "white" }
+      ]
+    },
+    {
+      "id": "flp(h)",
+      "label": "Mirror",
+      "icon": [
+        { "x": 0, "y": 0, "w": 100, "h": 100 },
+        { "type": "circle", "cx": 37.75, "cy": 33.63, "r": 6.12, "class": "white" },
+        { "type": "polygon", "points": "77.85,64.83 57.79,39.20 44.43,54.79 37.75,48.11 22.15,64.83", "class": "white" },
+        { "type": "path", "d": "M50 8v84", "stroke": 2 }
+      ]
+    },
+    {
+      "id": "tnt",
+      "label": "Tint",
+      "icon": [
+        { "x": 0, "y": 0, "w": 100, "h": 100 },
+        { "type": "circle", "cx": 62.25, "cy": 33.63, "r": 6.12, "class": "white" },
+        { "type": "polygon", "points": "22.15,64.83 42.21,39.20 55.57,54.79 62.25,48.11 77.85,64.83", "class": "white" },
+        { "x": 0, "y": 0, "w": 100, "h": 100, "class": "light", "opacity": 0.4 }
+      ]
+    }
+  ]
+}

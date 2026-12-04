@@ -3,6 +3,7 @@
   "token": "scm · pnl() · theme",
   "desc": "For Text on media. A bare scm fades from the corner the text sits in, so there is no direction to pick. Glass is theme=\"… glass\" on the ui-content.",
   "order": 5,
+  "page": "layout",
   "priority": "first",
   "icons": [
     {
