@@ -1,6 +1,7 @@
 import fs from 'fs'
 import path from 'path'
 import { buildIcons } from './icons.js'
+import { loadMotionSets, motionFileName, motionSpelling } from './motion-icons.js'
 import { generateSrcsets, calculateSizes } from './srcsets.js'
 import { srcsetMap, srcsetConfig } from '../layouts-map.js'
 
@@ -426,6 +427,7 @@ function generateIconsHTML(iconsDir) {
 			font-size: 0.875rem;
 			margin-top: 0.5rem;
 		}
+		.icon-list.motion svg { fill: currentColor; }
 	</style>
 </head>
 <body>
@@ -461,7 +463,40 @@ function generateIconsHTML(iconsDir) {
 	}
 
 	html += `
-	</section>
+	</section>`
+
+	/* the motion icons, by set: icons/motion/*.json → icons/motion/<name>.svg */
+	const escHTML = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
+	const motionDir = path.join(iconsDir, 'motion')
+	if (fs.existsSync(motionDir)) {
+		const sets = loadMotionSets()
+		const total = sets.reduce((sum, set) => sum + set.icons.length, 0)
+		html += `
+
+	<h2>Motion icons</h2>
+	<p>${total} icons, one for each animation in <code>animate=</code> and <code>animate-self=</code> (the engine in @browser.style/base). Generated from <code>icons/motion/*.json</code> to <code>dist/icons/motion/</code>; the name under each is the file name, then the attribute it stands for.</p>`
+		for (const set of sets) {
+			html += `
+
+	<h3>${escHTML(set.name)}</h3>
+	<p>${escHTML(set.desc)}</p>
+	<section class="icon-list motion">`
+			for (const icon of set.icons) {
+				const file = motionFileName(set, icon)
+				const spelling = motionSpelling(set, icon)
+				html += `
+		<div class="icon-item" title="${escHTML(icon.label ?? icon.id)}">
+			${fs.readFileSync(path.join(motionDir, file), 'utf8').trim()}
+			<div class="icon-name">${escHTML(file.replace('.svg', ''))}</div>${spelling ? `
+			<div class="icon-name"><small>${escHTML(spelling)}</small></div>` : ''}
+		</div>`
+			}
+			html += `
+	</section>`
+		}
+	}
+
+	html += `
 </body>
 </html>`
 
@@ -498,7 +533,7 @@ const INDEX_GROUPS = [
 		['animate-self.html', 'Animate-self', 'animate-self= — the container animates'],
 	]],
 	['Extras', null, [
-		['icons.html', 'Icons', 'SVG preview glyph for every layout variant'],
+		['icons.html', 'Icons', 'SVG preview glyph for every layout variant and every motion'],
 	]],
 ]
 

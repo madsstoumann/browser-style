@@ -38,6 +38,7 @@
     "layouts-map.js",
     "core/",
     "layouts/",
+    "icons/",
     "src/",
     "polyfills/",
     "dist/layout.css",

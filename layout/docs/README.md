@@ -29,7 +29,8 @@ agent as a prompt.
 
 The reference documentation sits next to the package: [`../readme.md`](../readme.md) covers
 the full API, [`../core/base.md`](../core/base.md) every attribute, and
-[`../core/animations.md`](../core/animations.md) every animation.
+[`../core/animations.md`](../core/animations.md) every animation, and [icons.md](icons.md) the layout
+and motion icons an editor can show.
 
 > **About the screenshots.** They were taken in Chromium from the demo pages in this
 > repository, at the viewport widths given under each image. The coloured boxes stand in for
