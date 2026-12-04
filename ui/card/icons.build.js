@@ -126,6 +126,7 @@ function renderPage(sets, page) {
 	<link rel="stylesheet" href="/layout/demo.css">
 	<style>
 		svg text.label[fill="currentColor"] { fill: inherit; }
+		.icon-list svg { color: #333; }
 		.icon-list {
 			display: grid;
 			grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));

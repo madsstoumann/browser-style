@@ -272,6 +272,7 @@ export function renderOptions(sets, renderIcon, esc, { demoCss, page, nav }) {
 	<link rel="stylesheet" href="/layout/demo.css">
 	<style>
 		svg text.label[fill="currentColor"] { fill: inherit; }
+		.choices > section > h3 svg { color: #333; }
 		:is(ui-card, ui-reveal) small:not([data-part]) { color: inherit; }
 		:is(ui-card, ui-reveal) [data-part="eyebrow"] { color: var(--ui-content-eyebrow-ink, var(--color-accent-ink)); }
 		main > h1 + .demo-pages { margin-block-start: 1rem; }
