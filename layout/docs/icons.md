@@ -57,7 +57,7 @@ as `items-fade-up.svg`, `fall` `items-fade-down`, `lft` `items-fade-left`, `rgt`
 `shimmer` and `sweep` are text effects for `<details>` hosts, not layout motion.
 
 The words that tune a motion have no icons: strength `(2)` `(3)`, pace (`very-slow` … `very-fast`),
-`exit`, the `trigger` family, `clip`, `deep` and `easing=`.
+`exit`, the `trigger` family, `clip`, `deep`, `reverse` and `easing=`.
 
 ### Demo headlines
 

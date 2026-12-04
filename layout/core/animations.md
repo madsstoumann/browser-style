@@ -63,6 +63,15 @@ leading edge:
 
 `media="shp(…)"` keeps the original shapes.
 
+**`reverse`** runs a shape reveal backwards: full frame → shape, and the shape is kept
+(`animate="reveal(hex) reverse"`, also on `animate-self`). The engine swaps the keyframe ends
+through `--_reveal-a`/`--_reveal-b`. The thirteen wipe shapes, whose reveal pair starts outside
+the frame, end on their media pair instead (`--reveal-into`/`--reveal-into-full` on the token
+row), and `reveal(circ)` ends on `circle(50%)` because its reveal start is `circle(0%)`. Items
+get `animation-fill-mode: both` so the end shape is held after the range or trigger finishes.
+`reverse` is a no-op on every other effect and on the container-only reveals. Demo:
+[Shapes reverse](https://v4.browser.style/layout/dist/animate-shapes-reverse.html).
+
 ### Slide
 `slide-up()` `slide-down()` `slide-in()` `slide-out()`
 

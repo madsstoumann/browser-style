@@ -3207,10 +3207,10 @@
   }
   @keyframes reveal-shape {
     0% {
-      clip-path: var(--reveal-from, inset(45% 20%));
+      clip-path: var(--_reveal-a, var(--reveal-from, inset(45% 20%)));
     }
     100% {
-      clip-path: var(--reveal-to, inset(0));
+      clip-path: var(--_reveal-b, var(--reveal-to, inset(0)));
     }
   }
   @keyframes slide-down {
@@ -3821,54 +3821,72 @@
     --_animn: reveal-shape;
     --reveal-from: var(--shp-circle);
     --reveal-to: var(--shp-circle-full);
+    --reveal-into: circle(50% at 50% 50%);
+    --reveal-into-full: var(--shp-circle-full);
   }
   [animate-self*="reveal(pt-d)"],
   [animate*="reveal(pt-d)"] > * {
     --_animn: reveal-shape;
     --reveal-from: var(--shp-pt-d-wipe);
     --reveal-to: var(--shp-pt-d-wipe-full);
+    --reveal-into: var(--shp-pt-d);
+    --reveal-into-full: var(--shp-pt-d-full);
   }
   [animate-self*="reveal(pt-u)"],
   [animate*="reveal(pt-u)"] > * {
     --_animn: reveal-shape;
     --reveal-from: var(--shp-pt-u-wipe);
     --reveal-to: var(--shp-pt-u-wipe-full);
+    --reveal-into: var(--shp-pt-u);
+    --reveal-into-full: var(--shp-pt-u-full);
   }
   [animate-self*="reveal(pt-l)"],
   [animate*="reveal(pt-l)"] > * {
     --_animn: reveal-shape;
     --reveal-from: var(--shp-pt-l-wipe);
     --reveal-to: var(--shp-pt-l-wipe-full);
+    --reveal-into: var(--shp-pt-l);
+    --reveal-into-full: var(--shp-pt-l-full);
   }
   [animate-self*="reveal(pt-r)"],
   [animate*="reveal(pt-r)"] > * {
     --_animn: reveal-shape;
     --reveal-from: var(--shp-pt-r-wipe);
     --reveal-to: var(--shp-pt-r-wipe-full);
+    --reveal-into: var(--shp-pt-r);
+    --reveal-into-full: var(--shp-pt-r-full);
   }
   [animate-self*="reveal(cut-r)"],
   [animate*="reveal(cut-r)"] > * {
     --_animn: reveal-shape;
     --reveal-from: var(--shp-cut-r-wipe);
     --reveal-to: var(--shp-cut-r-wipe-full);
+    --reveal-into: var(--shp-cut-r);
+    --reveal-into-full: var(--shp-cut-r-full);
   }
   [animate-self*="reveal(cut-l)"],
   [animate*="reveal(cut-l)"] > * {
     --_animn: reveal-shape;
     --reveal-from: var(--shp-cut-l-wipe);
     --reveal-to: var(--shp-cut-l-wipe-full);
+    --reveal-into: var(--shp-cut-l);
+    --reveal-into-full: var(--shp-cut-l-full);
   }
   [animate-self*="reveal(skew-r)"],
   [animate*="reveal(skew-r)"] > * {
     --_animn: reveal-shape;
     --reveal-from: var(--shp-skew-r-wipe);
     --reveal-to: var(--shp-skew-r-wipe-full);
+    --reveal-into: var(--shp-skew-r);
+    --reveal-into-full: var(--shp-skew-r-full);
   }
   [animate-self*="reveal(skew-l)"],
   [animate*="reveal(skew-l)"] > * {
     --_animn: reveal-shape;
     --reveal-from: var(--shp-skew-l-wipe);
     --reveal-to: var(--shp-skew-l-wipe-full);
+    --reveal-into: var(--shp-skew-l);
+    --reveal-into-full: var(--shp-skew-l-full);
   }
   [animate-self*="reveal(para)"],
   [animate*="reveal(para)"] > * {
@@ -3923,6 +3941,8 @@
     --_animn: reveal-shape;
     --reveal-from: var(--shp-msg-wipe);
     --reveal-to: var(--shp-msg-wipe-full);
+    --reveal-into: var(--shp-msg);
+    --reveal-into-full: var(--shp-msg-full);
   }
   [animate-self*="reveal(frame)"],
   [animate*="reveal(frame)"] > * {
@@ -3953,24 +3973,32 @@
     --_animn: reveal-shape;
     --reveal-from: var(--shp-curve-d-wipe);
     --reveal-to: var(--shp-curve-d-wipe-full);
+    --reveal-into: var(--shp-curve-d);
+    --reveal-into-full: var(--shp-curve-d-full);
   }
   [animate-self*="reveal(curve-u)"],
   [animate*="reveal(curve-u)"] > * {
     --_animn: reveal-shape;
     --reveal-from: var(--shp-curve-u-wipe);
     --reveal-to: var(--shp-curve-u-wipe-full);
+    --reveal-into: var(--shp-curve-u);
+    --reveal-into-full: var(--shp-curve-u-full);
   }
   [animate-self*="reveal(curve-r)"],
   [animate*="reveal(curve-r)"] > * {
     --_animn: reveal-shape;
     --reveal-from: var(--shp-curve-r-wipe);
     --reveal-to: var(--shp-curve-r-wipe-full);
+    --reveal-into: var(--shp-curve-r);
+    --reveal-into-full: var(--shp-curve-r-full);
   }
   [animate-self*="reveal(curve-l)"],
   [animate*="reveal(curve-l)"] > * {
     --_animn: reveal-shape;
     --reveal-from: var(--shp-curve-l-wipe);
     --reveal-to: var(--shp-curve-l-wipe-full);
+    --reveal-into: var(--shp-curve-l);
+    --reveal-into-full: var(--shp-curve-l-full);
   }
   [animate-self*="reveal(circ-45)"],
   [animate*="reveal(circ-45)"] > * {
@@ -4061,6 +4089,13 @@
       animation-fill-mode: backwards, forwards;
       animation-timeline: view(block var(--_anim-o) var(--_anim-o)), view(block var(--_anim-o) var(--_anim-o));
       animation-range: var(--_animrs, entry 0%) var(--_animre, cover 30%), cover 75% cover 100%;
+    }
+    :is([animate-self~=reverse], [animate~=reverse] > *) {
+      --_reveal-a: var(--reveal-into-full, var(--reveal-to));
+      --_reveal-b: var(--reveal-into, var(--reveal-from));
+    }
+    [animate~=reverse] > * {
+      animation-fill-mode: both, forwards;
     }
     [animate] > :nth-child(2) {
       --_anim-n: 1;

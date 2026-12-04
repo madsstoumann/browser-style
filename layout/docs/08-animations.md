@@ -49,19 +49,38 @@ A number in the brackets makes the effect stronger: `fade-up(2)`, `zoom-in(3)`.
 Every reveal, including all 31 shapes, is on the demo page
 [`Animate-self: Reveal`](https://v4.browser.style/layout/dist/reveal.html).
 
+### Shapes in reverse
+
+Add `reverse` to a shape reveal, and the items start as the full frame and morph into the
+shape. The shape stays when the animation ends:
+
+```html
+<lay-out animate="reveal(hex) reverse trigger-both" lg="columns(3)">
+```
+
+![Three photos clipped to hexagons after scrolling into view](assets/animate-reverse.png)
+
+*Screenshot: [`animate-shapes-reverse.html`](https://v4.browser.style/layout/dist/animate-shapes-reverse.html) at 1000px, with Images on, after the animation has ended.*
+
+`reverse` works on all 31 shape reveals, with `animate` and `animate-self`. Each item ends
+on the shape that `media="shp(<shape>)"` draws, and `reveal(circ)` ends on a circle that fits
+the item. With `trigger-both`, the items morph back to the full frame as they leave the
+screen. When the visitor prefers reduced motion, the items stay full frame.
+
 ## Demo pages
 
-The `animate` demos are split over five pages, linked from the top of each:
+The `animate` demos are split over six pages, linked from the top of each:
 
 | Page | Shows |
 |---|---|
 | [Effects](https://v4.browser.style/layout/dist/animate.html) | Fade, slide, zoom, bounce, flip and `opacity()` |
 | [Shapes](https://v4.browser.style/layout/dist/animate-shapes.html) | The 31 `reveal(<shape>)` animations on the items |
+| [Shapes reverse](https://v4.browser.style/layout/dist/animate-shapes-reverse.html) | The 31 shapes with `reverse`, so the items morph into the shape |
 | [Triggers](https://v4.browser.style/layout/dist/animate-triggers.html) | The `trigger` words and `deep` |
 | [Easing and intensity](https://v4.browser.style/layout/dist/animate-easing.html) | The `easing` attribute and the multipliers |
 | [Stagger and layouts](https://v4.browser.style/layout/dist/animate-stagger.html) | The `stagger` shorthand, and item animations in a bento layout |
 
-![The top of the Shapes page: the page title, a row of links to the five pages, and a line linking the animate-self demos](assets/animate-pages.png)
+![The top of the Shapes page: the page title, a row of links to the six pages, and a line linking the animate-self demos](assets/animate-pages.png)
 
 *Screenshot: [`animate-shapes.html`](https://v4.browser.style/layout/dist/animate-shapes.html) at 1000px.*
 
@@ -81,6 +100,7 @@ Add plain words to the same attribute:
 | `trigger` | Start the animation when the section scrolls in, then let it play at its own speed instead of following the scroll |
 | `trigger-both` `trigger-exit` `trigger-down` `trigger-up` | Variations of `trigger` for leaving, or for one scroll direction |
 | `deep` | Animate the grandchildren too, with a two-level stagger |
+| `reverse` | Run a shape reveal backwards, from the full frame into the shape |
 | `clip` | Clip the section so items sliding in don't cause overflow |
 
 ```html

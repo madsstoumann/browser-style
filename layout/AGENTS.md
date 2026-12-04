@@ -368,6 +368,7 @@ Each child animates on its own `view()` timeline, so it plays when its own row a
 **Modifiers** (space-separated in the attribute):
 - `clip` — sets `overflow: clip` on the container
 - `deep` — animates grandchildren with two-level stagger (item offset + child offset)
+- `reverse` — shape reveals only: full frame → shape, shape kept (`core/animations.md` § Reveal)
 - `trigger` — scroll-triggered entry animation (Chrome 145+)
 - `trigger-exit` — scroll-triggered exit animation (shown from the start, plays out as it leaves)
 - `trigger-both` — scroll-triggered entry + exit

@@ -20,10 +20,10 @@
 		}
 	}
 	/* "Images" switch: generated pages put a lazy <img> in each box, hidden until the switch is on */
-	item-card > img {
+	item-card:not(.demo-deep) > img {
 		display: none;
 	}
-	html:has(#demo-images:checked) item-card:has(> img) {
+	html:has(#demo-images:checked) item-card:not(.demo-deep):has(> img) {
 		display: grid;
 		& > img {
 			align-self: stretch;
@@ -32,6 +32,26 @@
 			inline-size: 100%;
 			justify-self: stretch;
 			object-fit: cover;
+		}
+	}
+	/* deep demo: a small card whose image, heading and text are the animated grandchildren */
+	item-card.demo-deep {
+		align-content: start;
+		background: light-dark(#F4F4F4, #2A2A2A);
+		border-radius: .75rem;
+		display: grid;
+		gap: .5rem;
+		padding: 0 0 1rem;
+		& > img {
+			aspect-ratio: 4 / 3;
+			border-radius: .75rem .75rem 0 0;
+			display: block;
+			inline-size: 100%;
+			object-fit: cover;
+		}
+		& > :not(img) {
+			margin: 0;
+			padding-inline: 1rem;
 		}
 	}
 	img.demo-img {

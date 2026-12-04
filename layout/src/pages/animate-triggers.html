@@ -19,6 +19,7 @@
 	<nav class="demo-pages" aria-label="Animation demos">
 		<a href="animate.html">Effects</a>
 		<a href="animate-shapes.html">Shapes</a>
+		<a href="animate-shapes-reverse.html">Shapes reverse</a>
 		<a href="animate-triggers.html" aria-current="page">Triggers</a>
 		<a href="animate-easing.html">Easing and intensity</a>
 		<a href="animate-stagger.html">Stagger and layouts</a>
@@ -114,23 +115,23 @@
 	
 	<h3>fade-up() trigger-both deep</h3>
 	<section>
-		<small>Animation propagates to children of items.</small>
+		<small>The image, heading and text inside each card animate one after another.</small>
 		<p><code>&lt;lay-out animate="fade-up() trigger-both deep" lg="columns(3)"&gt;</code></p>
 		<lay-out animate="fade-up() trigger-both deep" lg="columns(3)">
-			<item-card>
-				<p>Item 1</p>
-				<p>A</p>
-				<p>B</p>
+			<item-card class="demo-deep">
+				<img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/hammershus.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/hammershus.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/hammershus.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/hammershus.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/hammershus.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async">
+				<h4>Hammershus</h4>
+				<p>The ruins of a medieval castle on the cliffs of Bornholm.</p>
 			</item-card>
-			<item-card>
-				<p>Item 2</p>
-				<p>A</p>
-				<p>B</p>
+			<item-card class="demo-deep">
+				<img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/summersalad.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/summersalad.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/summersalad.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/summersalad.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/summersalad.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async">
+				<h4>Summer salad</h4>
+				<p>Tomatoes, peaches and fresh herbs, ready in ten minutes.</p>
 			</item-card>
-			<item-card>
-				<p>Item 3</p>
-				<p>A</p>
-				<p>B</p>
+			<item-card class="demo-deep">
+				<img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/hubble.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/hubble.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/hubble.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/hubble.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1080/assets/images/hubble.png 1080w" sizes="(min-width: 720px) min(33.33vw, 341px), 100vw" alt="" loading="lazy" decoding="async">
+				<h4>Hubble</h4>
+				<p>Thirty-five years of images from the space telescope.</p>
 			</item-card>
 		</lay-out>
 	</section>

@@ -216,10 +216,11 @@
 	/* Shape-driven reveal — endpoints supplied by the engine (animate.css) via
 	   --reveal-from / --reveal-to, pointed at a --shp-* pair (shapes.css). Opacity-
 	   free like the other reveal-* frames (normal = grow to full frame, reverse =
-	   morph back to the shape). Fallbacks keep it inert-safe if only one is set. */
+	   morph back to the shape; the reverse token swaps the ends via --_reveal-a/-b).
+	   Fallbacks keep it inert-safe if only one is set. */
 	@keyframes reveal-shape {
-		0%   { clip-path: var(--reveal-from, inset(45% 20%)); }
-		100% { clip-path: var(--reveal-to,   inset(0)); }
+		0%   { clip-path: var(--_reveal-a, var(--reveal-from, inset(45% 20%))); }
+		100% { clip-path: var(--_reveal-b, var(--reveal-to,   inset(0))); }
 	}
 
 	/* --- Slide --- */
