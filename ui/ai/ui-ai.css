@@ -29,14 +29,15 @@
 		padding-inline: var(--ui-ai-padding-inline, 0.2em 0.7em);
 		user-select: none;
 		white-space: nowrap;
-		/* EU icon as a mask, filling the pill's end — disc in ink, letters knocked out to the plate; alt text puts "AI" in the name */
+		/* EU icon: circle = border-radius, mask (120%, = icons.build.js PAD) only cuts the letters — readme.md § Icon */
 		&::before {
 			aspect-ratio: 1;
 			background: var(--ui-ai-ink);
 			block-size: var(--ui-ai-icon-size, calc(var(--_fs) * 1.8));
+			border-radius: 50%;
 			content: "" / "AI";
 			flex: none;
-			mask: url(icons/ai.svg) center / contain no-repeat;
+			mask: url(icons/ai.svg) center / 120% no-repeat;
 		}
 
 		/* ───────── B. Furniture axes — `&[attr]` standalone · `[media*="ai(…)"] &` card token ───────── */

@@ -98,20 +98,24 @@ The Commission's originals live, untouched, in [`/assets/ai`](../../assets/ai): 
 use without attribution. `node icons.build.js` derives one mask file from the basic icon into
 `icons/`:
 
-- `ai.svg` is a **knockout**: the disc is opaque and the letters are holes. It is cropped to the
-  disc, because the original pads it inside the canvas.
+- `ai.svg` is a **knockout**: an opaque square with the letters as holes, cropped to the disc and
+  then padded by 10% on every side.
 
 How it paints:
 
-- **With a word:** the knockout is painted in the ink colour, so the letters show the plate behind
+- The circle is `border-radius: 50%` on the icon box, not part of the mask. The mask is drawn at
+  `120%`, so it reaches past the box on every side and only the letters cut into the disc.
+- **With a word:** the disc is painted in the ink colour, so the letters show the plate behind
   them.
-- **Empty:** the knockout is painted in the plate colour over an ink backing inset 1px
+- **Empty:** the disc is painted in the plate colour over an ink backing inset 1px
   (`content-box`), which has the same effect with no plate around it and no rim at the edge.
 
 The originals cannot be used as masks directly. Their letters are painted over the shape, so an
 alpha mask loses the letters, and a luminance mask leaves them at 11%. The knockout is one path
 with `fill-rule="evenodd"`, not an SVG `<mask>`: Safari draws a nested `<mask>` inside a mask
-image at 1x, so on a phone screen the icon looked soft.
+image at 1x, so on a phone screen the icon looked soft. The circle stays out of the mask because
+the icon box has a fractional size (`1.8em`), and Safari on iPad cut the right and bottom of
+a disc that touched the mask edge, which flattened it there.
 
 `node icons.build.js --check` (also run by `npm test`) fails when the output no longer matches its
 original.
