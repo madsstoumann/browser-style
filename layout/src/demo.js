@@ -577,8 +577,8 @@ const INDEX_GROUPS = [
 		['animate-self.html', 'Animate-self', 'animate-self= — the container animates'],
 	]],
 	['Icons', null, [
-		['icons.html', 'Layout', 'SVG preview glyph for every layout variant'],
-		['icons-motion.html', 'Motion', 'One icon for every animate= and animate-self= effect'],
+		['icons.html', 'Layouts', 'SVG preview glyph for every layout variant'],
+		['icons-motion.html', 'Motions', 'One icon for every animate= and animate-self= effect'],
 	]],
 ]
 
