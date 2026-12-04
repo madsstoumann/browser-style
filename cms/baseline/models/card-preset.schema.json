@@ -239,7 +239,7 @@
         "iconType": {
           "type": "select",
           "title": "Icon glyph",
-          "description": "Glyph of the toggle <ui-icon> in the summary. Directional arrow-cross glyphs pair with slide reveals (panel from top → down-arrow-cross, bottom → up, left → right, right → left).",
+          "description": "Glyph of the toggle <ui-icon> in the summary. Directional arrow-cross glyphs pair with slide reveals (panel from top → down-arrow-cross, bottom → up, left → right, right → left); upright-arrow-cross pairs with a popup.",
           "localized": false,
           "default": "plus-cross",
           "options": [
@@ -247,7 +247,8 @@
             { "value": "up-arrow-cross", "label": "Up arrow / cross" },
             { "value": "down-arrow-cross", "label": "Down arrow / cross" },
             { "value": "left-arrow-cross", "label": "Left arrow / cross" },
-            { "value": "right-arrow-cross", "label": "Right arrow / cross" }
+            { "value": "right-arrow-cross", "label": "Right arrow / cross" },
+            { "value": "upright-arrow-cross", "label": "Up-right arrow / cross" }
           ]
         },
         "iconClose": {

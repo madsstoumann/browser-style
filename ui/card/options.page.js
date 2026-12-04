@@ -150,6 +150,7 @@ function reveal(k, id) {
 	pick(k, 'variant', ...anim)
 	k.variant.push('ico(te)')
 	k.face = ['flp', 'sld', 'grw'].includes(id)
+	k.toggle = { sld: 'left-arrow-cross', pop: 'upright-arrow-cross' }[id]
 }
 
 const CAROUSEL = {
@@ -227,7 +228,7 @@ function card(set, icon, esc) {
 	} else if (k.host === 'ui-reveal') {
 		const front = `${media}<ui-content content="scl(lg)">${text('strong')}</ui-content>`
 		const back = base?.summary ?? TEXT.full.summary
-		html = `<ui-reveal${attrs(host)}><details><summary>${k.face ? `<ui-face>${front}</ui-face>` : front}<ui-icon type="plus-cross" aria-hidden="true"></ui-icon></summary>`
+		html = `<ui-reveal${attrs(host)}><details><summary>${k.face ? `<ui-face>${front}</ui-face>` : front}<ui-icon type="${k.toggle ?? 'plus-cross'}" aria-hidden="true"></ui-icon></summary>`
 			+ `<ui-content theme="gray-200 ink" content="pad(lg)"><h4>${esc(t.headline)}</h4><p>${esc(back)}</p></ui-content></details></ui-reveal>`
 	} else {
 		html = `<ui-card${attrs(host)}><cq-box>${media}${uiContent}</cq-box></ui-card>`

@@ -14477,7 +14477,8 @@ lay-out:has(ui-reveal[variant~=exp][variant~=pop] > details[open]) {
     &[type~=upleft] {
       rotate: -135deg;
     }
-    &[type~=upright] {
+    &[type~=upright],
+    &[type~=upright-arrow-cross] {
       rotate: -45deg;
     }
     &[type*=arrow-cross]::after {
@@ -14700,6 +14701,9 @@ lay-out:has(ui-reveal[variant~=exp][variant~=pop] > details[open]) {
     }
     &[type~=down-arrow-cross] {
       rotate: 225deg;
+    }
+    &[type~=upright-arrow-cross] {
+      rotate: 45deg;
     }
   }
   [open] > * > ui-icon[type~=right] {
