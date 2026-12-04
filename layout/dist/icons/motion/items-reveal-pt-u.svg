@@ -1,7 +1,7 @@
 <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
 	<rect x="0" y="27" width="26" height="46" rx="4"/>
 	<rect x="37" y="27" width="26" height="46" rx="4" fill-opacity="0.18"/>
-	<polygon points="62.35,37.65 62.35,62.35 50,58.64 37.65,62.35 37.65,37.65"/>
+	<path d="M37 69A4 4 0 0 0 41 73L59 73A4 4 0 0 0 63 69L63 50.8L50 43.91L37 50.8Z"/>
 	<rect x="74" y="27" width="26" height="46" rx="4" fill-opacity="0.18"/>
-	<polygon points="93.5,43.5 93.5,56.5 87,54.55 80.5,56.5 80.5,43.5"/>
+	<path d="M74 69A4 4 0 0 0 78 73L96 73A4 4 0 0 0 100 69L100 66.68L87 59.77L74 66.68Z"/>
 </svg>

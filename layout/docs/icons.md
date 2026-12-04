@@ -41,11 +41,21 @@ icons follow the text colour in light and dark themes.
 | Flip | the halfway and starting tiles turned away (trapezoids) | the ghost as a trapezoid |
 | Bounce | the halfway tile overshoots the rest line | the rest line and the arrow |
 | Reveal | the halfway and starting tiles cut to the shape | the shape cut from a light band |
+| Reveal, a wipe | the halfway and starting tiles part-way through the wipe, at 55% and 25%; rows for `pt-l` and `pt-r` | the band halfway through the wipe |
 | Blur | a soft halo | a soft halo |
 
 The reveal shapes come from the clip-paths in `ui/base/shapes.css`: when a shape changes
-there, update its polygon here too. Thirteen reveals became edge wipes on 2026-11-30
-(`pt-d|u|l|r`, `cut-r|l`, `skew-r|l`, `msg`, `curve-d|u|r|l`); their icons still draw the shape.
+there, update its polygon here too. Thirteen reveals are edge wipes (`pt-d|u|l|r`, `cut-r|l`,
+`skew-r|l`, `msg`, `curve-d|u|r|l`, layout/core/animations.md § Reveal): their icons draw the
+`--shp-*-wipe` pair part-way, cut to the tile or band, with the box's own corners rounded.
+
+`stagger=` on a layout has no icons of its own: each word draws as its `animate` twin, `rise`
+as `items-fade-up.svg`, `fall` `items-fade-down`, `lft` `items-fade-left`, `rgt`
+`items-fade-right`, `zom` `items-zoom-in`, `fde` `items-fade-in`, and `blr` as `items-blur.svg`.
+`shimmer` and `sweep` are text effects for `<details>` hosts, not layout motion.
+
+The words that tune a motion have no icons: strength `(2)` `(3)`, pace (`very-slow` … `very-fast`),
+`exit`, the `trigger` family, `clip`, `deep` and `easing=`.
 
 ### JSON format
 
@@ -72,4 +82,5 @@ stroked shape. An `outline` is a rect drawn as a 4-unit stroke; an `arrow` is a 
 with its head drawn by the renderer.
 
 The set was drawn first by rule in cms-browser-style (`scripts/build-motion-icons.mjs`, from
-the CSS); these files are that drawing, and render pixel-identical to it.
+the CSS). These files are that drawing, pixel-identical to it, except the 13 wipes, which came
+after it.
