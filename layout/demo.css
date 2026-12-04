@@ -172,4 +172,6 @@
 			& + text { fill: #111; }
 		}
 	}
+	svg.demo-motion { fill: currentColor; }
+	h3 small { display: inline; font-weight: 400; }
 }

@@ -60,6 +60,28 @@ export const motionSpelling = (set, icon) => {
 	return attr && icon.token ? `${attr}="${icon.token}"` : ''
 }
 
+/* stagger= words have no icons of their own: each draws as its animate twin (docs/icons.md); bare stagger is rise */
+export const STAGGER_TWINS = { rise: 'fade-up', fall: 'fade-down', lft: 'fade-left', rgt: 'fade-right', zom: 'zoom-in', fde: 'fade-in', blr: 'blur' }
+
+/* the icons one attribute's value stands for, in order: animate="reveal(polygon) fade-up() slow" → two; tuning words → none */
+export function motionIconsFor(sets, attr, value = '') {
+	const words = value.trim().split(/\s+/).filter(Boolean)
+	const set = sets.find(s => s.attr === (attr === 'stagger' ? 'animate' : attr))
+	if (!set) return []
+	const byToken = new Map(set.icons.map(icon => [icon.attr ? `${icon.attr}:${icon.token}` : icon.token, icon]))
+	if (attr === 'stagger') {
+		const word = words.find(w => w in STAGGER_TWINS) ?? 'rise'
+		const icon = set.icons.find(i => i.id === STAGGER_TWINS[word])
+		return icon ? [{ set, icon, word }] : []
+	}
+	return words.flatMap(word => {
+		const m = word.match(/^([a-z-]+)\(([^)]*)\)$/)
+		if (!m) return []
+		const icon = byToken.get(m[1] === 'reveal' ? word : `${m[1]}()`)
+		return icon ? [{ set, icon, word }] : []
+	})
+}
+
 export function loadMotionSets(dir = MOTION_SRC) {
 	return fs.readdirSync(dir)
 		.filter(f => f.endsWith('.json'))

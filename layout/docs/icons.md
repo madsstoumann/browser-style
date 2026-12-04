@@ -59,6 +59,17 @@ as `items-fade-up.svg`, `fall` `items-fade-down`, `lft` `items-fade-left`, `rgt`
 The words that tune a motion have no icons: strength `(2)` `(3)`, pace (`very-slow` … `very-fast`),
 `exit`, the `trigger` family, `clip`, `deep` and `easing=`.
 
+### Demo headlines
+
+The motion demo pages (`animate*.html` and `reveal.html` in `src/pages/`) get their headlines
+at build time, as the layout pages do: `npm run build:demo` reads each section's first
+`animate=`, `animate-self=` or `stagger=` and writes the icon and its `label` into the `<h3>`
+(`motionHeadlines()` in `src/demo.js`, `motionIconsFor()` in `src/motion-icons.js`). Two effects
+in one value give two icons, `Reveal: Diamond (keyframes) + Fade: Up`. On a page that shows one
+motion more than once (triggers, easing, pace), the rest of the hand-written headline follows
+in a `<small>`, `Fade: Up trigger-exit`; elsewhere the code line under it carries the tuning
+words. A section whose value has no icon keeps its headline, and the build warns.
+
 ### JSON format
 
 A set: `name`, `desc`, `order` (the order on the preview page), `prefix` (the file-name
