@@ -236,6 +236,9 @@ Override these on any `[animate-self]` or `[animate]` element:
 | `--animate-dur-fast` | `0.3s` | Duration for `fast` pace (triggered mode) |
 | `--animate-dur-very-fast` | `0.15s` | Duration for `very-fast` pace (triggered mode) |
 | `--animate-item-timing` | `ease-out` | Timing function for item/deep animations |
+| `--animate-trigger-start` | `entry 25%` | Where on the item's `view()` timeline a trigger fires (triggered mode) |
+| `--animate-range-start` | `entry 0%` | Start of the scroll-driven range |
+| `--animate-range-end` | `cover 30%` | End of the scroll-driven range; the pace words override it |
 
 Example — custom translation distance with multiplier:
 

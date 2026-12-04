@@ -4072,7 +4072,7 @@
       animation-timeline: view(), view();
       animation-timing-function: var(--animtm, linear), var(--animtm, linear);
       animation-fill-mode: var(--animfm, forwards), var(--animfm, forwards);
-      animation-range: var(--_animrs, entry 0%) var(--_animre, cover 30%), var(--_exit-rs, cover 70%) cover 100%;
+      animation-range: var(--_animrs, var(--animate-range-start, entry 0%)) var(--_animre, var(--animate-range-end, cover 30%)), var(--_exit-rs, cover 70%) cover 100%;
     }
     [animate~=clip] {
       overflow: clip;
@@ -4088,7 +4088,7 @@
       animation-timing-function: var(--animate-item-timing, var(--animtm, ease-out)), var(--animate-item-timing, var(--animtm, ease-out));
       animation-fill-mode: backwards, forwards;
       animation-timeline: view(block var(--_anim-o) var(--_anim-o)), view(block var(--_anim-o) var(--_anim-o));
-      animation-range: var(--_animrs, entry 0%) var(--_animre, cover 30%), cover 75% cover 100%;
+      animation-range: var(--_animrs, var(--animate-range-start, entry 0%)) var(--_animre, var(--animate-range-end, cover 30%)), cover 75% cover 100%;
     }
     :is([animate-self~=reverse], [animate~=reverse] > *) {
       --_reveal-a: var(--reveal-into-full, var(--reveal-to));
@@ -4143,11 +4143,11 @@
   }
   @supports (timeline-trigger-name: --t) {
     :is([animate~=trigger], [animate~=trigger-exit], [animate~=trigger-both], [animate~=trigger-down], [animate~=trigger-up]) > * {
-      timeline-trigger: --animate-trigger view() entry 25% exit 0%;
+      timeline-trigger: --animate-trigger view() var(--animate-trigger-start, entry 25%) exit 0%;
       trigger-scope: --animate-trigger;
     }
     :is([animate~=trigger], [animate~=trigger-exit], [animate~=trigger-both], [animate~=trigger-down], [animate~=trigger-up])[overflow] {
-      timeline-trigger: --animate-trigger view() entry 25% exit 0%;
+      timeline-trigger: --animate-trigger view() var(--animate-trigger-start, entry 25%) exit 0%;
       trigger-scope: --animate-trigger;
     }
     :is([animate~=trigger], [animate~=trigger-exit], [animate~=trigger-both], [animate~=trigger-down], [animate~=trigger-up])[overflow] > * {

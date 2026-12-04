@@ -10,6 +10,10 @@
 	<link rel="stylesheet" href="/ui/base/index.css">
 	<link rel="stylesheet" href="layout.min.css">
 	<link rel="stylesheet" href="/ui/layout/demo.css">
+	<style>
+		/* later start, so the shapes play well inside the viewport. Docs: layout/core/animations.md § Custom Properties */
+		lay-out[animate] { --animate-trigger-start: cover 30%; --animate-range-start: cover 10%; --animate-range-end: cover 45%; }
+	</style>
 	<script type="module" src="../polyfills/attr-fallback.js"></script>
 	<script type="module" src="/layout/demo-images.js"></script>
 </head>

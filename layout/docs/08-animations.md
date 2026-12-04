@@ -114,6 +114,20 @@ The `trigger` words need `timeline-trigger`, which Safari does not have yet, so 
 them on scroll at these speeds instead. The ranges are listed in
 [the animation reference](../core/animations.md#pace).
 
+To start the animations further up the screen, set where they start on the layout. The
+Shapes pages use this, so the items are well inside the viewport when the shape plays:
+
+```css
+lay-out[animate] {
+  --animate-trigger-start: cover 30%; /* trigger words: when the animation fires */
+  --animate-range-start: cover 10%;   /* scroll-driven: where it starts … */
+  --animate-range-end: cover 45%;     /* … and ends */
+}
+```
+
+`cover 0%` is the moment the item's top edge enters at the bottom of the screen, and `cover 50%`
+is when the item is centred.
+
 The last section on a page needs room below it to finish. A section can only scroll as far
 as the page allows, so if it sits at the bottom, an entry animation stops part-way, and
 `exit`, `trigger-exit` and `trigger-up` never play. Leave about half a viewport of space
