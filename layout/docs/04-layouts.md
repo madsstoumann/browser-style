@@ -178,6 +178,10 @@ The children keep their own rows and become sticky cards. Card 2 sticks `1rem` b
 card 3 `2rem` below, and so on. Each time a card lands, every card underneath steps further
 back: a little narrower, darker and tilted away, so the deck gets depth. Give the cards a height and a row gap.
 
+When the last card lands, the whole deck stays pinned for another `50dvh` of scroll
+(`--layout-stack-hold`), so the finished stack gets a moment on screen. Then all the cards
+scroll away together, each one still a step below the card behind it.
+
 ```html
 <lay-out xs="stack(deck) rg(md)">
   <ui-card>…</ui-card>
@@ -192,6 +196,7 @@ back: a little narrower, darker and tilted away, so the deck gets depth. Give th
 |---|---|---|
 | `--layout-stack-top` | `0px` | Where the first card sticks, measured from the top of the viewport |
 | `--layout-stack-offset` | `1rem` | The step between stuck cards |
+| `--layout-stack-hold` | `50dvh` | How long the finished deck stays pinned before it scrolls away. `0px` lets it leave as soon as the last card lands |
 | `--layout-stack-scale-step` | `0.05` | How much narrower each card further back gets (down to 80%) |
 | `--layout-stack-dim-step` | `0.2` | How much darker each card further back gets (down to 30%) |
 | `--layout-stack-tilt` | `3deg` | How much more each card further back tilts away, its bottom edge leaning back (up to 12°) |

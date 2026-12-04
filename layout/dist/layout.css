@@ -632,7 +632,7 @@
 		}
 	}
 
-	/* deck: each card sticks a step lower and recedes one step per card that lands on it */
+	/* deck: each card sticks a step lower and recedes once per card landing; ranges end before the --layout-stack-hold runway */
 	:where([xs*="stack(deck)"], [sm*="stack(deck)"], [md*="stack(deck)"], [lg*="stack(deck)"], [xl*="stack(deck)"], [xxl*="stack(deck)"]) > * {
 		inset-block-start: calc(var(--layout-stack-top, 0px) + (sibling-index() - 1) * var(--layout-stack-offset, 1rem));
 		transform-origin: 50% 0;
@@ -642,8 +642,8 @@
 				animation: var(--_sa) linear both;
 				animation-timeline: --stack-run;
 				animation-range:
-					contain calc((sibling-index() - 1) / (sibling-count() - 1) * 100%)
-					contain 100%;
+					contain calc((sibling-index() - 1) / (sibling-count() - 1) * (100% - var(--layout-stack-hold, 50dvh)))
+					contain calc(100% - var(--layout-stack-hold, 50dvh));
 			}
 		}
 		}
@@ -784,7 +784,13 @@
 
   lay-out[xs*="stack(deck)"] > * {
     --layout-ga: auto;
+    margin-block-end: calc((sibling-count() - sibling-index()) * var(--layout-stack-offset, 1rem));
     position: sticky;
+  }
+
+  lay-out[xs*="stack(deck)"]::after {
+    block-size: var(--layout-stack-hold, 50dvh);
+    content: "";
   }
 
   lay-out[xs*="stack(pan)"] {
