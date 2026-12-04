@@ -227,7 +227,6 @@ Override these on any `[animate-self]` or `[animate]` element:
 | `--animate-dur-fast` | `0.3s` | Duration for `fast` pace (triggered mode) |
 | `--animate-dur-very-fast` | `0.15s` | Duration for `very-fast` pace (triggered mode) |
 | `--animate-item-timing` | `ease-out` | Timing function for item/deep animations |
-| `--layout-morph-bg` | `var(--layout-bg, black)` | Overlay color for `morph` attribute |
 
 Example — custom translation distance with multiplier:
 
@@ -466,98 +465,4 @@ When a trigger token and `deep` are combined, the existing deep stagger logic (i
 
 <!-- Custom stagger -->
 <lay-out animate="fade-up() trigger" style="--animate-stagger: 20" lg="columns(3)">
-```
-
----
-
-## Morph Overlay
-
-A solid-color `::after` pseudo-element covers the `lay-out` and morphs away via `clip-path` as the element scrolls into view, revealing the content underneath.
-
-### How It Differs From `reveal-*`
-
-The existing `reveal(…)` animations animate the element itself — the element starts invisible and clips open. Morph overlays work the opposite way: the element and its content are always present, but a solid overlay sits on top and morphs away. This creates seamless section-to-section transitions when the overlay color matches the previous section's background.
-
-| | `reveal-*` animations | `morph` overlay |
-|---|---|---|
-| Target | The element itself | `::after` pseudo-element |
-| Start state | Element clipped / invisible | Overlay covers content |
-| End state | Element fully visible | Overlay clipped away |
-| Keyframes | `clip-path` + `opacity` | `clip-path` only (no opacity) |
-
-### Syntax
-
-Morph uses the same function-call syntax as other animations, specified via `animate-self` or `animate`:
-
-```html
-<lay-out animate-self="morph(circle)">
-<lay-out animate-self="morph(inset)">
-<lay-out animate-self="morph(polygon)">
-```
-
-### Morph Types
-
-| Value | Shape | Description |
-|-------|-------|-------------|
-| `morph(circle)` | Circle | Overlay shrinks from full coverage to a point |
-| `morph(inset)` | Rectangle | Overlay contracts from all edges |
-| `morph(polygon)` | Diamond | Overlay morphs from rectangle to diamond |
-
-### Custom Properties
-
-| Property | Default | Description |
-|----------|---------|-------------|
-| `--layout-morph-bg` | `var(--layout-bg, black)` | Overlay color — set to match the previous section |
-
-### Integration With Existing System
-
-Morph reuses the animation system's custom properties via inheritance on `::after`:
-
-- **Pace entry tokens** (in the same `animate-self`/`animate` value) control `animation-range` (via `--_animrs` / `--_animre`)
-- **Pace exit tokens** activate a second animation slot that reverses the morph
-- **`easing`** sets `animation-timing-function` (via `--animtm`)
-- **Other animations** can be combined in the same attribute — e.g. `animate-self="fade-up() morph(circle)"`
-
-### Usage
-
-```html
-<!-- Circle morph — overlay matches previous section -->
-<lay-out bleed="0" animate-self="morph(circle)"
-         style="--layout-bg: #e2e8f0; --layout-morph-bg: #0f172a;">
-
-<!-- Inset morph with slow pace -->
-<lay-out bleed="0" animate-self="morph(inset) slow"
-         style="--layout-bg: #1e293b; --layout-morph-bg: #e2e8f0;">
-
-<!-- Polygon morph with exit (overlay returns on scroll-back) -->
-<lay-out bleed="0" animate-self="morph(polygon) exit"
-         style="--layout-bg: #7c3aed; --layout-morph-bg: #0d9488;">
-
-<!-- Combined: content fades up while overlay morphs away -->
-<lay-out bleed="0" animate-self="fade-up() morph(polygon)"
-         style="--layout-bg: #0f172a; --layout-morph-bg: #ea580c;">
-
-<!-- Custom easing -->
-<lay-out bleed="0" animate-self="morph(circle)" easing="ease-spring-3"
-         style="--layout-bg: #ea580c; --layout-morph-bg: #7c3aed;">
-```
-
-### Section Transition Pattern
-
-For seamless transitions between full-screen sections, set `--layout-morph-bg` on each section to match the `--layout-bg` of the section above:
-
-```html
-<lay-out bleed="0" style="--layout-bg: navy; min-height: 100vh;">
-  <!-- Section 1 -->
-</lay-out>
-
-<lay-out bleed="0" animate-self="morph(circle)"
-         style="--layout-bg: white; --layout-morph-bg: navy; min-height: 100vh;">
-  <!-- Section 2: navy overlay morphs away to reveal white -->
-</lay-out>
-
-<lay-out bleed="0" animate-self="morph(inset)"
-         style="--layout-bg: darkgreen; --layout-morph-bg: white; min-height: 100vh;">
-  <!-- Section 3: white overlay morphs away to reveal green -->
-</lay-out>
 ```

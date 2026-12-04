@@ -418,25 +418,6 @@ Stagger uses `animation-delay` with `sibling-index()` multiplied by `--animate-s
 2. **`sibling-index()`** (`@supports (width: calc(sibling-index() * 1px))`) — dynamic stagger
 3. **Scroll-triggered** (`@supports (timeline-trigger-name: --t)`) — time-based with trigger tokens
 
-#### Morph Overlay
-
-> **Not implemented.** `morph()` is specced here and in `core/animations.md` but no CSS defines it in either the base engine or the layout `stack(reveal)` file. Treat this section as a spec until built.
-
-The `morph()` function in `animate-self` or `animate` adds a solid-color `::after` pseudo-element that covers the `lay-out` and morphs away via `clip-path` on scroll, revealing content underneath. Differs from `reveal-*` animations (which clip the element itself with opacity) -- morph overlays are opaque pseudo-elements with clip-path only.
-
-| Value | Shape |
-|-------|-------|
-| `morph(circle)` | Circle shrinks to point |
-| `morph(inset)` | Rectangle contracts from edges |
-| `morph(polygon)` | Rectangle morphs to diamond |
-
-Set `--layout-morph-bg` to match the previous section's background for seamless transitions. Reuses the pace/exit tokens (in the same `animate-self` value) and the `easing` attribute via inherited custom properties. Can combine with other animations in the same attribute.
-
-```html
-<lay-out bleed="0" animate-self="morph(circle) slow"
-         style="--layout-bg: white; --layout-morph-bg: navy;">
-```
-
 ## Responsive Images
 
 ### Automatic Srcset Generation
