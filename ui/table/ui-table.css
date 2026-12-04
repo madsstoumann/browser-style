@@ -115,7 +115,7 @@
 		 */
 		& tr:is([data-row~="active"], [data-row~="selected"]) {
 			--ui-table-cell-bg: var(--_tc);
-			color: contrast-color(var(--_tc) 3 vs white, black);
+			color: contrast-color(var(--_tc));
 			--_rb: var(--_tc);
 			--_hb: color-mix(in oklab, var(--_tc), #000 15%);
 		}

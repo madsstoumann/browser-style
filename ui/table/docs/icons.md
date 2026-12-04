@@ -4,16 +4,19 @@ The table package ships editor icons for picking table options in a CMS. They us
 style as the [layout icons](https://v4.browser.style/layout/dist/icons.html) and the
 [card icons](https://v4.browser.style/ui/card/demo/icons.html): a 100×100 viewBox, 4-unit
 corners and the same greys. Preview of every icon:
-[demo/icons.html](https://v4.browser.style/ui/table/demo/icons.html).
+[demo/icons.html](https://v4.browser.style/ui/table/demo/icons.html). Every option with its
+icon and a live table: [demo/options.html](https://v4.browser.style/ui/table/demo/options.html).
 
 ## Files
 
 | Path | What it is |
 |---|---|
 | `icons/*.json` | The source, one file per set |
-| `icons.build.js` | Renders the JSON to SVG files and the preview page |
+| `icons.build.js` | Renders the JSON to SVG files and both demo pages |
 | `dist/icons/<token>.svg` | The built icons, one file per choice |
 | `demo/icons.html` | The generated preview page, grouped by set (do not edit) |
+| `options.page.js` | Renders `demo/options.html`; maps each icon to the markup it writes |
+| `demo/options.html` | The generated options demo: one live table per icon (do not edit) |
 
 Build with `npm run build:icons` in `ui/table`, or `node ui/table/icons.build.js` from the
 repo root. The build is idempotent and fails on two icons with the same file name or an

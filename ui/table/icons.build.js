@@ -1,5 +1,5 @@
 /**
- * Table icons — renders icons/*.json to dist/icons/<token>.svg and demo/icons.html.
+ * Table icons — renders icons/*.json to dist/icons/<token>.svg, demo/icons.html and demo/options.html.
  * Same 100×100 style as the layout and card icons. Docs: docs/icons.md
  * Run: node ui/table/icons.build.js (from the repo root) or npm run build:icons (in ui/table)
  *
@@ -10,11 +10,13 @@
 import fs from 'fs'
 import path from 'path'
 import { fileURLToPath } from 'url'
+import { renderOptions } from './options.page.js'
 
 const DIR = path.dirname(fileURLToPath(import.meta.url))
 const SRC = path.join(DIR, 'icons')
 const OUT = path.join(DIR, 'dist', 'icons')
 const PAGE = path.join(DIR, 'demo', 'icons.html')
+const OPTIONS = path.join(DIR, 'demo', 'options.html')
 
 const DARK = 'currentColor'
 const FILL = { mid: '#999', light: '#CCC', white: '#fff' }
@@ -333,7 +335,8 @@ export function build() {
 		}
 	}
 	fs.writeFileSync(PAGE, renderPage(sets))
-	console.log(`✓ ${seen.size} table icons from ${sets.length} sets → dist/icons/, demo/icons.html`)
+	fs.writeFileSync(OPTIONS, renderOptions(sets, drawTable, esc))
+	console.log(`✓ ${seen.size} table icons from ${sets.length} sets → dist/icons/, demo/icons.html, demo/options.html`)
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) build()
