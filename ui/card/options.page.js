@@ -150,7 +150,7 @@ function reveal(k, id) {
 	pick(k, 'variant', ...anim)
 	k.variant.push('ico(te)', 'ico(drk)')
 	k.face = id.startsWith('flp') || ['sld', 'grw'].includes(id)
-	k.toggle = { sld: 'left-arrow-cross', pop: 'upright-arrow-cross' }[id]
+	k.toggle = { sld: 'arrow-cross left', pop: 'arrow-cross upright' }[id]
 }
 
 const CAROUSEL = {

@@ -225,6 +225,7 @@ Use the CSS-only approach — no client JavaScript needed:
 | `check` | Checkmark |
 | `plus-minus` | Animates from plus to minus on `[open]` |
 | `plus-cross` | Animates from plus to cross on `[open]` |
+| `arrow-cross` | Arrow that animates to a cross on `[open]`. Points right; add a direction word to turn it: `up`, `down`, `left`, `upright`, `upleft`, `downright`, `downleft` (`type="arrow-cross up"`). `up-arrow-cross`, `down-arrow-cross`, `left-arrow-cross` and `right-arrow-cross` are older names for the four sides |
 
 ### Menu
 

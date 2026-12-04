@@ -132,7 +132,7 @@
 		&:is([type*=cross],[type*=plus])::after,
 		&[type~=up], &[type~=up-arrow-cross] { rotate: -90deg; }
 		&[type~=upleft] { rotate: -135deg; }
-		&[type~=upright], &[type~=upright-arrow-cross] { rotate: -45deg; }
+		&[type~=upright] { rotate: -45deg; }
 		/* *-arrow-cross contains "cross" — restore the arrowhead the rule above rotated away */
 		&[type*=arrow-cross]::after { rotate: 45deg; }
 
@@ -286,7 +286,12 @@
 		&[type~=left-arrow-cross] { rotate: -45deg; }
 		&[type~=up-arrow-cross] { rotate: 45deg; }
 		&[type~=down-arrow-cross] { rotate: 225deg; }
-		&[type~=upright-arrow-cross] { rotate: 45deg; }
+		/* arrow-cross + a direction word; the four *-arrow-cross names above stay as aliases */
+		&[type~=arrow-cross] { rotate: 135deg; }
+		&[type~=arrow-cross]:is([type~=up], [type~=upright]) { rotate: 45deg; }
+		&[type~=arrow-cross]:is([type~=left], [type~=upleft]) { rotate: -45deg; }
+		&[type~=arrow-cross]:is([type~=down], [type~=downleft]) { rotate: 225deg; }
+		&[type~=arrow-cross]:is([type~=right], [type~=downright]) { rotate: 135deg; }
 	}
 	[open] >* >ui-icon[type~=right] { rotate: 90deg; }
 	[open] > summary * ui-icon[type~=right] { rotate: 90deg; }

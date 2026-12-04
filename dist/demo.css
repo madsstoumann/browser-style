@@ -14478,8 +14478,7 @@ lay-out:has(ui-reveal[variant~=exp][variant~=pop] > details[open]) {
     &[type~=upleft] {
       rotate: -135deg;
     }
-    &[type~=upright],
-    &[type~=upright-arrow-cross] {
+    &[type~=upright] {
       rotate: -45deg;
     }
     &[type*=arrow-cross]::after {
@@ -14703,8 +14702,20 @@ lay-out:has(ui-reveal[variant~=exp][variant~=pop] > details[open]) {
     &[type~=down-arrow-cross] {
       rotate: 225deg;
     }
-    &[type~=upright-arrow-cross] {
+    &[type~=arrow-cross] {
+      rotate: 135deg;
+    }
+    &[type~=arrow-cross]:is([type~=up], [type~=upright]) {
       rotate: 45deg;
+    }
+    &[type~=arrow-cross]:is([type~=left], [type~=upleft]) {
+      rotate: -45deg;
+    }
+    &[type~=arrow-cross]:is([type~=down], [type~=downleft]) {
+      rotate: 225deg;
+    }
+    &[type~=arrow-cross]:is([type~=right], [type~=downright]) {
+      rotate: 135deg;
     }
   }
   [open] > * > ui-icon[type~=right] {
