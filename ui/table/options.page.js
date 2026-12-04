@@ -138,7 +138,8 @@ export function renderOptions(sets, drawTable, esc) {
 		main > h2 small { display: inline; font-size: .75em; }
 		.demo-nav { columns: 2 16rem; list-style: none; padding: 0; }
 		.choices { display: grid; gap: 2rem 1.5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, max(18rem, calc((100% - 1.5rem) / 2))), 1fr)); margin-block: 1rem 2rem; }
-		.choices section { align-content: start; display: grid; gap: .75rem; min-inline-size: 0; }
+		.choices > section { display: grid; gap: .75rem; grid-row: span 3; grid-template-rows: subgrid; min-inline-size: 0; }
+		.choices > section > :last-child { align-self: start; }
 		.choices small { color: CanvasText; }
 		.choices small code { font-size: .8125em; }
 	</style>

@@ -271,11 +271,14 @@ export function renderOptions(sets, renderIcon, esc, { demoCss, page, nav }) {
 	<link rel="stylesheet" href="/layout/demo.css">
 	<style>
 		svg text.label[fill="currentColor"] { fill: inherit; }
+		:is(ui-card, ui-reveal) small:not([data-part]) { color: inherit; }
+		:is(ui-card, ui-reveal) [data-part="eyebrow"] { color: var(--ui-content-eyebrow-ink, var(--color-accent-ink)); }
 		main > h2 { border-block: 1px dotted #999; font-weight: 500; margin-block: 2rem 0; padding-block: 1ch; }
 		main > h2 small { display: inline; font-size: .75em; }
 		.choices { display: grid; gap: 2rem 1.5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, max(18rem, calc((100% - 1.5rem) / 2))), 1fr)); margin-block: 1rem 2rem; }
 		.choices.one { grid-template-columns: minmax(0, 1fr); }
-		.choices > section { align-content: start; display: grid; gap: .75rem; min-inline-size: 0; }
+		.choices > section { display: grid; gap: .75rem; grid-row: span 3; grid-template-rows: subgrid; min-inline-size: 0; }
+		.choices > section > :last-child { align-self: start; }
 		.choices > section > h3 { align-items: center; display: flex; gap: .75rem; margin: 0; }
 		.choices > section > h3 svg { flex: none; }
 		ui-icon svg { fill: none; height: 100%; stroke-width: var(--ui-icon-svg-stroke, 1.25); width: 100%; }
