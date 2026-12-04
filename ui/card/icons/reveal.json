@@ -29,11 +29,35 @@
       ]
     },
     {
-      "id": "flp",
-      "label": "Flip",
+      "id": "flp(top)",
+      "label": "Flip from top",
+      "icon": [
+        { "type": "polygon", "points": "6,6 94,6 86,49 14,49" },
+        { "type": "polygon", "points": "14,51 86,51 94,94 6,94", "class": "light" }
+      ]
+    },
+    {
+      "id": "flp(btm)",
+      "label": "Flip from bottom",
+      "icon": [
+        { "type": "polygon", "points": "6,6 94,6 86,49 14,49", "class": "light" },
+        { "type": "polygon", "points": "14,51 86,51 94,94 6,94" }
+      ]
+    },
+    {
+      "id": "flp(lft)",
+      "label": "Flip from left",
       "icon": [
         { "type": "polygon", "points": "6,6 49,14 49,86 6,94" },
         { "type": "polygon", "points": "51,14 94,6 94,94 51,86", "class": "light" }
+      ]
+    },
+    {
+      "id": "flp(rgt)",
+      "label": "Flip from right",
+      "icon": [
+        { "type": "polygon", "points": "6,6 49,14 49,86 6,94", "class": "light" },
+        { "type": "polygon", "points": "51,14 94,6 94,94 51,86" }
       ]
     },
     {

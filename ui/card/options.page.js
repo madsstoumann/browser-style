@@ -146,10 +146,10 @@ function reveal(k, id) {
 	if (id === 'static') { k.variant.push('ovr(bs)'); k.content.push('scl(lg)'); return }
 	k.host = 'ui-reveal'
 	k.variant.push('ovr(bs)')
-	const anim = { exp: ['exp'], flp: ['flp', 'scr'], sld: ['sld', 'scr'], grw: ['grw', 'scr'], pop: ['exp', 'pop'] }[id]
+	const anim = { exp: ['exp'], 'flp(top)': ['flp(top)', 'scr'], 'flp(btm)': ['flp(btm)', 'scr'], 'flp(lft)': ['flp(lft)', 'scr'], 'flp(rgt)': ['flp(rgt)', 'scr'], sld: ['sld', 'scr'], grw: ['grw', 'scr'], pop: ['exp', 'pop'] }[id]
 	pick(k, 'variant', ...anim)
 	k.variant.push('ico(te)', 'ico(drk)')
-	k.face = ['flp', 'sld', 'grw'].includes(id)
+	k.face = id.startsWith('flp') || ['sld', 'grw'].includes(id)
 	k.toggle = { sld: 'left-arrow-cross', pop: 'upright-arrow-cross' }[id]
 }
 
