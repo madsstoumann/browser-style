@@ -148,7 +148,7 @@ function reveal(k, id) {
 	k.variant.push('ovr(bs)')
 	const anim = { exp: ['exp'], flp: ['flp', 'scr'], sld: ['sld', 'scr'], grw: ['grw', 'scr'], pop: ['exp', 'pop'] }[id]
 	pick(k, 'variant', ...anim)
-	k.variant.push('ico(te)')
+	k.variant.push('ico(te)', 'ico(drk)')
 	k.face = ['flp', 'sld', 'grw'].includes(id)
 	k.toggle = { sld: 'left-arrow-cross', pop: 'upright-arrow-cross' }[id]
 }
