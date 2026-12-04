@@ -109,7 +109,9 @@ How it paints:
   (`content-box`), which has the same effect with no plate around it and no rim at the edge.
 
 The originals cannot be used as masks directly. Their letters are painted over the shape, so an
-alpha mask loses the letters, and a luminance mask leaves them at 11%.
+alpha mask loses the letters, and a luminance mask leaves them at 11%. The knockout is one path
+with `fill-rule="evenodd"`, not an SVG `<mask>`: Safari draws a nested `<mask>` inside a mask
+image at 1x, so on a phone screen the icon looked soft.
 
 `node icons.build.js --check` (also run by `npm test`) fails when the output no longer matches its
 original.

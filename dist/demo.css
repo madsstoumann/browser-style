@@ -3207,10 +3207,10 @@
   }
   @keyframes reveal-shape {
     0% {
-      clip-path: var(--reveal-from, inset(45% 20%));
+      clip-path: var(--_reveal-a, var(--reveal-from, inset(45% 20%)));
     }
     100% {
-      clip-path: var(--reveal-to, inset(0));
+      clip-path: var(--_reveal-b, var(--reveal-to, inset(0)));
     }
   }
   @keyframes slide-down {
@@ -3821,54 +3821,72 @@
     --_animn: reveal-shape;
     --reveal-from: var(--shp-circle);
     --reveal-to: var(--shp-circle-full);
+    --reveal-into: circle(50% at 50% 50%);
+    --reveal-into-full: var(--shp-circle-full);
   }
   [animate-self*="reveal(pt-d)"],
   [animate*="reveal(pt-d)"] > * {
     --_animn: reveal-shape;
     --reveal-from: var(--shp-pt-d-wipe);
     --reveal-to: var(--shp-pt-d-wipe-full);
+    --reveal-into: var(--shp-pt-d);
+    --reveal-into-full: var(--shp-pt-d-full);
   }
   [animate-self*="reveal(pt-u)"],
   [animate*="reveal(pt-u)"] > * {
     --_animn: reveal-shape;
     --reveal-from: var(--shp-pt-u-wipe);
     --reveal-to: var(--shp-pt-u-wipe-full);
+    --reveal-into: var(--shp-pt-u);
+    --reveal-into-full: var(--shp-pt-u-full);
   }
   [animate-self*="reveal(pt-l)"],
   [animate*="reveal(pt-l)"] > * {
     --_animn: reveal-shape;
     --reveal-from: var(--shp-pt-l-wipe);
     --reveal-to: var(--shp-pt-l-wipe-full);
+    --reveal-into: var(--shp-pt-l);
+    --reveal-into-full: var(--shp-pt-l-full);
   }
   [animate-self*="reveal(pt-r)"],
   [animate*="reveal(pt-r)"] > * {
     --_animn: reveal-shape;
     --reveal-from: var(--shp-pt-r-wipe);
     --reveal-to: var(--shp-pt-r-wipe-full);
+    --reveal-into: var(--shp-pt-r);
+    --reveal-into-full: var(--shp-pt-r-full);
   }
   [animate-self*="reveal(cut-r)"],
   [animate*="reveal(cut-r)"] > * {
     --_animn: reveal-shape;
     --reveal-from: var(--shp-cut-r-wipe);
     --reveal-to: var(--shp-cut-r-wipe-full);
+    --reveal-into: var(--shp-cut-r);
+    --reveal-into-full: var(--shp-cut-r-full);
   }
   [animate-self*="reveal(cut-l)"],
   [animate*="reveal(cut-l)"] > * {
     --_animn: reveal-shape;
     --reveal-from: var(--shp-cut-l-wipe);
     --reveal-to: var(--shp-cut-l-wipe-full);
+    --reveal-into: var(--shp-cut-l);
+    --reveal-into-full: var(--shp-cut-l-full);
   }
   [animate-self*="reveal(skew-r)"],
   [animate*="reveal(skew-r)"] > * {
     --_animn: reveal-shape;
     --reveal-from: var(--shp-skew-r-wipe);
     --reveal-to: var(--shp-skew-r-wipe-full);
+    --reveal-into: var(--shp-skew-r);
+    --reveal-into-full: var(--shp-skew-r-full);
   }
   [animate-self*="reveal(skew-l)"],
   [animate*="reveal(skew-l)"] > * {
     --_animn: reveal-shape;
     --reveal-from: var(--shp-skew-l-wipe);
     --reveal-to: var(--shp-skew-l-wipe-full);
+    --reveal-into: var(--shp-skew-l);
+    --reveal-into-full: var(--shp-skew-l-full);
   }
   [animate-self*="reveal(para)"],
   [animate*="reveal(para)"] > * {
@@ -3923,6 +3941,8 @@
     --_animn: reveal-shape;
     --reveal-from: var(--shp-msg-wipe);
     --reveal-to: var(--shp-msg-wipe-full);
+    --reveal-into: var(--shp-msg);
+    --reveal-into-full: var(--shp-msg-full);
   }
   [animate-self*="reveal(frame)"],
   [animate*="reveal(frame)"] > * {
@@ -3953,24 +3973,32 @@
     --_animn: reveal-shape;
     --reveal-from: var(--shp-curve-d-wipe);
     --reveal-to: var(--shp-curve-d-wipe-full);
+    --reveal-into: var(--shp-curve-d);
+    --reveal-into-full: var(--shp-curve-d-full);
   }
   [animate-self*="reveal(curve-u)"],
   [animate*="reveal(curve-u)"] > * {
     --_animn: reveal-shape;
     --reveal-from: var(--shp-curve-u-wipe);
     --reveal-to: var(--shp-curve-u-wipe-full);
+    --reveal-into: var(--shp-curve-u);
+    --reveal-into-full: var(--shp-curve-u-full);
   }
   [animate-self*="reveal(curve-r)"],
   [animate*="reveal(curve-r)"] > * {
     --_animn: reveal-shape;
     --reveal-from: var(--shp-curve-r-wipe);
     --reveal-to: var(--shp-curve-r-wipe-full);
+    --reveal-into: var(--shp-curve-r);
+    --reveal-into-full: var(--shp-curve-r-full);
   }
   [animate-self*="reveal(curve-l)"],
   [animate*="reveal(curve-l)"] > * {
     --_animn: reveal-shape;
     --reveal-from: var(--shp-curve-l-wipe);
     --reveal-to: var(--shp-curve-l-wipe-full);
+    --reveal-into: var(--shp-curve-l);
+    --reveal-into-full: var(--shp-curve-l-full);
   }
   [animate-self*="reveal(circ-45)"],
   [animate*="reveal(circ-45)"] > * {
@@ -4044,7 +4072,7 @@
       animation-timeline: view(), view();
       animation-timing-function: var(--animtm, linear), var(--animtm, linear);
       animation-fill-mode: var(--animfm, forwards), var(--animfm, forwards);
-      animation-range: var(--_animrs, entry 0%) var(--_animre, cover 30%), var(--_exit-rs, cover 70%) cover 100%;
+      animation-range: var(--_animrs, var(--animate-range-start, entry 0%)) var(--_animre, var(--animate-range-end, cover 30%)), var(--_exit-rs, cover 70%) cover 100%;
     }
     [animate~=clip] {
       overflow: clip;
@@ -4060,7 +4088,14 @@
       animation-timing-function: var(--animate-item-timing, var(--animtm, ease-out)), var(--animate-item-timing, var(--animtm, ease-out));
       animation-fill-mode: backwards, forwards;
       animation-timeline: view(block var(--_anim-o) var(--_anim-o)), view(block var(--_anim-o) var(--_anim-o));
-      animation-range: var(--_animrs, entry 0%) var(--_animre, cover 30%), cover 75% cover 100%;
+      animation-range: var(--_animrs, var(--animate-range-start, entry 0%)) var(--_animre, var(--animate-range-end, cover 30%)), cover 75% cover 100%;
+    }
+    :is([animate-self~=reverse], [animate~=reverse] > *) {
+      --_reveal-a: var(--reveal-into-full, var(--reveal-to));
+      --_reveal-b: var(--reveal-into, var(--reveal-from));
+    }
+    [animate~=reverse] > * {
+      animation-fill-mode: both, forwards;
     }
     [animate] > :nth-child(2) {
       --_anim-n: 1;
@@ -4108,11 +4143,11 @@
   }
   @supports (timeline-trigger-name: --t) {
     :is([animate~=trigger], [animate~=trigger-exit], [animate~=trigger-both], [animate~=trigger-down], [animate~=trigger-up]) > * {
-      timeline-trigger: --animate-trigger view() entry 25% exit 0%;
+      timeline-trigger: --animate-trigger view() var(--animate-trigger-start, entry 25%) exit 0%;
       trigger-scope: --animate-trigger;
     }
     :is([animate~=trigger], [animate~=trigger-exit], [animate~=trigger-both], [animate~=trigger-down], [animate~=trigger-up])[overflow] {
-      timeline-trigger: --animate-trigger view() entry 25% exit 0%;
+      timeline-trigger: --animate-trigger view() var(--animate-trigger-start, entry 25%) exit 0%;
       trigger-scope: --animate-trigger;
     }
     :is([animate~=trigger], [animate~=trigger-exit], [animate~=trigger-both], [animate~=trigger-down], [animate~=trigger-up])[overflow] > * {
@@ -6002,7 +6037,7 @@
         &:not(:last-child) {
           animation: var(--_sa) linear both;
           animation-timeline: --stack-run;
-          animation-range: contain calc((sibling-index() - 1) / (sibling-count() - 1) * 100%) contain 100%;
+          animation-range: contain calc((sibling-index() - 1) / (sibling-count() - 1) * (100% - var(--layout-stack-hold, 50dvh))) contain calc(100% - var(--layout-stack-hold, 50dvh));
         }
       }
     }
@@ -6136,7 +6171,12 @@
   }
   lay-out[xs*="stack(deck)"] > * {
     --layout-ga: auto;
+    margin-block-end: calc((sibling-count() - sibling-index()) * var(--layout-stack-offset, 1rem));
     position: sticky;
+  }
+  lay-out[xs*="stack(deck)"]::after {
+    block-size: var(--layout-stack-hold, 50dvh);
+    content: "";
   }
   lay-out[xs*="stack(pan)"] {
     grid-template-rows: 1fr;
@@ -8514,7 +8554,7 @@
       block-size: var(--ui-ai-icon-size, calc(var(--_fs) * 1.8));
       content: "" / "AI";
       flex: none;
-      mask: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="89.28 100.72 365.49 365.49"><mask id="m" maskUnits="userSpaceOnUse" x="89.28" y="100.72" width="365.49" height="365.49"><path fill="%23fff" fill-rule="evenodd" d="M272.03,100.72c100.92,0,182.74,81.82,182.74,182.75s-81.82,182.74-182.74,182.74-182.75-81.82-182.75-182.74,81.82-182.75,182.75-182.75"/><path fill="%23000" d="M170.79,353.74c-1.08,0-2.05-.43-2.92-1.31-.88-.87-1.31-1.84-1.31-2.92,0-.67.07-1.27.2-1.81l47.34-129.32c.4-1.48,1.24-2.79,2.52-3.93,1.27-1.14,3.05-1.71,5.34-1.71h29.81c2.28,0,4.06.57,5.34,1.71,1.27,1.14,2.11,2.45,2.52,3.93l47.14,129.32c.27.54.4,1.14.4,1.81,0,1.08-.44,2.05-1.31,2.92s-1.91,1.31-3.12,1.31h-24.78c-2.01,0-3.52-.5-4.53-1.51-1.01-1.01-1.65-1.91-1.91-2.72l-7.86-20.55h-53.78l-7.65,20.55c-.27.81-.88,1.71-1.81,2.72-.94,1.01-2.55,1.51-4.83,1.51h-24.78ZM218.13,299.96h37.47l-18.93-53.18-18.53,53.18Z"/><path fill="%23000" d="M328.11,353.74c-1.48,0-2.69-.47-3.63-1.41-.94-.94-1.41-2.15-1.41-3.63v-130.93c0-1.48.47-2.68,1.41-3.63s2.15-1.41,3.63-1.41h26.99c1.48,0,2.68.47,3.63,1.41.94.94,1.41,2.15,1.41,3.63v130.93c0,1.48-.47,2.69-1.41,3.63-.94.94-2.15,1.41-3.63,1.41h-26.99Z"/></mask><rect x="89.28" y="100.72" width="365.49" height="365.49" mask="url(%23m)"/></svg>%0A') center / contain no-repeat;
+      mask: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="89.28 100.72 365.49 365.49"><path fill-rule="evenodd" d="M272.03,100.72c100.92,0,182.74,81.82,182.74,182.75s-81.82,182.74-182.74,182.74-182.75-81.82-182.75-182.74,81.82-182.75,182.75-182.75M170.79,353.74c-1.08,0-2.05-.43-2.92-1.31-.88-.87-1.31-1.84-1.31-2.92,0-.67.07-1.27.2-1.81l47.34-129.32c.4-1.48,1.24-2.79,2.52-3.93,1.27-1.14,3.05-1.71,5.34-1.71h29.81c2.28,0,4.06.57,5.34,1.71,1.27,1.14,2.11,2.45,2.52,3.93l47.14,129.32c.27.54.4,1.14.4,1.81,0,1.08-.44,2.05-1.31,2.92s-1.91,1.31-3.12,1.31h-24.78c-2.01,0-3.52-.5-4.53-1.51-1.01-1.01-1.65-1.91-1.91-2.72l-7.86-20.55h-53.78l-7.65,20.55c-.27.81-.88,1.71-1.81,2.72-.94,1.01-2.55,1.51-4.83,1.51h-24.78ZM218.13,299.96h37.47l-18.93-53.18-18.53,53.18ZM328.11,353.74c-1.48,0-2.69-.47-3.63-1.41-.94-.94-1.41-2.15-1.41-3.63v-130.93c0-1.48.47-2.68,1.41-3.63s2.15-1.41,3.63-1.41h26.99c1.48,0,2.68.47,3.63,1.41.94.94,1.41,2.15,1.41,3.63v130.93c0,1.48-.47,2.69-1.41,3.63-.94.94-2.15,1.41-3.63,1.41h-26.99Z"/></svg>%0A') center / contain no-repeat;
     }
     &[theme] {
       --ui-ai-plate: var(--_theme-bg);
