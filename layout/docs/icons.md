@@ -1,7 +1,9 @@
 # Icons
 
 The layout package ships two sets of SVG icons for editors and pickers. Both use a 100×100
-viewBox and 4-unit corners. Preview of every icon: [dist/icons.html](https://v4.browser.style/layout/dist/icons.html).
+viewBox and 4-unit corners. Previews: the layout icons on [dist/icons.html](https://v4.browser.style/layout/dist/icons.html),
+the motion icons on [dist/icons-motion.html](https://v4.browser.style/layout/dist/icons-motion.html), both under Icons on the
+[layout index](https://v4.browser.style/layout/).
 
 | Source | Built to | What |
 |---|---|---|

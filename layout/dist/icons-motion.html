@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<head>
+	<title>Motion Icons</title>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<meta name="text-scale" content="scale">
+	<meta name="color-scheme" content="light dark">
+	<meta name="description" content="All motion icons: one for every animate= and animate-self= effect">
+	<link rel="stylesheet" href="/ui/base/index.css">
+	<link rel="stylesheet" href="layout.min.css">
+	<link rel="stylesheet" href="/layout/demo.css">
+	<style>
+		.icon-list {
+			display: grid;
+			grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+			gap: 1rem;
+		}
+		.icon-item {
+			padding: 1rem;
+			border: 1px solid #ccc;
+			border-radius: 4px;
+			text-align: center;
+		}
+		.icon-item svg {
+			fill: currentColor;
+			width: 100%;
+			max-width: 150px;
+			height: auto;
+		}
+		.icon-name {
+			font-family: monospace;
+			font-size: 0.875rem;
+			margin-top: 0.5rem;
+		}
+	</style>
+</head>
+<body>
+	<h1>Motion Icons</h1>
+	<p>126 icons, one for each animation in <code>animate=</code> and <code>animate-self=</code> (the engine in @browser.style/base). Generated from <code>icons/motion/*.json</code> to <code>dist/icons/motion/</code>; the name under each is the file name, then the attribute it stands for.</p>
+
+	<h2>None</h2>
+	<p>No motion. One icon for both pickers.</p>
+	<section class="icon-list">
+		<div class="icon-item" title="None">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<circle cx="50" cy="50" r="30" fill="none" stroke="currentColor" stroke-width="7"/>
+	<path d="M29 71L71 29" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+</svg>
+			<div class="icon-name">none</div>
+		</div>
+	</section>
+
+	<h2>Items</h2>
+	<p>The items of a layout, each on its own (animate=, and stagger= for Blur): three tiles caught at three moments of one motion, arrived (solid), halfway (50%) and starting (25%). Three columns for a vertical move, three rows for a sideways one.</p>
+	<section class="icon-list">
+		<div class="icon-item" title="Fade: Up">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="0" y="27" width="26" height="46" rx="4"/>
+	<rect x="37" y="41" width="26" height="46" rx="4" fill-opacity="0.5"/>
+	<rect x="74" y="55" width="26" height="46" rx="4" fill-opacity="0.25"/>
+</svg>
+			<div class="icon-name">items-fade-up</div>
+			<div class="icon-name"><small>animate=&quot;fade-up()&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Fade: Down">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="0" y="27" width="26" height="46" rx="4"/>
+	<rect x="37" y="13" width="26" height="46" rx="4" fill-opacity="0.5"/>
+	<rect x="74" y="-1" width="26" height="46" rx="4" fill-opacity="0.25"/>
+</svg>
+			<div class="icon-name">items-fade-down</div>
+			<div class="icon-name"><small>animate=&quot;fade-down()&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Fade: From the left">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="21" y="6" width="58" height="22" rx="4"/>
+	<rect x="7" y="41" width="58" height="22" rx="4" fill-opacity="0.5"/>
+	<rect x="-7" y="76" width="58" height="22" rx="4" fill-opacity="0.25"/>
+</svg>
+			<div class="icon-name">items-fade-left</div>
+			<div class="icon-name"><small>animate=&quot;fade-left()&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Fade: From the right">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="21" y="6" width="58" height="22" rx="4"/>
+	<rect x="35" y="41" width="58" height="22" rx="4" fill-opacity="0.5"/>
+	<rect x="49" y="76" width="58" height="22" rx="4" fill-opacity="0.25"/>
+</svg>
+			<div class="icon-name">items-fade-right</div>
+			<div class="icon-name"><small>animate=&quot;fade-right()&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Fade: Up from the left">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="0" y="27" width="26" height="46" rx="4"/>
+	<rect x="30" y="41" width="26" height="46" rx="4" fill-opacity="0.5"/>
+	<rect x="60" y="55" width="26" height="46" rx="4" fill-opacity="0.25"/>
+</svg>
+			<div class="icon-name">items-fade-up-left</div>
+			<div class="icon-name"><small>animate=&quot;fade-up-left()&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Fade: Up from the right">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="0" y="27" width="26" height="46" rx="4"/>
+	<rect x="44" y="41" width="26" height="46" rx="4" fill-opacity="0.5"/>
+	<rect x="88" y="55" width="26" height="46" rx="4" fill-opacity="0.25"/>
+</svg>
+			<div class="icon-name">items-fade-up-right</div>
+			<div class="icon-name"><small>animate=&quot;fade-up-right()&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Fade: Down from the left">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="0" y="27" width="26" height="46" rx="4"/>
+	<rect x="30" y="13" width="26" height="46" rx="4" fill-opacity="0.5"/>
+	<rect x="60" y="-1" width="26" height="46" rx="4" fill-opacity="0.25"/>
+</svg>
+			<div class="icon-name">items-fade-down-left</div>
+			<div class="icon-name"><small>animate=&quot;fade-down-left()&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Fade: Down from the right">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="0" y="27" width="26" height="46" rx="4"/>
+	<rect x="44" y="13" width="26" height="46" rx="4" fill-opacity="0.5"/>
+	<rect x="88" y="-1" width="26" height="46" rx="4" fill-opacity="0.25"/>
+</svg>
+			<div class="icon-name">items-fade-down-right</div>
+			<div class="icon-name"><small>animate=&quot;fade-down-right()&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Fade: In">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="0" y="27" width="26" height="46" rx="4"/>
+	<rect x="37" y="27" width="26" height="46" rx="4" fill-opacity="0.5"/>
+	<rect x="74" y="27" width="26" height="46" rx="4" fill-opacity="0.25"/>
+</svg>
+			<div class="icon-name">items-fade-in</div>
+			<div class="icon-name"><small>animate=&quot;fade-in()&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Fade: Out">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="0" y="27" width="26" height="46" rx="4" fill-opacity="0.25"/>
+	<rect x="37" y="27" width="26" height="46" rx="4" fill-opacity="0.5"/>
+	<rect x="74" y="27" width="26" height="46" rx="4"/>
+</svg>
+			<div class="icon-name">items-fade-out</div>
+			<div class="icon-name"><small>animate=&quot;fade-out()&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Slide: Up">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="0" y="27" width="26" height="46" rx="4"/>
+	<rect x="37" y="51" width="26" height="46" rx="4" fill-opacity="0.5"/>
+	<rect x="47.5" y="100" width="5" height="16" rx="4" fill-opacity="0.5"/>
+	<rect x="74" y="81" width="26" height="46" rx="4" fill-opacity="0.25"/>
+	<rect x="84.5" y="130" width="5" height="16" rx="4" fill-opacity="0.25"/>
+</svg>
+			<div class="icon-name">items-slide-up</div>
+			<div class="icon-name"><small>animate=&quot;slide-up()&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Slide: Down">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="0" y="27" width="26" height="46" rx="4"/>
+	<rect x="37" y="3" width="26" height="46" rx="4" fill-opacity="0.5"/>
+	<rect x="47.5" y="-16" width="5" height="16" rx="4" fill-opacity="0.5"/>
+	<rect x="74" y="-27" width="26" height="46" rx="4" fill-opacity="0.25"/>
+	<rect x="84.5" y="-46" width="5" height="16" rx="4" fill-opacity="0.25"/>
+</svg>
+			<div class="icon-name">items-slide-down</div>
+			<div class="icon-name"><small>animate=&quot;slide-down()&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Slide: In">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="21" y="6" width="58" height="22" rx="4"/>
+	<rect x="-3" y="41" width="58" height="22" rx="4" fill-opacity="0.5"/>
+	<rect x="-24" y="49.5" width="18" height="5" rx="4" fill-opacity="0.5"/>
+	<rect x="-33" y="76" width="58" height="22" rx="4" fill-opacity="0.25"/>
+	<rect x="-54" y="84.5" width="18" height="5" rx="4" fill-opacity="0.25"/>
+</svg>
+			<div class="icon-name">items-slide-in</div>
+			<div class="icon-name"><small>animate=&quot;slide-in()&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Slide: Out">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="75" y="6" width="58" height="22" rx="4" fill-opacity="0.25"/>
+	<rect x="45" y="41" width="58" height="22" rx="4" fill-opacity="0.5"/>
+	<rect x="21" y="76" width="58" height="22" rx="4"/>
+</svg>
+			<div class="icon-name">items-slide-out</div>
+			<div class="icon-name"><small>animate=&quot;slide-out()&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Zoom: In">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="0" y="27" width="26" height="46" rx="4"/>
+	<rect x="41.16" y="34.36" width="17.68" height="31.28" rx="4" fill-opacity="0.5"/>
+	<rect x="82.06" y="41.26" width="9.88" height="17.48" rx="4" fill-opacity="0.25"/>
+</svg>
+			<div class="icon-name">items-zoom-in</div>
+			<div class="icon-name"><small>animate=&quot;zoom-in()&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Zoom: In, turning">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="0" y="27" width="26" height="46" rx="4"/>
+	<rect x="41.16" y="34.36" width="17.68" height="31.28" rx="4" fill-opacity="0.5" transform="rotate(-28 50 50)"/>
+	<rect x="82.06" y="41.26" width="9.88" height="17.48" rx="4" fill-opacity="0.25" transform="rotate(-56 87 50)"/>
+</svg>
+			<div class="icon-name">items-zoom-in-rotate</div>
+			<div class="icon-name"><small>animate=&quot;zoom-in-rotate()&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Zoom: Out">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="0" y="27" width="26" height="46" rx="4"/>
+	<rect x="35.75" y="23.25" width="28.5" height="53.5" rx="4" fill="none" stroke="currentColor" stroke-width="4" stroke-opacity="0.5"/>
+	<rect x="41" y="31" width="18" height="38" rx="4" fill-opacity="0.5"/>
+	<rect x="69.5" y="17.5" width="35" height="65" rx="4" fill="none" stroke="currentColor" stroke-width="4" stroke-opacity="0.25"/>
+	<rect x="78" y="31" width="18" height="38" rx="4" fill-opacity="0.25"/>
+</svg>
+			<div class="icon-name">items-zoom-out</div>
+			<div class="icon-name"><small>animate=&quot;zoom-out()&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Zoom: Out, turning">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="-4.5" y="17.5" width="35" height="65" rx="4" fill="none" stroke="currentColor" stroke-width="4" stroke-opacity="0.25"/>
+	<rect x="4" y="31" width="18" height="38" rx="4" fill-opacity="0.25"/>
+	<rect x="35.75" y="23.25" width="28.5" height="53.5" rx="4" fill="none" stroke="currentColor" stroke-width="4" stroke-opacity="0.5"/>
+	<rect x="41" y="31" width="18" height="38" rx="4" fill-opacity="0.5" transform="rotate(-28 50 50)"/>
+	<rect x="74" y="27" width="26" height="46" rx="4" transform="rotate(-56 87 50)"/>
+</svg>
+			<div class="icon-name">items-zoom-out-rotate</div>
+			<div class="icon-name"><small>animate=&quot;zoom-out-rotate()&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Flip: Up">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="0" y="27" width="26" height="46" rx="4"/>
+	<polygon points="43,35.74 57,35.74 63,64.26 37,64.26" fill-opacity="0.5"/>
+	<polygon points="82,42.64 92,42.64 100,57.36 74,57.36" fill-opacity="0.25"/>
+</svg>
+			<div class="icon-name">items-flip-up</div>
+			<div class="icon-name"><small>animate=&quot;flip-up()&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Flip: Down">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="0" y="27" width="26" height="46" rx="4"/>
+	<polygon points="37,35.74 63,35.74 57,64.26 43,64.26" fill-opacity="0.5"/>
+	<polygon points="74,42.64 100,42.64 92,57.36 82,57.36" fill-opacity="0.25"/>
+</svg>
+			<div class="icon-name">items-flip-down</div>
+			<div class="icon-name"><small>animate=&quot;flip-down()&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Flip: Left">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="0" y="27" width="26" height="46" rx="4"/>
+	<polygon points="41.94,27 58.06,36 58.06,64 41.94,73" fill-opacity="0.5"/>
+	<polygon points="82.84,27 91.16,40 91.16,60 82.84,73" fill-opacity="0.25"/>
+</svg>
+			<div class="icon-name">items-flip-left</div>
+			<div class="icon-name"><small>animate=&quot;flip-left()&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Flip: Right">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="0" y="27" width="26" height="46" rx="4"/>
+	<polygon points="41.94,36 58.06,27 58.06,73 41.94,64" fill-opacity="0.5"/>
+	<polygon points="82.84,40 91.16,27 91.16,73 82.84,60" fill-opacity="0.25"/>
+</svg>
+			<div class="icon-name">items-flip-right</div>
+			<div class="icon-name"><small>animate=&quot;flip-right()&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Flip: Diagonal">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="0" y="27" width="26" height="46" rx="4"/>
+	<polygon points="47.94,35.74 58.06,41.74 52.06,64.26 41.94,58.26" fill-opacity="0.5"/>
+	<polygon points="90.84,42.64 91.16,50.64 83.16,57.36 82.84,49.36" fill-opacity="0.25"/>
+</svg>
+			<div class="icon-name">items-flip-diagonal</div>
+			<div class="icon-name"><small>animate=&quot;flip-diagonal()&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Bounce: In place">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="0" y="27" width="26" height="46" rx="4"/>
+	<rect x="34.92" y="23.32" width="30.16" height="53.36" rx="4" fill-opacity="0.5"/>
+	<rect x="81.15" y="39.65" width="11.7" height="20.7" rx="4" fill-opacity="0.25"/>
+</svg>
+			<div class="icon-name">items-bounce</div>
+			<div class="icon-name"><small>animate=&quot;bounce()&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Bounce: Up">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="0" y="20" width="100" height="3" rx="4" fill-opacity="0.55"/>
+	<rect x="0" y="27" width="26" height="46" rx="4"/>
+	<rect x="37" y="19" width="26" height="46" rx="4" fill-opacity="0.5"/>
+	<rect x="74" y="51" width="26" height="46" rx="4" fill-opacity="0.25"/>
+</svg>
+			<div class="icon-name">items-bounce-in-up</div>
+			<div class="icon-name"><small>animate=&quot;bounce-in-up()&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Bounce: Down">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="0" y="77" width="100" height="3" rx="4" fill-opacity="0.55"/>
+	<rect x="0" y="27" width="26" height="46" rx="4"/>
+	<rect x="37" y="35" width="26" height="46" rx="4" fill-opacity="0.5"/>
+	<rect x="74" y="3" width="26" height="46" rx="4" fill-opacity="0.25"/>
+</svg>
+			<div class="icon-name">items-bounce-in-down</div>
+			<div class="icon-name"><small>animate=&quot;bounce-in-down()&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Bounce: From the left">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="83" y="0" width="3" height="100" rx="4" fill-opacity="0.55"/>
+	<rect x="21" y="6" width="58" height="22" rx="4"/>
+	<rect x="29" y="41" width="58" height="22" rx="4" fill-opacity="0.5"/>
+	<rect x="-3" y="76" width="58" height="22" rx="4" fill-opacity="0.25"/>
+</svg>
+			<div class="icon-name">items-bounce-in-left</div>
+			<div class="icon-name"><small>animate=&quot;bounce-in-left()&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Bounce: From the right">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="14" y="0" width="3" height="100" rx="4" fill-opacity="0.55"/>
+	<rect x="21" y="6" width="58" height="22" rx="4"/>
+	<rect x="13" y="41" width="58" height="22" rx="4" fill-opacity="0.5"/>
+	<rect x="45" y="76" width="58" height="22" rx="4" fill-opacity="0.25"/>
+</svg>
+			<div class="icon-name">items-bounce-in-right</div>
+			<div class="icon-name"><small>animate=&quot;bounce-in-right()&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Opacity">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="0" y="27" width="26" height="46" rx="4"/>
+	<rect x="37" y="27" width="26" height="46" rx="4" fill-opacity="0.5"/>
+	<rect x="74" y="27" width="26" height="46" rx="4" fill-opacity="0.25"/>
+</svg>
+			<div class="icon-name">items-opacity</div>
+			<div class="icon-name"><small>animate=&quot;opacity()&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Blur">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="0" y="27" width="26" height="46" rx="4"/>
+	<rect x="34" y="24" width="32" height="52" rx="4" fill-opacity="0.252"/>
+	<rect x="35.8" y="25.8" width="28.4" height="48.4" rx="4" fill-opacity="0.308"/>
+	<rect x="37.6" y="27.6" width="24.8" height="44.8" rx="4" fill-opacity="0.42"/>
+	<rect x="68" y="21" width="38" height="58" rx="4" fill-opacity="0.18"/>
+	<rect x="71.6" y="24.6" width="30.8" height="50.8" rx="4" fill-opacity="0.22"/>
+	<rect x="75.2" y="28.2" width="23.6" height="43.6" rx="4" fill-opacity="0.3"/>
+</svg>
+			<div class="icon-name">items-blur</div>
+			<div class="icon-name"><small>stagger=&quot;blr&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Reveal: Hexagon">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="0" y="27" width="26" height="46" rx="4"/>
+	<rect x="37" y="27" width="26" height="46" rx="4" fill-opacity="0.18"/>
+	<polygon points="50,37.65 62.35,43.82 62.35,56.17 50,62.35 37.65,56.17 37.65,43.82"/>
+	<rect x="74" y="27" width="26" height="46" rx="4" fill-opacity="0.18"/>
+	<polygon points="87,43.5 93.5,46.75 93.5,53.25 87,56.5 80.5,53.25 80.5,46.75"/>
+</svg>
+			<div class="icon-name">items-reveal-hex</div>
+			<div class="icon-name"><small>animate=&quot;reveal(hex)&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Reveal: Star">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="0" y="27" width="26" height="46" rx="4"/>
+	<rect x="37" y="27" width="26" height="46" rx="4" fill-opacity="0.18"/>
+	<polygon points="50,37.65 52.72,46.3 61.86,46.3 54.45,51.73 57.16,60.13 50,54.94 42.84,60.13 45.55,51.73 38.14,46.3 47.28,46.3"/>
+	<rect x="74" y="27" width="26" height="46" rx="4" fill-opacity="0.18"/>
+	<polygon points="87,43.5 88.43,48.05 93.24,48.05 89.34,50.91 90.77,55.33 87,52.6 83.23,55.33 84.66,50.91 80.76,48.05 85.57,48.05"/>
+</svg>
+			<div class="icon-name">items-reveal-star</div>
+			<div class="icon-name"><small>animate=&quot;reveal(star)&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Reveal: Diamond">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="0" y="27" width="26" height="46" rx="4"/>
+	<rect x="37" y="27" width="26" height="46" rx="4" fill-opacity="0.18"/>
+	<polygon points="50,37.65 62.35,50 50,62.35 37.65,50"/>
+	<rect x="74" y="27" width="26" height="46" rx="4" fill-opacity="0.18"/>
+	<polygon points="87,43.5 93.5,50 87,56.5 80.5,50"/>
+</svg>
+			<div class="icon-name">items-reveal-rhomb</div>
+			<div class="icon-name"><small>animate=&quot;reveal(rhomb)&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Reveal: Plus">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="0" y="27" width="26" height="46" rx="4"/>
+	<rect x="37" y="27" width="26" height="46" rx="4" fill-opacity="0.18"/>
+	<polygon points="46.3,37.65 53.7,37.65 53.7,46.3 62.35,46.3 62.35,52.47 53.7,52.47 53.7,62.35 46.3,62.35 46.3,52.47 37.65,52.47 37.65,46.3 46.3,46.3"/>
+	<rect x="74" y="27" width="26" height="46" rx="4" fill-opacity="0.18"/>
+	<polygon points="85.05,43.5 88.95,43.5 88.95,48.05 93.5,48.05 93.5,51.3 88.95,51.3 88.95,56.5 85.05,56.5 85.05,51.3 80.5,51.3 80.5,48.05 85.05,48.05"/>
+</svg>
+			<div class="icon-name">items-reveal-plus</div>
+			<div class="icon-name"><small>animate=&quot;reveal(plus)&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Reveal: Circle">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="0" y="27" width="26" height="46" rx="4"/>
+	<rect x="37" y="27" width="26" height="46" rx="4" fill-opacity="0.18"/>
+	<circle cx="50" cy="50" r="12.35"/>
+	<rect x="74" y="27" width="26" height="46" rx="4" fill-opacity="0.18"/>
+	<circle cx="87" cy="50" r="6.5"/>
+</svg>
+			<div class="icon-name">items-reveal-circ</div>
+			<div class="icon-name"><small>animate=&quot;reveal(circ)&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Reveal: Point down">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="0" y="27" width="26" height="46" rx="4"/>
+	<rect x="37" y="27" width="26" height="46" rx="4" fill-opacity="0.18"/>
+	<path d="M37 31A4 4 0 0 1 41 27L59 27A4 4 0 0 1 63 31L63 49.2L50 56.09L37 49.2Z"/>
+	<rect x="74" y="27" width="26" height="46" rx="4" fill-opacity="0.18"/>
+	<path d="M74 31A4 4 0 0 1 78 27L96 27A4 4 0 0 1 100 31L100 33.33L87 40.23L74 33.33Z"/>
+</svg>
+			<div class="icon-name">items-reveal-pt-d</div>
+			<div class="icon-name"><small>animate=&quot;reveal(pt-d)&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Reveal: Point up">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="0" y="27" width="26" height="46" rx="4"/>
+	<rect x="37" y="27" width="26" height="46" rx="4" fill-opacity="0.18"/>
+	<path d="M37 69A4 4 0 0 0 41 73L59 73A4 4 0 0 0 63 69L63 50.8L50 43.91L37 50.8Z"/>
+	<rect x="74" y="27" width="26" height="46" rx="4" fill-opacity="0.18"/>
+	<path d="M74 69A4 4 0 0 0 78 73L96 73A4 4 0 0 0 100 69L100 66.68L87 59.77L74 66.68Z"/>
+</svg>
+			<div class="icon-name">items-reveal-pt-u</div>
+			<div class="icon-name"><small>animate=&quot;reveal(pt-u)&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Reveal: Point left">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="21" y="6" width="58" height="22" rx="4"/>
+	<rect x="21" y="41" width="58" height="22" rx="4" fill-opacity="0.18"/>
+	<path d="M51.02 41L75 41A4 4 0 0 1 79 45L79 59A4 4 0 0 1 75 63L51.02 63L42.31 52Z"/>
+	<rect x="21" y="76" width="58" height="22" rx="4" fill-opacity="0.18"/>
+	<path d="M71.03 76L75 76A4 4 0 0 1 79 80L79 94A4 4 0 0 1 75 98L71.03 98L62.33 87Z"/>
+</svg>
+			<div class="icon-name">items-reveal-pt-l</div>
+			<div class="icon-name"><small>animate=&quot;reveal(pt-l)&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Reveal: Point right">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="21" y="6" width="58" height="22" rx="4"/>
+	<rect x="21" y="41" width="58" height="22" rx="4" fill-opacity="0.18"/>
+	<path d="M21 45A4 4 0 0 1 25 41L48.99 41L57.69 52L48.99 63L25 63A4 4 0 0 1 21 59Z"/>
+	<rect x="21" y="76" width="58" height="22" rx="4" fill-opacity="0.18"/>
+	<path d="M21 80A4 4 0 0 1 25 76L28.98 76L37.67 87L28.98 98L25 98A4 4 0 0 1 21 94Z"/>
+</svg>
+			<div class="icon-name">items-reveal-pt-r</div>
+			<div class="icon-name"><small>animate=&quot;reveal(pt-r)&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Reveal: Cut corner, right">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="0" y="27" width="26" height="46" rx="4"/>
+	<rect x="37" y="27" width="26" height="46" rx="4" fill-opacity="0.18"/>
+	<path d="M37 31A4 4 0 0 1 41 27L59 27A4 4 0 0 1 63 31L63 49.2L37 56.09Z"/>
+	<rect x="74" y="27" width="26" height="46" rx="4" fill-opacity="0.18"/>
+	<path d="M74 31A4 4 0 0 1 78 27L96 27A4 4 0 0 1 100 31L100 33.33L74 40.23Z"/>
+</svg>
+			<div class="icon-name">items-reveal-cut-r</div>
+			<div class="icon-name"><small>animate=&quot;reveal(cut-r)&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Reveal: Cut corner, left">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="0" y="27" width="26" height="46" rx="4"/>
+	<rect x="37" y="27" width="26" height="46" rx="4" fill-opacity="0.18"/>
+	<path d="M37 31A4 4 0 0 1 41 27L59 27A4 4 0 0 1 63 31L63 56.09L37 49.2Z"/>
+	<rect x="74" y="27" width="26" height="46" rx="4" fill-opacity="0.18"/>
+	<path d="M74 31A4 4 0 0 1 78 27L96 27A4 4 0 0 1 100 31L100 40.23L74 33.33Z"/>
+</svg>
+			<div class="icon-name">items-reveal-cut-l</div>
+			<div class="icon-name"><small>animate=&quot;reveal(cut-l)&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Reveal: Skew right">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="0" y="27" width="26" height="46" rx="4"/>
+	<rect x="37" y="27" width="26" height="46" rx="4" fill-opacity="0.18"/>
+	<path d="M37 38.9L63 32L63 61.1L37 68Z"/>
+	<rect x="74" y="27" width="26" height="46" rx="4" fill-opacity="0.18"/>
+	<path d="M74 46.84L100 39.94L100 53.16L74 60.06Z"/>
+</svg>
+			<div class="icon-name">items-reveal-skew-r</div>
+			<div class="icon-name"><small>animate=&quot;reveal(skew-r)&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Reveal: Skew left">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="0" y="27" width="26" height="46" rx="4"/>
+	<rect x="37" y="27" width="26" height="46" rx="4" fill-opacity="0.18"/>
+	<path d="M37 32L63 38.9L63 68L37 61.1Z"/>
+	<rect x="74" y="27" width="26" height="46" rx="4" fill-opacity="0.18"/>
+	<path d="M74 39.94L100 46.84L100 60.06L74 53.16Z"/>
+</svg>
+			<div class="icon-name">items-reveal-skew-l</div>
+			<div class="icon-name"><small>animate=&quot;reveal(skew-l)&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Reveal: Parallelogram">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="0" y="27" width="26" height="46" rx="4"/>
+	<rect x="37" y="27" width="26" height="46" rx="4" fill-opacity="0.18"/>
+	<polygon points="43.82,37.65 62.35,37.65 56.17,62.35 37.65,62.35"/>
+	<rect x="74" y="27" width="26" height="46" rx="4" fill-opacity="0.18"/>
+	<polygon points="83.75,43.5 93.5,43.5 90.25,56.5 80.5,56.5"/>
+</svg>
+			<div class="icon-name">items-reveal-para</div>
+			<div class="icon-name"><small>animate=&quot;reveal(para)&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Reveal: Chevron left">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="0" y="27" width="26" height="46" rx="4"/>
+	<rect x="37" y="27" width="26" height="46" rx="4" fill-opacity="0.18"/>
+	<polygon points="62.35,37.65 56.17,50 62.35,62.35 43.82,62.35 37.65,50 43.82,37.65"/>
+	<rect x="74" y="27" width="26" height="46" rx="4" fill-opacity="0.18"/>
+	<polygon points="93.5,43.5 90.25,50 93.5,56.5 83.75,56.5 80.5,50 83.75,43.5"/>
+</svg>
+			<div class="icon-name">items-reveal-chev-l</div>
+			<div class="icon-name"><small>animate=&quot;reveal(chev-l)&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Reveal: Chevron right">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="0" y="27" width="26" height="46" rx="4"/>
+	<rect x="37" y="27" width="26" height="46" rx="4" fill-opacity="0.18"/>
+	<polygon points="56.17,37.65 62.35,50 56.17,62.35 37.65,62.35 43.82,50 37.65,37.65"/>
+	<rect x="74" y="27" width="26" height="46" rx="4" fill-opacity="0.18"/>
+	<polygon points="90.25,43.5 93.5,50 90.25,56.5 80.5,56.5 83.75,50 80.5,43.5"/>
+</svg>
+			<div class="icon-name">items-reveal-chev-r</div>
+			<div class="icon-name"><small>animate=&quot;reveal(chev-r)&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Reveal: Arrow left">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="0" y="27" width="26" height="46" rx="4"/>
+	<rect x="37" y="27" width="26" height="46" rx="4" fill-opacity="0.18"/>
+	<polygon points="47.53,37.65 47.53,42.59 62.35,42.59 62.35,57.41 47.53,57.41 47.53,62.35 37.65,50"/>
+	<rect x="74" y="27" width="26" height="46" rx="4" fill-opacity="0.18"/>
+	<polygon points="85.7,43.5 85.7,46.1 93.5,46.1 93.5,53.9 85.7,53.9 85.7,56.5 80.5,50"/>
+</svg>
+			<div class="icon-name">items-reveal-arr-l</div>
+			<div class="icon-name"><small>animate=&quot;reveal(arr-l)&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Reveal: Arrow right">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="0" y="27" width="26" height="46" rx="4"/>
+	<rect x="37" y="27" width="26" height="46" rx="4" fill-opacity="0.18"/>
+	<polygon points="37.65,42.59 52.47,42.59 52.47,37.65 62.35,50 52.47,62.35 52.47,57.41 37.65,57.41"/>
+	<rect x="74" y="27" width="26" height="46" rx="4" fill-opacity="0.18"/>
+	<polygon points="80.5,46.1 88.3,46.1 88.3,43.5 93.5,50 88.3,56.5 88.3,53.9 80.5,53.9"/>
+</svg>
+			<div class="icon-name">items-reveal-arr-r</div>
+			<div class="icon-name"><small>animate=&quot;reveal(arr-r)&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Reveal: Bar">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="0" y="27" width="26" height="46" rx="4"/>
+	<rect x="37" y="27" width="26" height="46" rx="4" fill-opacity="0.18"/>
+	<polygon points="62.35,46.3 62.35,52.47 37.65,52.47 37.65,46.3"/>
+	<rect x="74" y="27" width="26" height="46" rx="4" fill-opacity="0.18"/>
+	<polygon points="93.5,48.05 93.5,51.3 80.5,51.3 80.5,48.05"/>
+</svg>
+			<div class="icon-name">items-reveal-minus</div>
+			<div class="icon-name"><small>animate=&quot;reveal(minus)&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Reveal: Cross">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="0" y="27" width="26" height="46" rx="4"/>
+	<rect x="37" y="27" width="26" height="46" rx="4" fill-opacity="0.18"/>
+	<polygon points="42.59,37.65 37.65,42.59 45.06,50 37.65,57.41 42.59,62.35 50,54.94 57.41,62.35 62.35,57.41 54.94,50 62.35,42.59 57.41,37.65 50,45.06"/>
+	<rect x="74" y="27" width="26" height="46" rx="4" fill-opacity="0.18"/>
+	<polygon points="83.1,43.5 80.5,46.1 84.4,50 80.5,53.9 83.1,56.5 87,52.6 90.9,56.5 93.5,53.9 89.6,50 93.5,46.1 90.9,43.5 87,47.4"/>
+</svg>
+			<div class="icon-name">items-reveal-close</div>
+			<div class="icon-name"><small>animate=&quot;reveal(close)&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Reveal: Lightning bolt">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="0" y="27" width="26" height="46" rx="4"/>
+	<rect x="37" y="27" width="26" height="46" rx="4" fill-opacity="0.18"/>
+	<polygon points="43.82,37.65 54.94,37.65 47.53,46.3 61.11,46.3 42.59,62.35 47.53,51.23 37.65,51.23"/>
+	<rect x="74" y="27" width="26" height="46" rx="4" fill-opacity="0.18"/>
+	<polygon points="83.75,43.5 89.6,43.5 85.7,48.05 92.85,48.05 83.1,56.5 85.7,50.65 80.5,50.65"/>
+</svg>
+			<div class="icon-name">items-reveal-bolt</div>
+			<div class="icon-name"><small>animate=&quot;reveal(bolt)&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Reveal: Speech bubble">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="0" y="27" width="26" height="46" rx="4"/>
+	<rect x="37" y="27" width="26" height="46" rx="4" fill-opacity="0.18"/>
+	<path d="M37 31A4 4 0 0 1 41 27L59 27A4 4 0 0 1 63 31L63 47.13L56.5 47.13L56.5 58.63L50 47.13L37 47.13Z"/>
+	<rect x="74" y="27" width="26" height="46" rx="4" fill-opacity="0.18"/>
+	<path d="M74 27L100 27L100 29.88L93.5 29.88L93.5 41.38L87 29.88L74 29.88Z"/>
+</svg>
+			<div class="icon-name">items-reveal-msg</div>
+			<div class="icon-name"><small>animate=&quot;reveal(msg)&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Reveal: Frame">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="0" y="27" width="26" height="46" rx="4"/>
+	<rect x="37" y="27" width="26" height="46" rx="4" fill-opacity="0.18"/>
+	<polygon points="37.65,37.65 37.65,62.35 50,62.35 50,56.17 43.82,56.17 43.82,43.82 56.17,43.82 56.17,56.17 50,56.17 50,62.35 62.35,62.35 62.35,37.65"/>
+	<rect x="74" y="27" width="26" height="46" rx="4" fill-opacity="0.18"/>
+	<polygon points="80.5,43.5 80.5,56.5 87,56.5 87,53.25 83.75,53.25 83.75,46.75 90.25,46.75 90.25,53.25 87,53.25 87,56.5 93.5,56.5 93.5,43.5"/>
+</svg>
+			<div class="icon-name">items-reveal-frame</div>
+			<div class="icon-name"><small>animate=&quot;reveal(frame)&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Reveal: Inset window">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="0" y="27" width="26" height="46" rx="4"/>
+	<rect x="37" y="27" width="26" height="46" rx="4" fill-opacity="0.18"/>
+	<polygon points="43.82,43.82 56.17,43.82 56.17,56.17 43.82,56.17"/>
+	<rect x="74" y="27" width="26" height="46" rx="4" fill-opacity="0.18"/>
+	<polygon points="83.75,46.75 90.25,46.75 90.25,53.25 83.75,53.25"/>
+</svg>
+			<div class="icon-name">items-reveal-frame-in</div>
+			<div class="icon-name"><small>animate=&quot;reveal(frame-in)&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Reveal: Blinds, across">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="0" y="27" width="26" height="46" rx="4"/>
+	<rect x="37" y="27" width="26" height="46" rx="4" fill-opacity="0.18"/>
+	<polygon points="37.65,38.88 62.35,38.88 62.35,43.82 37.65,43.82 37.65,47.53 62.35,47.53 62.35,52.47 37.65,52.47 37.65,56.17 62.35,56.17 62.35,61.11 37.65,61.11"/>
+	<rect x="74" y="27" width="26" height="46" rx="4" fill-opacity="0.18"/>
+	<polygon points="80.5,44.15 93.5,44.15 93.5,46.75 80.5,46.75 80.5,48.7 93.5,48.7 93.5,51.3 80.5,51.3 80.5,53.25 93.5,53.25 93.5,55.85 80.5,55.85"/>
+</svg>
+			<div class="icon-name">items-reveal-blinds-h</div>
+			<div class="icon-name"><small>animate=&quot;reveal(blinds-h)&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Reveal: Blinds, down">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="0" y="27" width="26" height="46" rx="4"/>
+	<rect x="37" y="27" width="26" height="46" rx="4" fill-opacity="0.18"/>
+	<polygon points="38.88,37.65 38.88,62.35 43.82,62.35 43.82,37.65 47.53,37.65 47.53,62.35 52.47,62.35 52.47,37.65 56.17,37.65 56.17,62.35 61.11,62.35 61.11,37.65"/>
+	<rect x="74" y="27" width="26" height="46" rx="4" fill-opacity="0.18"/>
+	<polygon points="81.15,43.5 81.15,56.5 83.75,56.5 83.75,43.5 85.7,43.5 85.7,56.5 88.3,56.5 88.3,43.5 90.25,43.5 90.25,56.5 92.85,56.5 92.85,43.5"/>
+</svg>
+			<div class="icon-name">items-reveal-blinds-v</div>
+			<div class="icon-name"><small>animate=&quot;reveal(blinds-v)&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Reveal: Curve down">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="0" y="27" width="26" height="46" rx="4"/>
+	<rect x="37" y="27" width="26" height="46" rx="4" fill-opacity="0.18"/>
+	<path d="M59 27A4 4 0 0 1 63 31L63 53.45L61.93 55.06L60.4 56.97L58.79 58.61L57.11 59.96L55.38 61.03L53.61 61.8L51.81 62.27L50 62.42L48.19 62.27L46.39 61.8L44.62 61.03L42.89 59.96L41.21 58.61L39.6 56.97L38.07 55.06L37 53.45L37 31A4 4 0 0 1 41 27Z"/>
+	<rect x="74" y="27" width="26" height="46" rx="4" fill-opacity="0.18"/>
+	<path d="M96 27A4 4 0 0 1 100 31L100 36.26L98.93 37.48L97.4 38.94L95.79 40.19L94.11 41.23L92.38 42.04L90.61 42.63L88.81 42.98L87 43.1L85.19 42.98L83.39 42.63L81.62 42.04L79.89 41.23L78.21 40.19L76.6 38.94L75.07 37.48L74 36.26L74 31A4 4 0 0 1 78 27Z"/>
+</svg>
+			<div class="icon-name">items-reveal-curve-d</div>
+			<div class="icon-name"><small>animate=&quot;reveal(curve-d)&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Reveal: Curve up">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="0" y="27" width="26" height="46" rx="4"/>
+	<rect x="37" y="27" width="26" height="46" rx="4" fill-opacity="0.18"/>
+	<path d="M63 69A4 4 0 0 1 59 73L41 73A4 4 0 0 1 37 69L37 46.55L38.07 44.94L39.6 43.03L41.21 41.39L42.89 40.04L44.62 38.97L46.39 38.2L48.19 37.73L50 37.58L51.81 37.73L53.61 38.2L55.38 38.97L57.11 40.04L58.79 41.39L60.4 43.03L61.93 44.94L63 46.55Z"/>
+	<rect x="74" y="27" width="26" height="46" rx="4" fill-opacity="0.18"/>
+	<path d="M100 69A4 4 0 0 1 96 73L78 73A4 4 0 0 1 74 69L74 63.74L75.07 62.52L76.6 61.06L78.21 59.81L79.89 58.77L81.62 57.96L83.39 57.37L85.19 57.02L87 56.9L88.81 57.02L90.61 57.37L92.38 57.96L94.11 58.77L95.79 59.81L97.4 61.06L98.93 62.52L100 63.74Z"/>
+</svg>
+			<div class="icon-name">items-reveal-curve-u</div>
+			<div class="icon-name"><small>animate=&quot;reveal(curve-u)&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Reveal: Curve right">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="0" y="27" width="26" height="46" rx="4"/>
+	<rect x="37" y="27" width="26" height="46" rx="4" fill-opacity="0.18"/>
+	<path d="M58.45 27L58.37 30.31L58.12 33.59L57.72 36.82L57.16 39.98L56.44 43.04L55.58 45.97L54.57 48.77L53.43 51.39L52.17 53.83L50.79 56.07L49.3 58.09L47.73 59.87L46.07 61.39L44.34 62.66L42.55 63.66L40.72 64.37L38.87 64.81L37 64.95L37 31A4 4 0 0 1 41 27Z"/>
+	<rect x="74" y="27" width="26" height="46" rx="4" fill-opacity="0.18"/>
+	<path d="M83.75 27L83.71 28.5L83.6 30L83.42 31.46L83.16 32.9L82.84 34.29L82.44 35.63L81.99 36.89L81.47 38.09L80.89 39.2L80.27 40.21L79.59 41.13L78.88 41.94L78.12 42.63L77.33 43.21L76.52 43.66L75.69 43.99L74.85 44.18L74 44.25L74 31A4 4 0 0 1 78 27Z"/>
+</svg>
+			<div class="icon-name">items-reveal-curve-r</div>
+			<div class="icon-name"><small>animate=&quot;reveal(curve-r)&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Reveal: Curve left">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="0" y="27" width="26" height="46" rx="4"/>
+	<rect x="37" y="27" width="26" height="46" rx="4" fill-opacity="0.18"/>
+	<path d="M59 27A4 4 0 0 1 63 31L63 64.95L61.13 64.81L59.28 64.37L57.45 63.66L55.66 62.66L53.93 61.39L52.28 59.87L50.7 58.09L49.21 56.07L47.83 53.83L46.57 51.39L45.43 48.77L44.42 45.97L43.56 43.04L42.84 39.98L42.28 36.82L41.88 33.59L41.63 30.31L41.55 27Z"/>
+	<rect x="74" y="27" width="26" height="46" rx="4" fill-opacity="0.18"/>
+	<path d="M96 27A4 4 0 0 1 100 31L100 44.25L99.15 44.18L98.31 43.99L97.48 43.66L96.67 43.21L95.88 42.63L95.13 41.94L94.41 41.13L93.73 40.21L93.11 39.2L92.53 38.09L92.01 36.89L91.56 35.63L91.16 34.29L90.84 32.9L90.58 31.46L90.4 30L90.29 28.5L90.25 27Z"/>
+</svg>
+			<div class="icon-name">items-reveal-curve-l</div>
+			<div class="icon-name"><small>animate=&quot;reveal(curve-l)&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Reveal: Small circle">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="0" y="27" width="26" height="46" rx="4"/>
+	<rect x="37" y="27" width="26" height="46" rx="4" fill-opacity="0.18"/>
+	<circle cx="50" cy="50" r="11.12"/>
+	<rect x="74" y="27" width="26" height="46" rx="4" fill-opacity="0.18"/>
+	<circle cx="87" cy="50" r="5.85"/>
+</svg>
+			<div class="icon-name">items-reveal-circ-45</div>
+			<div class="icon-name"><small>animate=&quot;reveal(circ-45)&quot;</small></div>
+		</div>
+	</section>
+
+	<h2>The layout</h2>
+	<p>The layout as one band (animate-self=): a light ghost where it starts, the band where it ends, and an arrow in the ghost when it travels.</p>
+	<section class="icon-list">
+		<div class="icon-item" title="Fade: Up">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="8" y="48" width="84" height="38" rx="4" fill-opacity="0.3"/>
+	<rect x="8" y="14" width="84" height="38" rx="4"/>
+	<path d="M50 80L50 58M43.03 67.77L50 58L56.97 67.77" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+			<div class="icon-name">layout-fade-up</div>
+			<div class="icon-name"><small>animate-self=&quot;fade-up()&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Fade: Down">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="8" y="14" width="84" height="38" rx="4" fill-opacity="0.3"/>
+	<rect x="8" y="48" width="84" height="38" rx="4"/>
+	<path d="M50 20L50 42M56.97 32.23L50 42L43.03 32.23" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+			<div class="icon-name">layout-fade-down</div>
+			<div class="icon-name"><small>animate-self=&quot;fade-down()&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Fade: From the left">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="8" y="18" width="50" height="64" rx="4" fill-opacity="0.3"/>
+	<rect x="42" y="18" width="50" height="64" rx="4"/>
+	<path d="M14 50L36 50M26.23 43.03L36 50L26.23 56.97" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+			<div class="icon-name">layout-fade-left</div>
+			<div class="icon-name"><small>animate-self=&quot;fade-left()&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Fade: From the right">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="42" y="18" width="50" height="64" rx="4" fill-opacity="0.3"/>
+	<rect x="8" y="18" width="50" height="64" rx="4"/>
+	<path d="M86 50L64 50M73.77 56.97L64 50L73.77 43.03" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+			<div class="icon-name">layout-fade-right</div>
+			<div class="icon-name"><small>animate-self=&quot;fade-right()&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Fade: Up from the left">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="5" y="48" width="56" height="38" rx="4" fill-opacity="0.3"/>
+	<rect x="39" y="14" width="56" height="38" rx="4"/>
+	<path d="M14 77L28 63M16.16 64.98L28 63L26.02 74.84" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+			<div class="icon-name">layout-fade-up-left</div>
+			<div class="icon-name"><small>animate-self=&quot;fade-up-left()&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Fade: Up from the right">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="39" y="48" width="56" height="38" rx="4" fill-opacity="0.3"/>
+	<rect x="5" y="14" width="56" height="38" rx="4"/>
+	<path d="M86 77L72 63M73.98 74.84L72 63L83.84 64.98" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+			<div class="icon-name">layout-fade-up-right</div>
+			<div class="icon-name"><small>animate-self=&quot;fade-up-right()&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Fade: Down from the left">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="5" y="14" width="56" height="38" rx="4" fill-opacity="0.3"/>
+	<rect x="39" y="48" width="56" height="38" rx="4"/>
+	<path d="M14 23L28 37M26.02 25.16L28 37L16.16 35.02" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+			<div class="icon-name">layout-fade-down-left</div>
+			<div class="icon-name"><small>animate-self=&quot;fade-down-left()&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Fade: Down from the right">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="39" y="14" width="56" height="38" rx="4" fill-opacity="0.3"/>
+	<rect x="5" y="48" width="56" height="38" rx="4"/>
+	<path d="M86 23L72 37M83.84 35.02L72 37L73.98 25.16" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+			<div class="icon-name">layout-fade-down-right</div>
+			<div class="icon-name"><small>animate-self=&quot;fade-down-right()&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Fade: In">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<path d="M12 26H36V74H12A4 4 0 0 1 8 70V30A4 4 0 0 1 12 26Z" fill-opacity="0.2"/>
+	<rect x="36" y="26" width="28" height="48" fill-opacity="0.5"/>
+	<path d="M64 26H88A4 4 0 0 1 92 30V70A4 4 0 0 1 88 74H64Z"/>
+</svg>
+			<div class="icon-name">layout-fade-in</div>
+			<div class="icon-name"><small>animate-self=&quot;fade-in()&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Fade: Out">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<path d="M12 26H36V74H12A4 4 0 0 1 8 70V30A4 4 0 0 1 12 26Z"/>
+	<rect x="36" y="26" width="28" height="48" fill-opacity="0.5"/>
+	<path d="M64 26H88A4 4 0 0 1 92 30V70A4 4 0 0 1 88 74H64Z" fill-opacity="0.2"/>
+</svg>
+			<div class="icon-name">layout-fade-out</div>
+			<div class="icon-name"><small>animate-self=&quot;fade-out()&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Slide: Up">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="8" y="57" width="84" height="38" rx="4" fill-opacity="0.3"/>
+	<rect x="8" y="5" width="84" height="38" rx="4"/>
+	<path d="M50 80L50 58M43.03 67.77L50 58L56.97 67.77" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+			<div class="icon-name">layout-slide-up</div>
+			<div class="icon-name"><small>animate-self=&quot;slide-up()&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Slide: Down">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="8" y="5" width="84" height="38" rx="4" fill-opacity="0.3"/>
+	<rect x="8" y="57" width="84" height="38" rx="4"/>
+	<path d="M50 20L50 42M56.97 32.23L50 42L43.03 32.23" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+			<div class="icon-name">layout-slide-down</div>
+			<div class="icon-name"><small>animate-self=&quot;slide-down()&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Slide: In">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="-1" y="18" width="50" height="64" rx="4" fill-opacity="0.3"/>
+	<rect x="51" y="18" width="50" height="64" rx="4"/>
+	<path d="M14 50L36 50M26.23 43.03L36 50L26.23 56.97" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+			<div class="icon-name">layout-slide-in</div>
+			<div class="icon-name"><small>animate-self=&quot;slide-in()&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Slide: Out">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="2" y="18" width="50" height="64" rx="4" fill-opacity="0.3"/>
+	<rect x="48" y="18" width="50" height="64" rx="4"/>
+	<path d="M14 50L36 50M26.23 43.03L36 50L26.23 56.97" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+			<div class="icon-name">layout-slide-out</div>
+			<div class="icon-name"><small>animate-self=&quot;slide-out()&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Zoom: In">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="8" y="26" width="84" height="48" rx="4" fill-opacity="0.25"/>
+	<rect x="30" y="38" width="40" height="24" rx="4"/>
+</svg>
+			<div class="icon-name">layout-zoom-in</div>
+			<div class="icon-name"><small>animate-self=&quot;zoom-in()&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Zoom: In, turning">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="8" y="26" width="84" height="48" rx="4" fill-opacity="0.25"/>
+	<rect x="30" y="38" width="40" height="24" rx="4" transform="rotate(-28 50 50)"/>
+</svg>
+			<div class="icon-name">layout-zoom-in-rotate</div>
+			<div class="icon-name"><small>animate-self=&quot;zoom-in-rotate()&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Zoom: Out">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="2" y="14" width="96" height="72" rx="4" fill="none" stroke="currentColor" stroke-width="4" stroke-opacity="0.5"/>
+	<rect x="8" y="26" width="84" height="48" rx="4"/>
+</svg>
+			<div class="icon-name">layout-zoom-out</div>
+			<div class="icon-name"><small>animate-self=&quot;zoom-out()&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Zoom: Out, turning">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="2" y="14" width="96" height="72" rx="4" fill="none" stroke="currentColor" stroke-width="4" stroke-opacity="0.5"/>
+	<rect x="8" y="26" width="84" height="48" rx="4" transform="rotate(-28 50 50)"/>
+</svg>
+			<div class="icon-name">layout-zoom-out-rotate</div>
+			<div class="icon-name"><small>animate-self=&quot;zoom-out-rotate()&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Flip: Up">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<polygon points="22,54 78,54 92,90 8,90" fill-opacity="0.3"/>
+	<rect x="8" y="10" width="84" height="36" rx="4"/>
+</svg>
+			<div class="icon-name">layout-flip-up</div>
+			<div class="icon-name"><small>animate-self=&quot;flip-up()&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Flip: Down">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<polygon points="8,10 92,10 78,46 22,46" fill-opacity="0.3"/>
+	<rect x="8" y="54" width="84" height="36" rx="4"/>
+</svg>
+			<div class="icon-name">layout-flip-down</div>
+			<div class="icon-name"><small>animate-self=&quot;flip-down()&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Flip: Left">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<polygon points="56,18 96,30 96,70 56,82" fill-opacity="0.3"/>
+	<rect x="4" y="26" width="46" height="48" rx="4"/>
+</svg>
+			<div class="icon-name">layout-flip-left</div>
+			<div class="icon-name"><small>animate-self=&quot;flip-left()&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Flip: Right">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<polygon points="4,30 44,18 44,82 4,70" fill-opacity="0.3"/>
+	<rect x="50" y="26" width="46" height="48" rx="4"/>
+</svg>
+			<div class="icon-name">layout-flip-right</div>
+			<div class="icon-name"><small>animate-self=&quot;flip-right()&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Flip: Diagonal">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<polygon points="30,52 90,60 74,94 14,86" fill-opacity="0.3"/>
+	<rect x="8" y="8" width="70" height="40" rx="4"/>
+</svg>
+			<div class="icon-name">layout-flip-diagonal</div>
+			<div class="icon-name"><small>animate-self=&quot;flip-diagonal()&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Bounce: In place">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="8" y="26" width="84" height="48" rx="4" fill-opacity="0.25"/>
+	<rect x="14" y="30" width="72" height="40" rx="4" fill-opacity="0.5"/>
+	<rect x="2" y="18" width="96" height="64" rx="4" fill="none" stroke="currentColor" stroke-width="4" stroke-opacity="0.6"/>
+	<rect x="26" y="38" width="48" height="24" rx="4"/>
+</svg>
+			<div class="icon-name">layout-bounce</div>
+			<div class="icon-name"><small>animate-self=&quot;bounce()&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Bounce: Up">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="8" y="48" width="84" height="38" rx="4" fill-opacity="0.3"/>
+	<rect x="0" y="7" width="100" height="3" rx="4" fill-opacity="0.55"/>
+	<rect x="8" y="14" width="84" height="38" rx="4"/>
+	<path d="M50 80L50 58M43.03 67.77L50 58L56.97 67.77" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+			<div class="icon-name">layout-bounce-in-up</div>
+			<div class="icon-name"><small>animate-self=&quot;bounce-in-up()&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Bounce: Down">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="8" y="14" width="84" height="38" rx="4" fill-opacity="0.3"/>
+	<rect x="0" y="90" width="100" height="3" rx="4" fill-opacity="0.55"/>
+	<rect x="8" y="48" width="84" height="38" rx="4"/>
+	<path d="M50 20L50 42M56.97 32.23L50 42L43.03 32.23" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+			<div class="icon-name">layout-bounce-in-down</div>
+			<div class="icon-name"><small>animate-self=&quot;bounce-in-down()&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Bounce: From the left">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="8" y="18" width="50" height="64" rx="4" fill-opacity="0.3"/>
+	<rect x="96" y="0" width="3" height="100" rx="4" fill-opacity="0.55"/>
+	<rect x="42" y="18" width="50" height="64" rx="4"/>
+	<path d="M14 50L36 50M26.23 43.03L36 50L26.23 56.97" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+			<div class="icon-name">layout-bounce-in-left</div>
+			<div class="icon-name"><small>animate-self=&quot;bounce-in-left()&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Bounce: From the right">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="42" y="18" width="50" height="64" rx="4" fill-opacity="0.3"/>
+	<rect x="1" y="0" width="3" height="100" rx="4" fill-opacity="0.55"/>
+	<rect x="8" y="18" width="50" height="64" rx="4"/>
+	<path d="M86 50L64 50M73.77 56.97L64 50L73.77 43.03" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+			<div class="icon-name">layout-bounce-in-right</div>
+			<div class="icon-name"><small>animate-self=&quot;bounce-in-right()&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Opacity">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<path d="M12 26H36V74H12A4 4 0 0 1 8 70V30A4 4 0 0 1 12 26Z" fill-opacity="0.2"/>
+	<rect x="36" y="26" width="28" height="48" fill-opacity="0.5"/>
+	<path d="M64 26H88A4 4 0 0 1 92 30V70A4 4 0 0 1 88 74H64Z"/>
+</svg>
+			<div class="icon-name">layout-opacity</div>
+			<div class="icon-name"><small>animate-self=&quot;opacity()&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Reveal: Circle (keyframes)">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="8" y="26" width="84" height="48" rx="4" fill-opacity="0.25"/>
+	<circle cx="50" cy="50" r="22"/>
+</svg>
+			<div class="icon-name">layout-reveal-circle</div>
+			<div class="icon-name"><small>animate-self=&quot;reveal(circle)&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Reveal: Inset">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="8" y="26" width="84" height="48" rx="4" fill-opacity="0.25"/>
+	<rect x="26" y="40" width="48" height="20" rx="4"/>
+</svg>
+			<div class="icon-name">layout-reveal-inset</div>
+			<div class="icon-name"><small>animate-self=&quot;reveal(inset)&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Reveal: Diamond (keyframes)">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="8" y="26" width="84" height="48" rx="4" fill-opacity="0.25"/>
+	<polygon points="50,26 92,50 50,74 8,50"/>
+</svg>
+			<div class="icon-name">layout-reveal-polygon</div>
+			<div class="icon-name"><small>animate-self=&quot;reveal(polygon)&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Reveal: From the corner">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="8" y="26" width="84" height="48" rx="4" fill-opacity="0.25"/>
+	<path d="M8 74V40A34 34 0 0 1 42 74Z"/>
+</svg>
+			<div class="icon-name">layout-reveal-superellipse</div>
+			<div class="icon-name"><small>animate-self=&quot;reveal(superellipse)&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Reveal: Hexagon">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="8" y="26" width="84" height="48" rx="4" fill-opacity="0.25"/>
+	<polygon points="50,28 72,39 72,61 50,72 28,61 28,39"/>
+</svg>
+			<div class="icon-name">layout-reveal-hex</div>
+			<div class="icon-name"><small>animate-self=&quot;reveal(hex)&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Reveal: Star">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="8" y="26" width="84" height="48" rx="4" fill-opacity="0.25"/>
+	<polygon points="50,28 54.84,43.4 71.12,43.4 57.92,53.08 62.76,68.04 50,58.8 37.24,68.04 42.08,53.08 28.88,43.4 45.16,43.4"/>
+</svg>
+			<div class="icon-name">layout-reveal-star</div>
+			<div class="icon-name"><small>animate-self=&quot;reveal(star)&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Reveal: Diamond">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="8" y="26" width="84" height="48" rx="4" fill-opacity="0.25"/>
+	<polygon points="50,28 72,50 50,72 28,50"/>
+</svg>
+			<div class="icon-name">layout-reveal-rhomb</div>
+			<div class="icon-name"><small>animate-self=&quot;reveal(rhomb)&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Reveal: Plus">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="8" y="26" width="84" height="48" rx="4" fill-opacity="0.25"/>
+	<polygon points="43.4,28 56.6,28 56.6,43.4 72,43.4 72,54.4 56.6,54.4 56.6,72 43.4,72 43.4,54.4 28,54.4 28,43.4 43.4,43.4"/>
+</svg>
+			<div class="icon-name">layout-reveal-plus</div>
+			<div class="icon-name"><small>animate-self=&quot;reveal(plus)&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Reveal: Circle">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="8" y="26" width="84" height="48" rx="4" fill-opacity="0.25"/>
+	<circle cx="50" cy="50" r="22"/>
+</svg>
+			<div class="icon-name">layout-reveal-circ</div>
+			<div class="icon-name"><small>animate-self=&quot;reveal(circ)&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Reveal: Point down">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="8" y="26" width="84" height="48" rx="4" fill-opacity="0.25"/>
+	<path d="M8 30A4 4 0 0 1 12 26L88 26A4 4 0 0 1 92 30L92 46.4L50 53.6L8 46.4Z"/>
+</svg>
+			<div class="icon-name">layout-reveal-pt-d</div>
+			<div class="icon-name"><small>animate-self=&quot;reveal(pt-d)&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Reveal: Point up">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="8" y="26" width="84" height="48" rx="4" fill-opacity="0.25"/>
+	<path d="M8 70A4 4 0 0 0 12 74L88 74A4 4 0 0 0 92 70L92 53.6L50 46.4L8 53.6Z"/>
+</svg>
+			<div class="icon-name">layout-reveal-pt-u</div>
+			<div class="icon-name"><small>animate-self=&quot;reveal(pt-u)&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Reveal: Point left">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="8" y="26" width="84" height="48" rx="4" fill-opacity="0.25"/>
+	<path d="M56.3 26L88 26A4 4 0 0 1 92 30L92 70A4 4 0 0 1 88 74L56.3 74L43.7 50Z"/>
+</svg>
+			<div class="icon-name">layout-reveal-pt-l</div>
+			<div class="icon-name"><small>animate-self=&quot;reveal(pt-l)&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Reveal: Point right">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="8" y="26" width="84" height="48" rx="4" fill-opacity="0.25"/>
+	<path d="M8 30A4 4 0 0 1 12 26L43.7 26L56.3 50L43.7 74L12 74A4 4 0 0 1 8 70Z"/>
+</svg>
+			<div class="icon-name">layout-reveal-pt-r</div>
+			<div class="icon-name"><small>animate-self=&quot;reveal(pt-r)&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Reveal: Cut corner, right">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="8" y="26" width="84" height="48" rx="4" fill-opacity="0.25"/>
+	<path d="M8 30A4 4 0 0 1 12 26L88 26A4 4 0 0 1 92 30L92 46.4L8 53.6Z"/>
+</svg>
+			<div class="icon-name">layout-reveal-cut-r</div>
+			<div class="icon-name"><small>animate-self=&quot;reveal(cut-r)&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Reveal: Cut corner, left">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="8" y="26" width="84" height="48" rx="4" fill-opacity="0.25"/>
+	<path d="M8 30A4 4 0 0 1 12 26L88 26A4 4 0 0 1 92 30L92 53.6L8 46.4Z"/>
+</svg>
+			<div class="icon-name">layout-reveal-cut-l</div>
+			<div class="icon-name"><small>animate-self=&quot;reveal(cut-l)&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Reveal: Skew right">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="8" y="26" width="84" height="48" rx="4" fill-opacity="0.25"/>
+	<path d="M8 39.8L92 32.6L92 60.2L8 67.4Z"/>
+</svg>
+			<div class="icon-name">layout-reveal-skew-r</div>
+			<div class="icon-name"><small>animate-self=&quot;reveal(skew-r)&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Reveal: Skew left">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="8" y="26" width="84" height="48" rx="4" fill-opacity="0.25"/>
+	<path d="M8 32.6L92 39.8L92 67.4L8 60.2Z"/>
+</svg>
+			<div class="icon-name">layout-reveal-skew-l</div>
+			<div class="icon-name"><small>animate-self=&quot;reveal(skew-l)&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Reveal: Parallelogram">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="8" y="26" width="84" height="48" rx="4" fill-opacity="0.25"/>
+	<polygon points="39,28 72,28 61,72 28,72"/>
+</svg>
+			<div class="icon-name">layout-reveal-para</div>
+			<div class="icon-name"><small>animate-self=&quot;reveal(para)&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Reveal: Chevron left">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="8" y="26" width="84" height="48" rx="4" fill-opacity="0.25"/>
+	<polygon points="72,28 61,50 72,72 39,72 28,50 39,28"/>
+</svg>
+			<div class="icon-name">layout-reveal-chev-l</div>
+			<div class="icon-name"><small>animate-self=&quot;reveal(chev-l)&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Reveal: Chevron right">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="8" y="26" width="84" height="48" rx="4" fill-opacity="0.25"/>
+	<polygon points="61,28 72,50 61,72 28,72 39,50 28,28"/>
+</svg>
+			<div class="icon-name">layout-reveal-chev-r</div>
+			<div class="icon-name"><small>animate-self=&quot;reveal(chev-r)&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Reveal: Arrow left">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="8" y="26" width="84" height="48" rx="4" fill-opacity="0.25"/>
+	<polygon points="45.6,28 45.6,36.8 72,36.8 72,63.2 45.6,63.2 45.6,72 28,50"/>
+</svg>
+			<div class="icon-name">layout-reveal-arr-l</div>
+			<div class="icon-name"><small>animate-self=&quot;reveal(arr-l)&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Reveal: Arrow right">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="8" y="26" width="84" height="48" rx="4" fill-opacity="0.25"/>
+	<polygon points="28,36.8 54.4,36.8 54.4,28 72,50 54.4,72 54.4,63.2 28,63.2"/>
+</svg>
+			<div class="icon-name">layout-reveal-arr-r</div>
+			<div class="icon-name"><small>animate-self=&quot;reveal(arr-r)&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Reveal: Bar">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="8" y="26" width="84" height="48" rx="4" fill-opacity="0.25"/>
+	<polygon points="72,43.4 72,54.4 28,54.4 28,43.4"/>
+</svg>
+			<div class="icon-name">layout-reveal-minus</div>
+			<div class="icon-name"><small>animate-self=&quot;reveal(minus)&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Reveal: Cross">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="8" y="26" width="84" height="48" rx="4" fill-opacity="0.25"/>
+	<polygon points="36.8,28 28,36.8 41.2,50 28,63.2 36.8,72 50,58.8 63.2,72 72,63.2 58.8,50 72,36.8 63.2,28 50,41.2"/>
+</svg>
+			<div class="icon-name">layout-reveal-close</div>
+			<div class="icon-name"><small>animate-self=&quot;reveal(close)&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Reveal: Lightning bolt">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="8" y="26" width="84" height="48" rx="4" fill-opacity="0.25"/>
+	<polygon points="39,28 58.8,28 45.6,43.4 69.8,43.4 36.8,72 45.6,52.2 28,52.2"/>
+</svg>
+			<div class="icon-name">layout-reveal-bolt</div>
+			<div class="icon-name"><small>animate-self=&quot;reveal(bolt)&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Reveal: Speech bubble">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="8" y="26" width="84" height="48" rx="4" fill-opacity="0.25"/>
+	<path d="M8 30A4 4 0 0 1 12 26L88 26A4 4 0 0 1 92 30L92 44L71 44L71 56L50 44L8 44Z"/>
+</svg>
+			<div class="icon-name">layout-reveal-msg</div>
+			<div class="icon-name"><small>animate-self=&quot;reveal(msg)&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Reveal: Frame">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="8" y="26" width="84" height="48" rx="4" fill-opacity="0.25"/>
+	<polygon points="28,28 28,72 50,72 50,61 39,61 39,39 61,39 61,61 50,61 50,72 72,72 72,28"/>
+</svg>
+			<div class="icon-name">layout-reveal-frame</div>
+			<div class="icon-name"><small>animate-self=&quot;reveal(frame)&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Reveal: Inset window">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="8" y="26" width="84" height="48" rx="4" fill-opacity="0.25"/>
+	<polygon points="39,39 61,39 61,61 39,61"/>
+</svg>
+			<div class="icon-name">layout-reveal-frame-in</div>
+			<div class="icon-name"><small>animate-self=&quot;reveal(frame-in)&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Reveal: Blinds, across">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="8" y="26" width="84" height="48" rx="4" fill-opacity="0.25"/>
+	<polygon points="28,30.2 72,30.2 72,39 28,39 28,45.6 72,45.6 72,54.4 28,54.4 28,61 72,61 72,69.8 28,69.8"/>
+</svg>
+			<div class="icon-name">layout-reveal-blinds-h</div>
+			<div class="icon-name"><small>animate-self=&quot;reveal(blinds-h)&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Reveal: Blinds, down">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="8" y="26" width="84" height="48" rx="4" fill-opacity="0.25"/>
+	<polygon points="30.2,28 30.2,72 39,72 39,28 45.6,28 45.6,72 54.4,72 54.4,28 61,28 61,72 69.8,72 69.8,28"/>
+</svg>
+			<div class="icon-name">layout-reveal-blinds-v</div>
+			<div class="icon-name"><small>animate-self=&quot;reveal(blinds-v)&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Reveal: Curve down">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="8" y="26" width="84" height="48" rx="4" fill-opacity="0.25"/>
+	<path d="M88 26A4 4 0 0 1 92 30L92 50.61L88.54 52.22L83.6 54.13L78.4 55.78L72.98 57.14L67.39 58.21L61.67 58.98L55.86 59.44L50 59.6L44.14 59.44L38.33 58.98L32.61 58.21L27.02 57.14L21.6 55.78L16.4 54.13L11.46 52.22L8 50.61L8 30A4 4 0 0 1 12 26Z"/>
+</svg>
+			<div class="icon-name">layout-reveal-curve-d</div>
+			<div class="icon-name"><small>animate-self=&quot;reveal(curve-d)&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Reveal: Curve up">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="8" y="26" width="84" height="48" rx="4" fill-opacity="0.25"/>
+	<path d="M92 70A4 4 0 0 1 88 74L12 74A4 4 0 0 1 8 70L8 49.39L11.46 47.78L16.4 45.87L21.6 44.22L27.02 42.86L32.61 41.79L38.33 41.02L44.14 40.56L50 40.4L55.86 40.56L61.67 41.02L67.39 41.79L72.98 42.86L78.4 44.22L83.6 45.87L88.54 47.78L92 49.39Z"/>
+</svg>
+			<div class="icon-name">layout-reveal-curve-u</div>
+			<div class="icon-name"><small>animate-self=&quot;reveal(curve-u)&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Reveal: Curve right">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="8" y="26" width="84" height="48" rx="4" fill-opacity="0.25"/>
+	<path d="M71 26L70.76 29.14L70.04 32.25L68.85 35.32L67.2 38.31L65.1 41.21L62.56 44L59.61 46.65L56.26 49.14L52.55 51.46L48.5 53.58L44.14 55.49L39.5 57.18L34.62 58.63L29.55 59.83L24.31 60.77L18.94 61.45L13.49 61.86L8 62L8 30A4 4 0 0 1 12 26Z"/>
+</svg>
+			<div class="icon-name">layout-reveal-curve-r</div>
+			<div class="icon-name"><small>animate-self=&quot;reveal(curve-r)&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Reveal: Curve left">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="8" y="26" width="84" height="48" rx="4" fill-opacity="0.25"/>
+	<path d="M88 26A4 4 0 0 1 92 30L92 62L86.51 61.86L81.06 61.45L75.69 60.77L70.45 59.83L65.38 58.63L60.5 57.18L55.86 55.49L51.5 53.58L47.45 51.46L43.74 49.14L40.39 46.65L37.44 44L34.9 41.21L32.8 38.31L31.15 35.32L29.96 32.25L29.24 29.14L29 26Z"/>
+</svg>
+			<div class="icon-name">layout-reveal-curve-l</div>
+			<div class="icon-name"><small>animate-self=&quot;reveal(curve-l)&quot;</small></div>
+		</div>
+		<div class="icon-item" title="Reveal: Small circle">
+			<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+	<rect x="8" y="26" width="84" height="48" rx="4" fill-opacity="0.25"/>
+	<circle cx="50" cy="50" r="19.8"/>
+</svg>
+			<div class="icon-name">layout-reveal-circ-45</div>
+			<div class="icon-name"><small>animate-self=&quot;reveal(circ-45)&quot;</small></div>
+		</div>
+	</section>
+</body>
+</html>

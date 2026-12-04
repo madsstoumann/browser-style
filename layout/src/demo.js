@@ -427,7 +427,6 @@ function generateIconsHTML(iconsDir) {
 			font-size: 0.875rem;
 			margin-top: 0.5rem;
 		}
-		.icon-list.motion svg { fill: currentColor; }
 	</style>
 </head>
 <body>
@@ -463,37 +462,82 @@ function generateIconsHTML(iconsDir) {
 	}
 
 	html += `
-	</section>`
+	</section>
+</body>
+</html>`
 
-	/* the motion icons, by set: icons/motion/*.json → icons/motion/<name>.svg */
+	return html
+}
+
+/* The motion icons, by set: icons/motion/*.json, built to icons/motion/<name>.svg */
+function generateMotionIconsHTML(iconsDir) {
+	const title = 'Motion Icons'
 	const escHTML = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
 	const motionDir = path.join(iconsDir, 'motion')
-	if (fs.existsSync(motionDir)) {
-		const sets = loadMotionSets()
-		const total = sets.reduce((sum, set) => sum + set.icons.length, 0)
+	const sets = loadMotionSets()
+	const total = sets.reduce((sum, set) => sum + set.icons.length, 0)
+
+	let html = `<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<head>
+	<title>${title}</title>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<meta name="text-scale" content="scale">
+	<meta name="color-scheme" content="light dark">
+	<meta name="description" content="All motion icons: one for every animate= and animate-self= effect">
+	<link rel="stylesheet" href="/ui/base/index.css">
+	<link rel="stylesheet" href="layout.min.css">
+	<link rel="stylesheet" href="/layout/demo.css">
+	<style>
+		.icon-list {
+			display: grid;
+			grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+			gap: 1rem;
+		}
+		.icon-item {
+			padding: 1rem;
+			border: 1px solid #ccc;
+			border-radius: 4px;
+			text-align: center;
+		}
+		.icon-item svg {
+			fill: currentColor;
+			width: 100%;
+			max-width: 150px;
+			height: auto;
+		}
+		.icon-name {
+			font-family: monospace;
+			font-size: 0.875rem;
+			margin-top: 0.5rem;
+		}
+	</style>
+</head>
+<body>
+	<h1>${title}</h1>
+	<p>${total} icons, one for each animation in <code>animate=</code> and <code>animate-self=</code> (the engine in @browser.style/base). Generated from <code>icons/motion/*.json</code> to <code>dist/icons/motion/</code>; the name under each is the file name, then the attribute it stands for.</p>`
+
+	for (const set of sets) {
 		html += `
 
-	<h2>Motion icons</h2>
-	<p>${total} icons, one for each animation in <code>animate=</code> and <code>animate-self=</code> (the engine in @browser.style/base). Generated from <code>icons/motion/*.json</code> to <code>dist/icons/motion/</code>; the name under each is the file name, then the attribute it stands for.</p>`
-		for (const set of sets) {
-			html += `
-
-	<h3>${escHTML(set.name)}</h3>
+	<h2>${escHTML(set.name)}</h2>
 	<p>${escHTML(set.desc)}</p>
-	<section class="icon-list motion">`
-			for (const icon of set.icons) {
-				const file = motionFileName(set, icon)
-				const spelling = motionSpelling(set, icon)
-				html += `
+	<section class="icon-list">`
+		for (const icon of set.icons) {
+			const file = motionFileName(set, icon)
+			const iconPath = path.join(motionDir, file)
+			if (!fs.existsSync(iconPath)) continue
+			const spelling = motionSpelling(set, icon)
+			html += `
 		<div class="icon-item" title="${escHTML(icon.label ?? icon.id)}">
-			${fs.readFileSync(path.join(motionDir, file), 'utf8').trim()}
+			${fs.readFileSync(iconPath, 'utf8').trim()}
 			<div class="icon-name">${escHTML(file.replace('.svg', ''))}</div>${spelling ? `
 			<div class="icon-name"><small>${escHTML(spelling)}</small></div>` : ''}
 		</div>`
-			}
-			html += `
-	</section>`
 		}
+		html += `
+	</section>`
 	}
 
 	html += `
@@ -532,8 +576,9 @@ const INDEX_GROUPS = [
 		['animate.html', 'Animate', 'animate= — the children animate, staggered'],
 		['animate-self.html', 'Animate-self', 'animate-self= — the container animates'],
 	]],
-	['Extras', null, [
-		['icons.html', 'Icons', 'SVG preview glyph for every layout variant and every motion'],
+	['Icons', null, [
+		['icons.html', 'Layout', 'SVG preview glyph for every layout variant'],
+		['icons-motion.html', 'Motion', 'One icon for every animate= and animate-self= effect'],
 	]],
 ]
 
@@ -695,6 +740,11 @@ export function buildDemoFiles(layoutsDir, outputDir) {
 	generatedFiles.add('icons.html')
 	demoCount++
 	console.log(`✓ Generated icons.html`)
+
+	fs.writeFileSync(path.join(outputDir, 'icons-motion.html'), generateMotionIconsHTML(iconsDir))
+	generatedFiles.add('icons-motion.html')
+	demoCount++
+	console.log(`✓ Generated icons-motion.html`)
 
 	// The index lives one level up (layout/index.html → /layout/), linking into outputDir
 	const indexDir = path.dirname(path.resolve(outputDir))
