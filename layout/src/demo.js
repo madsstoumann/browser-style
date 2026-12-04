@@ -1,7 +1,7 @@
 import fs from 'fs'
 import path from 'path'
 import { buildIcons } from './icons.js'
-import { loadMotionSets, motionFileName, motionSpelling } from './motion-icons.js'
+import { loadMotionSets, motionFileName, motionIconsFor, motionSpelling } from './motion-icons.js'
 import { generateSrcsets, calculateSizes } from './srcsets.js'
 import { srcsetMap, srcsetConfig } from '../layouts-map.js'
 
@@ -41,6 +41,41 @@ function fillDemoImages(html) {
 		html = html
 			.replace('</head>', '\t<script type="module" src="/layout/demo-images.js"></script>\n</head>')
 			.replace(/<body>\n?/, match => `<body>${DEMO_IMAGE_TOGGLE}\n`)
+	}
+	return html
+}
+
+/* Motion pages: each section's <h3> becomes the motion icon and its name, as the layout pages' headlines are (docs/icons.md § Demo headlines) */
+const MOTION_PAGES = new Set(['animate.html', 'animate-easing.html', 'animate-self.html', 'animate-shapes.html', 'animate-stagger.html', 'animate-triggers.html', 'reveal.html'])
+const MOTION_ATTR = /<[a-z][\w-]*(?:\s[^>]*?)?\s(animate-self|animate|stagger)(?:="([^"]*)")?[\s>]/
+
+function motionHeadlines(html, page, iconsDir) {
+	const sets = loadMotionSets()
+	const motionDir = path.join(iconsDir, 'motion')
+	const heads = []
+	for (const m of html.matchAll(/<h3>([^<]*)<\/h3>(\s*<section>[\s\S]*?)(?=<h[23]>|<\/body>)/g)) {
+		const found = m[2].match(MOTION_ATTR)
+		const icons = found ? motionIconsFor(sets, found[1], found[2]) : []
+		if (!icons.length) {
+			console.warn(`⚠ ${page}: no motion icon for "${m[1].trim()}"`)
+			continue
+		}
+		let rest = m[1]
+		if (found[1] !== 'stagger') for (const { word } of icons) {
+			const name = word.match(/^[a-z-]+/)[0]
+			rest = name === 'reveal' ? rest.replace(word, '') : rest.replace(new RegExp(`\\b${name}(\\([^)]*\\))?(?![\\w-])`), '')
+		}
+		rest = rest.replace(/^[\s,+—–:-]+|[\s,+—–:-]+$/g, '').replace(/^with\s+/, '').trim()
+		const svgs = icons.map(({ set, icon }) => fs.readFileSync(path.join(motionDir, motionFileName(set, icon)), 'utf8').trim()
+			.replace('<svg ', '<svg class="demo-motion" aria-hidden="true" '))
+		heads.push({ at: m.index, h3: `<h3>${m[1]}</h3>`, svgs, label: icons.map(({ icon }) => icon.label).join(' + '), rest })
+	}
+	/* on a page that shows one motion more than once (triggers, easing, pace), the rest of the old headline tells them apart */
+	const labels = heads.map(h => h.label)
+	const keepRest = new Set(labels).size < labels.length
+	for (const h of heads.reverse()) {
+		const title = `<h3>${h.svgs.join('')}${h.label}${keepRest && h.rest ? ` <small>${h.rest}</small>` : ''}</h3>`
+		html = html.slice(0, h.at) + title + html.slice(h.at + h.h3.length)
 	}
 	return html
 }
@@ -728,6 +763,7 @@ export function buildDemoFiles(layoutsDir, outputDir) {
 		let pageContent = fs.readFileSync(path.join(pagesDir, page), 'utf8')
 			.replaceAll('/ui/layout/', '/layout/')
 		if (DEMO_IMAGE_PAGES.has(page)) pageContent = fillDemoImages(pageContent)
+		if (MOTION_PAGES.has(page)) pageContent = motionHeadlines(pageContent, page, iconsDir)
 		fs.writeFileSync(path.join(outputDir, page), pageContent)
 		generatedFiles.add(page)
 		demoCount++
