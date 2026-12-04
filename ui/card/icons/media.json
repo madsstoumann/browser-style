@@ -31,7 +31,7 @@
         { "x": 0, "y": 0, "w": 100, "h": 100 },
         { "type": "circle", "cx": 37.75, "cy": 33.63, "r": 6.12, "class": "white" },
         { "type": "polygon", "points": "77.85,64.83 57.79,39.20 44.43,54.79 37.75,48.11 22.15,64.83", "class": "white" },
-        { "type": "path", "d": "M50 8v84", "stroke": 2 }
+        { "type": "path", "d": "M50 8v84", "stroke": 2, "class": "mid" }
       ]
     },
     {

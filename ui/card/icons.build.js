@@ -71,7 +71,7 @@ export function renderIcon(icon, id = 'icon') {
 			case 'circle': return [`<circle cx="${s.cx}" cy="${s.cy}" r="${s.r}"${paint(s)} />`]
 			case 'polygon': return [`<polygon points="${s.points}"${paint(s)} />`]
 			case 'path': return [s.stroke
-				? `<path d="${s.d}" fill="none" stroke="currentColor" stroke-width="${s.stroke}" stroke-linecap="round" stroke-linejoin="round" />`
+				? `<path d="${s.d}" fill="none" stroke="${FILL[s.class] ?? 'currentColor'}"${s.class ? ` class="${s.class}"` : ''} stroke-width="${s.stroke}" stroke-linecap="round" stroke-linejoin="round" />`
 				: `<path d="${s.d}"${paint(s)} />`]
 			case 'ellipse': {
 				const clip = `${base}-clip${clips++ || ''}`
