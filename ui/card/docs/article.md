@@ -35,7 +35,7 @@ start corner; a large type scale with medium padding."*
 In this article we'll build it from the bottom up: first the media frame on its own, then the
 text column on its own, then the host that arranges them — and then we'll make it respond to
 its *own* width, put it in a grid, lay text over the image, give it a theme, turn the frame
-into a carousel, a collage and a lightbox, and finally render the whole thing from JSON.
+into a carousel, a collage and a lightbox, and finally open it up with a second host.
 
 It's long. Ready? Let's get started.
 
@@ -704,76 +704,7 @@ as furniture, on the same grid:
 
 ---
 
-## Part 8: From JSON to HTML
-
-Writing three token strings per card is fine for a demo. For a site with a CMS, I wanted the
-*content* and the *look* separated completely.
-
-### Presets
-
-A preset is a named set of attributes:
-
-```json
-"stack": {
-  "name": "Stack Preset",
-  "element": "ui-card",
-  "variant": "col",
-  "media": "asr(16/9)"
-}
-```
-
-There are 36 of them — stack, row, hero, overlay, product, profile and so on. An editor picks
-"hero"; the developer decides what "hero" means.
-
-### Content as data
-
-The content is plain JSON, in a format called **UCF** (Unified Content Format):
-
-```json
-{
-  "id": "article-1",
-  "model": "card",
-  "fields": {
-    "schemaType": "article",
-    "preset": { "$ref": "card-preset/stack" },
-    "eyebrow": "Science",
-    "headline": "Quantum computing reaches a practical milestone",
-    "summary": "Researchers demonstrate error-corrected logical qubits…",
-    "published": "2026-06-20T14:30:00Z",
-    "media": [{ "mediaType": "image", "src": "/assets/images/quantum.png", "alt": "…" }],
-    "authors": [{ "name": "Jane Smith", "role": "Science Editor" }]
-  }
-}
-```
-
-And a renderer turns it into the HTML we've been writing by hand:
-
-```js
-import { renderCard } from '@browser.style/card/render.js';
-const html = renderCard(ucf, presets);
-```
-
-It's a plain string renderer — it runs in Node, at build time or on the server, and every value
-goes through an escape function. There's no `innerHTML` anywhere.
-
-### schema.org for free
-
-`schemaType: "article"` does more than pick a few fields. There are 56 schema types — article,
-product, event, recipe, review, job posting, FAQ, book, course… — and the renderer writes
-**microdata** for each one: `itemscope`, `itemtype`, `itemprop` on the right parts. A product
-card is a valid Google rich result without anybody writing a line of JSON-LD.
-
-The microdata wrapper divs would break the content area's layout — so they're dissolved:
-
-```css
-& > div[itemscope]:not([data-part], [hidden]) { display: contents; }
-```
-
-The div is there for the crawlers, invisible to the grid.
-
----
-
-## Part 9: `<ui-reveal>` — the second host
+## Part 8: `<ui-reveal>` — the second host
 
 One more host, built on the same engine: a card that *opens*.
 
@@ -793,7 +724,7 @@ animations (`exp`, `flp()`, `sld()`, `grw()`), a full-card trigger and an expand
 
 ---
 
-## Part 10: The boring-but-important bits
+## Part 9: The boring-but-important bits
 
 **Direction.** Every position is logical: the nine cells, the arrangements, the overlay, the
 carousel controls. There's a demo page that puts `dir="ltr"` and `dir="rtl"` side by side, and
@@ -811,7 +742,7 @@ and every demo page ships at Lighthouse accessibility 100.
 and the native carousel controls (polyfilled); the card works without JavaScript in both.
 
 **Tokens are data.** Every token in the three languages lives in one manifest,
-`tokens.json`. The reference docs, the renderer's token table and the CMS editor's dropdowns
+`tokens.json`. The reference docs and the CMS editor's dropdowns
 are generated from it — and a lint checks the manifest against the CSS in both directions, so a
 token can't exist in one and not the other.
 
@@ -826,7 +757,7 @@ We started with a picture in a box. We ended up with:
 - a host whose arrangement is a single custom property, with `reading-order` keeping it honest,
 - container-query tiers so a card responds to *its own* width,
 - overlays, themes, carousels, collages, a lightbox that moves the real frame, and video,
-- and a renderer that turns JSON into cards with schema.org built in.
+- and a second host, `<ui-reveal>`, that opens on the same engine.
 
 One card. Three attributes. Every card on that front page.
 
