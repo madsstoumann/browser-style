@@ -6,7 +6,7 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 	<meta name="text-scale" content="scale">
 	<meta name="color-scheme" content="light dark">
-	<meta name="description" content="Index of the @browser.style/card demo pages: the card gallery, the media frame and its furniture, carousels, lightbox, video, the text column and typography, schema.org markup, and the render.js SSR drivers.">
+	<meta name="description" content="Index of the @browser.style/card demo pages: the card gallery, the media area (frame, video, carousel, lightbox), the content area, card options, schema.org markup and the CMS editor icons.">
 	<meta name="view-transition" content="same-origin">
 	<link rel="stylesheet" href="/ui/base/index.css">
 	<style>
@@ -27,67 +27,48 @@
 </head>
 <body>
 	<h1>Card System Demos</h1>
-	<p>Demos for <code>&lt;ui-card&gt;</code>, a CSS-first card engine. The card is the host; its two areas are the
-	media area (<code>&lt;ui-media&gt;</code>, set with <code>media=</code>) and the text area
-	(<code>&lt;ui-content&gt;</code>, set with <code>content=</code>). Arrangement, overlay, theme and corners are
-	<code>variant=</code> on the host.</p>
+	<p>A card has two areas: the media area (<code>&lt;ui-media&gt;</code>, set with <code>media=</code>) and the
+	content area (<code>&lt;ui-content&gt;</code>, set with <code>content=</code>). Each one works on its own, or inside
+	<code>&lt;ui-card&gt;</code>, which arranges them with <code>variant=</code> and fits into any <code>&lt;lay-out&gt;</code>.</p>
 
 	<div class="index">
 		<section>
 			<h2>Start here</h2>
-			<p>Complete cards, and the text area that every card shares.</p>
+			<p>Complete cards in realistic compositions.</p>
 			<ol>
-				<li><a href="demo/cards.html">Card gallery</a><br><small>Complete cards in realistic compositions: article, hero, overlay, profile, product</small></li>
-				<li><a href="demo/content.html">Content</a><br><small>The text area: data-part parts, scl(), padding, gap, alignment</small></li>
-				<li><a href="demo/content.typography.html">Typography</a><br><small>The container-driven type scale and the group sizes</small></li>
+				<li><a href="demo/cards.html">Card gallery</a><br><small>Article, hero, overlay, profile, product</small></li>
 			</ol>
 		</section>
-				<section>
-			<h2>Schema.org</h2>
-			<p>Cards that carry structured data for their content type.</p>
+		<section>
+			<h2>Media area</h2>
+			<p>Images, video and carousels in one <code>&lt;ui-media&gt;</code> frame, with furniture and effects on top.</p>
 			<ol>
+				<li><a href="demo/media.html">Media</a><br><small>Ratio, radius, fit, flip and scrim, with pages for furniture, hover, tint and shapes</small></li>
+				<li><a href="demo/media.video.html">Video</a><br><small>&lt;video&gt;, provider= embed facades and the player tools</small></li>
+				<li><a href="demo/media.carousel.html">Carousel</a> · <a href="demo/media.carousel.builder.html">builder</a><br><small>Arrows, dots, pills, thumbnails and bands, in CSS</small></li>
+				<li><a href="demo/media.lightbox.html">Lightbox</a><br><small>The same frame, fullscreen in the top layer</small></li>
+			</ol>
+		</section>
+		<section>
+			<h2>Content area</h2>
+			<p>The <code>&lt;ui-content&gt;</code> text column.</p>
+			<ol>
+				<li><a href="demo/content.html">Content</a><br><small>Parts, scale, themes and spacing, with a page for typography</small></li>
+			</ol>
+		</section>
+		<section>
+			<h2>Card</h2>
+			<p>Media and content together in <code>&lt;ui-card&gt;</code>.</p>
+			<ol>
+				<li>Options: <a href="demo/options.html">Layout and text</a> · <a href="demo/options-media.html">Media and surface</a> · <a href="demo/options-furniture.html">Furniture and interaction</a><br><small>Every card option with its editor icon and a live card</small></li>
 				<li><a href="demo/schema.html">Schema.org</a><br><small>Microdata markup per content type</small></li>
 			</ol>
 		</section>
 		<section>
-			<h2>Media frame</h2>
-			<p>The media= tokens on &lt;ui-media&gt;, and the furniture placed on top.</p>
+			<h2>Editor icons</h2>
+			<p>Icons for picking card settings in a CMS, in <code>dist/icons/</code>.</p>
 			<ol>
-				<li><a href="demo/media.html">Media</a><br><small>asr() ratio, rds() radius, obf()/obp() fit and position, flp() flip, scm scrim</small></li>
-				<li><a href="demo/media.furniture.html">Furniture</a><br><small>AI, beacon, chip, energy label, marquee, play, save and sticker on the 9-cell grid</small></li>
-				<li><a href="demo/media.hover.html">Hover</a><br><small>hov() zoom, pan, tilt, track and filter effects</small></li>
-				<li><a href="demo/media.tint.html">Tint</a><br><small>tnt() image tint, colour and gradient</small></li>
-				<li><a href="demo/media.shape.html">Shapes</a><br><small>shp() clip shapes plus the hov(shape) morph</small></li>
-			</ol>
-		</section>
-		<section>
-			<h2>Carousel, lightbox &amp; video</h2>
-			<p>The same frame as a slider, in the top layer, or playing video.</p>
-			<ol>
-				<li><a href="demo/media.carousel.html">Carousel</a><br><small>The CSS-only nav carousel: arrows, dots, pills, thumbnails, bands</small></li>
-				<li><a href="demo/media.carousel.builder.html">Carousel builder</a><br><small>Compose a carousel's media= string live</small></li>
-				<li><a href="demo/media.lightbox.html">Lightbox</a><br><small>Popover promotion of the frame, fullscreen in the top layer</small></li>
-				<li><a href="demo/media.video.html">Video</a><br><small>&lt;video&gt;, provider= embed facades and the player tools</small></li>
-			</ol>
-		</section>
-
-		<section>
-			<h2>Options</h2>
-			<p>Every card option with its editor icon and a live card.</p>
-			<ol>
-				<li><a href="demo/options.html">Layout and text</a><br><small>Arrangement, text position, legibility, split, alignment, text size and width</small></li>
-				<li><a href="demo/options-media.html">Media and surface</a><br><small>Ratio, focal point, corners, shapes, fit, hover, shadow, border and theme</small></li>
-				<li><a href="demo/options-furniture.html">Furniture and interaction</a><br><small>Furniture, reveal cards, carousel controls and the lightbox grid</small></li>
-			</ol>
-		</section>
-
-		<section>
-			<h2>Icons</h2>
-			<p>Editor icons for picking card settings in a CMS, in <code>dist/icons/</code>.</p>
-			<ol>
-				<li><a href="demo/icons.html">Layout and text</a><br><small>Arrangement, text position, legibility, split, alignment, text size and width</small></li>
-				<li><a href="demo/icons-media.html">Media and surface</a><br><small>Ratio, focal point, corners, shapes, fit, hover, shadow, border and theme</small></li>
-				<li><a href="demo/icons-furniture.html">Furniture and interaction</a><br><small>Furniture, reveal toggles, carousel controls and the lightbox grid</small></li>
+				<li><a href="demo/icons.html">Layout and text</a> · <a href="demo/icons-media.html">Media and surface</a> · <a href="demo/icons-furniture.html">Furniture and interaction</a></li>
 			</ol>
 		</section>
 	</div>

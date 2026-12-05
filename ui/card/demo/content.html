@@ -70,18 +70,19 @@
 			--ui-content-muted: color-mix(in oklab, currentColor 85%, transparent);
 		}
 		ui-chip[data-type] { --ui-chip-bg: hsl(0, 0%, 95%); --ui-chip-c: hsl(0, 0%, 13%); }
+		.demo-pages { display: flex; flex-wrap: wrap; gap: .5em 1.5em; }
+		.demo-pages [aria-current] { font-weight: 700; }
 	</style>
 </head>
 <body data-layout-root data-page-gap="2">
 <main data-layout-root data-page-gap="2">
 	<h1>UI: Card — <code>&lt;ui-content&gt;</code></h1>
+	<nav class="demo-pages" aria-label="Content pages">
+		<a href="content.html" aria-current="page">Content</a>
+		<a href="content.typography.html">Typography</a>
+	</nav>
 	<p class="note">Everything that controls the content column: the <code>scl()</code> scale (decoupled body + headline ramp), <code>hl()</code> headline sizes (incl. <code>3xl</code>), the four group families — <code>eb()</code> / <code>hl()</code> / <code>tx()</code> / <code>mt()</code> — for tone, weight and text-shadow, the <code>theme=</code> themes, every <code>data-part</code>, <code>pad()</code>/<code>gap()</code> spacing, responsive size, scrollable content, and the core surface tokens. All driven by <code>variant</code> / <code>content</code> tokens — no JavaScript. Media-backed treatments live in <a href="media.html">media.html</a>.</p>
 	<p class="note">See also: <a href="cards.html">cards.html</a> (the card gallery) · <a href="media.html">media.html</a> (the <code>&lt;ui-media&gt;</code> side) · <a href="../docs/ui-card-tokens.md">ui-card-tokens.md</a> (token reference).</p>
-
-	<!-- sub-pages (add more entries as sections graduate to their own page) -->
-	<ul>
-		<li><a href="content.typography.html">typography</a> — the type ramps (headline / body) and the per-part proportional scale</li>
-	</ul>
 
 	<!-- ============================================================
 	     scl() — typographic scale

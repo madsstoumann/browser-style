@@ -35,13 +35,18 @@
 			--ui-content-muted: color-mix(in oklab, currentColor 85%, transparent);
 		}
 		ui-chip[data-type] { --ui-chip-bg: hsl(0, 0%, 95%); --ui-chip-c: hsl(0, 0%, 13%); }
+		.demo-pages { display: flex; flex-wrap: wrap; gap: .5em 1.5em; }
+		.demo-pages [aria-current] { font-weight: 700; }
 	</style>
 </head>
 <body>
 <main>
 	<h1>UI: Card — <code>&lt;ui-content&gt;</code> · Typography</h1>
+	<nav class="demo-pages" aria-label="Content pages">
+		<a href="content.html">Content</a>
+		<a href="content.typography.html" aria-current="page">Typography</a>
+	</nav>
 	<p class="note">The <code>&lt;ui-content&gt;</code> type system in one place: the independent <strong>headline ramp</strong> (<code>hl()</code>), the <strong>body ramp</strong> (<code>scl()</code>), the <strong>per-part proportional scale</strong>, and the <strong>font families</strong> (<code>fnt()</code>). Every example is a bare <code>&lt;ui-content&gt;</code> in normal page flow — no card, no grid.</p>
-	<p class="note">Back to <a href="content.html">content.html</a> (the full <code>content=</code> token reference).</p>
 
 	<!-- ============================================================
 	     Complete typographic scale — full-width raw ui-content

@@ -33,13 +33,21 @@
 			--ui-content-muted: color-mix(in oklab, currentColor 85%, transparent);
 		}
 		ui-chip[data-type] { --ui-chip-bg: hsl(0, 0%, 95%); --ui-chip-c: hsl(0, 0%, 13%); }
+		.demo-pages { display: flex; flex-wrap: wrap; gap: .5em 1.5em; }
+		.demo-pages [aria-current] { font-weight: 700; }
 	</style>
 </head>
 <body data-layout-root data-page-gap="2">
 	<header>
 	<h1>UI: Card — Media <code>hov()</code> effects</h1>
+	<nav class="demo-pages" aria-label="Media pages">
+		<a href="media.html">Frame</a>
+		<a href="media.furniture.html">Furniture</a>
+		<a href="media.hover.html" aria-current="page">Hover</a>
+		<a href="media.tint.html">Tint</a>
+		<a href="media.shape.html">Shapes</a>
+	</nav>
 	<p>Hover a card. The <strong>transform</strong> family moves the <em>image</em> inside a fixed frame (<code>zoom</code> / <code>pan</code> / <code>rot-r</code> / <code>rot-l</code> / fixed 3D <code>tilt-out</code> / <code>tilt-in</code>, plus cursor-driven <code>track</code> / <code>drift</code> / <code>tilt</code>); the <strong>filter</strong> family transitions CSS filters (<code>gray</code> / <code>blur</code> / <code>bright</code> / <code>dim</code> / <code>sat</code>); and <code>shape</code> morphs a <code>shp()</code> clip. All animated props share one transition list, so effects <strong>compose</strong> (e.g. <code>hov(shape) hov(zoom)</code>). Tune with <code>--ui-media-hv-*</code> / <code>--ui-media-hover-duration</code>; all respect <code>prefers-reduced-motion</code>. Effects live in <a href="../media.hover.css">media.hover.css</a>. The three cursor-driven effects (<code>track</code> / <code>drift</code> / <code>tilt</code>) need a tiny pointer handler and are shown <strong>last</strong>.</p>
-	<p>See also: <a href="media.html">media.html</a> (the full <code>&lt;ui-media&gt;</code> reference).</p>
 	</header>
 <main data-layout-root data-page-gap="2">
 	<lay-out md="columns(2)" lg="columns(3)">

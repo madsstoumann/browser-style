@@ -32,13 +32,21 @@
 			--ui-content-muted: color-mix(in oklab, currentColor 85%, transparent);
 		}
 		ui-chip[data-type] { --ui-chip-bg: hsl(0, 0%, 95%); --ui-chip-c: hsl(0, 0%, 13%); }
+		.demo-pages { display: flex; flex-wrap: wrap; gap: .5em 1.5em; }
+		.demo-pages [aria-current] { font-weight: 700; }
 	</style>
 </head>
 <body data-layout-root data-page-gap="2">
 	<header>
 	<h1>UI: Card — Media <code>shp()</code> shapes</h1>
+	<nav class="demo-pages" aria-label="Media pages">
+		<a href="media.html">Frame</a>
+		<a href="media.furniture.html">Furniture</a>
+		<a href="media.hover.html">Hover</a>
+		<a href="media.tint.html">Tint</a>
+		<a href="media.shape.html" aria-current="page">Shapes</a>
+	</nav>
 	<p>Clip a <code>&lt;ui-media&gt;</code> image (or video/iframe) to a shape via <code>clip-path</code>. Names are kept short: direction suffixes are <code>-l</code>/<code>-r</code> (left/right), <code>-d</code>/<code>-u</code> (down/up). The full set (32), from the opt-in <code>media.shapes.css</code> sheet. Every shape carries a matching-vertex morph target (<code>--ui-shape-morph</code>); add <code>hov(shape)</code> (all the tiles below) to animate it back to a full frame on hover — the base clip is static without it. The clip <em>mechanism</em> ships in <code>media.css</code>, the hover <em>morph</em> in <code>media.hover.css</code>, so both work with your own <code>--ui-media-shape</code> / <code>--ui-shape-morph</code> too.</p>
-	<p>See also: <a href="media.html">media.html</a> (the full <code>&lt;ui-media&gt;</code> reference).</p>
 	</header>
 <main data-layout-root data-page-gap="2">
 
