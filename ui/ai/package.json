@@ -1,6 +1,6 @@
 {
   "name": "@browser.style/ai",
-  "version": "2.0.0-next.0",
+  "version": "2.0.0-next.1",
   "description": "CSS-first EU AI Act disclosure label: the Commission's AI icon as a mask plus a word, or the icon alone. Zero JavaScript.",
   "type": "module",
   "style": "index.css",
