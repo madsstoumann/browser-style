@@ -1,0 +1,31 @@
+{
+  "$schema": "../../../cms/baseline/models/card.schema.json",
+  "id": "fact-1",
+  "model": "card",
+  "meta": {
+    "createdAt": "2026-12-06T07:00:00Z",
+    "updatedAt": "2026-12-06T07:00:00Z",
+    "locale": "en-US",
+    "status": "published",
+    "folder": "Cards/Editorial"
+  },
+  "fields": {
+    "internalName": "Demo — Fact",
+    "schemaType": "fact",
+    "preset": {
+      "$ref": "card-preset/fact"
+    },
+    "eyebrow": "Seat belts",
+    "summary": "of van drivers in Harbour City wear a seat belt. In cars it is 97.5 %.",
+    "details": {
+      "value": 91.8,
+      "decimals": "1",
+      "qualifier": "Only",
+      "unit": "%",
+      "measured": "Van drivers wearing a seat belt",
+      "observationDate": "2026-05-14",
+      "source": "Harbour City seat belt count 2026",
+      "sourceUrl": "https://example.org/seat-belt-count"
+    }
+  }
+}

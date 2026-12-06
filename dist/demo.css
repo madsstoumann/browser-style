@@ -18558,6 +18558,45 @@ ui-media[popover] > ui-carousel-controls:not(:where([data-media~=nav], [data-med
         flex-direction: column;
         gap: var(--ui-content-stat-stacked-gap, 0);
       }
+      & > data[data-count] {
+        --ui-content-count: var(--_count-at, var(--ui-content-count-to, 0));
+        --_cdiv: 1;
+        --_cfrac: "";
+        --_ci: round(down, var(--ui-content-count) / var(--_cdiv), 1);
+        counter-reset: ui-count-i var(--_ci) ui-count-k round(down, var(--_ci) / 1000, 1) ui-count-r mod(var(--_ci), 1000) ui-count-f mod(var(--ui-content-count), var(--_cdiv));
+        font-variant-numeric: tabular-nums;
+        position: relative;
+        -webkit-text-fill-color: transparent;
+        &::before,
+        &::after {
+          -webkit-text-fill-color: currentColor;
+          inset-block-start: 0;
+          inset-inline-end: 0;
+          position: absolute;
+          white-space: nowrap;
+        }
+        &::before {
+          content: counter(ui-count-i) var(--_cfrac) / "";
+        }
+        &[data-count="1"] {
+          --_cdiv: 10;
+          --_cfrac: attr(data-sep) counter(ui-count-f);
+        }
+        &[data-count="2"] {
+          --_cdiv: 100;
+          --_cfrac: attr(data-sep) counter(ui-count-f, ui-count-pad2);
+        }
+        &[data-group] {
+          --_cbig: clamp(0, var(--_ci) - 999, 1);
+          &::before {
+            opacity: calc(1 - var(--_cbig));
+          }
+          &::after {
+            content: counter(ui-count-k) attr(data-group) counter(ui-count-r, ui-count-pad3) var(--_cfrac) / "";
+            opacity: var(--_cbig);
+          }
+        }
+      }
     }
     & [data-part=timeline] {
       color: var(--ui-content-timeline-ink, var(--ui-content-body-ink, inherit));
@@ -18683,6 +18722,68 @@ ui-media[popover] > ui-carousel-controls:not(:where([data-media~=nav], [data-med
       opacity: 0.35;
     }
   }
+  @keyframes ui-count {
+    from {
+      --ui-content-count: var(--ui-content-count-from, 0);
+    }
+  }
+  @keyframes ui-count-arm {
+    from {
+      --ui-content-count-on: 0;
+    }
+    to {
+      --ui-content-count-on: 1;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :where(ui-card):not(:where([animate~=deep]) > *):has([data-part=stat] > data[data-count]) {
+      view-timeline: --ui-card-count;
+    }
+    :where([data-part=stat]):has(> data[data-count]) {
+      animation: ui-count-arm linear both;
+      animation-range: entry 40% entry 60%;
+      animation-timeline: --ui-card-count;
+    }
+    :where([animate~=deep] > *) :where([data-part=stat]):has(> data[data-count]) {
+      animation-timeline: --animate-item;
+    }
+    @container style(--ui-content-count-on: 0) {
+      :where([data-part=stat] > data[data-count]) {
+        --_count-at: var(--ui-content-count-from, 0);
+      }
+    }
+    @container style(--ui-content-count-on: 1) {
+      :where([data-part=stat] > data[data-count]) {
+        animation: ui-count var(--ui-content-count-dur, 1.6s) var(--ui-content-count-ease, var(--ease-out-3)) var(--ui-content-count-delay, 0s) both;
+      }
+    }
+    @supports (timeline-trigger-name: --t) {
+      :where(:is([animate~=trigger], [animate~=trigger-both], [animate~=trigger-down], [animate~=trigger-up]) > *) {
+        & :where([data-part=stat]):has(> data[data-count]) {
+          animation: none;
+        }
+        & :where([data-part=stat] > data[data-count]) {
+          animation: ui-count var(--ui-content-count-dur, 1.6s) var(--ui-content-count-ease, var(--ease-out-3)) both;
+          animation-delay: calc(var(--_anim-n, 0) * var(--animate-stagger) * var(--animate-delay) + var(--ui-content-count-delay, 0.15s));
+        }
+      }
+      :where([animate~=trigger] > *) :where([data-part=stat] > data[data-count]) {
+        animation-trigger: --animate-trigger play-forwards;
+      }
+      :where(:is([animate~=trigger-both], [animate~=trigger-down], [animate~=trigger-up]) > *) :where([data-part=stat] > data[data-count]) {
+        animation-trigger: --animate-trigger play-forwards play-backwards;
+      }
+    }
+  }
+}
+@property --ui-content-count { syntax: "<integer>"; inherits: false; initial-value: 0; }
+@counter-style ui-count-pad2 {
+  system: extends decimal;
+  pad: 2 "0";
+}
+@counter-style ui-count-pad3 {
+  system: extends decimal;
+  pad: 3 "0";
 }
 
 /* ui/card/content.typography.css */

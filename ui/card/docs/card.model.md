@@ -300,7 +300,7 @@ build that map from `data/index.json` `cards ∪ shared`.
 ## Per-type `details`
 
 <!-- details:counts -->
-**4 types are envelope-only** — no `DETAILS` renderer: `content`, `article`, `news`, `quote` (`article` and `news` still accept `details.subtype`, and every PAYWALL_TYPES member accepts `details.paywalled`). The remaining **52** are below.
+**4 types are envelope-only** — no `DETAILS` renderer: `content`, `article`, `news`, `quote` (`article` and `news` still accept `details.subtype`, and every PAYWALL_TYPES member accepts `details.paywalled`). The remaining **53** are below.
 <!-- /details -->
 
 `→ name` in the Lookup column points at § Shared sub-shapes; a `SCREAMING_CASE` name points at
@@ -852,6 +852,27 @@ falls back to `SoftwareApplication`, which is not in these properties' domain.
 | `verdict` | object | fieldset | {value, max, label} |
 <!-- /details -->
 
+### `fact` — Statement
+
+A number, its sentence (`summary`, emitted as `text`) and its source. The number counts up as the
+card scrolls into view; a preset with `parts.stat: "still"` shows it without counting
+([schema.md § Fact](schema.md#fact--statement)).
+
+<!-- details:fields type=fact -->
+| Key | Type | Control | Lookup / notes |
+|---|---|---|---|
+| `value` | number | number | the Observation's value; written in the card's locale and counted up |
+| `decimals` | select | select | FACT_DECIMALS · how the number is written and counted; none = a whole number |
+| `countFrom` | number | number | where the count starts; empty = 0. Last year's figure counts up (or down) to this one |
+| `qualifier` | string | text | small, before the number ("about", "only"); no itemprop |
+| `unit` | string | text | unitText, after the number ("%") |
+| `measured` | string | text | the Observation's name: what was measured; not shown |
+| `observationDate` | date | date | the Observation's observationDate; not shown |
+| `source` | string | text | the citation's name |
+| `sourceUrl` | url | url | the citation's url; the source becomes a link |
+| `sourceLabel` | string | text | override for the "Source" key |
+<!-- /details -->
+
 ### `loyalty` — MemberProgram
 
 <!-- details:fields type=loyalty -->
@@ -1127,6 +1148,7 @@ editor is the only place a mistake is catchable.
 | `FILE_TYPES` | filelist | `pdf` `excel` `word` `txt` `zip` |
 | `GAME_PLAY_MODES` | software | `SinglePlayer` `MultiPlayer` `CoOp` |
 | `BOOK_FORMATS` | book | `Hardcover` `Paperback` `EBook` `AudiobookFormat` `GraphicNovel` |
+| `FACT_DECIMALS` | fact | `0` `1` `2` |
 | `TIER_BENEFITS` | loyalty | `TierBenefitLoyaltyPoints` `TierBenefitLoyaltyPrice` `TierBenefitLoyaltyReturns` `TierBenefitLoyaltyShipping` |
 | `QUIZ_FORMATS` | quiz | `flashcard` `multiple-choice` |
 | `RESIDENCE_TYPES` | realestate | `Accommodation` `Apartment` `House` `SingleFamilyResidence` `Suite` `Room` |

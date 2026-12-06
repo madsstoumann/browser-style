@@ -75,6 +75,7 @@ export const SCHEMA_TYPES = {
 	bookseries: 'BookSeries',
 	dataset: 'Dataset',
 	claim: 'ClaimReview',
+	fact: 'Statement',
 	loyalty: 'MemberProgram',
 	quiz: 'Quiz',
 	service: 'Service',
@@ -211,8 +212,8 @@ const HEADLINE_PROP = { job: 'title', article: 'headline', news: 'headline' };
    itemtype, consulted first. Docs: docs/schema.md § Subtypes */
 const HEADLINE_PROP_BY_ITEMTYPE = new Map([['DiscussionForumPosting', 'headline']]);
 const headlineProp = (fields, type) => HEADLINE_PROP_BY_ITEMTYPE.get(resolveItemtype(fields)) || HEADLINE_PROP[type] || 'name';
-/* summary itemprop: review → reviewBody, quote/announcement/social → text, rest → description */
-const SUMMARY_PROP = { review: 'reviewBody', quote: 'text', announcement: 'text', social: 'text' };
+/* summary itemprop: review → reviewBody, quote/announcement/social/fact → text, rest → description */
+const SUMMARY_PROP = { review: 'reviewBody', quote: 'text', announcement: 'text', social: 'text', fact: 'text' };
 /* eyebrow itemprop — only where a sensible property exists AND no `details` field already
    owns it: job's eyebrow is display text, `industry` is details.industry. Docs: schema.md § Job.
    Exported for render.test.js, which re-adds the removed `job: 'industry'` entry to prove the
@@ -229,7 +230,7 @@ const HEADING_TAGS = new Set(['h2', 'h3', 'h4', 'h5']);
 const ARTICLE_BODY_TYPES = new Set(['article', 'news']);
 /* isAccessibleForFree domain — CreativeWork | Event | Place: every key whose itemtype is one
    (schema.org 30.0 dump). Docs: docs/schema.md § Paywall */
-export const PAYWALL_TYPES = new Set(['content', 'article', 'news', 'event', 'recipe', 'review', 'course', 'poll', 'faq', 'quote', 'timeline', 'gallery', 'achievement', 'announcement', 'business', 'location', 'social', 'software', 'video', 'howto', 'qa', 'podcast', 'movie', 'movieseries', 'book', 'bookseries', 'dataset', 'claim', 'quiz', 'realestate', 'vacationrental', 'menu', 'tvseries', 'tvepisode', 'medical', 'music', 'glossary', 'podcastseries', 'comicseries', 'comicissue']);
+export const PAYWALL_TYPES = new Set(['content', 'article', 'news', 'event', 'recipe', 'review', 'course', 'poll', 'faq', 'quote', 'timeline', 'gallery', 'achievement', 'announcement', 'business', 'location', 'social', 'software', 'video', 'howto', 'qa', 'podcast', 'movie', 'movieseries', 'book', 'bookseries', 'dataset', 'claim', 'fact', 'quiz', 'realestate', 'vacationrental', 'menu', 'tvseries', 'tvepisode', 'medical', 'music', 'glossary', 'podcastseries', 'comicseries', 'comicissue']);
 /* types where the image/video belongs to another scope — skip itemprop */
 const NO_IMAGE_PROP = new Set(['review', 'contact']);
 /* A gallery whose data carries licensing emits a full ImageObject per photo, which then
@@ -310,6 +311,8 @@ let MAP_ICONS = null;
    (see the schema-mode note below on why nothing threads through the call tree);
    consumed by accordion() popover mode to mint popovertarget ids */
 let CARD_ID = null;
+/* the card's UCF locale (meta.locale) — a fact writes its number in it. Docs: docs/schema.md § Fact */
+let LOCALE = 'en-US';
 /* same eligibility as ui-media-srcset.js #eligible(): ROOT-relative local paths only —
    a page-relative src would transform into the wrong zone path (404, no src fallback) */
 const cdnEligible = (src) => !!(IMG && src && src.startsWith('/') && !src.startsWith('//'));
@@ -1370,13 +1373,13 @@ const bodyHtml = (fields, type, textTag = 'p') => {
 /**
  * Envelope parts: eyebrow, headline, subheadline, summary/body, date metas.
  * slots.subheadline lets a type renderer replace the subheadline row (profile).
- * Types in DETAILS_OWNS_SUMMARY render their own summary (review).
+ * Types in DETAILS_OWNS_SUMMARY render their own summary (review; fact, below its number).
  *
  * textMode (preset `text` field): "summary" (teaser, default) shows the summary
  * and never the body; "body" shows the body INSTEAD of the summary (summary as
  * fallback when no body exists); "both" shows summary + body (reveal backs).
  */
-const DETAILS_OWNS_SUMMARY = new Set(['review']);
+const DETAILS_OWNS_SUMMARY = new Set(['review', 'fact']);
 
 const buildContent = (fields, type, overlay, slots = {}, textMode = 'summary', parts = {}, headingTag = 'h3') => {
 	/* overlay cards keep <strong>: an overlay headline is a label, not a section heading */
@@ -2185,6 +2188,31 @@ const placeSlide = (place, kind, index, look = {}, cardId = null) => {
 		+ '</cq-box></ui-card>';
 };
 
+/* a fact's number in the card's locale, and the count's integers and signs from the same
+   formatter. No count below 0 or from a million up (one group sign). Docs: docs/schema.md § Fact */
+export const FACT_DECIMALS = new Set(['0', '1', '2']);
+const factNumber = (value, decimals, still, from = null) => {
+	const dp = FACT_DECIMALS.has(String(decimals)) ? Number(decimals) : 0;
+	const options = { minimumFractionDigits: dp, maximumFractionDigits: dp };
+	let fmt;
+	try { fmt = new Intl.NumberFormat(LOCALE, options); } catch { fmt = new Intl.NumberFormat('en-US', options); }
+	const text = fmt.format(value);
+	if (still || value < 0 || value >= 1e6) return { text, attrs: {} };
+	const parts = fmt.formatToParts(value);
+	return {
+		text,
+		attrs: {
+			'data-count': String(dp),
+			'data-sep': dp ? parts.find((part) => part.type === 'decimal')?.value : null,
+			'data-group': parts.find((part) => part.type === 'group')?.value || null,
+			style: styleAttr({
+				'--ui-content-count-to': Math.round(value * 10 ** dp),
+				...(Number.isFinite(from) && from >= 0 && from < 1e6 ? { '--ui-content-count-from': Math.round(from * 10 ** dp) } : {})
+			})
+		}
+	};
+};
+
 export const DETAILS = {
 	product(d, fields, parts, itemtype) {
 		/* PDP order: rating under the title, then price, then stock state */
@@ -2869,6 +2897,24 @@ export const DETAILS = {
 			html += actionsPart(d.distribution.map((dist, index) =>
 				`<span${scope('distribution', 'DataDownload')}>${meta('encodingFormat', dist.format)}${meta('contentSize', dist.size)}<a class="ui-button"${index === 0 ? ' data-variant="accent"' : ''}${iconAttrs(DATA_FORMATS[String(dist.format || '').toLowerCase()])} itemprop="contentUrl" href="${esc(dist.url)}" download>${esc(dist.format)}${dist.size ? ` <small>${esc(dist.size)}</small>` : ''}</a></span>`
 			));
+		}
+		return html;
+	},
+
+	/* Statement: the number is its mainEntity, an Observation (the statistic's stat part); the
+	   sentence is its text, the source its citation. Docs: docs/schema.md § Fact */
+	fact(d, fields, parts = {}) {
+		const value = Number(d.value);
+		let html = '';
+		if (d.value != null && d.value !== '' && Number.isFinite(value)) {
+			const still = String(parts.stat || '').split(/\s+/).includes('still');
+			const number = factNumber(value, d.decimals, still, d.countFrom == null || d.countFrom === '' ? null : Number(d.countFrom));
+			html += `<p data-part="stat"${scope('mainEntity', 'Observation')}>${meta('name', d.measured)}${meta('value', value)}${meta('observationDate', d.observationDate)}${d.qualifier ? `<small>${esc(d.qualifier)}</small> ` : ''}<data${attrs({ value, ...number.attrs })}>${esc(number.text)}</data>${d.unit ? `<small itemprop="unitText">${esc(d.unit)}</small>` : ''}</p>`;
+		}
+		if (fields.summary) html += `<p data-part="summary" itemprop="text">${esc(fields.summary)}</p>`;
+		if (d.source) {
+			const name = `<span itemprop="name">${esc(d.source)}</span>`;
+			html += `<p data-part="meta">${keyed(d.sourceLabel || 'Source')}<span${scope('citation', 'CreativeWork')}>${d.sourceUrl ? `<a itemprop="url" href="${esc(d.sourceUrl)}">${name}</a>` : name}</span></p>`;
 		}
 		return html;
 	},
@@ -3637,6 +3683,7 @@ function renderCardHtml(ucf, presets = {}, cards = {}) {
 	let fields = ucf?.fields ?? ucf ?? {};
 	const cardId = ucf?.id || null;
 	CARD_ID = cardId;
+	LOCALE = ucf?.meta?.locale || 'en-US';
 	const type = baseType(fields);
 	/* referenced detail rows materialize BEFORE anything reads details */
 	const expansion = expandRefs(fields, type, cards);
@@ -3696,7 +3743,8 @@ function renderCardHtml(ucf, presets = {}, cards = {}) {
 		style: styleAttr(preset.styles),
 		itemscope: true,
 		itemtype
-	})}>
+	})}>${TYPE_CHIP && !media?.html ? `
+		<ui-chip data-type>${esc(schemaType)}</ui-chip>` : ''}
 		<cq-box>
 			${withMedia(media?.html || '', mediaTokens)}
 			<ui-content${attrs({ content: preset.content || null })}>${contentColumn(fields, type, overlay, media?.extras || '', preset.text || 'summary', preset.parts || {}, preset.byline || 'tail', preset.headingTag, schemaType)}${note}</ui-content>

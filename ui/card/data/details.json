@@ -2106,6 +2106,53 @@
 				}
 			}
 		},
+		"fact": {
+			"label": "Fact (Statement)",
+			"group": "Editorial & journalism",
+			"fields": {
+				"value": {
+					"type": "number",
+					"note": "the Observation's value; written in the card's locale and counted up"
+				},
+				"decimals": {
+					"type": "select",
+					"lookup": "FACT_DECIMALS",
+					"note": "how the number is written and counted; none = a whole number"
+				},
+				"countFrom": {
+					"type": "number",
+					"note": "where the count starts; empty = 0. Last year's figure counts up (or down) to this one"
+				},
+				"qualifier": {
+					"type": "string",
+					"note": "small, before the number (\"about\", \"only\"); no itemprop"
+				},
+				"unit": {
+					"type": "string",
+					"note": "unitText, after the number (\"%\")"
+				},
+				"measured": {
+					"type": "string",
+					"note": "the Observation's name: what was measured; not shown"
+				},
+				"observationDate": {
+					"type": "date",
+					"note": "the Observation's observationDate; not shown"
+				},
+				"source": {
+					"type": "string",
+					"note": "the citation's name"
+				},
+				"sourceUrl": {
+					"type": "url",
+					"note": "the citation's url; the source becomes a link"
+				},
+				"sourceLabel": {
+					"type": "string",
+					"note": "override for the \"Source\" key"
+				}
+			}
+		},
 		"loyalty": {
 			"label": "Loyalty programme (MemberProgram)",
 			"group": "Commerce & offers",

@@ -14,7 +14,7 @@
 	<link rel="preconnect" href="https://v4.browser.style">
 	<meta name="description" content="demo/schema.html with the structured data removed — the same cards, sections and layout, rendered with schema="" so there is no itemscope, itemtype or itemprop and none of the hidden meta blocks that carry machine values.">
 	<link rel="alternate" type="text/markdown" href="/ui/card/docs/card.md">
-	<link rel="stylesheet" href="/dist/demo.8d038260.min.css">
+	<link rel="stylesheet" href="/dist/demo.1cc8740e.min.css">
 	<link rel="stylesheet" href="/dist/icon-font.c6950688.min.css">
 
 	<style>
@@ -190,6 +190,22 @@
 						<ui-chip theme="red-200"><span>Mostly false</span></ui-chip>
 					</p>
 					<ui-quote data-part="quote"><blockquote><q>The new harbour bridge cost twice its approved budget.</q><cite>Social media posts</cite></blockquote></ui-quote>
+				</ui-content>
+			</cq-box>
+		</ui-card>
+		<ui-card variant="vis(content)" theme="blue-50" style="--ui-content-stat-fs: var(--font-size-5xl)">
+			<ui-chip data-type>Statement</ui-chip>
+			<cq-box>
+				<ui-content>
+					<small data-part="eyebrow">Seat belts</small>
+					<p data-part="stat">
+						
+						
+						
+						<small>Only</small> <data value="91.8" data-count="1" data-sep="." style="--ui-content-count-to: 918">91.8</data><small>%</small>
+					</p>
+					<p data-part="summary">of van drivers in Harbour City wear a seat belt. In cars it is 97.5 %.</p>
+					<p data-part="meta"><strong data-part="key">Source:</strong> <span><a href="https://example.org/seat-belt-count"><span>Harbour City seat belt count 2026</span></a></span></p>
 				</ui-content>
 			</cq-box>
 		</ui-card>

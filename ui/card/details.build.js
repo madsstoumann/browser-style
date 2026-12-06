@@ -28,7 +28,8 @@ const HAND_LABELS = {
 	TIER_BENEFITS: { TierBenefitLoyaltyPoints: 'Loyalty points', TierBenefitLoyaltyPrice: 'Member price', TierBenefitLoyaltyReturns: 'Free returns', TierBenefitLoyaltyShipping: 'Free shipping' },
 	ITEM_LIST_ORDERS: { ItemListOrderAscending: 'Ascending', ItemListOrderDescending: 'Descending', ItemListUnordered: 'Unordered' },
 	ALBUM_RELEASE_TYPES: { AlbumRelease: 'Album', BroadcastRelease: 'Broadcast', EPRelease: 'EP', SingleRelease: 'Single' },
-	ALBUM_PRODUCTION_TYPES: { DJMixAlbum: 'DJ mix' }
+	ALBUM_PRODUCTION_TYPES: { DJMixAlbum: 'DJ mix' },
+	FACT_DECIMALS: { 0: 'Whole number', 1: 'One decimal', 2: 'Two decimals' }
 };
 
 const spaceCamel = (value) => String(value)

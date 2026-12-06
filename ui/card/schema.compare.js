@@ -77,6 +77,8 @@ const PAIRS = [
 	['Movie#schema-movie', 'ui/card/data/movie.json'],
 	['MovieSeries', 'ui/card/data/movieseries.json'],
 	['ClaimReview', 'ui/card/data/claim.json'],
+	/* the fact box: a Statement whose number is an Observation. Docs: docs/schema.md § Fact */
+	['Statement', 'ui/card/data/fact.json'],
 	['Reservation', 'ui/card/data/booking.json'],
 	['QAPage', 'ui/card/data/qa.json'],
 	/* matched by id since the series' volume 2 links to it — the bare form requires a card with NO id= */

@@ -422,7 +422,7 @@ Content parts are **semantic children** marked with `data-part`. They are auto-s
 | `reading-time` | `<span data-part="reading-time">` | inside `dateline` — takes the clock glyph, as the sibling `<time>` takes the calendar |
 | `verified` | `<span data-part="verified">` | inside `byline-who` — a verified-purchase mark; the ✓ is a `::before` glyph, never a character in the text node |
 | `price` | `<p data-part="price">` | **Body group** (prominent) — large current price; `<del>` struck original, `<small>` accent note; a discount rides an inline `<ui-chip>` |
-| `stat` | `<p data-part="stat">` | **Body group** (prominent) — big `<data>` number + `<small>` unit; muted trend |
+| `stat` | `<p data-part="stat">` | **Body group** (prominent) — big `<data>` number + `<small>` unit; muted trend. A `<data data-count>` counts up as the card enters ([Counting number](#counting-number)) |
 | `list` | `<ul>`/`<ol data-part="list">` | **Body group** — feature / step list; flex column. Three `data-variant`s: `checked` (included items, ✓ marker), `crossed` (excluded items, ✗ marker) and `menu` (priced rows — see below) |
 | `address` | `<address data-part="address">` | **Body group** — postal block, no avatar (distinct from byline) |
 | `timeline` | `<ol data-part="timeline">` | **Body group** — dated entries; muted `<time>` |
@@ -665,7 +665,7 @@ only structural essentials — visuals stay token-driven.
 | `rating` | `<div>` + `<input class="ui-rating" disabled aria-hidden>` masked stars, `[data-sr]` full label, visible `<span aria-hidden>` count | `AggregateRating` / `Rating` | product, review, software |
 | `list` | `<ul>` check-list / `<ol>` ordered | — | recipe, job, course, booking, location, membership |
 | `address` | `<address>` block (no avatar — that's `byline`) | `PostalAddress` | business, location, event, contact |
-| `stat` | `<p>` + `<data>` display number (no itemprop — the value is a `<meta>`), `<small>` unit, trend `<span>` | `QuantitativeValue` | statistic |
+| `stat` | `<p>` + `<data>` display number (no itemprop — the value is a `<meta>`), `<small>` unit, trend `<span>` | `QuantitativeValue` | statistic, fact |
 | `timeline` | `<ol>` of `<li>` with `<time>` + text | `subEvent` → `Event` | timeline |
 | `quote` | `<ui-quote variant>` wrapping `<blockquote>` + `<q>`/`<cite>` | — | quote (`bigquote`), review + social (plain) |
 | `options` | `<ul>` of `<li>` with `<label>` + `<progress>` (poll) or a verdict `<ui-chip>` (quiz) | `suggestedAnswer` / `acceptedAnswer` → `Answer` / `ListItem` | poll, comparison, quiz (multiple choice) |
@@ -749,6 +749,46 @@ The product pages' size picker (`details.variants.control: "buttons"`, [schema.m
 The variant words come from the preset through the same seam as `parts.quote` / `parts.accordion` — **`parts.buttonGroup`**, default `inline rounded border` (the segmented control), validated by `tokens.lint.js` against `ui/button-group`'s vocabulary (`inline` · `rounded` · `border` · `outline`). `fs-sm` rides the class list: the picker is a control, not a row of body-sized buttons.
 
 The general lesson for any packaged component rendered into `<ui-content>`: **a zero-specificity component sheet cannot defend itself against a card-side element selector**, and **any `display` the component sets is subject to the column's flex blockification.** Where the card system styles a bare tag (`fieldset`, and it is the only one), that rule has to name the exception rather than the component raising its own specificity to fight back.
+
+### Counting number
+
+A fact card's number counts up as the card scrolls into view, in CSS alone. The markup is what
+`render.js` writes for `fact` (`docs/schema.md` § Fact):
+
+```html
+<p data-part="stat"><data value="91.8" data-count="1" data-sep="." style="--ui-content-count-to: 918">91.8</data><small>%</small></p>
+```
+
+| Attribute / property | What it is |
+|---|---|
+| `data-count` | `0`, `1` or `2` decimals; its presence is what counts |
+| `--ui-content-count-to` | the number × 10^decimals, an integer (`918` for 91.8) |
+| `--ui-content-count-from` | where the count starts, same scale; default `0`; higher than `-to` counts down |
+| `data-sep` | the decimal sign, as the locale writes it (`.` / `,`) |
+| `data-group` | the thousands sign; from 1,000 up the count shows it |
+| `--ui-content-count-dur` / `-ease` / `-delay` | `1.6s` / `--ease-out-3` / `0s` (`0.15s` after a triggered card) |
+
+**The real text stays.** `--ui-content-count` is an `@property <integer>`; counters split it
+into whole part, thousands and fraction, and a `::before` (an `::after` from 1,000 up) paints
+them over the text, which is transparent (`-webkit-text-fill-color`), with alt text `/ ""`. A
+reader, a crawler and a screen reader get "91.8", never a frame of the count. Tabular figures and
+an end-aligned overlay keep the width still. Counts only 0 ≤ value < 1,000,000 (one thousands
+sign); the renderer leaves anything else plain.
+
+**When it plays** — once, on time, never scrubbed:
+
+| Where the card sits | What starts the count |
+|---|---|
+| no motion, or a layout with the scroll (`animate="fade-left()"`) | the card's own view timeline (`--ui-card-count`: the card is a scroll box, so an anonymous `view()` inside it would see the card, not the page). Half-way into the viewport, `ui-count-arm` flips `--ui-content-count-on` to `1`, and `@container style(--ui-content-count-on: 1)` starts the count. Until then `style(… : 0)` holds the start value |
+| `animate="… deep"` | the same, on the item's `--animate-item` timeline |
+| `animate="… trigger"` / `trigger-both` / `-down` / `-up` | the card's own `--animate-trigger` (`ui/base/animate.css`), with the card's stagger + 0.15s. `trigger` plays once; the others replay as the card comes back |
+| `prefers-reduced-motion: reduce` | nothing: the final number |
+
+A flip of `animation-play-state` did not start the count in this markup (Chrome 158), which is
+why the start is a style query. In a horizontal carousel the card's block-axis timeline has no
+scroller, so the number shows final. A preset turns the count off with `parts.stat: "still"`.
+Tested in Chrome 158 only; Safari 26.5 has every feature used (view timelines, style queries,
+`@property`, `round()`/`mod()`), but has not been run.
 
 ### Tags — plain links or `<ui-chip>`
 
