@@ -24,6 +24,10 @@ export const SCHEMA_TYPE_GROUPS = [
 			{
 				"value": "claim",
 				"label": "Fact check (ClaimReview)"
+			},
+			{
+				"value": "fact",
+				"label": "Fact (Statement)"
 			}
 		]
 	},
@@ -2821,6 +2825,59 @@ export const DETAILS_SCHEMAS = {
 				}
 			},
 			"control": "fieldset"
+		}
+	},
+	"fact": {
+		"value": {
+			"type": "number",
+			"note": "the Observation's value; written in the card's locale and counted up",
+			"control": "number"
+		},
+		"decimals": {
+			"type": "select",
+			"lookup": "FACT_DECIMALS",
+			"note": "how the number is written and counted; none = a whole number",
+			"control": "select"
+		},
+		"countFrom": {
+			"type": "number",
+			"note": "where the count starts; empty = 0. Last year's figure counts up (or down) to this one",
+			"control": "number"
+		},
+		"qualifier": {
+			"type": "string",
+			"note": "small, before the number (\"about\", \"only\"); no itemprop",
+			"control": "text"
+		},
+		"unit": {
+			"type": "string",
+			"note": "unitText, after the number (\"%\")",
+			"control": "text"
+		},
+		"measured": {
+			"type": "string",
+			"note": "the Observation's name: what was measured; not shown",
+			"control": "text"
+		},
+		"observationDate": {
+			"type": "date",
+			"note": "the Observation's observationDate; not shown",
+			"control": "date"
+		},
+		"source": {
+			"type": "string",
+			"note": "the citation's name",
+			"control": "text"
+		},
+		"sourceUrl": {
+			"type": "url",
+			"note": "the citation's url; the source becomes a link",
+			"control": "url"
+		},
+		"sourceLabel": {
+			"type": "string",
+			"note": "override for the \"Source\" key",
+			"control": "text"
 		}
 	},
 	"loyalty": {
@@ -5868,6 +5925,20 @@ export const LOOKUPS = {
 			"label": "Graphic novel"
 		}
 	],
+	"FACT_DECIMALS": [
+		{
+			"value": "0",
+			"label": "Whole number"
+		},
+		{
+			"value": "1",
+			"label": "One decimal"
+		},
+		{
+			"value": "2",
+			"label": "Two decimals"
+		}
+	],
 	"TIER_BENEFITS": [
 		{
 			"value": "TierBenefitLoyaltyPoints",
@@ -6259,6 +6330,7 @@ export const TYPE_FLAGS = {
 		"bookseries",
 		"dataset",
 		"claim",
+		"fact",
 		"quiz",
 		"realestate",
 		"vacationrental",

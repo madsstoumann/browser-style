@@ -274,7 +274,9 @@ const PART_VARIANTS = {
 	/* office — the organization type's per-branch <div>: `box` emits data-box (base/theme.css § Box),
 	   `brd` adds its theme-matched hairline, officeTheme its data-theme */
 	office: new Set(['box', 'brd']),
-	officeTheme: THEME_WORDS
+	officeTheme: THEME_WORDS,
+	/* stat — a fact's number: `still` drops the count (render.js factNumber) */
+	stat: new Set(['still'])
 };
 const lintPresets = (manifest, errors) => {
 	const valid = {};

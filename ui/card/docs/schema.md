@@ -15,26 +15,26 @@
 > goals as `AchieveAction` — target and progress as `object`/`result` `QuantitativeValue`
 > scopes, a `<progress>` bar or `<ui-progress-circular>` ring as the visible face).
 
-**Four counts, four different quantities — do not conflate them.** The page carries **64
-cards** with **55 distinct root itemtypes**; a structured-data validator reports **68 items**;
-the renderer knows **56 `schemaType` keys**. Last validated by hand on 2026-08-28, at 62 cards: validator.schema.org reported the 66 items of that revision, and Google's Rich Results Test **73** valid items — more, because it also counts the nested `LocalBusiness`/`Product` entities as items (`open-items.md` § 36). The `BookSeries` card added on 2026-08-29 and the `MovieSeries` card added on 2026-08-31 take the mechanical counts to the numbers above and are **not** yet in either validator's tally: both hosts were unreachable at those sessions (the offline route is the vocabulary dump — see [Types authored markup-first](#types-authored-markup-first)), so their itemprops were checked against the schema.org 30.0 dump instead. Re-run both validators next time they are reachable.
+**Four counts, four different quantities — do not conflate them.** The page carries **65
+cards** with **56 distinct root itemtypes**; a structured-data validator reports **69 items**;
+the renderer knows **57 `schemaType` keys**. Last validated by hand on 2026-08-28, at 62 cards: validator.schema.org reported the 66 items of that revision, and Google's Rich Results Test **73** valid items — more, because it also counts the nested `LocalBusiness`/`Product` entities as items (`open-items.md` § 36). The `BookSeries` card added on 2026-08-29 and the `MovieSeries` card added on 2026-08-31 (and the `Statement` fact card added on 2026-12-06) take the mechanical counts to the numbers above and are **not** yet in either validator's tally: both hosts were unreachable at those sessions (the offline route is the vocabulary dump — see [Types authored markup-first](#types-authored-markup-first)), so their itemprops were checked against the schema.org 30.0 dump instead. Re-run both validators next time they are reachable.
 
 | Count | What it measures | Reproduce it |
 |---|---|---|
-| **64** | card hosts on the page — `<ui-card>` plus the one `<ui-reveal>` | `grep -oE '<ui-(card\|reveal)[^>]*itemtype="[^"]*"' ui/card/demo/schema.html \| grep -vc 'itemprop='` |
-| **68** | top-level microdata items — **what schema.org's validator reports** | `grep -o '<[a-z-]*[^<>]*itemscope[^<>]*>' ui/card/demo/schema.html \| grep -v 'itemprop=' \| grep -c 'itemtype='` |
-| **55** | distinct root `itemtype` values | `grep -oE '<ui-(card\|reveal)[^>]*itemtype="[^"]*"' ui/card/demo/schema.html \| grep -v 'itemprop=' \| grep -o 'itemtype="[^"]*"' \| sort -u \| wc -l` |
-| **56** | `schemaType` keys `render.js` supports (`SCHEMA_TYPES`) | `node -e "import('./ui/card/render.js').then(m => console.log(Object.keys(m.SCHEMA_TYPES).length))"` |
+| **65** | card hosts on the page — `<ui-card>` plus the one `<ui-reveal>` | `grep -oE '<ui-(card\|reveal)[^>]*itemtype="[^"]*"' ui/card/demo/schema.html \| grep -vc 'itemprop='` |
+| **69** | top-level microdata items — **what schema.org's validator reports** | `grep -o '<[a-z-]*[^<>]*itemscope[^<>]*>' ui/card/demo/schema.html \| grep -v 'itemprop=' \| grep -c 'itemtype='` |
+| **56** | distinct root `itemtype` values | `grep -oE '<ui-(card\|reveal)[^>]*itemtype="[^"]*"' ui/card/demo/schema.html \| grep -v 'itemprop=' \| grep -o 'itemtype="[^"]*"' \| sort -u \| wc -l` |
+| **57** | `schemaType` keys `render.js` supports (`SCHEMA_TYPES`) | `node -e "import('./ui/card/render.js').then(m => console.log(Object.keys(m.SCHEMA_TYPES).length))"` |
 
 The flashcard Quiz is the page's one **`<ui-reveal>`** host rather than a `<ui-card>` — a
 question on the front face, its answer on the flipside, which is what a flashcard actually is.
 It counts identically in every column below; only the element differs.
 
 **Items ≠ cards.** A validator counts every *top-level* item — an `itemscope` with no `itemprop`
-of its own — so it sees the 64 cards plus **three items that are not cards**: the standalone
+of its own — so it sees the 65 cards plus **three items that are not cards**: the standalone
 `EmployerAggregateRating` on the job card, the page-level `WebSite` (site identity plus the
 sitelinks-searchbox `potentialAction`, which describes the *site*, not any card on it), and the
-page-trail `BreadcrumbList` on the breadcrumb `<ol>` — 68. Nested scopes (`author` → `Person`,
+page-trail `BreadcrumbList` on the breadcrumb `<ol>` — 69. Nested scopes (`author` → `Person`,
 `offers` → `Offer`, …) are properties of their
 parent, not items, and are not counted. The `grep -c 'itemtype='` on the end of that command is
 load-bearing: without it the page's own `<meta name="description">` is counted too, because its
@@ -50,14 +50,14 @@ nested property scope (`AggregateRating`, a byline `Person`, `Organization`, `Co
 
 **Cards ≠ types.** `Quiz` runs two card *hosts* (the `<ui-card>` and the `<ui-reveal>`; the third Quiz is a `<section>` deck, not a host), `Review`, `EventSeries`, `Place`, `Person` and
 `NewsArticle` run two each, and ItemList four (the comparison card, the two collection cards,
-and the file list) — so 63 − 1 − 5 − 3 = 54. The `grep -v itemprop=` in those commands is load-bearing: the
+and the file list) — so 65 − 1 − 5 − 3 = 56. The `grep -v itemprop=` in those commands is load-bearing: the
 collage `ProductGroup` nests a `<ui-card>` per variant, and a nested card is a **property** of
 its parent item, not a card of its own. Note the second `grep` in that command: **reduce to the `itemtype=`
 substring before `sort -u`**. Uniquing the whole `<ui-card …>` match counts one type twice
 whenever its two cards differ in any other attribute (an `id`, a `style`) — that is how this
 count once read 50.
 
-**Types ≠ renderer keys.** The 54 is the **52** distinct base itemtypes behind the 55
+**Types ≠ renderer keys.** The 56 is the **54** distinct base itemtypes behind the 57
 `schemaType` keys (`profile` and `artist` both resolve to `Person`; `comparison`, `places` and `filelist` all to `ItemList`), minus the **two** never shown
 plain — `LocalBusiness` and `SoftwareApplication`, whose cards are always sharpened — plus the
 four sharpened [subtypes](#subtypes) `ProductGroup`, `CafeOrCoffeeShop`, `DiscussionForumPosting`
@@ -983,6 +983,25 @@ License, temporal/spatial coverage and `variableMeasured` metas; each download i
 ### Fact check — `ClaimReview`
 
 The verdict chip leads — it is the answer (`reviewRating` → `Rating`, `alternateName` visible, hue from the rating value); the quoted claim (`claimReviewed`) follows.
+
+### Fact — `Statement`
+
+A fact box: one number, the sentence it belongs to, and where it comes from. schema.org has no
+`Fact`; `Statement` is its "fun or interesting fact" — a `CreativeWork` whose `text` is the
+sentence. The number is the [Statistic](#statistic--observation)'s part: `mainEntity` →
+`Observation`, with `name` (what was measured), `value`, `observationDate` and `unitText` —
+`Observation` is a `QuantitativeValue`, so all four are in domain. The source is `citation` →
+`CreativeWork` (`name`, `url`), shown in the `meta` part behind a `Source:` key (`sourceLabel`
+renames it). Not `Quotation` (a person's words) and not `ClaimReview` (a verdict on a claim).
+
+The number counts up as the card scrolls into view, in CSS alone
+([content.md § Counting number](content.md#counting-number)). The renderer formats it in the
+card's locale (`meta.locale`, `Intl.NumberFormat`) with 0, 1 or 2 decimals (`decimals`) and
+hands the count its integer target as `--ui-content-count-to` (`--ui-content-count-from` when
+`countFrom` is set, which may be higher: it counts down), the decimal sign as `data-sep` and the
+thousands sign as `data-group`. The visible text is always the real formatted number — the
+count paints over it — so a reader, a crawler and a screen reader get `91.8`, never a frame.
+No count below 0 or from a million up; a preset with `parts.stat: "still"` turns it off.
 
 ### File list — `ItemList`
 

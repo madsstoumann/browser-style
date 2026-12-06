@@ -1568,6 +1568,69 @@ describe('statistic — Observation', () => {
 	});
 });
 
+describe('fact — Statement', () => {
+	const card = (details = {}, extra = {}, presets = {}) => renderCard({
+		meta: { locale: extra.locale || 'en-US' },
+		fields: {
+			schemaType: 'fact',
+			eyebrow: 'Seat belts in vans',
+			summary: 'of van drivers wear a seat belt.',
+			...(extra.preset ? { preset: { $ref: 'card-preset/fact-still' } } : {}),
+			details: { value: 91.8, decimals: 1, qualifier: 'Only', unit: '%', measured: 'Van drivers wearing a seat belt', observationDate: '2022', source: 'Seat belt count 2022', sourceUrl: 'https://example.org/count', ...details }
+		}
+	}, presets);
+
+	test('a Statement whose number is an Observation, its sentence the text and its source a citation', () => {
+		const html = card();
+		assert.match(html, /itemtype="https:\/\/schema\.org\/Statement"/);
+		assert.match(html, /<p data-part="stat" itemprop="mainEntity" itemscope itemtype="https:\/\/schema\.org\/Observation">/);
+		assert.match(html, /<meta itemprop="name" content="Van drivers wearing a seat belt">/);
+		assert.match(html, /<meta itemprop="value" content="91.8">/);
+		assert.match(html, /<meta itemprop="observationDate" content="2022">/);
+		assert.match(html, /<small itemprop="unitText">%<\/small>/);
+		assert.match(html, /<p data-part="summary" itemprop="text">of van drivers wear a seat belt\.<\/p>/);
+		assert.match(html, /itemprop="citation" itemscope itemtype="https:\/\/schema\.org\/CreativeWork"><a itemprop="url" href="https:\/\/example\.org\/count"><span itemprop="name">Seat belt count 2022<\/span><\/a>/);
+		assert.equal(html.match(/itemprop="text"/g).length, 1, 'the sentence is stated once');
+		assert.ok(html.indexOf('data-part="stat"') < html.indexOf('data-part="summary"'), 'the number comes before its sentence');
+	});
+
+	test('the visible number is the real text; the count rides data-count, its signs and --count-to', () => {
+		const html = card();
+		assert.match(html, /<small>Only<\/small> <data value="91.8" data-count="1" data-sep="\." style="--ui-content-count-to: 918">91\.8<\/data>/);
+		assert.ok(!/<data[^>]*itemprop/.test(html), 'the visible number carries no itemprop');
+	});
+
+	test('count from: a start value rides --ui-content-count-from, scaled like the number', () => {
+		assert.match(card({ countFrom: 75 }), /style="--ui-content-count-to: 918; --ui-content-count-from: 750"/);
+		assert.match(card({ countFrom: '' }), /style="--ui-content-count-to: 918"/, 'empty counts from 0');
+	});
+
+	test('the number is written in the card\'s language, and so are its signs', () => {
+		const html = card({ value: 8620, decimals: 0, qualifier: undefined, unit: undefined }, { locale: 'da-DK' });
+		assert.match(html, /<data value="8620" data-count="0" data-group="\." style="--ui-content-count-to: 8620">8\.620<\/data>/);
+		const da = card({}, { locale: 'da-DK' });
+		assert.match(da, /<data value="91.8" data-count="1" data-sep="," style="--ui-content-count-to: 918">91,8<\/data>/);
+	});
+
+	test('a still preset, a negative number or a million and up shows the number without a count', () => {
+		const presets = { 'fact-still': { parts: { stat: 'still' } } };
+		assert.match(card({}, { preset: true }, presets), /<data value="91.8">91\.8<\/data>/);
+		assert.match(card({ value: -3, decimals: 0 }), /<data value="-3">-3<\/data>/);
+		assert.match(card({ value: 2400000, decimals: 0 }), /<data value="2400000">2,400,000<\/data>/);
+	});
+
+	test('no source url: the source is named, not linked; no value: no stat part', () => {
+		assert.match(card({ sourceUrl: undefined }), /itemprop="citation" itemscope itemtype="https:\/\/schema\.org\/CreativeWork"><span itemprop="name">Seat belt count 2022<\/span><\/span>/);
+		assert.doesNotMatch(card({ value: undefined }), /data-part="stat"/);
+	});
+
+	test('free text is escaped', () => {
+		const html = card({ qualifier: '<b>x</b>', unit: '"%', source: '<script>', measured: '"m"' });
+		assert.ok(!html.includes('<b>x</b>') && !html.includes('<script>'));
+		assert.match(html, /&lt;b&gt;x&lt;\/b&gt;/);
+	});
+});
+
 describe('filelist — ItemList of files', () => {
 	const details = {
 		files: [
