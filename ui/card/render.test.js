@@ -1594,10 +1594,16 @@ describe('fact — Statement', () => {
 		assert.ok(html.indexOf('data-part="stat"') < html.indexOf('data-part="summary"'), 'the number comes before its sentence');
 	});
 
-	test('the visible number is the real text; the count rides data-count, its signs and --count-to', () => {
+	test('the visible number is the real text; the count rides data-count, its digits, its signs and --count-to', () => {
 		const html = card();
-		assert.match(html, /<small>Only<\/small> <data value="91.8" data-count="1" data-sep="\." style="--ui-content-count-to: 918">91\.8<\/data>/);
+		assert.match(html, /<small>Only<\/small> <data value="91.8" data-count="1" data-digits="2" data-sep="\." style="--ui-content-count-to: 918">91\.8<\/data>/);
 		assert.ok(!/<data[^>]*itemprop/.test(html), 'the visible number carries no itemprop');
+	});
+
+	test('data-digits is the whole digits of the number, so the count is padded to its width', () => {
+		assert.match(card({ value: 7, decimals: 0 }), /data-count="0" data-digits="1"/);
+		assert.match(card({ value: 9.96, decimals: 1 }), /data-count="1" data-digits="2"/, 'counted on the rounded number');
+		assert.match(card({ value: 241000, decimals: 0 }), /data-count="0" data-digits="6" data-group=","/);
 	});
 
 	test('count from: a start value rides --ui-content-count-from, scaled like the number', () => {
@@ -1607,9 +1613,9 @@ describe('fact — Statement', () => {
 
 	test('the number is written in the card\'s language, and so are its signs', () => {
 		const html = card({ value: 8620, decimals: 0, qualifier: undefined, unit: undefined }, { locale: 'da-DK' });
-		assert.match(html, /<data value="8620" data-count="0" data-group="\." style="--ui-content-count-to: 8620">8\.620<\/data>/);
+		assert.match(html, /<data value="8620" data-count="0" data-digits="4" data-group="\." style="--ui-content-count-to: 8620">8\.620<\/data>/);
 		const da = card({}, { locale: 'da-DK' });
-		assert.match(da, /<data value="91.8" data-count="1" data-sep="," style="--ui-content-count-to: 918">91,8<\/data>/);
+		assert.match(da, /<data value="91.8" data-count="1" data-digits="2" data-sep="," style="--ui-content-count-to: 918">91,8<\/data>/);
 	});
 
 	test('a still preset, a negative number or a million and up shows the number without a count', () => {
