@@ -181,10 +181,10 @@
     },
     "fact": {
       "name": "Fact Preset",
-      "description": "Content-only fact box on a pale blue surface — a big number, its sentence and its source",
+      "description": "Content-only fact box, near-black with white text — a big number, its sentence and its source",
       "element": "ui-card",
       "variant": "vis(content)",
-      "theme": "blue-50",
+      "theme": "gray-950 dark",
       "styles": {
         "--ui-content-stat-fs": "var(--font-size-5xl)"
       }
