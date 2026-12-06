@@ -2199,14 +2199,16 @@ const factNumber = (value, decimals, still, from = null) => {
 	const text = fmt.format(value);
 	if (still || value < 0 || value >= 1e6) return { text, attrs: {} };
 	const parts = fmt.formatToParts(value);
+	const to = Math.round(value * 10 ** dp);
 	return {
 		text,
 		attrs: {
 			'data-count': String(dp),
+			'data-digits': String(String(Math.floor(to / 10 ** dp)).length),
 			'data-sep': dp ? parts.find((part) => part.type === 'decimal')?.value : null,
 			'data-group': parts.find((part) => part.type === 'group')?.value || null,
 			style: styleAttr({
-				'--ui-content-count-to': Math.round(value * 10 ** dp),
+				'--ui-content-count-to': to,
 				...(Number.isFinite(from) && from >= 0 && from < 1e6 ? { '--ui-content-count-from': Math.round(from * 10 ** dp) } : {})
 			})
 		}

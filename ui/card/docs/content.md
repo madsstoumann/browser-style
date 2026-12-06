@@ -756,23 +756,24 @@ A fact card's number counts up as the card scrolls into view, in CSS alone. The 
 `render.js` writes for `fact` (`docs/schema.md` § Fact):
 
 ```html
-<p data-part="stat"><data value="91.8" data-count="1" data-sep="." style="--ui-content-count-to: 918">91.8</data><small>%</small></p>
+<p data-part="stat"><data value="91.8" data-count="1" data-digits="2" data-sep="." style="--ui-content-count-to: 918">91.8</data><small>%</small></p>
 ```
 
 | Attribute / property | What it is |
 |---|---|
 | `data-count` | `0`, `1` or `2` decimals; its presence is what counts |
+| `data-digits` | the number's whole digits (`2` for 91.8): the count is zero-padded to them, so it starts at `00.0`, not `0.0` |
 | `--ui-content-count-to` | the number × 10^decimals, an integer (`918` for 91.8) |
 | `--ui-content-count-from` | where the count starts, same scale; default `0`; higher than `-to` counts down |
 | `data-sep` | the decimal sign, as the locale writes it (`.` / `,`) |
-| `data-group` | the thousands sign; from 1,000 up the count shows it |
+| `data-group` | the thousands sign, when the number has one; the count writes it from the start (`0,000` to `3,200`) |
 | `--ui-content-count-dur` / `-ease` / `-delay` | `1.6s` / `--ease-out-3` / `0s` (`0.15s` after a triggered card) |
 
 **The real text stays.** `--ui-content-count` is an `@property <integer>`; counters split it
-into whole part, thousands and fraction, and a `::before` (an `::after` from 1,000 up) paints
+into whole part, thousands and fraction, and a `::before` paints
 them over the text, which is transparent (`-webkit-text-fill-color`), with alt text `/ ""`. A
-reader, a crawler and a screen reader get "91.8", never a frame of the count. Tabular figures and
-an end-aligned overlay keep the width still. Counts only 0 ≤ value < 1,000,000 (one thousands
+reader, a crawler and a screen reader get "91.8", never a frame of the count. Tabular figures, an
+end-aligned overlay and the zero padding keep the width still: no digit is added on the way. Counts only 0 ≤ value < 1,000,000 (one thousands
 sign); the renderer leaves anything else plain.
 
 **When it plays** — once, on time, never scrubbed:

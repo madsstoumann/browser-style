@@ -18562,21 +18562,19 @@ ui-media[popover] > ui-carousel-controls:not(:where([data-media~=nav], [data-med
         --ui-content-count: var(--_count-at, var(--ui-content-count-to, 0));
         --_cdiv: 1;
         --_cfrac: "";
+        --_cint: counter(ui-count-i);
         --_ci: round(down, var(--ui-content-count) / var(--_cdiv), 1);
         counter-reset: ui-count-i var(--_ci) ui-count-k round(down, var(--_ci) / 1000, 1) ui-count-r mod(var(--_ci), 1000) ui-count-f mod(var(--ui-content-count), var(--_cdiv));
         font-variant-numeric: tabular-nums;
         position: relative;
         -webkit-text-fill-color: transparent;
-        &::before,
-        &::after {
+        &::before {
           -webkit-text-fill-color: currentColor;
+          content: var(--_cint) var(--_cfrac) / "";
           inset-block-start: 0;
           inset-inline-end: 0;
           position: absolute;
           white-space: nowrap;
-        }
-        &::before {
-          content: counter(ui-count-i) var(--_cfrac) / "";
         }
         &[data-count="1"] {
           --_cdiv: 10;
@@ -18586,15 +18584,20 @@ ui-media[popover] > ui-carousel-controls:not(:where([data-media~=nav], [data-med
           --_cdiv: 100;
           --_cfrac: attr(data-sep) counter(ui-count-f, ui-count-pad2);
         }
+        &[data-digits="2"] {
+          --_cint: counter(ui-count-i, ui-count-pad2);
+        }
+        &[data-digits="3"] {
+          --_cint: counter(ui-count-i, ui-count-pad3);
+        }
         &[data-group] {
-          --_cbig: clamp(0, var(--_ci) - 999, 1);
-          &::before {
-            opacity: calc(1 - var(--_cbig));
-          }
-          &::after {
-            content: counter(ui-count-k) attr(data-group) counter(ui-count-r, ui-count-pad3) var(--_cfrac) / "";
-            opacity: var(--_cbig);
-          }
+          --_cint: var(--_count-k, counter(ui-count-k)) attr(data-group) counter(ui-count-r, ui-count-pad3);
+        }
+        &[data-group][data-digits="5"] {
+          --_count-k: counter(ui-count-k, ui-count-pad2);
+        }
+        &[data-group][data-digits="6"] {
+          --_count-k: counter(ui-count-k, ui-count-pad3);
         }
       }
     }
