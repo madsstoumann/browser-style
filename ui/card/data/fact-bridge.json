@@ -1,0 +1,30 @@
+{
+  "$schema": "../../../cms/baseline/models/card.schema.json",
+  "id": "fact-bridge",
+  "model": "card",
+  "meta": {
+    "createdAt": "2026-12-06T10:00:00Z",
+    "updatedAt": "2026-12-06T10:00:00Z",
+    "locale": "en-US",
+    "status": "published",
+    "folder": "Cards/Editorial"
+  },
+  "fields": {
+    "internalName": "Demo — Fact (harbour bridge)",
+    "schemaType": "fact",
+    "preset": {
+      "$ref": "card-preset/fact-gray"
+    },
+    "eyebrow": "Harbour bridge",
+    "summary": "cyclists cross the harbour bridge on an ordinary weekday.",
+    "details": {
+      "value": 3200,
+      "decimals": "0",
+      "qualifier": "About",
+      "measured": "Cyclists crossing the harbour bridge per weekday",
+      "observationDate": "2026-09-15",
+      "source": "Harbour City bike counter",
+      "sourceUrl": "https://example.org/bike-count"
+    }
+  }
+}
