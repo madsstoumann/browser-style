@@ -1003,6 +1003,10 @@ thousands sign as `data-group`. The visible text is always the real formatted nu
 count paints over it — so a reader, a crawler and a screen reader get `91.8`, never a frame.
 No count below 0 or from a million up; a preset with `parts.stat: "still"` turns it off.
 
+The page shows two: the seat belt card on the `fact` preset (near-black, `gray-950 dark`) and,
+beside it, the harbour bridge card on `fact-gray` (dark gray, `gray-800 dark`; gray-700 left its source link at 3.9:1) — a whole number
+with a thousands sign, `0,000` to `3,200`.
+
 ### File list — `ItemList`
 
 A collection of downloadable files — a press kit, report annexes, a resource pack. The root is

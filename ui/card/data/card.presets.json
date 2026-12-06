@@ -189,6 +189,16 @@
         "--ui-content-stat-fs": "var(--font-size-5xl)"
       }
     },
+    "fact-gray": {
+      "name": "Fact Preset, dark gray",
+      "description": "Content-only fact box, dark gray with white text — a big number, its sentence and its source",
+      "element": "ui-card",
+      "variant": "vis(content)",
+      "theme": "gray-800 dark",
+      "styles": {
+        "--ui-content-stat-fs": "var(--font-size-5xl)"
+      }
+    },
     "hero": {
       "name": "Hero Preset",
       "description": "Content overlaid bottom-left on a 4:3 frame with scrim — events, campaigns",

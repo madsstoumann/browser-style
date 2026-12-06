@@ -733,8 +733,10 @@
 				--_cdiv: 1;
 				--_cfrac: "";
 				--_cint: counter(ui-count-i);
-				--_ci: round(down, var(--ui-content-count) / var(--_cdiv), 1);
-				counter-reset: ui-count-i var(--_ci) ui-count-k round(down, var(--_ci) / 1000, 1) ui-count-r mod(var(--_ci), 1000) ui-count-f mod(var(--ui-content-count), var(--_cdiv));
+				/* rounded once, before the split: Safari animates the <integer> through fractions (22.10) */
+				--_cn: round(nearest, var(--ui-content-count), 1);
+				--_ci: round(down, var(--_cn) / var(--_cdiv), 1);
+				counter-reset: ui-count-i var(--_ci) ui-count-k round(down, var(--_ci) / 1000, 1) ui-count-r mod(var(--_ci), 1000) ui-count-f mod(var(--_cn), var(--_cdiv));
 				font-variant-numeric: tabular-nums;
 				position: relative;
 				-webkit-text-fill-color: transparent;
