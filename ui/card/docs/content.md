@@ -788,8 +788,12 @@ sign); the renderer leaves anything else plain.
 A flip of `animation-play-state` did not start the count in this markup (Chrome 158), which is
 why the start is a style query. In a horizontal carousel the card's block-axis timeline has no
 scroller, so the number shows final. A preset turns the count off with `parts.stat: "still"`.
-Tested in Chrome 158 only; Safari 26.5 has every feature used (view timelines, style queries,
-`@property`, `round()`/`mod()`), but has not been run.
+The count is rounded once (`--_cn`, `round(nearest, …)`) before it is split into the whole part
+and the decimals. Safari 26 hands the animated `<integer>` to `calc()` as a fraction (229.99 on
+the way to 230): split as it was, that drew the whole part rounded down and the remainder rounded
+up, `22.10` for one frame, one digit wider, the number pushed over its qualifier (seen on an iPad,
+2026-12-06). Fed 229.99, the old split draws `22.10` in Chrome too; the rounded one draws `23.0`.
+Tested in Chrome 158; in Safari only from a screen recording of the unfixed count.
 
 ### Tags — plain links or `<ui-chip>`
 
