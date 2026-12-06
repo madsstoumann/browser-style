@@ -4,4 +4,5 @@
 	<rect rx="2" width="35.7" height="8" x="51" y="37" />
 	<rect rx="2" width="42" height="5" x="51" y="51" />
 	<rect rx="2" width="25.2" height="5" x="51" y="59" />
+	<path d="M32 50H12M20 42l-8 8 8 8" fill="none" stroke="#fff" class="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
 </svg>

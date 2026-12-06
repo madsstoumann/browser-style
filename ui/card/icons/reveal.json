@@ -61,12 +61,43 @@
       ]
     },
     {
-      "id": "sld",
-      "label": "Slide",
+      "id": "sld(top)",
+      "label": "Slide from top",
+      "icon": [
+        { "x": 0, "y": 0, "w": 100, "h": 100 },
+        { "type": "path", "d": "M0 56V4a4 4 0 0 1 4-4H96a4 4 0 0 1 4 4V56Z", "class": "light" },
+        { "type": "text", "x": 10, "y": 15, "w": 80 },
+        { "type": "path", "d": "M50 68V88M42 80l8 8 8-8", "stroke": 3, "class": "white" }
+      ]
+    },
+    {
+      "id": "sld(btm)",
+      "label": "Slide from bottom",
+      "icon": [
+        { "x": 0, "y": 0, "w": 100, "h": 100 },
+        { "type": "path", "d": "M0 44H100V96a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4Z", "class": "light" },
+        { "type": "text", "x": 10, "y": 59, "w": 80 },
+        { "type": "path", "d": "M50 32V12M42 20l8-8 8 8", "stroke": 3, "class": "white" }
+      ]
+    },
+    {
+      "id": "sld(lft)",
+      "label": "Slide from left",
+      "icon": [
+        { "x": 0, "y": 0, "w": 100, "h": 100 },
+        { "type": "path", "d": "M56 0H4a4 4 0 0 0-4 4V96a4 4 0 0 0 4 4H56Z", "class": "light" },
+        { "type": "text", "x": 7, "y": 37, "w": 42 },
+        { "type": "path", "d": "M68 50H88M80 42l8 8-8 8", "stroke": 3, "class": "white" }
+      ]
+    },
+    {
+      "id": "sld(rgt)",
+      "label": "Slide from right",
       "icon": [
         { "x": 0, "y": 0, "w": 100, "h": 100 },
         { "type": "path", "d": "M44 0H96a4 4 0 0 1 4 4V96a4 4 0 0 1-4 4H44Z", "class": "light" },
-        { "type": "text", "x": 51, "y": 37, "w": 42 }
+        { "type": "text", "x": 51, "y": 37, "w": 42 },
+        { "type": "path", "d": "M32 50H12M20 42l-8 8 8 8", "stroke": 3, "class": "white" }
       ]
     },
     {

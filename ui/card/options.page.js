@@ -146,11 +146,11 @@ function reveal(k, id) {
 	if (id === 'static') { k.variant.push('ovr(bs)'); k.content.push('scl(lg)'); return }
 	k.host = 'ui-reveal'
 	k.variant.push('ovr(bs)')
-	const anim = { exp: ['exp'], 'flp(top)': ['flp(top)', 'scr'], 'flp(btm)': ['flp(btm)', 'scr'], 'flp(lft)': ['flp(lft)', 'scr'], 'flp(rgt)': ['flp(rgt)', 'scr'], sld: ['sld', 'scr'], grw: ['grw', 'scr'], pop: ['exp', 'pop'] }[id]
+	const anim = { exp: ['exp'], 'flp(top)': ['flp(top)', 'scr'], 'flp(btm)': ['flp(btm)', 'scr'], 'flp(lft)': ['flp(lft)', 'scr'], 'flp(rgt)': ['flp(rgt)', 'scr'], 'sld(top)': ['sld(top)', 'scr'], 'sld(btm)': ['sld(btm)', 'scr'], 'sld(lft)': ['sld(lft)', 'scr'], 'sld(rgt)': ['sld(rgt)', 'scr'], grw: ['grw', 'scr'], pop: ['exp', 'pop'] }[id]
 	pick(k, 'variant', ...anim)
 	k.variant.push('ico(te)', 'ico(drk)')
-	k.face = id.startsWith('flp') || ['sld', 'grw'].includes(id)
-	k.toggle = { sld: 'arrow-cross left', pop: 'arrow-cross upright' }[id]
+	k.face = /^(flp|sld)/.test(id) || id === 'grw'
+	k.toggle = { 'sld(top)': 'arrow-cross down', 'sld(btm)': 'arrow-cross up', 'sld(lft)': 'arrow-cross right', 'sld(rgt)': 'arrow-cross left', pop: 'arrow-cross upright' }[id]
 }
 
 const CAROUSEL = {
