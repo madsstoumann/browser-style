@@ -2237,8 +2237,16 @@ export const COUNTDOWN_NAME = 'Ticket sale';
 const COUNTDOWN_DATE = /^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2})(?::(\d{2}))?(?:\.\d+)?(Z|[+-]\d{2}:?\d{2})?)?$/;
 const pad2 = (n) => String(n).padStart(2, '0');
 
+/* the offset a reader is told the time in: Z and +00:00 are UTC, +02:00 is UTC+2, +05:30 UTC+5:30 */
+export const countdownZone = (zone) => {
+	const m = /^([+-])(\d{2}):?(\d{2})$/.exec(zone || '');
+	if (!m) return zone === 'Z' ? 'UTC' : '';
+	const [, sign, h, mi] = m;
+	return +h || +mi ? `UTC${sign}${+h}${mi === '00' ? '' : `:${mi}`}` : 'UTC';
+};
+
 /* the instant the count reaches 0 (`datetime`, as written: an offset stays, none is the reader's
-   own zone) and its wall-clock text in the card's locale, 24-hour */
+   own zone) and its wall-clock text in the card's locale, 24-hour, with the offset it was written in */
 export const countdownAt = (value, end = false) => {
 	const m = COUNTDOWN_DATE.exec(String(value ?? '').trim());
 	if (!m) return null;
@@ -2247,7 +2255,7 @@ export const countdownAt = (value, end = false) => {
 	const options = { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' };
 	let date;
 	try { date = new Intl.DateTimeFormat(LOCALE, options).format(wall); } catch { date = new Intl.DateTimeFormat('en-US', options).format(wall); }
-	if (h !== undefined) return { datetime: String(value).trim(), text: `${date}, ${h}:${mi}` };
+	if (h !== undefined) return { datetime: String(value).trim(), text: `${date}, ${h}:${mi}${zone ? ` ${countdownZone(zone)}` : ''}` };
 	const day = end ? new Date(wall.getTime() + 86400000) : wall;
 	return { datetime: `${day.getUTCFullYear()}-${pad2(day.getUTCMonth() + 1)}-${pad2(day.getUTCDate())}T00:00:00`, text: date };
 };
