@@ -276,7 +276,9 @@ const PART_VARIANTS = {
 	office: new Set(['box', 'brd']),
 	officeTheme: THEME_WORDS,
 	/* stat — a fact's number: `still` drops the count (render.js factNumber) */
-	stat: new Set(['still'])
+	stat: new Set(['still']),
+	/* countdown — an event's or offer's countdown: `hidden` leaves the part out (render.js countdownOf) */
+	countdown: new Set(['hidden'])
 };
 const lintPresets = (manifest, errors) => {
 	const valid = {};

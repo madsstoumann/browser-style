@@ -1,0 +1,68 @@
+{
+  "$schema": "../../../cms/baseline/models/card.schema.json",
+  "id": "event-countdown",
+  "model": "card",
+  "meta": {
+    "createdAt": "2026-12-07T08:00:00Z",
+    "updatedAt": "2026-12-07T08:00:00Z",
+    "locale": "en-US",
+    "status": "published",
+    "folder": "Cards/Events"
+  },
+  "fields": {
+    "internalName": "Demo — Event with a countdown to its start",
+    "schemaType": "event",
+    "preset": {
+      "$ref": "card-preset/stack"
+    },
+    "eyebrow": "Conference",
+    "headline": "Harbour Web Days 2027",
+    "summary": "Two days of talks and workshops on the web platform, by the water.",
+    "media": [
+      {
+        "mediaType": "image",
+        "src": "/assets/images/techpeople.png",
+        "alt": "A group of developers in front of a city skyline, gathered around a glowing screen"
+      }
+    ],
+    "actions": [
+      {
+        "link": {
+          "url": "#",
+          "text": "Get tickets"
+        },
+        "style": "primary",
+        "icon": "event-available"
+      }
+    ],
+    "details": {
+      "startDate": "2027-05-19T09:00:00+02:00",
+      "endDate": "2027-05-20T17:00:00+02:00",
+      "countdown": "startDate",
+      "dateDisplay": "May 19–20, 2027",
+      "status": "Scheduled",
+      "location": {
+        "name": "Harbour Hall",
+        "address": "Copenhagen"
+      },
+      "organizer": {
+        "name": "Harbour Web Society"
+      },
+      "attendanceMode": "Offline",
+      "offers": [
+        {
+          "name": "Early bird",
+          "price": 1995,
+          "currency": "DKK",
+          "availabilityStarts": "2026-12-01T10:00:00+01:00",
+          "validThrough": "2027-02-28"
+        },
+        {
+          "name": "Standard",
+          "price": 2995,
+          "currency": "DKK"
+        }
+      ]
+    }
+  }
+}

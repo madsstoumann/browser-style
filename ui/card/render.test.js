@@ -1637,6 +1637,88 @@ describe('fact — Statement', () => {
 	});
 });
 
+describe('countdown — an event or an offer counting to one of its dates', () => {
+	const event = (details = {}, extra = {}, presets = {}) => renderCard({
+		meta: { locale: extra.locale || 'en-US' },
+		fields: {
+			schemaType: 'event',
+			headline: 'Harbour Web Days 2027',
+			...(extra.preset ? { preset: { $ref: `card-preset/${extra.preset}` } } : {}),
+			details: {
+				startDate: '2027-05-19T09:00:00+02:00',
+				endDate: '2027-05-20T17:00:00+02:00',
+				countdown: 'startDate',
+				offers: [{ name: 'Early bird', price: 1995, currency: 'DKK', availabilityStarts: '2026-12-01T10:00:00+01:00', availabilityEnds: '2027-02-28T23:59:00+01:00', validThrough: '2027-02-28' }, { name: 'Standard', price: 2995, currency: 'DKK' }],
+				...details
+			}
+		}
+	}, presets);
+	const product = (details = {}) => render({ schemaType: 'product', headline: 'Silk gown', details: { price: { current: 1200, currency: 'DKK' }, ...details } });
+
+	test('to the start: the date in words, the words for before, during and after, and the four tiles', () => {
+		const html = event();
+		assert.match(html, /<div data-part="countdown" data-end="2027-05-20T17:00:00\+02:00"><time datetime="2027-05-19T09:00:00\+02:00">Starts May 19, 2027, 09:00<\/time>/);
+		assert.match(html, /<span data-when="before" aria-hidden="true">Starts in<\/span><span data-when="after">On now<\/span><span data-when="ended">Ended<\/span>/);
+		assert.match(html, /<ol aria-hidden="true"><li data-unit="d">days<\/li><li data-unit="h">hours<\/li><li data-unit="m">minutes<\/li><li data-unit="s">seconds<\/li><\/ol><\/div>/);
+		assert.ok(html.indexOf('data-part="countdown"') < html.indexOf('itemprop="offers"'), 'an event date sits under the date row, above the tickets');
+	});
+
+	test('to a start with no end: Started, no end time', () => {
+		const html = event({ endDate: undefined });
+		assert.match(html, /<div data-part="countdown"><time/);
+		assert.match(html, /<span data-when="after">Started<\/span><ol/);
+		assert.doesNotMatch(html, /data-when="ended"/);
+	});
+
+	test('to an end that is a date alone: the midnight after it, in the reader\'s zone', () => {
+		const html = event({ startDate: '2026-12-01', endDate: '2027-02-28', countdown: 'endDate', subtype: 'SaleEvent' });
+		assert.match(html, /itemtype="https:\/\/schema\.org\/SaleEvent"/);
+		assert.match(html, /<time datetime="2027-03-01T00:00:00">Ends February 28, 2027<\/time><span data-when="before" aria-hidden="true">Ends in<\/span><span data-when="after">Ended<\/span><ol/);
+	});
+
+	test('to a ticket: the first ticket with the date, named in the words, under the tickets', () => {
+		const html = event({ countdown: 'offers.validThrough' });
+		assert.match(html, /<time datetime="2027-03-01T00:00:00">Early bird ends February 28, 2027<\/time><span data-when="before" aria-hidden="true">Early bird ends in<\/span><span data-when="after">Early bird has ended<\/span>/);
+		assert.ok(html.lastIndexOf('itemprop="offers"') < html.indexOf('data-part="countdown"'));
+		assert.match(event({ countdown: 'offers.availabilityStarts' }), /<time datetime="2026-12-01T10:00:00\+01:00">On sale December 1, 2026, 10:00<\/time><span data-when="before" aria-hidden="true">On sale in<\/span><span data-when="after">On sale now<\/span>/);
+		const unnamed = event({ countdown: 'offers.availabilityEnds', offers: [{ price: 10, currency: 'DKK', availabilityEnds: '2027-01-31T12:00:00+01:00' }] });
+		assert.match(unnamed, /Ticket sale ends January 31, 2027, 12:00<\/time><span data-when="before" aria-hidden="true">Ticket sale ends in<\/span>/);
+		assert.doesNotMatch(event({ countdown: 'offers.availabilityEnds', offers: [{ name: 'Standard', price: 10, currency: 'DKK' }] }), /data-part="countdown"/, 'no ticket has the date');
+	});
+
+	test('a ticket writes its sale dates, availabilityStarts twice (Google reads validFrom)', () => {
+		assert.match(event(), /<meta itemprop="validThrough" content="2027-02-28"><meta itemprop="availabilityStarts" content="2026-12-01T10:00:00\+01:00"><meta itemprop="validFrom" content="2026-12-01T10:00:00\+01:00"><meta itemprop="availabilityEnds" content="2027-02-28T23:59:00\+01:00"><span itemprop="name">Early bird<\/span>/);
+	});
+
+	test('a product counts to its offer\'s dates, under the price', () => {
+		const html = product({ availabilityStarts: '2027-01-02T08:00:00+01:00', availabilityEnds: '2027-01-31', validUntil: '2027-01-15', countdown: 'availabilityEnds' });
+		assert.match(html, /<meta itemprop="priceValidUntil" content="2027-01-15"><meta itemprop="availabilityStarts" content="2027-01-02T08:00:00\+01:00"><meta itemprop="availabilityEnds" content="2027-01-31">/);
+		assert.match(html, /<time datetime="2027-02-01T00:00:00">Available until January 31, 2027<\/time><span data-when="before" aria-hidden="true">Ends in<\/span><span data-when="after">No longer available<\/span>/);
+		assert.match(product({ validUntil: '2027-01-15', countdown: 'validUntil' }), /Offer ends January 15, 2027<\/time>/);
+		assert.match(product({ availabilityStarts: '2027-01-02T08:00:00+01:00', countdown: 'availabilityStarts' }), /<time datetime="2027-01-02T08:00:00\+01:00">Available January 2, 2027, 08:00<\/time><span data-when="before" aria-hidden="true">Available in<\/span><span data-when="after">Available now<\/span>/);
+	});
+
+	test('the date is written in the card\'s language', () => {
+		assert.match(event({}, { locale: 'da-DK' }), /<time datetime="2027-05-19T09:00:00\+02:00">Starts 19\. maj 2027, 09:00<\/time>/);
+	});
+
+	test('no countdown: no choice, an unknown choice, an empty or unreadable date, or a preset that hides it', () => {
+		assert.doesNotMatch(event({ countdown: undefined }), /data-part="countdown"/);
+		assert.doesNotMatch(event({ countdown: 'doorsOpen' }), /data-part="countdown"/);
+		assert.doesNotMatch(event({ startDate: '' }), /data-part="countdown"/);
+		assert.doesNotMatch(event({ startDate: 'soon"><script>' }), /data-part="countdown"|<script>/);
+		assert.doesNotMatch(product({ countdown: 'availabilityEnds' }), /data-part="countdown"/);
+		const presets = { 'no-countdown': { parts: { countdown: 'hidden' } } };
+		assert.doesNotMatch(event({}, { preset: 'no-countdown' }, presets), /data-part="countdown"/);
+	});
+
+	test('a ticket\'s name is escaped in the words', () => {
+		const html = event({ countdown: 'offers.validThrough', offers: [{ name: '<b>VIP</b>', price: 1, currency: 'DKK', validThrough: '2027-02-28' }] });
+		assert.ok(!html.includes('<b>VIP</b>'));
+		assert.match(html, /&lt;b&gt;VIP&lt;\/b&gt; ends in/);
+	});
+});
+
 describe('filelist — ItemList of files', () => {
 	const details = {
 		files: [

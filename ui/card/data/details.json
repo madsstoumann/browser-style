@@ -372,6 +372,19 @@
 					"type": "string",
 					"display": true
 				},
+				"availabilityStarts": {
+					"type": "datetime",
+					"note": "the Offer's availabilityStarts"
+				},
+				"availabilityEnds": {
+					"type": "datetime",
+					"note": "the Offer's availabilityEnds"
+				},
+				"countdown": {
+					"type": "select",
+					"lookup": "PRODUCT_COUNTDOWN",
+					"note": "what the card counts down to: Available from, Available until or Price valid until; none = no countdown"
+				},
 				"sku": {
 					"type": "string",
 					"label": "SKU"
@@ -495,6 +508,11 @@
 				"endDate": {
 					"type": "datetime"
 				},
+				"countdown": {
+					"type": "select",
+					"lookup": "EVENT_COUNTDOWN",
+					"note": "what the card counts down to: the start (then \"On now\" until the end), the end, or the first ticket with that date; none = no countdown"
+				},
 				"dateDisplay": {
 					"type": "string",
 					"display": true,
@@ -549,6 +567,14 @@
 							},
 							"validThrough": {
 								"type": "datetime"
+							},
+							"availabilityStarts": {
+								"type": "datetime",
+								"note": "Offer.availabilityStarts, also written as validFrom (Google: tickets go on sale)"
+							},
+							"availabilityEnds": {
+								"type": "datetime",
+								"note": "Offer.availabilityEnds"
 							}
 						}
 					}

@@ -2215,18 +2215,83 @@ const factNumber = (value, decimals, still, from = null) => {
 	};
 };
 
+/* countdown — what a card can count to (details.countdown): the editor's label, whether the date
+   is an end (a date with no time then counts to the midnight after it) and the words around it.
+   Docs: docs/content.md § Countdown, docs/schema.md § Countdown */
+export const EVENT_COUNTDOWN = {
+	startDate: { label: 'Start', at: 'Starts {date}', before: 'Starts in', after: 'On now', ended: 'Ended', started: 'Started' },
+	endDate: { label: 'End', end: true, at: 'Ends {date}', before: 'Ends in', after: 'Ended' },
+	'offers.availabilityStarts': { label: 'Tickets on sale', at: 'On sale {date}', before: 'On sale in', after: 'On sale now' },
+	'offers.availabilityEnds': { label: 'Ticket sale ends', end: true, at: '{name} ends {date}', before: '{name} ends in', after: '{name} has ended' },
+	'offers.validThrough': { label: 'Ticket valid through', end: true, at: '{name} ends {date}', before: '{name} ends in', after: '{name} has ended' }
+};
+export const PRODUCT_COUNTDOWN = {
+	availabilityStarts: { label: 'Available from', at: 'Available {date}', before: 'Available in', after: 'Available now' },
+	availabilityEnds: { label: 'Available until', end: true, at: 'Available until {date}', before: 'Ends in', after: 'No longer available' },
+	validUntil: { label: 'Price valid until', end: true, at: 'Offer ends {date}', before: 'Offer ends in', after: 'Offer ended' }
+};
+export const COUNTDOWN_UNITS = { d: 'days', h: 'hours', m: 'minutes', s: 'seconds' };
+/* a ticket with no name is written as this in the words ("Ticket sale ends in") */
+export const COUNTDOWN_NAME = 'Ticket sale';
+
+const COUNTDOWN_DATE = /^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2})(?::(\d{2}))?(?:\.\d+)?(Z|[+-]\d{2}:?\d{2})?)?$/;
+const pad2 = (n) => String(n).padStart(2, '0');
+
+/* the instant the count reaches 0 (`datetime`, as written: an offset stays, none is the reader's
+   own zone) and its wall-clock text in the card's locale, 24-hour */
+export const countdownAt = (value, end = false) => {
+	const m = COUNTDOWN_DATE.exec(String(value ?? '').trim());
+	if (!m) return null;
+	const [, y, mo, d, h, mi, s, zone = ''] = m;
+	const wall = new Date(Date.UTC(+y, +mo - 1, +d));
+	const options = { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' };
+	let date;
+	try { date = new Intl.DateTimeFormat(LOCALE, options).format(wall); } catch { date = new Intl.DateTimeFormat('en-US', options).format(wall); }
+	if (h !== undefined) return { datetime: String(value).trim(), text: `${date}, ${h}:${mi}` };
+	const day = end ? new Date(wall.getTime() + 86400000) : wall;
+	return { datetime: `${day.getUTCFullYear()}-${pad2(day.getUTCMonth() + 1)}-${pad2(day.getUTCDate())}T00:00:00`, text: date };
+};
+
+/* the countdown part: the date as text (no script, readers, crawlers), the words and the four units
+   CSS counts down once countdown.js has written the seconds left. Docs: docs/content.md § Countdown */
+const countdownPart = (spec, value, { name = null, endValue = null } = {}) => {
+	const at = countdownAt(value, spec.end);
+	if (!at) return '';
+	const endAt = endValue ? countdownAt(endValue, true) : null;
+	const word = (text) => String(text).replace('{name}', name || COUNTDOWN_NAME);
+	const whens = [['before', spec.before], ['after', endAt || !spec.started ? spec.after : spec.started]];
+	if (endAt && spec.ended) whens.push(['ended', spec.ended]);
+	return `<div data-part="countdown"${attrs({ 'data-end': endAt && spec.ended ? endAt.datetime : null })}>`
+		+ `<time datetime="${esc(at.datetime)}">${esc(word(spec.at).replace('{date}', at.text))}</time>`
+		+ whens.map(([when, text]) => `<span data-when="${when}"${when === 'before' ? ' aria-hidden="true"' : ''}>${esc(word(text))}</span>`).join('')
+		+ `<ol aria-hidden="true">${Object.entries(COUNTDOWN_UNITS).map(([unit, label]) => `<li data-unit="${unit}">${esc(label)}</li>`).join('')}</ol></div>`;
+};
+
+/* the card's countdown, if its type offers the choice and its preset does not hide it */
+const countdownOf = (targets, d, parts = {}) => {
+	const spec = targets[d.countdown];
+	if (!spec || String(parts.countdown || '').split(/\s+/).includes('hidden')) return '';
+	if (!String(d.countdown).startsWith('offers.')) {
+		return countdownPart(spec, d[d.countdown], { endValue: d.countdown === 'startDate' ? d.endDate : null });
+	}
+	const key = d.countdown.slice('offers.'.length);
+	const offer = (d.offers || []).find((row) => row?.[key]);
+	return offer ? countdownPart(spec, offer[key], { name: offer.name }) : '';
+};
+
 export const DETAILS = {
 	product(d, fields, parts, itemtype) {
 		/* PDP order: rating under the title, then price, then stock state */
 		let html = ratingPart('aggregateRating', 'AggregateRating', d.rating);
 		if (d.price) {
 			html += `<p data-part="price"${scope('offers', 'Offer')}>
-				${meta('priceCurrency', d.price.currency)}${meta('availability', availabilityUrl(d.availability))}${meta('itemCondition', SCHEMA + 'NewCondition')}${d.validUntil ? meta('priceValidUntil', d.validUntil) : ''}
+				${meta('priceCurrency', d.price.currency)}${meta('availability', availabilityUrl(d.availability))}${meta('itemCondition', SCHEMA + 'NewCondition')}${d.validUntil ? meta('priceValidUntil', d.validUntil) : ''}${meta('availabilityStarts', d.availabilityStarts)}${meta('availabilityEnds', d.availabilityEnds)}
 				${priceValue(d.price.currency, d.price.current)}${d.price.original ? ` <del>${fmtPrice(d.price.currency, d.price.original)}</del>` : ''}${d.price.discountText ? ` <ui-chip theme="green-100">${esc(d.price.discountText)}</ui-chip>` : ''}
 			</p>`;
 			/* the validity belongs to the offer — directly under the price, not the stock row */
 			if (d.validUntilDisplay) html += `<p data-part="meta"><small>Valid until ${esc(d.validUntilDisplay)}</small></p>`;
 		}
+		html += countdownOf(PRODUCT_COUNTDOWN, d, parts);
 		if (d.availability) html += `<p data-part="meta"><ui-chip theme="${PALE_STEP[availabilityHue(d.availability)]}">${esc(availabilityLabel(d.availability))}</ui-chip></p>`;
 		/* sku is machine-readable only — no visible number on the card */
 		if (d.sku) html += meta('sku', d.sku);
@@ -2242,7 +2307,7 @@ export const DETAILS = {
 		return html;
 	},
 
-	event(d) {
+	event(d, fields, parts = {}) {
 		/* attendanceMode is data-driven through an ALLOWLIST — the same discipline as
 		   details.subtype; anything else falls back to the offline default */
 		const mode = ATTENDANCE_MODES.has(d.attendanceMode) ? d.attendanceMode : 'Offline';
@@ -2253,13 +2318,17 @@ export const DETAILS = {
 			? `<span${scope('location', 'Place')}><span itemprop="name">${esc(d.location.name)}</span>${d.location.address ? `<span${scope('address', 'PostalAddress')}>, <span itemprop="addressLocality">${esc(d.location.address)}</span></span>` : ''}</span>`
 			: '';
 		html += `<span data-part="meta">${esc(d.dateDisplay || d.startDate || '')}${location ? ' · ' : ''}${location}</span>`;
+		/* counting to the event's own dates sits under its date; to a ticket's, under the tickets */
+		const offerCountdown = String(d.countdown || '').startsWith('offers.');
+		if (!offerCountdown) html += countdownOf(EVENT_COUNTDOWN, d, parts);
 		if (d.organizer?.name) {
 			html += `<span data-part="meta"${scope('organizer', 'Organization')}>Organizer: <span itemprop="name">${esc(d.organizer.name)}</span></span>`;
 		}
 		/* ticket tiers — one Offer scope each (Google reads these for event rich results) */
 		for (const offer of d.offers || []) {
-			html += `<p data-part="price"${scope('offers', 'Offer')}>${meta('priceCurrency', offer.currency)}${meta('availability', availabilityUrl(offer.availability || 'in stock'))}${offer.validThrough ? meta('validThrough', offer.validThrough) : ''}${offer.name ? `<span itemprop="name">${esc(offer.name)}</span> ` : ''}${priceValue(offer.currency, offer.price)}</p>`;
+			html += `<p data-part="price"${scope('offers', 'Offer')}>${meta('priceCurrency', offer.currency)}${meta('availability', availabilityUrl(offer.availability || 'in stock'))}${offer.validThrough ? meta('validThrough', offer.validThrough) : ''}${meta('availabilityStarts', offer.availabilityStarts)}${meta('validFrom', offer.availabilityStarts)}${meta('availabilityEnds', offer.availabilityEnds)}${offer.name ? `<span itemprop="name">${esc(offer.name)}</span> ` : ''}${priceValue(offer.currency, offer.price)}</p>`;
 		}
+		if (offerCountdown) html += countdownOf(EVENT_COUNTDOWN, d, parts);
 		return html;
 	},
 

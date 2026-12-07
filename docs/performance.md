@@ -83,6 +83,14 @@ The content label's live dot (`ui-content-live`, `<small data-part="label" data-
 `opacity` only: on `demo/content.html` it measured within noise (median 0.4 ms per 2.5 s idle,
 cancelled 1.0 ms).
 
+The countdown part (`ui-countdown`, `ui/card/docs/content.md` § Countdown) is a custom-property
+clock: one inheriting registered `<integer>` of seconds, linear, so its tiles recalculate style
+every frame while it counts. On `ui/card/demo/schema.html` with its two countdowns in view
+(Chromium 158, CDP `Performance.getMetrics`, 5 s): 303 style recalcs, 167 ms, 5 layouts (the
+digits change once a second, so layout runs once a second, not per frame). Under
+`prefers-reduced-motion: reduce` nothing counts: 0 recalcs. Same rule as the ticker: one or two
+per view.
+
 Everything off drops the page from ~260 ms to 0; `ui-beacon` alone is ~56%. The ladder to
 internalise: custom-property clocks driving layout props ≫ paint props ≫ composited
 `transform`/`opacity`. **Cost scales linearly with instance count**, and off-screen

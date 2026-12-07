@@ -795,6 +795,63 @@ up, `22.10` for one frame, one digit wider, the number pushed over its qualifier
 2026-12-06). Fed 229.99, the old split draws `22.10` in Chrome too; the rounded one draws `23.0`.
 Tested in Chrome 158; in Safari only from a screen recording of the unfixed count.
 
+### Countdown
+
+An event or an offer can count down to one of its dates: days, hours, minutes and seconds in four
+tiles, a word above them ("Starts in"), and another word once the date has passed ("On now",
+"Ended"). The card's `details.countdown` names the date (`docs/schema.md` § Countdown); `render.js`
+writes the part, and the page loads one script:
+
+```html
+<div data-part="countdown" data-end="2027-05-20T17:00:00+02:00">
+  <time datetime="2027-05-19T09:00:00+02:00">Starts May 19, 2027, 09:00</time>
+  <span data-when="before" aria-hidden="true">Starts in</span>
+  <span data-when="after">On now</span>
+  <span data-when="ended">Ended</span>
+  <ol aria-hidden="true"><li data-unit="d">days</li><li data-unit="h">hours</li><li data-unit="m">minutes</li><li data-unit="s">seconds</li></ol>
+</div>
+<script type="module" src="/ui/card/countdown.min.js"></script>
+```
+
+**The `<time>` is the content.** Without the script, and for a reader, a crawler and a screen
+reader, the part is its date in words. CSS has no clock, so something has to say how far away the
+date is: `countdown.js` (0.5 kB) reads each part's `datetime` (and `data-end`) once, writes the
+seconds left as `--ui-content-countdown-to` (and `-end`) and sets `data-live`. After that nothing
+writes to the page.
+
+**One integer counts.** `--ui-content-countdown` is an `@property <integer>` of seconds left,
+animated from `-to` to `0`, linear, over `-to` seconds, and it stops there. The tiles split it with
+`round()` and `mod()` into four counters, zero-padded, so the units can never disagree, nothing
+wraps past zero, and there is no cap at a year (browser.style's older `ui/countdown` has all three
+problems). It is rounded up once before the split: Safari animates the integer through fractions.
+
+**The words swap at the date.** Each `[data-when]` is shown or hidden by a `0s` `visibility`
+animation delayed by the seconds left; the tiles leave by an animated `display: none` at the same
+moment. With an end (`data-end`, written when a start counts and the event has an end), "On now"
+shows until the end and "Ended" after it.
+
+| Property | What it is |
+|---|---|
+| `--ui-content-countdown-to` / `-end` | seconds from load to the date / the end; written by `countdown.js` |
+| `--ui-content-countdown-fs` | the part's size; default `0.78 ×` the text size |
+| `--ui-content-countdown-gap` | between the word and the tiles, and between tiles; `--spacing-xs` |
+| `--ui-content-countdown-bg` / `-radius` | a tile's fill (8 % of the ink) and corners (`--radius-sm`) |
+| `--ui-content-countdown-digits-fs` | the digits, relative to a tile; `2.25em` |
+| `--ui-content-countdown-ink` / `-word-ink` / `-weight` | the part's ink, the words' ink, the date's weight |
+
+A date with a time and an offset counts to that instant everywhere. A date with no offset counts
+in the reader's own zone; a date with no time counts to the start of that day, or, when it is an
+end, to the midnight after it (`countdownAt` in `render.js`). A CMS that knows its site's zone
+writes the offset.
+
+**Reduced motion.** `prefers-reduced-motion: reduce` gets no ticking: the date stays in words
+until it passes, then the word ("On now", "Ended"). A preset leaves the part out with
+`parts.countdown: "hidden"`.
+
+**Cost.** The integer changes every frame, so the part's subtree recalculates style every frame
+while it counts (Chrome ticks custom-property animations per frame; `steps()` did not change that).
+Measured in `docs/performance.md`. Tested in Chrome 158; Safari not yet.
+
 ### Tags — plain links or `<ui-chip>`
 
 `data-part="tags"` hosts two kinds of child, and they compose in the same container:

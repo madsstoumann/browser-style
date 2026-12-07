@@ -140,7 +140,10 @@ const PAIRS = [
 	['ItemList#schema-filelist', 'ui/card/data/filelist.json'],
 	/* paired when the boxed-office preset landed — the office plate is PRESET output
 	   (parts.office / parts.officeTheme), so page and renderer must keep one spelling */
-	['Organization', 'ui/card/data/organization.json']
+	['Organization', 'ui/card/data/organization.json'],
+	/* the two countdown cards, keyed by id: the page's bare Event is Web Summit. Docs: docs/content.md § Countdown */
+	['Event#schema-event-countdown', 'ui/card/data/event-countdown.json'],
+	['SaleEvent#schema-sale', 'ui/card/data/sale-countdown.json']
 ];
 
 /* ── minimal HTML tree parser ── */

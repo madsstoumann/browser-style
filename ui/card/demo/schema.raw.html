@@ -14,7 +14,7 @@
 	<link rel="preconnect" href="https://v4.browser.style">
 	<meta name="description" content="demo/schema.html with the structured data removed — the same cards, sections and layout, rendered with schema="" so there is no itemscope, itemtype or itemprop and none of the hidden meta blocks that carry machine values.">
 	<link rel="alternate" type="text/markdown" href="/ui/card/docs/card.md">
-	<link rel="stylesheet" href="/dist/demo.3f33624d.min.css">
+	<link rel="stylesheet" href="/dist/demo.9a141cc0.min.css">
 	<link rel="stylesheet" href="/dist/icon-font.c6950688.min.css">
 
 	<style>
@@ -1818,6 +1818,20 @@
 				</ui-content>
 			</cq-box>
 		</ui-card>
+		<!-- Counts down to the start, then "On now" until the end — docs/content.md § Countdown -->
+		<ui-card id="schema-event-countdown" variant="col" media="asr(16/9) chip(te)">
+			<cq-box>
+				<ui-media><img src="/assets/images/techpeople.png" alt="A group of developers in front of a city skyline, gathered around a glowing screen" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=240,height=135/assets/images/techpeople.png 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=320,height=180/assets/images/techpeople.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=480,height=270/assets/images/techpeople.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=560,height=315/assets/images/techpeople.png 560w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=720,height=405/assets/images/techpeople.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=1200,height=675/assets/images/techpeople.png 1200w" sizes="auto, (min-width: 540px) min(50vw, 512px), 100vw" loading="lazy" decoding="async"><ui-chip data-type>Event</ui-chip></ui-media>
+				<ui-content><small data-part="eyebrow">Conference</small><h3 data-part="headline">Harbour Web Days 2027</h3><p data-part="summary">Two days of talks and workshops on the web platform, by the water.</p><span data-part="meta">May 19–20, 2027 · <span><span>Harbour Hall</span><span>, <span>Copenhagen</span></span></span></span><div data-part="countdown" data-end="2027-05-20T17:00:00+02:00"><time datetime="2027-05-19T09:00:00+02:00">Starts May 19, 2027, 09:00</time><span data-when="before" aria-hidden="true">Starts in</span><span data-when="after">On now</span><span data-when="ended">Ended</span><ol aria-hidden="true"><li data-unit="d">days</li><li data-unit="h">hours</li><li data-unit="m">minutes</li><li data-unit="s">seconds</li></ol></div><span data-part="meta">Organizer: <span>Harbour Web Society</span></span><p data-part="price"><span>Early bird</span> DKK 1,995</p><p data-part="price"><span>Standard</span> DKK 2,995</p><nav data-part="actions"><a class="ui-button" data-variant="accent" data-icon="event-available" href="#">Get tickets</a></nav></ui-content>
+			</cq-box>
+		</ui-card>
+		<!-- A sale (SaleEvent) counting down to its last day — docs/content.md § Countdown -->
+		<ui-card id="schema-sale" variant="col" media="asr(4/3) sticker(te) sticker(red-700) sticker(2xl) sticker(sh:spark)">
+			<cq-box>
+				<ui-media><img src="/assets/images/silkgown.png" alt="Four long silk dresses in blue, red, green and black" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=240,height=180/assets/images/silkgown.png 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=320,height=240/assets/images/silkgown.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=480,height=360/assets/images/silkgown.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=560,height=420/assets/images/silkgown.png 560w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=720,height=540/assets/images/silkgown.png 720w" sizes="auto, (min-width: 540px) min(50vw, 512px), 100vw" loading="lazy" decoding="async"><ui-sticker><strong>30%</strong><small>OFF</small></ui-sticker><ui-chip data-type>SaleEvent</ui-chip></ui-media>
+				<ui-content><small data-part="eyebrow">Winter sale</small><h3 data-part="headline">30% off all dresses</h3><p data-part="summary">Every dress in the shop, in every size, online and in store, while stock lasts.</p><span data-part="meta">Dec 1, 2026 – Feb 28, 2027 · <span><span>Harbour Atelier</span><span>, <span>Copenhagen</span></span></span></span><div data-part="countdown"><time datetime="2027-03-01T00:00:00">Ends February 28, 2027</time><span data-when="before" aria-hidden="true">Ends in</span><span data-when="after">Ended</span><ol aria-hidden="true"><li data-unit="d">days</li><li data-unit="h">hours</li><li data-unit="m">minutes</li><li data-unit="s">seconds</li></ol></div><nav data-part="actions"><a class="ui-button" data-variant="accent" data-icon="shopping-cart" href="#">Shop dresses</a></nav></ui-content>
+			</cq-box>
+		</ui-card>
 		<ui-card variant="col" media="asr(16/9) chip(te)">
 			<cq-box>
 				<ui-media><img src="/assets/images/websummit.png" alt="Conference stage with purple lights" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=240,height=135/assets/images/websummit.png 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=320,height=180/assets/images/websummit.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=480,height=270/assets/images/websummit.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=560,height=315/assets/images/websummit.png 560w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=720,height=405/assets/images/websummit.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=1200,height=675/assets/images/websummit.png 1200w" sizes="auto, (min-width: 540px) min(50vw, 512px), 100vw" loading="lazy" decoding="async"><ui-chip data-type>Event</ui-chip></ui-media>
@@ -2168,6 +2182,8 @@
 	<!-- optional — docs/schema.md § The two end-of-body scripts -->
 	<script type="module" src="../video.min.js"></script>
 	<script type="module" src="../carousel.min.js"></script>
+	<!-- optional — the two countdown cards. Without it they show their date. docs/content.md § Countdown -->
+	<script type="module" src="../countdown.min.js"></script>
 	<!-- optional — /ui/save/readme.md § Toggling -->
 	<script type="module" src="/ui/save/save.min.js"></script>
 	<!-- optional — the two ItemList cards. Without it their <ui-map> keeps the no-JS

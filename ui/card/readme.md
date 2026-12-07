@@ -355,6 +355,8 @@ import '@browser.style/card/carousel.js';  // loop clones · autoplay · pause-o
 import '@browser.style/card/video.js';     // embed facades · media commands · vid() · <ui-play>
 ```
 
+A card with a countdown (an event's or an offer's date, [content.md § Countdown](docs/content.md#countdown)) needs one more, also outside `index.js`: `import '@browser.style/card/countdown.js'` (or `countdown.min.js`, 0.5 kB) writes the seconds left once, and CSS counts. Without it the card shows the date in words.
+
 Separately, `import '@browser.style/card/ui-media-srcset.js'` upgrades each `<ui-media>` `<img>` — `loading`/`decoding`/`sizes="auto"` always, plus a host-gated Cloudflare `srcset` on `*.browser.style` (heights from `asr()`). Author `src`s **root-relative** (`/assets/images/foo.png`) so they load from disk in dev and gain the transformed `srcset` in production — no hardcoded domain. Force it locally with `cdn="on"`. (Transitional, and deliberately outside `index.js` — drop it once srcset is server-side rendered.) Full detail in **[media.md](docs/media.md)**.
 
 ```html
