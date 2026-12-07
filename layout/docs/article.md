@@ -437,6 +437,76 @@ Every family has a demo page with all its variants:
 [circle](https://v4.browser.style/layout/dist/circle.html) ·
 [auto](https://v4.browser.style/layout/dist/autofit.html).
 
+### Subgrid — lining up the rows *inside* the items
+
+Here's a problem every card grid has. Three cards, each with an image, a title and a meta
+line. One title wraps onto three lines, and its meta line drops lower than its neighbours':
+
+![Three cards; the middle card's meta line sits lower than the others](assets/subgrid-off.jpg)
+
+The cards are grid items, but their *insides* aren't. Each card is its own little stack, and
+doesn't know how tall the title next door is. CSS has the answer: `grid-template-rows:
+subgrid` lets an item borrow its parent's rows. So I made it a breakpoint token:
+
+```html
+<lay-out md="columns(3) subgrid" subgrid="3">
+```
+
+Why a token *and* an attribute? Because they answer two different questions. The token says
+*from which breakpoint* — subgrid only makes sense when the cards sit side by side, so on a
+phone, where they stack, there's nothing to line up. The `subgrid="3"` attribute says *how
+many rows* each card spans: image, title, meta. That number doesn't change with the
+viewport, so it's one value:
+
+```css
+@layer layout.md {
+  lay-out[md~="subgrid"] {
+    --_subgrid: on;
+    --_sg: attr(subgrid type(<integer>), 1);
+    grid-template-rows: repeat(var(--_sg), auto);
+  }
+}
+@container style(--_subgrid: on) {
+  lay-out > :not(lay-out) {
+    container-type: normal;
+    display: grid;
+    grid-row: span var(--_sg, 1);
+    grid-template-rows: subgrid;
+  }
+}
+```
+
+The breakpoint layer only flips a flag. The rule that does the work is written *once*, behind
+a container style query, so it costs nothing per breakpoint. And now every title shares one
+row, as tall as the longest title:
+
+![The same three cards; all meta lines line up](assets/subgrid-cards.jpg)
+
+There's a catch with real cards, though. Subgrid only reaches the *direct* children of the
+grid, and a `<ui-card>` keeps its title two wrappers deep, inside `<cq-box>` and
+`<ui-content>`. Every wrapper breaks the chain. So the card has a `sub` variant that dissolves
+the wrappers with `display: contents` — but only while the layout's flag is on:
+
+```html
+<ui-card variant="col sub" media="asr(16/9)">
+```
+
+`sub` names no breakpoint. It *follows* the layout: move the token from `md` to `xl`, and
+the cards follow without a single change. Nice!
+
+Like every breakpoint token, subgrid is a one-way street: once a breakpoint turns it on, the
+larger ones keep it.
+
+**`items(fill)` — the first card sets the height.** A related problem: a wide card next to
+two narrow ones, all with different image ratios. `lg="ratio(50:25:25) items(fill)"` lets the
+first card set the row height, and the cards after it drop their image ratio and let the
+image fill whatever the row leaves after their text:
+
+![A wide card next to two narrow ones; all three images end on the same line](assets/items-fill.jpg)
+
+The other `items()` values — `start`, `center`, `end`, `stretch` — are plain `align-items`,
+and can change at every breakpoint.
+
 ---
 
 ## Part 4: Spacing, bands and widths
@@ -585,6 +655,9 @@ together with the grid, so every layout pattern keeps its item placement:
 </lay-out-group>
 ```
 
+The header has two other arrangements: `content="hdr(ctr)"` stacks and centres it, and
+`content="hdr(spl)"` puts the title in the first half and the text and link in the second.
+
 ---
 
 ## Part 5: Generating the CSS
@@ -623,8 +696,11 @@ The same JSON drives three more things:
 
 - **Icons.** Each variant has an `icon` array of boxes, and the builder draws the little
   SVG pictograms you see on the demo pages and in the CMS editors.
-- **Responsive images.** `"srcset": "50%,50%,100%"` says how wide each child is, so the
-  build can generate `sizes` for the images in each cell.
+- **Responsive images.** `"srcset": "50%,50%,100%"` says how wide each child is. From the
+  breakpoint attributes, `generateSrcsets()` writes a compact `srcsets="540:50%;720:50%,50%,100%@1024"`,
+  and `calculateSizes()` turns that into the `sizes` attribute for each child's `<img>` —
+  `(min-width: 720px) min(50vw, 512px), …` — on the server, so the browser picks the right
+  file before it has laid out a single box.
 - **The demo pages** themselves.
 
 ### Trimming — and catching typos
@@ -925,9 +1001,48 @@ lay-out[overflow] {
 ```
 
 So `md="columns(2)" lg="columns(4)" overflow` shows two items at a time on a tablet and four
-on a desktop. `overflow="preview"` leaves room for a peek of the next item,
-`overflow="preview until(lg)"` scrolls *below* `lg` and shows the grid from `lg` up, and
+on a desktop. `overflow="preview"` leaves room for a peek of the next item, and
 `media="nav"` adds native `::scroll-button()` arrows and `::scroll-marker` dots.
+
+**A carousel *until* a breakpoint.** A row of eight cards is a fine carousel on a phone, but
+on a desktop I'd rather see all eight at once. That's the one exception to the one-way rule —
+and it lives on the `overflow` attribute, not on a breakpoint:
+
+```html
+<lay-out md="columns(2)" lg="grid(4a)" overflow="preview until(lg)">
+```
+
+Below `lg` it scrolls — one item and a peek on a phone, two from `md`. From `lg` up, it's a
+plain `grid(4a)` with every item visible:
+
+![Phone: one item and a peek](assets/carousel-until-xs.png)
+
+![Tablet: two items and a peek](assets/carousel-until-md.png)
+
+![Desktop: all eight items in grid(4a)](assets/carousel-until-lg.png)
+
+The build emits one reset per breakpoint, in that breakpoint's layer, which undoes
+everything `[overflow]` added:
+
+```css
+@layer layout.lg {
+  lay-out[overflow*="until(lg)"] {
+    animation: none;          /* the fade's scroll timeline */
+    display: grid;
+    mask: none;
+    overflow: visible;
+    scroll-snap-type: none;
+    /* … and the control band's padding */
+  }
+  lay-out[overflow*="until(lg)"]::scroll-button(*) {
+    display: none;
+  }
+}
+```
+
+So what's with that last rule? Chromium keeps generating `::scroll-button()` arrows on a box
+that no longer scrolls, so arrows would sit next to a grid with nowhere to go. The scroll markers disappear on their
+own. `until()` takes `md`, `lg`, `xl` or `xxl`.
 
 ---
 

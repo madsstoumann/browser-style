@@ -86,6 +86,45 @@ The muted parts of a card, such as the byline and the date, are mixed from the c
 colour, so they stay readable on every theme. Each palette pair is checked for WCAG AA
 contrast. The full reference is [base/theme.md](../../base/theme.md).
 
+### Your own colours
+
+Change a step of the palette by setting its two custom properties, the colour and the text
+colour that goes on it. Every theme, chip and tint that uses the step follows:
+
+```css
+:root {
+  --color-green-300: light-dark(oklch(85% 0.17 150), oklch(50% 0.15 150));
+  --color-green-300-text: light-dark(#000, #fff);
+}
+```
+
+Point `accent` at another hue the same way, step by step:
+`--color-accent-300: var(--color-violet-300)`.
+
+To add a brand hue, such as `brand-300`, add it to `ui/base/palette.json` and run
+`node scripts/build-palette.js`. The build writes the colours and every rule that makes the
+new name work in `theme=`, in the furniture tokens and in `tnt()`, and prints a contrast
+report. See [theme.md § Change or add a hue](../../base/theme.md#change-or-add-a-hue).
+
+### Site-wide card defaults
+
+A few custom properties set the house style of every card, from `:root`:
+
+| Property | Sets |
+|---|---|
+| `--ui-card-radius-base` | Card corners |
+| `--ui-card-shadow-base` | Card shadow |
+| `--ui-card-bg-base` | Card surface |
+| `--ui-card-gap` | Gap between the media and the text |
+| `--ui-content-heading-transform` | Headline case, such as `uppercase` |
+| `--ui-content-heading-tracking` | Headline letter spacing |
+| `--ui-content-headline-hover` | The headline's decoration when the card link is hovered, such as `underline` |
+| `--ui-content-label-ink` | The colour of the `label` part |
+
+A token on the card, such as `rds()` or `hl(caps)`, still wins. The full lists are in
+[ui-card-tokens.md § Site defaults](ui-card-tokens.md#site-defaults) and
+[content.md § Site defaults](content.md#site-defaults--hooks-a-theme-sets-on-root).
+
 Demos: the [card gallery](https://v4.browser.style/ui/card/demo/cards.html) has text over
 media, glass and dark cards, and
 [options-media.html](https://v4.browser.style/ui/card/demo/options-media.html) every theme.

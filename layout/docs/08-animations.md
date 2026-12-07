@@ -146,8 +146,26 @@ after the last animated section, and a full viewport when it animates on exit:
 The demo pages end with a spacer for this: `50dvh`, or `100dvh` on the pages with exit
 animations.
 
+### Intensity and distance
+
+A number in the brackets makes an effect stronger: `fade-up(2)` travels twice as far as
+`fade-up()`, and `fade-up(3)` three times. The distances themselves are custom properties, so
+you can tune one section:
+
+```html
+<lay-out animate="fade-up(2)" style="--animate-ty: 60px">  <!-- 2 × 60px = 120px -->
+```
+
+| Property | Default | Used by |
+|---|---|---|
+| `--animate-ty` | `110px` | Up and down effects |
+| `--animate-tx` | `55px` | Left and right effects |
+| `--animate-dg` | `100deg` | Flips |
+| `--animate-zi` / `--animate-zo` | `0.6` / `1.2` | Zoom in and zoom out start scale |
+
 The `easing` attribute picks a curve from base's easing tokens:
-`easing="ease-spring-1"`.
+`easing="ease-spring-1"`. Both are on the
+[Easing and intensity](https://v4.browser.style/layout/dist/animate-easing.html) demo page.
 
 ## Reveal layers with `stack(reveal)`
 

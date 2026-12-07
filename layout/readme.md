@@ -556,12 +556,9 @@ For enhanced functionality with automatic srcset generation:
 import '@browser.style/layout/src/components/layout/index.js'
 ```
 
-This registers a `<lay-out>` web component that:
-- Automatically generates `srcsets` from breakpoint attributes
-- Adds `sizes` attributes to child images
-- Works with responsive image loading
-
-**Example:**
+This registers a `<lay-out>` element that writes a `srcsets` attribute, generated from its
+breakpoint attributes, as it connects. Pass that value and a child's index to
+`calculateSizes()` (`@browser.style/layout/srcsets`) for the child's `<img sizes>`:
 
 ```html
 <lay-out md="columns(2)" lg="grid(3a)">
@@ -575,10 +572,9 @@ This registers a `<lay-out>` web component that:
 </script>
 ```
 
-The component automatically:
-1. Generates `srcsets="540:50%;720:50%,50%,100%@1024"`
-2. Adds `sizes` to all child `<img>` elements
-3. Optimizes image loading based on layout
+The element sets `srcsets="540:50%;720:50%,50%,100%@1024"`; for server-rendered pages, call
+`generateSrcsets()` and `calculateSizes()` at build time instead. Guide:
+[Configuration § Responsive images](https://github.com/madsstoumann/browser-style/blob/v4/layout/docs/10-configuration.md#responsive-images-srcsets-and-sizes).
 
 ---
 

@@ -111,6 +111,31 @@ grid.insertAdjacentHTML('beforeend', renderCard(recipe, presets));
 
 Every value from the content is escaped, so the output is safe to insert into the page.
 
+## From teaser to article page
+
+The same content renders as a teaser card and as the full article: swap the preset. The
+`prose-article` preset shows the `body` text instead of the summary and lifts the byline
+above it, and `prose-article-gate` adds a paywall fade (`content="gate"`) for a subscriber
+article.
+
+The card CSS turns on cross-document view transitions, so a teaser can morph into its
+article page and back. Give the teaser and the article page the same names with
+`data-view`, one for the card and one for its image:
+
+```html
+<!-- the teaser, on the list page -->
+<ui-card data-view="card-news-1">…<img data-view="hero-news-1" …>…</ui-card>
+
+<!-- the article page -->
+<article data-view="card-news-1">…<img data-view="hero-news-1" …>…</article>
+```
+
+`data-view` becomes the element's `view-transition-name`. Set the timing with
+`--ui-card-vt-duration` and `--ui-card-vt-easing`. With `prefers-reduced-motion`, pages
+change without the morph. The
+[view transition demo](https://v4.browser.style/ui/card/demo/article.render.html) links three
+teasers to their pages, all rendered by `demo/articles/build.js`.
+
 ## Structured data
 
 By default the renderer writes schema.org **microdata** into the markup: `itemscope`,

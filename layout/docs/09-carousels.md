@@ -66,6 +66,35 @@ and 1000px.*
 other `overflow` tokens (`preview`, `fade`, `center`, `gaps` …) and the `media` controls switch off
 with the scrolling, and the layout's own spacing tokens apply.
 
+## Sizing the peek and the fade
+
+The `preview` sizes are custom properties, so you can change them for a whole site or for one
+carousel:
+
+```css
+lay-out[overflow] {
+  --layout-preview-size: 80px;      /* preview */
+  --layout-preview-xs-size: 32px;   /* preview-xs; also -sm, -lg, -xl and -2xl (default 25%) */
+}
+```
+
+`fade` uses the preview size as its edge width. Set `--ui-scroll-fade-size-s` and
+`--ui-scroll-fade-size-e` on the `<lay-out>` itself to give the start and end edges their own
+width.
+
+## Dragging with a mouse
+
+Touch screens and trackpads scroll a carousel sideways out of the box. For mouse users, add
+the small drag script, and the carousel follows the pointer when it is dragged. Clicks on
+links, arrows and dots still work, because a drag starts only after the pointer has moved
+6px:
+
+```html
+<script src="@browser.style/layout/polyfills/overflow-drag.js"></script>
+```
+
+It works for every `<lay-out overflow>` on the page, including ones added later.
+
 ## Controls: arrows and dots
 
 Controls are set with the `media` attribute, using the same tokens as image carousels in

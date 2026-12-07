@@ -89,6 +89,34 @@ How it fits together:
 - **Header width:** the header lines up with the grid. Add `data-bleed` to the
   `<ui-content>` to let it span the whole band.
 
+### Header arrangements: `hdr()`
+
+By default the title sits at the start and the link at the end of the header. Add `hdr()` to
+the header's `content` attribute for one of two other arrangements:
+
+| Token | Arrangement |
+|---|---|
+| `hdr(ctr)` | Label, title, text and link stacked and centred, link last |
+| `hdr(spl)` | Label and title in the first half, text and link in the second. One column under 30rem |
+
+```html
+<lay-out-group>
+  <ui-content content="hdr(spl)">
+    <small data-part="eyebrow">…</small>
+    <h2 data-part="headline">Title on the left</h2>
+    <p data-part="summary">Text and link on the right half…</p>
+    <a data-part="link" href="#">Read more →</a>
+  </ui-content>
+  <lay-out md="columns(2)">…</lay-out>
+</lay-out-group>
+```
+
+![A header split in two: label and title on the left, text and link on the right, above two items](assets/section-hdr-spl.png)
+
+*Screenshot: [`section.html`](https://v4.browser.style/layout/dist/section.html) at 1000px.*
+
+`hdr()` arranges a section header only. A card's own `<ui-content>` ignores it.
+
 ### A boxed section
 
 Without `bleed`, a themed group is a box in the content column. Add `border` for an outline

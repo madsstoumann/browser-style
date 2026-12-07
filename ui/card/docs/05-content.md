@@ -44,6 +44,129 @@ markup works.
 The full list, with the parts structured data uses, is in
 [content.md § Parts](content.md#parts-data-part).
 
+## Parts with extra powers
+
+Some parts do more than set type. The cards on the
+[Schema.org demo page](https://v4.browser.style/ui/card/demo/schema.html) use all of them.
+
+### Icons on list rows and buttons
+
+`data-icon` on a list row replaces its bullet with an icon. The icon is the row's marker, so
+it takes the row's colour, and screen readers read the text only:
+
+```html
+<ul data-part="list">
+  <li data-icon="king-bed">2 × Queen</li>
+  <li data-icon="bathtub">2 bathrooms</li>
+</ul>
+```
+
+Put `data-icon` on the `<ul>` to give every row the same icon. A button takes one too, before
+its text, or after it with `data-icon-at="end"`:
+
+```html
+<a class="ui-button" data-icon="shopping-cart">Add to cart</a>
+<a class="ui-button" data-icon="chevron-right" data-icon-at="end">Read more</a>
+```
+
+The icons come from an icon font, which is an opt-in sheet (see
+[Getting started](02-getting-started.md)). Without it, list rows keep their normal bullet.
+The names are in [`ui/icon/icons.json`](../../icon/icons.json), written in kebab-case.
+
+### Checked, crossed and priced lists
+
+| `data-variant` on the list | Rows |
+|---|---|
+| `checked` | A ✓ before every row: what is included |
+| `crossed` | A ✗ before every row, in a muted colour: what is not included |
+| `menu` | Name, an optional label chip and a price on one line, with the prices lined up. A `<small>` adds a description below |
+
+### Key and value
+
+A `<strong data-part="key">` inside a meta line makes a bold label, for runs like credits or
+recipe times:
+
+```html
+<p data-part="meta">
+  <strong data-part="key">Prep:</strong> 15 min ·
+  <strong data-part="key">Cook:</strong> 20 min
+</p>
+```
+
+### A number that counts up
+
+A `<data>` with `data-count` inside a `stat` part counts up from zero when the card scrolls
+into view, in CSS alone. The real number stays in the text, so readers, search engines and
+screen readers get it as written:
+
+```html
+<p data-part="stat">
+  <small>About</small>
+  <data value="3200" data-count="0" data-digits="4" data-group="," style="--ui-content-count-to: 3200">3,200</data>
+</p>
+```
+
+![A dark card with the number 3,200 in large type, a label above and a source line below](assets/guide/count.jpg)
+
+*Screenshot: [`schema.html`](https://v4.browser.style/ui/card/demo/schema.html), the fact card,
+after the count.*
+
+| Attribute or property | What it is |
+|---|---|
+| `data-count` | The number of decimals: `0`, `1` or `2` |
+| `data-digits` | The number of whole digits, so the count keeps its width |
+| `data-sep`, `data-group` | The decimal and thousands signs, as your language writes them |
+| `--ui-content-count-to` | The number as a whole number, without its decimal sign: `918` for 91.8 |
+| `--ui-content-count-from` | Where the count starts. Higher than `-to` counts down |
+
+With `prefers-reduced-motion`, the number shows straight away. The renderer writes all of
+this for a fact card.
+
+### A countdown
+
+An event or an offer can count down to its date. The part holds the date in words, and
+`countdown.min.js` adds the days, hours, minutes and seconds:
+
+```html
+<div data-part="countdown" data-end="2027-05-20T17:00:00+02:00">
+  <time datetime="2027-05-19T09:00:00+02:00">Starts May 19, 2027, 09:00 UTC+2</time>
+  <span data-when="before" aria-hidden="true">Starts in</span>
+  <span data-when="after">On now</span>
+  <span data-when="ended">Ended</span>
+  <ol aria-hidden="true"><li data-unit="d">days</li><li data-unit="h">hours</li><li data-unit="m">minutes</li><li data-unit="s">seconds</li></ol>
+</div>
+<script type="module" src="@browser.style/card/countdown.min.js"></script>
+```
+
+![The text of an event card on a dark theme, with "Starts in" above four tiles: days, hours, minutes and seconds](assets/guide/countdown.jpg)
+
+*Screenshot: [`schema.html`](https://v4.browser.style/ui/card/demo/schema.html), the event
+countdown card.*
+
+The script reads the dates once. From then on, CSS counts the seconds, and swaps the word
+("Starts in", "On now", "Ended") when a date passes. `data-end` is optional. Without the
+script, and with `prefers-reduced-motion`, the part shows the date in words.
+
+### Tags as chips
+
+`data-part="tags"` takes plain links, which become grey pills, or `<ui-chip>`s, which take
+every chip option, such as `theme="green-200"`:
+
+```html
+<span data-part="tags">
+  <ui-chip><a href="/pasta">Pasta</a></ui-chip>
+  <ui-chip theme="green-200">Vegetarian</ui-chip>
+</span>
+```
+
+### A quiz that grades itself
+
+In an `options` list of radio buttons, each option can carry a verdict chip with
+`data-verdict="correct"` or `"wrong"`. The chips stay hidden until the reader picks an
+option, and then only the chosen option shows its verdict, all in CSS. See the
+[quiz demo](https://v4.browser.style/ui/card/demo/schema.quiz.html) and
+[content.md § Options](content.md#options--quiz-grading-is-css-only).
+
 ## Four type groups
 
 The parts belong to four groups, and one token styles a whole group:

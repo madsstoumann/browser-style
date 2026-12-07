@@ -457,10 +457,8 @@ applySrcsets('lay-out', srcsetMap, srcsetConfig);
 import '@browser.style/layout/src/components/layout/index.js';
 ```
 
-Provides:
-- Automatic srcset generation from breakpoint attributes
-- Adds `sizes` attributes to child images
-- Works with responsive image loading
+Writes a `srcsets` attribute generated from the breakpoint attributes. It does not touch
+child images: `sizes` comes from `calculateSizes(srcsets, index)` (`src/srcsets.js`).
 
 ## Custom Configuration
 

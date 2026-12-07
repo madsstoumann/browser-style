@@ -69,6 +69,28 @@ correctly in a right-to-left page too.
 
 `auto` and `loop` need `carousel.js` (part of `index.js`). `stagger` is CSS only.
 
+### Several cards on one slide
+
+Every direct child of the frame is a slide, so a wrapper makes a group of cards one slide.
+A `<lay-out>` is the easiest wrapper, because it arranges the cards too:
+
+```html
+<ui-media media="nav stagger crd(rise) ani(fall) pages">
+  <lay-out md="columns(3)" stagger> …three cards… </lay-out>
+  <lay-out md="columns(3)" stagger> …three cards… </lay-out>
+</ui-media>
+```
+
+- **`pages`** handles phones. Below 540px, where `columns(3)` would stack three cards into one
+  tall slide, each page opens up and every card becomes its own slide, with its own dot.
+- **`crd()`** brings the cards of a slide in one after the other, and **`ani()`** the text
+  inside each card, continuing from the card's position. Both take the stagger words above,
+  and an `ani()` on one card gives its text its own effect.
+- **`--ui-media-gap`** on the frame puts space between the slides.
+
+A `<lay-out>` page is a CSS-only slide: `auto` and `loop` skip it. For those, wrap each group
+in a `<ui-slide>` or a `<div>` with a layout of its own.
+
 Demos: [media.carousel.html](https://v4.browser.style/ui/card/demo/media.carousel.html) and
 the [carousel builder](https://v4.browser.style/ui/card/demo/media.carousel.builder.html),
 which writes the `media=` string for you.

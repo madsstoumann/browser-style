@@ -155,6 +155,23 @@ Demo: [media.shape.html](https://v4.browser.style/ui/card/demo/media.shape.html)
 - **`clip`** clips a frame with `clip-path` to its corner radius, which holds while a
   carousel scrolls. Put it on the `<ui-media>` itself; on the card it does nothing.
 
+## Maps and embeds
+
+The frame styles an `<iframe>` like an image, so an embedded map or video takes `asr()`,
+`rds()`, shapes, furniture and the lightbox with nothing added:
+
+```html
+<ui-media media="asr(16/9)">
+  <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=…&amp;marker=55.7076,12.5993"
+          title="Map of Nordhavn Studio" loading="lazy"></iframe>
+</ui-media>
+```
+
+From data, a media item `{ "mediaType": "map" }` makes the renderer build the map from the
+card's coordinates. For many points on one map, with clusters, use `<ui-map>` from
+[`@browser.style/map`](../../map/readme.md) inside the frame instead. Details:
+[media.md § Map](media.md#map--the-frame-as-an-embedded-map).
+
 ## Images: loading and srcset
 
 Images in a frame are lazy by default. `load(eager)` loads the first image straight away

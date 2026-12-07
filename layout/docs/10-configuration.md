@@ -168,6 +168,43 @@ from that content:
 families that must be listed by name and the attributes to validate, and a prompt for an AI
 agent that builds the generator.
 
+## Responsive images: `srcsets` and `sizes`
+
+An image in a three-column row is a third as wide as an image in a one-column row, so it
+needs a smaller file. Every layout variant knows how wide each of its children is (the
+`srcset` key in its JSON), and the package turns that into the `sizes` attribute your
+`<img>` elements need.
+
+It takes two steps. First, describe the layout's widths in a `srcsets` attribute. You can
+write it yourself, or have it generated from the breakpoint attributes:
+
+```js
+import { srcsetMap, srcsetConfig } from '@browser.style/layout/maps';
+import { generateSrcsets, calculateSizes } from '@browser.style/layout/srcsets';
+
+generateSrcsets({ md: 'columns(2)', lg: 'grid(3a)' }, srcsetMap, srcsetConfig);
+// "540:50%;720:50%,50%,100%@1024"
+```
+
+Read it as: from 540px, each item is 50% wide; from 720px, the first two are 50% and the third
+100%; and the layout is never wider than 1024px.
+
+Second, ask for the `sizes` value of each child by its index:
+
+```js
+calculateSizes('540:50%;720:50%,50%,100%@1024', 0);
+// "(min-width: 720px) min(50vw, 512px), (min-width: 540px) min(50vw, 512px), 100vw"
+```
+
+Use both at build time or on the server, so the page ships with finished `<img sizes>`. In
+the browser, `applySrcsets('lay-out', srcsetMap, srcsetConfig)` adds `srcsets` to every
+`<lay-out>` on the page, and the optional `<lay-out>` element
+(`import '@browser.style/layout/components'`) adds it to each one as it connects.
+
+`srcsetMap` comes from `layouts-map.js`, which is generated from the config (`npm run
+build:maps`). With your own config and layouts, generate your own map and pass it in, or call
+`LayOut.initialize(srcsetMap, srcsetConfig)` for the element.
+
 ## Adding your own layouts
 
 A layout family is a JSON file in a `layouts/` folder next to your config. Each variant

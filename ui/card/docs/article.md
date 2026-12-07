@@ -233,6 +233,51 @@ Every text line gets `text-box: cap alphabetic`, so the space above a line is me
 the top of the *capital letters*, not from an invisible half-leading. The padding finally
 looks like the padding in the design file. Nice!
 
+### Parts that do more
+
+A few parts turned out to need more than type.
+
+**Icons on list rows.** `<li data-icon="bathtub">2 bathrooms</li>` swaps the bullet for an
+icon. My first idea was a `::before` with a mask — but generated content lands in the
+element's *accessible name*, so a screen reader announced a private-use character in front of
+every row. A `::marker` is never announced, so the icon became the marker:
+
+```css
+li[data-icon] { list-style-type: var(--icon); }
+```
+
+`--icon` is a *string* — the icon's codepoint in an icon font — and a string is a valid
+`list-style-type`. So what's the catch? `::marker` accepts almost nothing: `mask`,
+`vertical-align`, `transform` and `translate` are all dropped. There's no way to nudge the
+glyph into place from CSS, so the icons are shifted up by about 0.17em *inside the font*, at
+build time. Phew!
+
+**A number that counts up.** A fact card's big number counts from zero when the card scrolls
+into view — in CSS. The trick is an `@property` registered as an `<integer>`, which CSS can
+animate, and `counter()`, which can print it:
+
+```css
+@property --ui-content-count { syntax: "<integer>"; inherits: false; initial-value: 0; }
+
+data[data-count] {
+  counter-reset: ui-count-i var(--ui-content-count);
+  -webkit-text-fill-color: transparent;  /* the real "3,200" stays in the text */
+  &::before { content: counter(ui-count-i) / ""; }
+}
+@keyframes ui-count { from { --ui-content-count: 0; } }
+```
+
+The real number stays in the text, transparent, so a screen reader and a search engine get
+"3,200", never a frame of the count. The animated counter is painted on top, with empty
+alt text. The real version also splits thousands and decimals with `mod()` and pads the digits,
+so the number never changes width while it counts.
+
+**A countdown.** Same idea, counting *down*, in seconds: one integer, split into days, hours,
+minutes and seconds with `round()` and `mod()`. CSS has no clock, though, so a tiny script
+(0.5 kB) reads the `<time datetime>` once and writes the seconds left. After that, nothing
+touches the page — the words "Starts in", "On now" and "Ended" swap with `visibility`
+animations, delayed by the same number of seconds.
+
 ### The second language: `content=`
 
 ```html
@@ -483,6 +528,45 @@ markup, same tokens, no `.card--sidebar` modifier — the cell width *is* the mo
 Since `<lay-out>` is deliberately *not* a container, the card's queries always measure the card
 itself, never the grid around it.
 
+### Lining up the rows — subgrid, in two hops
+
+Three cards in a row, three titles of different lengths, and the buttons below them end up at
+three different heights. The layout system can make its children share its rows from a
+breakpoint up, with `subgrid` — but subgrid only reaches the *direct* children, and a card keeps
+its title two wrappers deep, in `<cq-box>` and `<ui-content>`. So the card has a `sub` variant:
+
+```html
+<lay-out lg="columns(3) subgrid" subgrid="4">
+  <ui-card variant="col sub" media="asr(16/9)">…</ui-card>
+  …
+</lay-out>
+```
+
+While the layout's flag is on, `sub` dissolves the wrappers with `display: contents`, and the
+image, eyebrow, headline and actions become the card's own grid items. The flag is a
+non-inheriting registered property on the `<lay-out>`, and a style query asks the *parent* of
+the element it styles. `<cq-box>`'s parent is the card, which doesn't have the flag. So it takes
+two hops:
+
+```css
+/* hop 1 — the card asks its parent, the <lay-out> */
+@container style(--_subgrid: on) {
+  :where(lay-out) > :where(ui-card):where([variant~="sub"]) { --_sub: 1; }
+}
+/* hop 2 — --_sub inherits, so the wrappers can ask the card */
+@container style(--_sub: 1) {
+  :where(ui-card[variant~="sub"]) > cq-box,
+  :where(ui-card[variant~="sub"]) > cq-box > ui-content { display: contents; }
+}
+```
+
+The nice part: `sub` names no breakpoint. Move the layout's `subgrid` from `lg` to `xl`, and the
+cards follow.
+
+Its sibling is `items(fill)`. In `lg="ratio(50:25:25) items(fill)"`, the first card sets the row
+height, and the others drop their image ratio and let the image fill what's left after their
+text — so three different ratios end on one line.
+
 ---
 
 ## Part 5: Text over the image
@@ -569,6 +653,13 @@ So a muted byline is muted on a light card *and* on a dark card, without a singl
 rule. The palette itself is generated from one JSON file, and every colour pair is checked for
 WCAG AA contrast.
 
+That JSON file is also how a brand gets its own colours. Add a `brand` hue with eleven steps,
+run the build, and `theme="brand-300"`, `chip(brand-700)` and `tnt(brand-500)` all work — the
+build writes the colour variables, every rule that needs them, and a contrast report. To nudge
+one existing step, set its two custom properties, the colour and the text colour on it, on
+`:root`. And a handful of `-base` hooks — `--ui-card-radius-base`, `--ui-card-shadow-base`,
+`--ui-card-bg-base` — set the house style of every card, while a token on a card still wins.
+
 > **A trap: muted compounding.** A `color-mix()` of `currentColor` inside an element whose
 > `currentColor` is *already* muted lands at 0.65 × 0.65 ≈ 0.42 of the original. It looks fine
 > on a white card and fails contrast on a tinted one. Mix from the *ink*, not from an
@@ -628,6 +719,17 @@ Without it, the carousel is still a perfectly good swipeable scroller.
 
 `loop` and `auto(4s)` (autoplay) are progressive enhancement — a few lines of JavaScript that
 do nothing if they're not loaded.
+
+**Staggered slides.** Add `stagger`, and each slide's text cascades in as the slide snaps into
+view. Every slide is a `scroll-state` container, and its children wait in their start state
+until `@container scroll-state(snapped: inline)` says the slide has arrived. It's a transition,
+not a scroll-linked animation, so it plays the same on a swipe, an arrow click or autoplay.
+`ani(lft)`, `ani(zom)`, `ani(blr)` and friends pick the effect.
+
+A slide can hold a whole grid of cards, too — a `<lay-out>` per page. Then `crd()` cascades the
+*cards*, and `ani()` the text inside each card, continuing from the card's position. And
+`pages` handles phones: below 540px, where three columns would stack into one tall slide, each
+page dissolves with `display: contents`, and every card becomes its own slide, with its own dot.
 
 ### Fixed furniture
 

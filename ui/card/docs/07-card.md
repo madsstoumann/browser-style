@@ -81,18 +81,38 @@ Writing the configuration on the card keeps the inner elements clean:
 
 When cards sit side by side, their headlines and buttons rarely line up, because each card's
 text has a different length. Give the `<lay-out>` the `subgrid` token and each card the `sub`
-token, and the cards share rows:
+token, and the cards share rows. `subgrid="N"` is the number of rows each card spans: one
+for the image and one per text part:
 
 ```html
-<lay-out lg="columns(3) subgrid">
-  <ui-card variant="sub">…</ui-card>
-  <ui-card variant="sub">…</ui-card>
-  <ui-card variant="sub">…</ui-card>
+<lay-out lg="columns(3) subgrid" subgrid="4">
+  <ui-card variant="col sub">…</ui-card>   <!-- image, eyebrow, headline, actions -->
+  <ui-card variant="col sub">…</ui-card>
+  <ui-card variant="col sub">…</ui-card>
 </lay-out>
 ```
 
 `sub` follows whichever breakpoint the layout turns `subgrid` on at, so the card needs no
-breakpoint of its own.
+breakpoint of its own. While the rows are shared, the space between the parts is the
+layout's row gap (`rg()`), and the card's `md:` and `lg:` tokens pause. The layout guide shows
+it step by step: [Lining up the rows inside cards](../../../layout/docs/04-layouts.md#lining-up-the-rows-inside-cards-subgrid).
+
+### Filling the row: `items(fill)`
+
+In a row of cards with different image ratios, `items(fill)` on the layout lets the first card
+set the row height. The cards after it drop their image ratio, and their images fill what the
+row leaves after the text:
+
+```html
+<lay-out lg="ratio(50:25:25) items(fill)">
+  <ui-card media="asr(3/2)">…</ui-card>
+  <ui-card media="asr(3/4)">…</ui-card>
+  <ui-card media="asr(3/4)">…</ui-card>
+</lay-out>
+```
+
+It expects the media above the text (`col`). See
+[Aligning items in a row](../../../layout/docs/04-layouts.md#aligning-items-in-a-row-items).
 
 Demos: [options.html](https://v4.browser.style/ui/card/demo/options.html) shows the layout
 and text options, and

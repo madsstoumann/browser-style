@@ -351,17 +351,120 @@ the two look the same.
 
 ![auto(fill): three items keep their column width, the rest of the row stays empty](assets/family-auto-fill.png)
 
-## Other layout attributes
+## Lining up the rows inside cards: `subgrid`
 
-These work alongside any layout:
+In a row of cards, every card is its own little stack of image, title and meta line. When
+one title wraps onto three lines, its meta line drops lower than its neighbours'. Add the
+`subgrid` token to a breakpoint attribute, and from that breakpoint up the cards share the
+layout's rows, so every image, title and meta line lines up across the row:
 
-| Attribute or token | What it does |
+```html
+<lay-out md="columns(3) subgrid" subgrid="3">
+  <article><img src="…" alt=""><h3>Short title</h3><small>Category · 2026</small></article>
+  <article><img src="…" alt=""><h3>A considerably longer title …</h3><small>…</small></article>
+  <article><img src="…" alt=""><h3>Medium-length title here</h3><small>…</small></article>
+</lay-out>
+```
+
+Two attributes work together:
+
+- **The `subgrid` token** says *from which breakpoint*. Put it in the attribute where the row
+  has more than one column, here `md`. Below that, the cards stack and keep their own rows.
+  It is available at `md`, `lg`, `xl` and `xxl`.
+- **The `subgrid="N"` attribute** says *how many rows* each child spans: one per part. Image,
+  title and meta line make three. It has one value for every breakpoint.
+
+Without `subgrid`, each card's meta line sits right under its own title:
+
+![Three cards; the meta line of the middle card sits lower than the other two](assets/subgrid-off.jpg)
+
+With `md="columns(3) subgrid"`, the titles share one row, as tall as the longest title, and
+every meta line sits on the same line:
+
+![The same three cards; all three meta lines line up at the bottom](assets/subgrid-cards.jpg)
+
+*Screenshots: [`section.html`](https://v4.browser.style/layout/dist/section.html) at 1000px.*
+
+Plain children, like the `<article>` above, map their parts onto the shared rows directly. A
+`<ui-card>` keeps its parts two wrappers deep, inside `<cq-box>` and `<ui-content>`, so add
+`sub` to its `variant`. The card then lets its image, eyebrow, headline and actions take the
+shared rows themselves:
+
+```html
+<lay-out lg="columns(3) subgrid" subgrid="4">
+  <ui-card variant="col sub" media="asr(16/9)"><cq-box>
+    <ui-media><img src="…" alt=""></ui-media>
+    <ui-content>
+      <small data-part="eyebrow">…</small>
+      <h3 data-part="headline">…</h3>
+      <nav data-part="actions">…</nav>
+    </ui-content>
+  </cq-box></ui-card>
+  …
+</lay-out>
+```
+
+`sub` has no breakpoint of its own. It follows the layout, so moving the token from `md` to
+`lg` or `xl` needs no change to the cards. Good to know:
+
+- **It stays on.** Once a breakpoint turns `subgrid` on, every larger breakpoint keeps it, like
+  every other breakpoint token.
+- **Spacing comes from the layout.** While the rows are shared, the space between a card's
+  parts is the layout's row gap, so set it with `rg()`, such as `xs="rg(0.75)"`.
+- **The card's own `md:` and `lg:` tokens pause** while the rows are shared, and resume below
+  the breakpoint.
+- **`<ui-reveal>` keeps its own rows.** A disclosure has to stay in one piece.
+- **Safari** reads `subgrid="N"` through the layout polyfill (`polyfills/attr-fallback.js`).
+
+## Aligning items in a row: `items()`
+
+The items in a row stretch to the height of the tallest one. `items()` changes that, per
+breakpoint:
+
+| Token | Effect |
 |---|---|
-| `items(start\|center\|end\|stretch)` | Aligns items vertically within their row, per breakpoint: `lg="columns(2) items(start)"` |
-| `items(fill)` | Lets the first card set the row height and makes the others fill it |
-| `subgrid` + `subgrid="N"` | Lines up the inner rows of cards (image, title, text) across a row: `subgrid="3" md="columns(3) subgrid"` |
+| `items(start)` | Each item keeps its own height, aligned to the top of the row |
+| `items(center)` / `items(end)` | Aligned to the middle or the bottom |
+| `items(stretch)` | Stretched to the row height (what you get without the token) |
+| `items(fill)` | The first card sets the row height, and the cards after it fill it |
+
+```html
+<lay-out lg="columns(2) items(start)">   <!-- two carousels of different heights -->
+```
+
+`items(fill)` is made for a row of cards with media above the text. The first card keeps its
+image ratio, and the other cards drop theirs and let their image grow or shrink to fill
+whatever the row leaves after their text:
+
+```html
+<lay-out md="columns(1)" lg="ratio(50:25:25) items(fill)">
+  <ui-card media="asr(3/2)">…</ui-card>   <!-- sets the height -->
+  <ui-card media="asr(3/4)">…</ui-card>   <!-- fills it -->
+  <ui-card media="asr(3/4)">…</ui-card>   <!-- fills it -->
+</lay-out>
+```
+
+![A wide card with a landscape photo next to two narrow cards whose photos end level with it](assets/items-fill.jpg)
+
+*Screenshot: [`section.html`](https://v4.browser.style/layout/dist/section.html) at 1000px.*
+
+Unlike `subgrid`, `items()` can change at every breakpoint: `md="items(fill)" xl="items(start)"`
+switches the fill off again from `xl`.
+
+## Your own grid and other attributes
+
+When no named layout fits, write the grid yourself. These attributes apply at every width:
+
+| Attribute | What it does |
+|---|---|
+| `columns="…"` | Any `grid-template-columns` value: `columns="1fr 2fr"`, `columns="repeat(3, 1fr)"` |
+| `rows="…"` | Any `grid-template-rows` value: `rows="auto 200px"` |
+| `self="…"` | Aligns the layout itself inside its parent: `self="center"` |
+| `max-width="…"` | Caps the layout's width: `max-width="60rem"` |
+| `size="…"` | Lets the browser skip rendering the section until it nears the screen, with this size as a placeholder: `size="40rem"` |
 | `gap-decorations="cols rows"` | Draws lines in the gaps (see [Spacing](05-spacing.md#lines-in-the-gaps)) |
-| `columns="…"` and `rows="…"` | Your own grid templates, when no named layout fits |
+
+Safari reads these through the layout polyfill, `polyfills/attr-fallback.js`.
 
 You can also add your own layout families. See
 [Configuration](10-configuration.md#adding-your-own-layouts).
