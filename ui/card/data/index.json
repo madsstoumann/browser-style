@@ -55,6 +55,8 @@
     "location",
     "map",
     "event",
+    "event-countdown",
+    "sale-countdown",
     "realestate",
     "vacationrental",
     "faq",

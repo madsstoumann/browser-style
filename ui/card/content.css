@@ -759,6 +759,52 @@
 			}
 		}
 
+		/* countdown — Meta group; the <time> is the content, countdown.js arms the tiles. Docs: docs/content.md § Countdown */
+		& [data-part="countdown"] {
+			color: var(--ui-content-countdown-ink, inherit);
+			display: grid;
+			font-size: var(--ui-content-countdown-fs, calc(var(--ui-content-fs, var(--ui-content-fs-md)) * 0.78));
+			gap: var(--ui-content-countdown-gap, var(--spacing-xs));
+			justify-items: start;
+			& > time { font-weight: var(--ui-content-countdown-weight, var(--font-weight-medium, 500)); }
+			& > :is(ol, [data-when]) { display: none; }
+			& > ol {
+				counter-reset: ui-cd-d round(down, var(--_cd) / 86400, 1) ui-cd-h mod(round(down, var(--_cd) / 3600, 1), 24) ui-cd-m mod(round(down, var(--_cd) / 60, 1), 60) ui-cd-s mod(var(--_cd), 60);
+				font-variant-numeric: tabular-nums;
+				gap: var(--ui-content-countdown-gap, var(--spacing-xs));
+				grid-auto-flow: column;
+				margin: 0;
+				padding: 0;
+				/* rounded once: Safari animates the <integer> through fractions */
+				--_cd: round(up, var(--ui-content-countdown), 1);
+				& > li {
+					background: var(--ui-content-countdown-bg, color-mix(in oklab, currentColor 8%, transparent));
+					border-radius: var(--ui-content-countdown-radius, var(--radius-sm));
+					display: grid;
+					font-size: 0.8em;
+					list-style: none;
+					min-inline-size: 4.25em;
+					padding: 0.5em 0.75em;
+					text-align: center;
+					&::before {
+						font-size: var(--ui-content-countdown-digits-fs, 2.25em);
+						font-weight: var(--font-weight-bold, 700);
+						line-height: 1.1;
+					}
+					&[data-unit="d"]::before { content: counter(ui-cd-d, ui-count-pad2) / ""; }
+					&[data-unit="h"]::before { content: counter(ui-cd-h, ui-count-pad2) / ""; }
+					&[data-unit="m"]::before { content: counter(ui-cd-m, ui-count-pad2) / ""; }
+					&[data-unit="s"]::before { content: counter(ui-cd-s, ui-count-pad2) / ""; }
+				}
+			}
+			& > [data-when] {
+				color: var(--ui-content-countdown-word-ink, inherit);
+				font-weight: var(--font-weight-bold, 700);
+				letter-spacing: var(--ui-content-eyebrow-tracking, var(--tracking-wide, 0.05em));
+				text-transform: uppercase;
+			}
+		}
+
 		/* timeline — Body group */
 		/* timeline — Body group; the rail/dots are @browser.style/timeline */
 		& [data-part="timeline"] {
@@ -969,9 +1015,33 @@
 			:where(:is([animate~="trigger-both"], [animate~="trigger-down"], [animate~="trigger-up"]) > *) :where([data-part="stat"] > data[data-count]) { animation-trigger: --animate-trigger play-forwards play-backwards; }
 		}
 	}
+
+	/* countdown — one integer of seconds left, from countdown.js's start to 0; the words swap at the date. Docs: docs/content.md § Countdown */
+	@keyframes ui-countdown { from { --ui-content-countdown: var(--ui-content-countdown-to, 0); } to { --ui-content-countdown: 0; } }
+	@keyframes ui-countdown-on { to { visibility: visible; } }
+	@keyframes ui-countdown-off { to { visibility: hidden; } }
+	@keyframes ui-countdown-gone { to { display: none; } }
+	:where(ui-content) [data-part="countdown"][data-live] {
+		--_cd-at: calc(var(--ui-content-countdown-to, 0) * 1s);
+		--_cd-end: calc(var(--ui-content-countdown-end, 1e9) * 1s);
+		& > :is(time, [data-when]) { grid-area: 1 / 1; }
+		& > [data-when] { display: block; visibility: hidden; }
+		& > [data-when="after"] { animation: ui-countdown-on 0s var(--_cd-at) forwards, ui-countdown-off 0s var(--_cd-end) forwards; }
+		& > [data-when="ended"] { animation: ui-countdown-on 0s var(--_cd-end) forwards; }
+		/* reduced motion: no ticking; the date stays until it passes, then the word */
+		& > time { animation: ui-countdown-off 0s var(--_cd-at) forwards; }
+		@media (prefers-reduced-motion: no-preference) {
+			animation: ui-countdown var(--_cd-at) linear forwards;
+			& > time { animation: none; block-size: 1px; clip-path: inset(50%); inline-size: 1px; overflow: hidden; position: absolute; white-space: nowrap; }
+			& > [data-when="before"] { animation: ui-countdown-off 0s var(--_cd-at) forwards; visibility: visible; }
+			& > ol { animation: ui-countdown-gone 0s var(--_cd-at) forwards; display: grid; }
+		}
+	}
 }
 
 /* count — the animated integer and the zero-padded groups (unlayered at-rules). Docs: docs/content.md § Counting number */
 @property --ui-content-count { syntax: '<integer>'; inherits: false; initial-value: 0; }
 @counter-style ui-count-pad2 { system: extends decimal; pad: 2 "0"; }
 @counter-style ui-count-pad3 { system: extends decimal; pad: 3 "0"; }
+/* countdown — seconds left, inherited by the tiles (unlayered at-rule). Docs: docs/content.md § Countdown */
+@property --ui-content-countdown { syntax: '<integer>'; inherits: true; initial-value: 0; }

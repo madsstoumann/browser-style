@@ -1,0 +1,66 @@
+{
+  "$schema": "../../../cms/baseline/models/card.schema.json",
+  "id": "sale-countdown",
+  "model": "card",
+  "meta": {
+    "createdAt": "2026-12-07T08:00:00Z",
+    "updatedAt": "2026-12-07T08:00:00Z",
+    "locale": "en-US",
+    "status": "published",
+    "folder": "Cards/Events"
+  },
+  "fields": {
+    "internalName": "Demo — Sale with a countdown to its end",
+    "schemaType": "event",
+    "preset": {
+      "$ref": "card-preset/showcase"
+    },
+    "eyebrow": "Winter sale",
+    "headline": "30% off all dresses",
+    "summary": "Every dress in the shop, in every size, online and in store, while stock lasts.",
+    "media": [
+      {
+        "mediaType": "image",
+        "src": "/assets/images/silkgown.png",
+        "alt": "Four long silk dresses in blue, red, green and black"
+      }
+    ],
+    "furniture": {
+      "sticker": {
+        "lines": [
+          {
+            "role": "lead",
+            "text": "30%"
+          },
+          {
+            "role": "label",
+            "text": "OFF"
+          }
+        ],
+        "style": "te red-700 2xl sh:spark"
+      }
+    },
+    "actions": [
+      {
+        "link": {
+          "url": "#",
+          "text": "Shop dresses"
+        },
+        "style": "primary",
+        "icon": "shopping-cart"
+      }
+    ],
+    "details": {
+      "subtype": "SaleEvent",
+      "startDate": "2026-12-01",
+      "endDate": "2027-02-28",
+      "countdown": "endDate",
+      "dateDisplay": "Dec 1, 2026 – Feb 28, 2027",
+      "location": {
+        "name": "Harbour Atelier",
+        "address": "Copenhagen"
+      },
+      "attendanceMode": "Mixed"
+    }
+  }
+}

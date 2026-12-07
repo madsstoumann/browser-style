@@ -359,6 +359,22 @@ export const DETAILS_SCHEMAS = {
 			"display": true,
 			"control": "text"
 		},
+		"availabilityStarts": {
+			"type": "datetime",
+			"note": "the Offer's availabilityStarts",
+			"control": "datetime"
+		},
+		"availabilityEnds": {
+			"type": "datetime",
+			"note": "the Offer's availabilityEnds",
+			"control": "datetime"
+		},
+		"countdown": {
+			"type": "select",
+			"lookup": "PRODUCT_COUNTDOWN",
+			"note": "what the card counts down to: Available from, Available until or Price valid until; none = no countdown",
+			"control": "select"
+		},
 		"sku": {
 			"type": "string",
 			"label": "SKU",
@@ -540,6 +556,12 @@ export const DETAILS_SCHEMAS = {
 			"type": "datetime",
 			"control": "datetime"
 		},
+		"countdown": {
+			"type": "select",
+			"lookup": "EVENT_COUNTDOWN",
+			"note": "what the card counts down to: the start (then \"On now\" until the end), the end, or the first ticket with that date; none = no countdown",
+			"control": "select"
+		},
 		"dateDisplay": {
 			"type": "string",
 			"display": true,
@@ -607,6 +629,16 @@ export const DETAILS_SCHEMAS = {
 					},
 					"validThrough": {
 						"type": "datetime",
+						"control": "datetime"
+					},
+					"availabilityStarts": {
+						"type": "datetime",
+						"note": "Offer.availabilityStarts, also written as validFrom (Google: tickets go on sale)",
+						"control": "datetime"
+					},
+					"availabilityEnds": {
+						"type": "datetime",
+						"note": "Offer.availabilityEnds",
 						"control": "datetime"
 					}
 				}
@@ -4733,6 +4765,20 @@ export const LOOKUPS = {
 			"label": "Sold out"
 		}
 	],
+	"PRODUCT_COUNTDOWN": [
+		{
+			"value": "availabilityStarts",
+			"label": "Available from"
+		},
+		{
+			"value": "availabilityEnds",
+			"label": "Available until"
+		},
+		{
+			"value": "validUntil",
+			"label": "Price valid until"
+		}
+	],
 	"SUBTYPES.product": [
 		{
 			"value": "ProductGroup",
@@ -4769,6 +4815,28 @@ export const LOOKUPS = {
 		{
 			"value": "collage",
 			"label": "collage"
+		}
+	],
+	"EVENT_COUNTDOWN": [
+		{
+			"value": "startDate",
+			"label": "Start"
+		},
+		{
+			"value": "endDate",
+			"label": "End"
+		},
+		{
+			"value": "offers.availabilityStarts",
+			"label": "Tickets on sale"
+		},
+		{
+			"value": "offers.availabilityEnds",
+			"label": "Ticket sale ends"
+		},
+		{
+			"value": "offers.validThrough",
+			"label": "Ticket valid through"
 		}
 	],
 	"ATTENDANCE_MODES": [

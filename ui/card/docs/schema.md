@@ -15,15 +15,15 @@
 > goals as `AchieveAction` — target and progress as `object`/`result` `QuantitativeValue`
 > scopes, a `<progress>` bar or `<ui-progress-circular>` ring as the visible face).
 
-**Four counts, four different quantities — do not conflate them.** The page carries **65
-cards** with **56 distinct root itemtypes**; a structured-data validator reports **69 items**;
-the renderer knows **57 `schemaType` keys**. Last validated by hand on 2026-08-28, at 62 cards: validator.schema.org reported the 66 items of that revision, and Google's Rich Results Test **73** valid items — more, because it also counts the nested `LocalBusiness`/`Product` entities as items (`open-items.md` § 36). The `BookSeries` card added on 2026-08-29 and the `MovieSeries` card added on 2026-08-31 (and the `Statement` fact card added on 2026-12-06) take the mechanical counts to the numbers above and are **not** yet in either validator's tally: both hosts were unreachable at those sessions (the offline route is the vocabulary dump — see [Types authored markup-first](#types-authored-markup-first)), so their itemprops were checked against the schema.org 30.0 dump instead. Re-run both validators next time they are reachable.
+**Four counts, four different quantities — do not conflate them.** The page carries **68
+cards** with **57 distinct root itemtypes**; a structured-data validator reports **72 items**;
+the renderer knows **57 `schemaType` keys**. Last validated by hand on 2026-08-28, at 62 cards: validator.schema.org reported the 66 items of that revision, and Google's Rich Results Test **73** valid items — more, because it also counts the nested `LocalBusiness`/`Product` entities as items (`open-items.md` § 36). The `BookSeries` card added on 2026-08-29 and the `MovieSeries` card added on 2026-08-31 (and the two `Statement` fact cards added on 2026-12-06, and the two countdown cards, an `Event` and a `SaleEvent`, added on 2026-12-07) take the mechanical counts to the numbers above and are **not** yet in either validator's tally: both hosts were unreachable at those sessions (the offline route is the vocabulary dump — see [Types authored markup-first](#types-authored-markup-first)), so their itemprops were checked against the schema.org 30.0 dump instead. Re-run both validators next time they are reachable.
 
 | Count | What it measures | Reproduce it |
 |---|---|---|
-| **65** | card hosts on the page — `<ui-card>` plus the one `<ui-reveal>` | `grep -oE '<ui-(card\|reveal)[^>]*itemtype="[^"]*"' ui/card/demo/schema.html \| grep -vc 'itemprop='` |
-| **69** | top-level microdata items — **what schema.org's validator reports** | `grep -o '<[a-z-]*[^<>]*itemscope[^<>]*>' ui/card/demo/schema.html \| grep -v 'itemprop=' \| grep -c 'itemtype='` |
-| **56** | distinct root `itemtype` values | `grep -oE '<ui-(card\|reveal)[^>]*itemtype="[^"]*"' ui/card/demo/schema.html \| grep -v 'itemprop=' \| grep -o 'itemtype="[^"]*"' \| sort -u \| wc -l` |
+| **68** | card hosts on the page — `<ui-card>` plus the one `<ui-reveal>` | `grep -oE '<ui-(card\|reveal)[^>]*itemtype="[^"]*"' ui/card/demo/schema.html \| grep -vc 'itemprop='` |
+| **72** | top-level microdata items — **what schema.org's validator reports** | `grep -o '<[a-z-]*[^<>]*itemscope[^<>]*>' ui/card/demo/schema.html \| grep -v 'itemprop=' \| grep -c 'itemtype='` |
+| **57** | distinct root `itemtype` values | `grep -oE '<ui-(card\|reveal)[^>]*itemtype="[^"]*"' ui/card/demo/schema.html \| grep -v 'itemprop=' \| grep -o 'itemtype="[^"]*"' \| sort -u \| wc -l` |
 | **57** | `schemaType` keys `render.js` supports (`SCHEMA_TYPES`) | `node -e "import('./ui/card/render.js').then(m => console.log(Object.keys(m.SCHEMA_TYPES).length))"` |
 
 The flashcard Quiz is the page's one **`<ui-reveal>`** host rather than a `<ui-card>` — a
@@ -31,10 +31,10 @@ question on the front face, its answer on the flipside, which is what a flashcar
 It counts identically in every column below; only the element differs.
 
 **Items ≠ cards.** A validator counts every *top-level* item — an `itemscope` with no `itemprop`
-of its own — so it sees the 65 cards plus **three items that are not cards**: the standalone
+of its own — so it sees the 68 cards plus **three items that are not cards**: the standalone
 `EmployerAggregateRating` on the job card, the page-level `WebSite` (site identity plus the
 sitelinks-searchbox `potentialAction`, which describes the *site*, not any card on it), and the
-page-trail `BreadcrumbList` on the breadcrumb `<ol>` — 69. Nested scopes (`author` → `Person`,
+page-trail `BreadcrumbList` on the breadcrumb `<ol>` — 72. Nested scopes (`author` → `Person`,
 `offers` → `Offer`, …) are properties of their
 parent, not items, and are not counted. The `grep -c 'itemtype='` on the end of that command is
 load-bearing: without it the page's own `<meta name="description">` is counted too, because its
@@ -48,20 +48,20 @@ inside the [ProductGroup collage](#the-collage-presentation)'s `<ui-media>` are 
 nested property scope (`AggregateRating`, a byline `Person`, `Organization`, `ComicIssue`,
 `Occupation`, …) is not an itemtype *on a card host*.
 
-**Cards ≠ types.** `Quiz` runs two card *hosts* (the `<ui-card>` and the `<ui-reveal>`; the third Quiz is a `<section>` deck, not a host), `Review`, `EventSeries`, `Place`, `Person` and
-`NewsArticle` run two each, and ItemList four (the comparison card, the two collection cards,
-and the file list) — so 65 − 1 − 5 − 3 = 56. The `grep -v itemprop=` in those commands is load-bearing: the
+**Cards ≠ types.** `Quiz` runs two card *hosts* (the `<ui-card>` and the `<ui-reveal>`; the third Quiz is a `<section>` deck, not a host), `Review`, `Event`, `EventSeries`, `Place`, `Person`,
+`Statement` and `NewsArticle` run two each, and ItemList four (the comparison card, the two collection cards,
+and the file list) — so 68 − 1 − 7 − 3 = 57. The `grep -v itemprop=` in those commands is load-bearing: the
 collage `ProductGroup` nests a `<ui-card>` per variant, and a nested card is a **property** of
 its parent item, not a card of its own. Note the second `grep` in that command: **reduce to the `itemtype=`
 substring before `sort -u`**. Uniquing the whole `<ui-card …>` match counts one type twice
 whenever its two cards differ in any other attribute (an `id`, a `style`) — that is how this
 count once read 50.
 
-**Types ≠ renderer keys.** The 56 is the **54** distinct base itemtypes behind the 57
+**Types ≠ renderer keys.** The 57 is the **54** distinct base itemtypes behind the 57
 `schemaType` keys (`profile` and `artist` both resolve to `Person`; `comparison`, `places` and `filelist` all to `ItemList`), minus the **two** never shown
 plain — `LocalBusiness` and `SoftwareApplication`, whose cards are always sharpened — plus the
-four sharpened [subtypes](#subtypes) `ProductGroup`, `CafeOrCoffeeShop`, `DiscussionForumPosting`
-and `VideoGame`, which `details.subtype` produces with no key of their own. Three further types appear as **top-level items that are not cards**
+five sharpened [subtypes](#subtypes) `ProductGroup`, `CafeOrCoffeeShop`, `DiscussionForumPosting`,
+`VideoGame` and `SaleEvent`, which `details.subtype` produces with no key of their own. Three further types appear as **top-level items that are not cards**
 (`itemscope`, no `itemprop`) and so are outside all three card counts: `EmployerAggregateRating`
 on the job card, the page-level `WebSite`, and the page-trail `BreadcrumbList`. None has a
 renderer key — `WebSite` and the breadcrumb trail are authored
@@ -566,6 +566,29 @@ renderer is covered by unit tests instead.
 ### Event — `Event`
 
 Standard column layout with a participate CTA. Location → `Place` → `PostalAddress`, organizer → `Organization`.
+
+#### Countdown
+
+schema.org has no countdown type, and needs none: a countdown counts to a date the item already
+has. `details.countdown` names which, and the part ([content.md § Countdown](content.md#countdown))
+draws it; nothing new reaches the microdata but the two offer dates below.
+
+| `details.countdown` | Type | Counts to | Before | After |
+|---|---|---|---|---|
+| `startDate` | event | the start | Starts in | On now, then Ended at `endDate` (Started, when there is no end) |
+| `endDate` | event | the end (a date alone: the midnight after it) | Ends in | Ended |
+| `offers.availabilityStarts` | event | the first ticket that has the date | On sale in | On sale now |
+| `offers.availabilityEnds` | event | the same | *Early bird* ends in | *Early bird* has ended |
+| `offers.validThrough` | event | the same | *Early bird* ends in | *Early bird* has ended |
+| `availabilityStarts` | product | the offer's first day | Available in | Available now |
+| `availabilityEnds` | product | the offer's last day | Ends in | No longer available |
+| `validUntil` | product | `priceValidUntil` | Offer ends in | Offer ended |
+
+The words name the ticket ("Ticket sale" when it has none). A ticket's `availabilityStarts` is
+written twice, as `availabilityStarts` and `validFrom`: Google reads `validFrom` as "tickets go on
+sale". A sale campaign is an `Event` with `details.subtype: "SaleEvent"`, counting to its
+`endDate`: the *30% off all dresses* card, beside *Harbour Web Days 2027*, which counts to its
+start. Both are paired in `schema.compare.js` by id.
 
 ### Recipe — `Recipe`
 
@@ -1711,6 +1734,7 @@ Both are optional; every card renders identically without them while scripting i
 | Script | What it does |
 |---|---|
 | `../video.min.js` | Polyfills the proposed media invoker commands (`command="--play-pause"`) behind the podcast card's `<ui-play>` button. The **bundled** build, deliberately: the source module imports `shared.js`, which adds a sequential request chain. |
+| `../countdown.min.js` | Writes, once, the seconds left to each countdown's date, so the two countdown cards count ([content.md § Countdown](content.md#countdown)). Without it they show the date in words. |
 | `/ui/save/save.min.js` | Fills the heart on click by flipping `aria-pressed` — the attribute `ui-save.css` keys its active state on. It listens for the `--save` invoker command on each `commandfor` target, with a delegated-click fallback: [`ui/save/readme.md` § Toggling](../../save/readme.md). |
 
 ## Demo-page CSS

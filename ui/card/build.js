@@ -11,7 +11,7 @@ import { buildAssets } from './assets.build.js';
 import { build as buildIcons } from './icons.build.js';
 import { bundleCss, reportCss } from '../../scripts/css-bundle.js';
 
-const ENTRIES = ['index.js', 'carousel.js', 'hover.js', 'video.js', 'lightbox.js'];
+const ENTRIES = ['index.js', 'carousel.js', 'hover.js', 'video.js', 'lightbox.js', 'countdown.js'];
 /* Neither ui/base nor ui/save has a build of its own, and this is the only script in the
    repo that runs esbuild, so both borrow it. attr-fallback is loaded blocking="render" on
    every demo page — unminified it was the whole of Lighthouse's "Minify JavaScript";
