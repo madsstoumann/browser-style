@@ -331,6 +331,12 @@ Stacks all direct children into the same grid cell so they overlap. Paint order 
 
 Demos: [stack](https://v4.browser.style/layout/dist/stack.html) and [Stack: reveal and pin](https://v4.browser.style/layout/dist/reveal-stack.html). Guide: [docs/04-layouts.md § Scroll stacks](docs/04-layouts.md#scroll-stacks).
 
+**Conveyor:**
+```html
+<lay-out xs="conveyor(tl-br)">...</lay-out>
+```
+Pins the children in the middle of the screen and moves them one after another along a diagonal as the page scrolls: the item in the middle is full size, three on either side are smaller. `tl-br`, `br-tl`, `bl-tr` and `tr-bl` name the start and end corners. CSS only (a sticky cage, a `view-timeline` and `sibling-index()`). Adjust it with `--layout-conveyor-size`, `--layout-conveyor-step` (scroll per item, `40dvh`), `--layout-conveyor-scale`, `--layout-conveyor-x` and `--layout-conveyor-y`. Generated at `xs` only in the shipped config. [Conveyor demo](https://v4.browser.style/layout/dist/conveyor.html). Guide: [docs/04-layouts.md § Conveyor](docs/04-layouts.md#conveyor).
+
 **Circle:**
 ```html
 <lay-out width="sm" md="circle(ring)">...</lay-out>

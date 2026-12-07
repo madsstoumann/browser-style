@@ -661,6 +661,20 @@
 		}
 	}
 
+	/* conveyor: item n is full size in the middle at step n-1 of the run, three neighbours either side; reduced motion swaps in place. Docs: docs/04-layouts.md § Conveyor */
+	:where([xs*="conveyor("], [sm*="conveyor("], [md*="conveyor("], [lg*="conveyor("], [xl*="conveyor("], [xxl*="conveyor("]) { --_cva: none; }
+	:where([xs*="conveyor("], [sm*="conveyor("], [md*="conveyor("], [lg*="conveyor("], [xl*="conveyor("], [xxl*="conveyor("]) > * {
+		@supports (animation-timeline: view()) {
+			animation: var(--_cva) linear both;
+			animation-timeline: --conveyor-run;
+			animation-range:
+				contain calc((sibling-index() - 4) / (sibling-count() - 1) * 100%)
+				contain calc((sibling-index() + 2) / (sibling-count() - 1) * 100%);
+			translate: 0 -50%;
+			@media (prefers-reduced-motion: reduce) { --layout-conveyor-scale: 1; --layout-conveyor-x: 0px; --layout-conveyor-y: 0px; }
+		}
+	}
+
 	@keyframes stack-seq { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
 	@keyframes stack-recede {
 		to {
@@ -677,15 +691,23 @@
 		from { translate: 0 var(--_sd, 0px); }
 		to { translate: 0 calc(-1 * var(--_sd, 0px)); }
 	}
+	@keyframes conveyor {
+		0% { opacity: 0; scale: var(--layout-conveyor-scale, 0.4); translate: calc(-1 * var(--_cvx) * var(--layout-conveyor-x, min(45dvi, 32rem))) calc(-50% - var(--_cvy) * var(--layout-conveyor-y, 40dvh)); z-index: 0; }
+		15%, 85% { opacity: 1; }
+		33.33% { scale: var(--layout-conveyor-scale, 0.4); translate: calc(-0.55 * var(--_cvx) * var(--layout-conveyor-x, min(45dvi, 32rem))) calc(-50% - 0.55 * var(--_cvy) * var(--layout-conveyor-y, 40dvh)); z-index: 1; }
+		66.67% { scale: var(--layout-conveyor-scale, 0.4); translate: calc(0.55 * var(--_cvx) * var(--layout-conveyor-x, min(45dvi, 32rem))) calc(-50% + 0.55 * var(--_cvy) * var(--layout-conveyor-y, 40dvh)); z-index: 1; }
+		50% { opacity: 1; scale: 1; translate: 0 -50%; z-index: 2; }
+		100% { opacity: 0; scale: var(--layout-conveyor-scale, 0.4); translate: calc(var(--_cvx) * var(--layout-conveyor-x, min(45dvi, 32rem))) calc(-50% + var(--_cvy) * var(--layout-conveyor-y, 40dvh)); z-index: 0; }
+	}
 }
 
 
 @layer layout.xs {
-  lay-out:is([xs*="auto("], [xs*="circle("], [xs*="stack("]) {
+  lay-out:is([xs*="auto("], [xs*="circle("], [xs*="conveyor("], [xs*="stack("]) {
     --_ga: initial;
   }
 
-  lay-out:is([xs*="auto("], [xs*="circle("], [xs*="stack("]) > * {
+  lay-out:is([xs*="auto("], [xs*="circle("], [xs*="conveyor("], [xs*="stack("]) > * {
     --layout-ga: auto;
   }
 
@@ -733,6 +755,66 @@
   lay-out[xs*="circle(hub)"] > :first-child {
     --_cs: var(--layout-circle-hub, max(calc(100cqi - 2 * (var(--_ck) * 100cqi - var(--layout-colmg) * var(--layout-space-unit)) / (1 + var(--_ck)) - 2 * var(--layout-colmg) * var(--layout-space-unit)), 25cqi));
     --_cr: 0%;
+  }
+
+  lay-out[xs*="conveyor(tl-br)"] {
+    --layout-gtc: minmax(0, 1fr);
+    --layout-gtr: 100dvh;
+    --_cva: conveyor;
+    --_cvx: 1;
+    --_cvy: 1;
+    grid-auto-rows: var(--layout-conveyor-step, 40dvh);
+    overflow-x: clip;
+    row-gap: 0;
+    view-timeline: --conveyor-run;
+  }
+
+  lay-out[xs*="conveyor(tl-br)"] > *,
+  lay-out[xs*="conveyor(br-tl)"] > *,
+  lay-out[xs*="conveyor(bl-tr)"] > *,
+  lay-out[xs*="conveyor(tr-bl)"] > * {
+    --layout-ga: 1 / 1 / span sibling-count() / 2;
+    align-self: start;
+    inline-size: var(--layout-conveyor-size, min(60%, 20rem));
+    inset-block-start: 50dvh;
+    justify-self: center;
+    position: sticky;
+  }
+
+  lay-out[xs*="conveyor(br-tl)"] {
+    --layout-gtc: minmax(0, 1fr);
+    --layout-gtr: 100dvh;
+    --_cva: conveyor;
+    --_cvx: -1;
+    --_cvy: -1;
+    grid-auto-rows: var(--layout-conveyor-step, 40dvh);
+    overflow-x: clip;
+    row-gap: 0;
+    view-timeline: --conveyor-run;
+  }
+
+  lay-out[xs*="conveyor(bl-tr)"] {
+    --layout-gtc: minmax(0, 1fr);
+    --layout-gtr: 100dvh;
+    --_cva: conveyor;
+    --_cvx: 1;
+    --_cvy: -1;
+    grid-auto-rows: var(--layout-conveyor-step, 40dvh);
+    overflow-x: clip;
+    row-gap: 0;
+    view-timeline: --conveyor-run;
+  }
+
+  lay-out[xs*="conveyor(tr-bl)"] {
+    --layout-gtc: minmax(0, 1fr);
+    --layout-gtr: 100dvh;
+    --_cva: conveyor;
+    --_cvx: -1;
+    --_cvy: 1;
+    grid-auto-rows: var(--layout-conveyor-step, 40dvh);
+    overflow-x: clip;
+    row-gap: 0;
+    view-timeline: --conveyor-run;
   }
 
   lay-out[xs*="stack("] {

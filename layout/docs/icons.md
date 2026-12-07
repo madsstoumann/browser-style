@@ -19,7 +19,9 @@ motion icons with the same file name. Import a file as `@browser.style/layout/ic
 A layout's `icon` is a list of boxes, `{ "x": 0, "y": 0, "w": 50, "h": 50 }`, drawn in that order
 and numbered like the items they stand for. The builder takes a 2-unit gap off each box's width
 and height. A box is a rounded rect by default (`rx`, 4); `"shape": "hex"` draws a pointy-top
-hexagon that fills the box instead, with 2-unit corners, as in `mosaic(hex)`. `"label": false`
+hexagon that fills the box instead, with 2-unit corners, as in `mosaic(hex)`. `"shape": "corner"` with `"corner": "ts" | "te" | "bs" | "be"` draws a right triangle
+with its right angle in that corner of the box (no gap taken off), the direction arrow in the
+`conveyor()` icons. `"label": false`
 leaves the number out, and `"class": "light"` or `"mid"` draws a rect in a lighter grey.
 
 ## Motion icons

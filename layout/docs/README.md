@@ -10,7 +10,7 @@ each one stands on its own.
 3. [Breakpoints: a different layout at every width](03-breakpoints.md): the idea the whole
    system is built around.
 4. [The layouts](04-layouts.md): columns, ratio, grid, asym, bento, lanes, mosaic, stack,
-   circle and auto, the scroll stacks seq, deck, pan and depth, and lining up card rows with
+   conveyor, circle and auto, the scroll stacks seq, deck, pan and depth, and lining up card rows with
    `subgrid` and `items()`.
 5. [Spacing: padding, margins and gaps](05-spacing.md): the spacing tokens, the scale they
    use, and the space between sections.

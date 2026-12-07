@@ -1,7 +1,7 @@
 # 4. The layouts
 
 Every layout token has the form `family(variant)`, like `columns(3)`, `grid(3a)` or
-`bento(6a)`. There are ten families. Each section below shows one variant, and the matching
+`bento(6a)`. There are eleven families. Each section below shows one variant, and the matching
 demo page shows all of them, with an icon for each.
 
 ![One variant of each of the ten layout families: columns, ratio, grid, asymmetrical, bento, lanes, mosaic, stack, circle and auto](assets/layout-layers/L04-families.webp)
@@ -16,6 +16,7 @@ demo page shows all of them, with an icon for each.
 | `lanes()` | `auto` `2`–`6` | Masonry: columns of items with different heights | [`lanes.html`](https://v4.browser.style/layout/dist/lanes.html) |
 | `mosaic()` | `photo` `scatter` `hex` `pinwheel` `cornerstone` | Editorial and gallery arrangements, some overlapping | [`mosaic.html`](https://v4.browser.style/layout/dist/mosaic.html) |
 | `stack()` | `layers` `pin` `reveal` `seq` `deck` `pan` `depth` | Children layered on top of each other, and scroll-driven scenes | [`stack.html`](https://v4.browser.style/layout/dist/stack.html) |
+| `conveyor()` | `tl-br` `br-tl` `bl-tr` `tr-bl` | Items gliding along a diagonal as the page scrolls, one at a time in the middle | [`conveyor.html`](https://v4.browser.style/layout/dist/conveyor.html) |
 | `circle()` | `ring` `hub` | Items around a circle, like the numbers on a clock | [`circle.html`](https://v4.browser.style/layout/dist/circle.html) |
 | `auto()` | `fit` `fill` | As many columns as fit, with no breakpoints needed | [`autofit.html`](https://v4.browser.style/layout/dist/autofit.html) |
 
@@ -249,6 +250,58 @@ layout and drop the shrink, dim and drift.
 
 The scroll stacks use scroll-driven animations and `sibling-index()`, so they need Chrome or
 Safari 26.2+.
+
+## Conveyor
+
+`conveyor()` pins its items in the middle of the screen and moves them one after another
+along a diagonal while the page scrolls down. The item in the middle is full size. Up to three
+items on either side are smaller, on their way in and on their way out.
+
+The token names where the items come from and where they go:
+
+| Token | Items move from | to |
+|---|---|---|
+| `conveyor(tl-br)` | top left | bottom right |
+| `conveyor(br-tl)` | bottom right | top left |
+| `conveyor(bl-tr)` | bottom left | top right |
+| `conveyor(tr-bl)` | top right | bottom left |
+
+```html
+<lay-out xs="conveyor(tl-br)">
+  <img src="cover-1.jpg" alt="…">
+  <img src="cover-2.jpg" alt="…">
+  …
+</lay-out>
+```
+
+![The four conveyors halfway through their run: tl-br, br-tl, bl-tr and tr-bl](assets/family-conveyor.jpg)
+
+*Screenshot: [`conveyor.html`](https://v4.browser.style/layout/dist/conveyor.html), each
+conveyor halfway down.*
+
+The layout is a full screen tall, plus `--layout-conveyor-step` (default `40dvh`) of scroll
+for every item after the first. Items one to ten therefore take `100dvh + 9 × 40dvh` of page.
+Each item gets its turn in the middle at an equal share of that scroll, worked out from
+`sibling-index()` and `sibling-count()`, so any number of items works.
+
+Change the look with these custom properties on the element:
+
+| Property | Default | What it sets |
+|---|---|---|
+| `--layout-conveyor-size` | `min(60%, 20rem)` | Width of each item |
+| `--layout-conveyor-step` | `40dvh` | Scroll per item |
+| `--layout-conveyor-scale` | `0.4` | Size of the items on either side, relative to the middle one |
+| `--layout-conveyor-x` | `min(45dvi, 32rem)` | How far the items travel sideways from the middle |
+| `--layout-conveyor-y` | `40dvh` | How far the items travel up and down from the middle |
+
+Set `--layout-conveyor-x` and `--layout-conveyor-y` to different values to make the
+diagonal steeper or flatter. Use `bleed="0"` to let the items travel across the whole width
+of the screen.
+
+When the visitor asks for reduced motion, the items don't move: each one takes the middle in
+turn, full size, and the next one replaces it. Like the scroll stacks, a conveyor stays a
+conveyor at larger breakpoints, and it needs Chrome or Safari 26.2+. The directions are
+physical, so `tl-br` also runs from top left to bottom right on a right-to-left page.
 
 ## Circle
 

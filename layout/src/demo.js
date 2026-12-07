@@ -596,6 +596,7 @@ const INDEX_GROUPS = [
 		['lanes.html', 'Lanes', 'Masonry via display: grid-lanes'],
 		['mosaic.html', 'Mosaic', '5 patterns, including hex'],
 		['stack.html', 'Stack', 'Layers in one cell, and the scroll stacks pin, reveal, seq, deck, pan and depth'],
+		['conveyor.html', 'Conveyor', 'Items glide along a diagonal as the page scrolls, in four directions'],
 		['circle.html', 'Circle', 'Items around a circle, like a clock face'],
 		['autofit.html', 'Autofit', 'auto(fit) and auto(fill)'],
 	]],

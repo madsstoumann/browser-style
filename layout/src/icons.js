@@ -2,6 +2,12 @@ import fs from 'fs'
 import path from 'path'
 import { buildMotionIcons } from './motion-icons.js'
 
+/* Right triangle in the box, its right angle in the named corner (ts te bs be): conveyor direction arrows */
+function cornerPath(x, y, w, h, corner) {
+	const p = { ts: [[x, y + h], [x, y], [x + w, y]], te: [[x, y], [x + w, y], [x + w, y + h]], bs: [[x, y], [x, y + h], [x + w, y + h]], be: [[x + w, y], [x + w, y + h], [x, y + h]] }[corner]
+	return p.map(([px, py], i) => `${i ? 'L' : 'M'}${+px.toFixed(2)} ${+py.toFixed(2)}`).join('') + 'Z'
+}
+
 /* Pointy-top hexagon filling the box, corners rounded by r */
 function hexPath(x, y, w, h, r) {
 	const v = [[x + w / 2, y], [x + w, y + h / 4], [x + w, y + h * 3 / 4], [x + w / 2, y + h], [x, y + h * 3 / 4], [x, y + h / 4]]
@@ -21,9 +27,12 @@ export function renderIcons(layouts, gap = 2, borderRadius = 4) {
 			layout.icon.map((rect, index) => {
 				const tX = rect.x + (rect.w / 2) - 4
 				const tY = rect.y + (rect.h / 2) + 2
+				const cls = rect.class ? ` class="${rect.class}"` : ''
 				const shape = rect.shape === 'hex'
-					? `<path d="${hexPath(rect.x, rect.y, rect.w - gap, rect.h - gap, rect.rx ?? borderRadius / 2)}"${rect.class ? ` class="${rect.class}"` : ''} />`
-					: null
+					? `<path d="${hexPath(rect.x, rect.y, rect.w - gap, rect.h - gap, rect.rx ?? borderRadius / 2)}"${cls} />`
+					: rect.shape === 'corner'
+						? `<path d="${cornerPath(rect.x, rect.y, rect.w, rect.h, rect.corner)}"${cls} />`
+						: null
 				return `
         ${shape ?? `<rect rx="${rect.rx ?? borderRadius}" width="${rect.w - gap}" height="${rect.h - gap}" x="${rect.x}" y="${rect.y}"${rect.class ? ` class="${rect.class}"` : ''} />`}${rect.label === false ? '' : `
         <text x="${tX}" y="${tY}%">${index + 1}</text>`}`

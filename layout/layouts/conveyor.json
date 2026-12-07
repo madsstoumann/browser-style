@@ -1,0 +1,167 @@
+{
+  "name": "Conveyor Layouts",
+  "prefix": "conveyor",
+  "desc": "Items glide one after another along a diagonal while the page scrolls, and the item in the middle is shown full size. Pick the diagonal and the direction: <strong>tl-br</strong>, <strong>br-tl</strong>, <strong>bl-tr</strong> or <strong>tr-bl</strong>.",
+  "layouts": [
+    {
+      "id": "tl-br",
+      "description": "Items glide along a diagonal from top left to bottom right as the page scrolls, growing as they pass the middle",
+      "columns": "minmax(0, 1fr)",
+      "rows": "100dvh",
+      "items": 8,
+      "srcset": "60%",
+      "icon": [
+        { "w": 15, "h": 15, "x": 4, "y": 4, "class": "light", "label": false },
+        { "w": 21, "h": 21, "x": 16, "y": 16, "class": "mid", "label": false },
+        { "w": 38, "h": 38, "x": 33, "y": 33, "label": false },
+        { "w": 21, "h": 21, "x": 67, "y": 67, "class": "mid", "label": false },
+        { "w": 14, "h": 14, "x": 86, "y": 86, "shape": "corner", "corner": "be", "label": false }
+      ],
+      "rules": [
+        {
+          "selector": "&",
+          "properties": {
+            "--_cva": "conveyor",
+            "--_cvx": "1",
+            "--_cvy": "1",
+            "grid-auto-rows": "var(--layout-conveyor-step, 40dvh)",
+            "overflow-x": "clip",
+            "row-gap": "0",
+            "view-timeline": "--conveyor-run"
+          }
+        },
+        {
+          "selector": "*",
+          "properties": {
+            "--layout-ga": "1 / 1 / span sibling-count() / 2",
+            "align-self": "start",
+            "inline-size": "var(--layout-conveyor-size, min(60%, 20rem))",
+            "inset-block-start": "50dvh",
+            "justify-self": "center",
+            "position": "sticky"
+          }
+        }
+      ]
+    },
+    {
+      "id": "br-tl",
+      "description": "Items glide along a diagonal from bottom right to top left as the page scrolls, growing as they pass the middle",
+      "columns": "minmax(0, 1fr)",
+      "rows": "100dvh",
+      "items": 8,
+      "srcset": "60%",
+      "icon": [
+        { "w": 15, "h": 15, "x": 83, "y": 83, "class": "light", "label": false },
+        { "w": 21, "h": 21, "x": 65, "y": 65, "class": "mid", "label": false },
+        { "w": 38, "h": 38, "x": 31, "y": 31, "label": false },
+        { "w": 21, "h": 21, "x": 14, "y": 14, "class": "mid", "label": false },
+        { "w": 14, "h": 14, "x": 0, "y": 0, "shape": "corner", "corner": "ts", "label": false }
+      ],
+      "rules": [
+        {
+          "selector": "&",
+          "properties": {
+            "--_cva": "conveyor",
+            "--_cvx": "-1",
+            "--_cvy": "-1",
+            "grid-auto-rows": "var(--layout-conveyor-step, 40dvh)",
+            "overflow-x": "clip",
+            "row-gap": "0",
+            "view-timeline": "--conveyor-run"
+          }
+        },
+        {
+          "selector": "*",
+          "properties": {
+            "--layout-ga": "1 / 1 / span sibling-count() / 2",
+            "align-self": "start",
+            "inline-size": "var(--layout-conveyor-size, min(60%, 20rem))",
+            "inset-block-start": "50dvh",
+            "justify-self": "center",
+            "position": "sticky"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bl-tr",
+      "description": "Items glide along a diagonal from bottom left to top right as the page scrolls, growing as they pass the middle",
+      "columns": "minmax(0, 1fr)",
+      "rows": "100dvh",
+      "items": 8,
+      "srcset": "60%",
+      "icon": [
+        { "w": 15, "h": 15, "x": 4, "y": 83, "class": "light", "label": false },
+        { "w": 21, "h": 21, "x": 16, "y": 65, "class": "mid", "label": false },
+        { "w": 38, "h": 38, "x": 33, "y": 31, "label": false },
+        { "w": 21, "h": 21, "x": 67, "y": 14, "class": "mid", "label": false },
+        { "w": 14, "h": 14, "x": 86, "y": 0, "shape": "corner", "corner": "te", "label": false }
+      ],
+      "rules": [
+        {
+          "selector": "&",
+          "properties": {
+            "--_cva": "conveyor",
+            "--_cvx": "1",
+            "--_cvy": "-1",
+            "grid-auto-rows": "var(--layout-conveyor-step, 40dvh)",
+            "overflow-x": "clip",
+            "row-gap": "0",
+            "view-timeline": "--conveyor-run"
+          }
+        },
+        {
+          "selector": "*",
+          "properties": {
+            "--layout-ga": "1 / 1 / span sibling-count() / 2",
+            "align-self": "start",
+            "inline-size": "var(--layout-conveyor-size, min(60%, 20rem))",
+            "inset-block-start": "50dvh",
+            "justify-self": "center",
+            "position": "sticky"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tr-bl",
+      "description": "Items glide along a diagonal from top right to bottom left as the page scrolls, growing as they pass the middle",
+      "columns": "minmax(0, 1fr)",
+      "rows": "100dvh",
+      "items": 8,
+      "srcset": "60%",
+      "icon": [
+        { "w": 15, "h": 15, "x": 83, "y": 4, "class": "light", "label": false },
+        { "w": 21, "h": 21, "x": 65, "y": 16, "class": "mid", "label": false },
+        { "w": 38, "h": 38, "x": 31, "y": 33, "label": false },
+        { "w": 21, "h": 21, "x": 14, "y": 67, "class": "mid", "label": false },
+        { "w": 14, "h": 14, "x": 0, "y": 86, "shape": "corner", "corner": "bs", "label": false }
+      ],
+      "rules": [
+        {
+          "selector": "&",
+          "properties": {
+            "--_cva": "conveyor",
+            "--_cvx": "-1",
+            "--_cvy": "1",
+            "grid-auto-rows": "var(--layout-conveyor-step, 40dvh)",
+            "overflow-x": "clip",
+            "row-gap": "0",
+            "view-timeline": "--conveyor-run"
+          }
+        },
+        {
+          "selector": "*",
+          "properties": {
+            "--layout-ga": "1 / 1 / span sibling-count() / 2",
+            "align-self": "start",
+            "inline-size": "var(--layout-conveyor-size, min(60%, 20rem))",
+            "inset-block-start": "50dvh",
+            "justify-self": "center",
+            "position": "sticky"
+          }
+        }
+      ]
+    }
+  ]
+}

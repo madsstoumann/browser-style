@@ -37,7 +37,7 @@ Mobile-first: `xs` (the base, every width), `sm` 380px, `md` 540px, `lg` 720px, 
 attribute holds a layout token of its own.
 
 **Breakpoint tokens are one-way.** A larger breakpoint changes a layout to another layout,
-or adds to it; it never switches a feature off. `circle()`, the scroll stacks, and
+or adds to it; it never switches a feature off. `circle()`, `conveyor()`, the scroll stacks, and
 `subgrid` stay on at every larger width once they start. A CMS editor should offer them as
 "from this width up", with no "off" option at larger breakpoints. The one feature that
 switches off is a carousel, with `until()` on the `overflow` attribute (see
@@ -60,6 +60,7 @@ of them:
 | `lanes` | `lanes` | `auto` `2` – `6` | Masonry; `lanes-min` / `lanes-max` attributes size `lanes(auto)` | [lanes](https://v4.browser.style/layout/dist/lanes.html) |
 | `mosaic` | `mosaic` | `photo` `scatter` `hex` `pinwheel` `cornerstone` | `mosaic(photo)` is 4 columns and 10 items | [mosaic](https://v4.browser.style/layout/dist/mosaic.html) |
 | `stack` | `stack` | `layers`, and the scroll stacks `pin` `reveal` `seq` `deck` `pan` `depth` | See [Stacks](#stacks) | [stack](https://v4.browser.style/layout/dist/stack.html) |
+| `conveyor` | `conveyor` | `tl-br` `br-tl` `bl-tr` `tr-bl` | Scroll-driven; generated at `xs` only, so it applies at every width | [conveyor](https://v4.browser.style/layout/dist/conveyor.html) |
 | `circle` | `circle` | `ring` `hub` | See [Circles](#circles) | [circle](https://v4.browser.style/layout/dist/circle.html) |
 | `autofit` | `auto` | `fit` `fill` | `repeat(auto-fit \| auto-fill, minmax(min(7.5rem, 100%), 1fr))` | [auto](https://v4.browser.style/layout/dist/autofit.html) |
 
