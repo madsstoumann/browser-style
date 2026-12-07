@@ -10,6 +10,7 @@
 		"People, work & history",
 		"Food & drink",
 		"Places, events & property",
+		"Sport",
 		"Community & support",
 		"Data, health & operations"
 	],
@@ -529,6 +530,52 @@
 					"type": "select",
 					"lookup": "SUBTYPES.event"
 				},
+				"sport": {
+					"type": "string",
+					"requires": "subtype",
+					"note": "SportsEvent only"
+				},
+				"homeTeam": {
+					"type": "object",
+					"requires": "subtype",
+					"fields": {
+						"name": {
+							"type": "string"
+						},
+						"url": {
+							"type": "url"
+						},
+						"score": {
+							"type": "number",
+							"note": "visible only: schema.org has no score property"
+						}
+					},
+					"note": "SportsEvent only: a SportsTeam"
+				},
+				"awayTeam": {
+					"type": "object",
+					"requires": "subtype",
+					"fields": {
+						"name": {
+							"type": "string"
+						},
+						"url": {
+							"type": "url"
+						},
+						"score": {
+							"type": "number",
+							"note": "visible only: schema.org has no score property"
+						}
+					},
+					"note": "SportsEvent only: a SportsTeam"
+				},
+				"matchStatus": {
+					"type": "string",
+					"requires": "subtype",
+					"display": true,
+					"noBase": true,
+					"note": "shown under the score, e.g. Final, Half time"
+				},
 				"location": {
 					"type": "object",
 					"fields": {
@@ -903,6 +950,22 @@
 					"items": {
 						"shape": "contactRow"
 					}
+				},
+				"memberOf": {
+					"type": "object",
+					"fields": {
+						"name": {
+							"type": "string"
+						},
+						"url": {
+							"type": "url"
+						},
+						"type": {
+							"type": "select",
+							"lookup": "MEMBER_OF_TYPES"
+						}
+					},
+					"note": "a team or club: \"Plays for\" when the type is SportsTeam"
 				}
 			}
 		},
@@ -1716,6 +1779,37 @@
 							}
 						}
 					}
+				},
+				"sport": {
+					"type": "string",
+					"requires": "subtype",
+					"note": "SportsTeam / SportsOrganization only"
+				},
+				"coach": {
+					"type": "object",
+					"requires": "subtype",
+					"fields": {
+						"name": {
+							"type": "string"
+						}
+					},
+					"note": "SportsTeam only: a Person"
+				},
+				"athletes": {
+					"type": "array",
+					"requires": "subtype",
+					"items": {
+						"fields": {
+							"name": {
+								"type": "string"
+							},
+							"position": {
+								"type": "string",
+								"note": "Person.jobTitle"
+							}
+						}
+					},
+					"note": "SportsTeam only: athlete → Person"
 				}
 			}
 		},
@@ -3184,6 +3278,97 @@
 				"colorist": {
 					"type": "string",
 					"note": "COMIC_ROLES: labelled Colours"
+				}
+			}
+		},
+		"artwork": {
+			"label": "Artwork (VisualArtwork)",
+			"group": "Page & picture",
+			"fields": {
+				"artist": {
+					"type": "object",
+					"fields": {
+						"name": {
+							"type": "string"
+						},
+						"url": {
+							"type": "url"
+						}
+					}
+				},
+				"dateCreated": {
+					"type": "string",
+					"note": "a year or an ISO date"
+				},
+				"dateCreatedDisplay": {
+					"type": "string",
+					"display": true
+				},
+				"artMedium": {
+					"type": "string"
+				},
+				"artworkSurface": {
+					"type": "string"
+				},
+				"height": {
+					"type": "number"
+				},
+				"width": {
+					"type": "number"
+				},
+				"depth": {
+					"type": "number"
+				},
+				"unit": {
+					"type": "select",
+					"lookup": "ARTWORK_UNITS"
+				},
+				"artEdition": {
+					"type": "string",
+					"note": "for prints and casts, e.g. 12/50"
+				}
+			}
+		},
+		"workout": {
+			"label": "Workout (ExercisePlan)",
+			"group": "Sport",
+			"fields": {
+				"exerciseType": {
+					"type": "string"
+				},
+				"activityDuration": {
+					"type": "string",
+					"note": "ISO 8601 duration, e.g. PT30M"
+				},
+				"activityDurationDisplay": {
+					"type": "string",
+					"display": true
+				},
+				"intensity": {
+					"type": "string"
+				},
+				"activityFrequency": {
+					"type": "string"
+				},
+				"exercises": {
+					"type": "array",
+					"items": {
+						"fields": {
+							"name": {
+								"type": "string"
+							},
+							"repetitions": {
+								"type": "number"
+							},
+							"workload": {
+								"type": "string"
+							},
+							"restPeriods": {
+								"type": "string"
+							}
+						}
+					},
+					"note": "each a hasPart ExercisePlan"
 				}
 			}
 		},

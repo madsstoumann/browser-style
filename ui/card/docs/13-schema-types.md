@@ -2,7 +2,7 @@
 
 Every card from data has a `schemaType`. It decides which fields the card's `details` take,
 how the renderer lays out the text area, and which schema.org type the card's structured
-data declares. The renderer knows **57 types**, listed below in the same eleven groups as the
+data declares. The renderer knows **59 types**, listed below in the same twelve groups as the
 [schema.org demo page](https://v4.browser.style/ui/card/demo/schema.html).
 
 ![Three cards from the schema.org demo page: a café with address, rating and opening hours, a menu with an accordion of courses, and a recipe with times and ingredients. A chip on each image names its schema.org type](assets/guide/schema.jpg)
@@ -71,6 +71,7 @@ definition on schema.org. The fields of each type are in
 | [`comicseries`](schema.md#comic-series--comicseries) | [`ComicSeries`](https://schema.org/ComicSeries) | A comic series |
 | [`comicissue`](schema.md#comic-issue--comicissue) | [`ComicIssue`](https://schema.org/ComicIssue) | One comic issue, with its creators |
 | [`gallery`](schema.md#gallery--imagegallery) | [`ImageGallery`](https://schema.org/ImageGallery) | A gallery of images, shown as a carousel |
+| [`artwork`](schema.md#artwork--visualartwork) | [`VisualArtwork`](https://schema.org/VisualArtwork) | A painting, print, sculpture or photograph, with artist, medium and size |
 
 ### Learning and reference
 
@@ -107,9 +108,17 @@ definition on schema.org. The fields of each type are in
 |---|---|---|
 | [`location`](schema.md#location--place) | [`Place`](https://schema.org/Place) | A place, with an address and a map |
 | [`places`](schema.md#places--itemlist-two-cards) | [`ItemList`](https://schema.org/ItemList) | A list of places: offices, homes |
-| [`event`](schema.md#event--event) | [`Event`](https://schema.org/Event) | An event, with date, place and tickets, and an optional countdown |
+| [`event`](schema.md#event--event) | [`Event`](https://schema.org/Event) | An event, with date, place and tickets, and an optional countdown; a sports match (subtype `SportsEvent`) with teams and score |
 | [`realestate`](schema.md#real-estate--realestatelisting) | [`RealEstateListing`](https://schema.org/RealEstateListing) | A home for sale or rent |
 | [`vacationrental`](schema.md#vacation-rental--vacationrental) | [`VacationRental`](https://schema.org/VacationRental) | A holiday rental |
+
+### Sport
+
+| `schemaType` | schema.org type | Use it for |
+|---|---|---|
+| [`workout`](schema.md#workout--exerciseplan) | [`ExercisePlan`](https://schema.org/ExercisePlan) | A training session or programme, with its exercises |
+
+The other sport cards use existing types with a subtype: a match is an `event` (`SportsEvent`), a team an `organization` (`SportsTeam`), a stadium a `location` (`StadiumOrArena`), and an athlete a `profile` with `memberOf`. [schema.md § Sport](schema.md#sport--five-cards) shows all five.
 
 ### Community and support
 

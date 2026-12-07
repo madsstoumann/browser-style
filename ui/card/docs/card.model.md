@@ -87,7 +87,7 @@ The fields every card has, whatever its type.
 | Field | Type | Loc. | Req. | Control | Lookup / notes |
 |---|---|---|---|---|---|
 | `internalName` | string | no | **yes** | text | the CMS `displayField`; locale-independent, free-form |
-| `schemaType` | select | no | **yes** | select | § Discriminator — 55 values, default `content`; the editor groups the dropdown by the eleven `schema.html` sections (`groups` in the manifest) |
+| `schemaType` | select | no | **yes** | select | § Discriminator — 59 values, default `content`; the editor groups the dropdown by the twelve `schema.html` sections (`groups` in the manifest) |
 | `chip` | object \| array | — | — | fieldset / repeater | text-column status flag. **Not the same as `furniture.chip`** |
 | `cover` | url | no | — | url | makes the whole card a link |
 | `eyebrow` | string | yes | — | text | |
@@ -300,7 +300,7 @@ build that map from `data/index.json` `cards ∪ shared`.
 ## Per-type `details`
 
 <!-- details:counts -->
-**4 types are envelope-only** — no `DETAILS` renderer: `content`, `article`, `news`, `quote` (`article` and `news` still accept `details.subtype`, and every PAYWALL_TYPES member accepts `details.paywalled`). The remaining **53** are below.
+**4 types are envelope-only** — no `DETAILS` renderer: `content`, `article`, `news`, `quote` (`article` and `news` still accept `details.subtype`, and every PAYWALL_TYPES member accepts `details.paywalled`). The remaining **55** are below.
 <!-- /details -->
 
 `→ name` in the Lookup column points at § Shared sub-shapes; a `SCREAMING_CASE` name points at
@@ -339,6 +339,10 @@ build that map from `data/index.json` `cards ∪ shared`.
 | `attendanceMode` | select | select | ATTENDANCE_MODES |
 | `status` | string | text |  |
 | `subtype` | select | select | SUBTYPES.event |
+| `sport` | string | text | only when `subtype` · SportsEvent only |
+| `homeTeam` | object | fieldset | only when `subtype` · {name, url, score} · SportsEvent only: a SportsTeam |
+| `awayTeam` | object | fieldset | only when `subtype` · {name, url, score} · SportsEvent only: a SportsTeam |
+| `matchStatus` | string | text | display twin · only when `subtype` · shown under the score, e.g. Final, Half time |
 | `location` | object | fieldset | {name, address} |
 | `organizer` | object | fieldset | {name} |
 | `offers` | array | repeater | {name, price, currency, availability, validThrough, availabilityStarts, availabilityEnds} |
@@ -442,6 +446,7 @@ build that map from `data/index.json` `cards ∪ shared`.
 | `organization` | string | text | subheadline slot |
 | `location` | string | text |  |
 | `contacts` | array | repeater | {type, value, label} |
+| `memberOf` | object | fieldset | {name, url, type} · a team or club: "Plays for" when the type is SportsTeam |
 <!-- /details -->
 
 ### `faq` — FAQPage
@@ -704,6 +709,9 @@ falls back to `SoftwareApplication`, which is not in these properties' domain.
 | `email` | string | email |  |
 | `headquarters` | object | fieldset | {address, geo} |
 | `offices` | array | repeater | {name, address, geo, telephone, email, openingHours} |
+| `sport` | string | text | only when `subtype` · SportsTeam / SportsOrganization only |
+| `coach` | object | fieldset | only when `subtype` · {name} · SportsTeam only: a Person |
+| `athletes` | array | repeater | only when `subtype` · {name, position} · SportsTeam only: athlete → Person |
 <!-- /details -->
 
 ### `video` — VideoObject
@@ -1112,6 +1120,36 @@ card scrolls into view; a preset with `parts.stat: "still"` shows it without cou
 | `sameAs` | array | repeater |  |
 <!-- /details -->
 
+### `artwork` — VisualArtwork
+
+<!-- details:fields type=artwork -->
+| Key | Type | Control | Lookup / notes |
+|---|---|---|---|
+| `artist` | object | fieldset | {name, url} |
+| `dateCreated` | string | text | a year or an ISO date |
+| `dateCreatedDisplay` | string | text | display twin |
+| `artMedium` | string | text |  |
+| `artworkSurface` | string | text |  |
+| `height` | number | number |  |
+| `width` | number | number |  |
+| `depth` | number | number |  |
+| `unit` | select | select | ARTWORK_UNITS |
+| `artEdition` | string | text | for prints and casts, e.g. 12/50 |
+<!-- /details -->
+
+### `workout` — ExercisePlan
+
+<!-- details:fields type=workout -->
+| Key | Type | Control | Lookup / notes |
+|---|---|---|---|
+| `exerciseType` | string | text |  |
+| `activityDuration` | string | text | ISO 8601 duration, e.g. PT30M |
+| `activityDurationDisplay` | string | text | display twin |
+| `intensity` | string | text |  |
+| `activityFrequency` | string | text |  |
+| `exercises` | array | repeater | {name, repetitions, workload, restPeriods} · each a hasPart ExercisePlan |
+<!-- /details -->
+
 ---
 
 ## Lookups
@@ -1147,6 +1185,7 @@ editor is the only place a mistake is catchable.
 | `EVENT_COUNTDOWN` | event | `startDate` `endDate` `offers.availabilityStarts` `offers.availabilityEnds` `offers.validThrough` |
 | `ATTENDANCE_MODES` | event | `Offline` `Online` `Mixed` |
 | `REVIEWED_TYPES` | review | `Product` `Organization` `Service` |
+| `MEMBER_OF_TYPES` | profile | `Organization` `SportsTeam` `SportsOrganization` |
 | `HUES` | timeline goal menu | `accent-50` `accent-100` `accent-200` `accent-300` `accent-400` `accent-500` `accent-600` `accent-700` `accent-800` `accent-900` `accent-950` `gray-50` `gray-100` `gray-200` `gray-300` `gray-400` `gray-500` `gray-600` `gray-700` `gray-800` `gray-900` `gray-950` `red-50` `red-100` `red-200` `red-300` `red-400` `red-500` `red-600` `red-700` `red-800` `red-900` `red-950` `orange-50` `orange-100` `orange-200` `orange-300` `orange-400` `orange-500` `orange-600` `orange-700` `orange-800` `orange-900` `orange-950` `yellow-50` `yellow-100` `yellow-200` `yellow-300` `yellow-400` `yellow-500` `yellow-600` `yellow-700` `yellow-800` `yellow-900` `yellow-950` `green-50` `green-100` `green-200` `green-300` `green-400` `green-500` `green-600` `green-700` `green-800` `green-900` `green-950` `teal-50` `teal-100` `teal-200` `teal-300` `teal-400` `teal-500` `teal-600` `teal-700` `teal-800` `teal-900` `teal-950` `cyan-50` `cyan-100` `cyan-200` `cyan-300` `cyan-400` `cyan-500` `cyan-600` `cyan-700` `cyan-800` `cyan-900` `cyan-950` `blue-50` `blue-100` `blue-200` `blue-300` `blue-400` `blue-500` `blue-600` `blue-700` `blue-800` `blue-900` `blue-950` `violet-50` `violet-100` `violet-200` `violet-300` `violet-400` `violet-500` `violet-600` `violet-700` `violet-800` `violet-900` `violet-950` `pink-50` `pink-100` `pink-200` `pink-300` `pink-400` `pink-500` `pink-600` `pink-700` `pink-800` `pink-900` `pink-950` `white` `black` |
 | `GOAL_STATUS` | goal | `active` `completed` `failed` `potential` |
 | `PLACE_KINDS` | places | `business` `residence` |
@@ -1165,6 +1204,7 @@ editor is the only place a mistake is catchable.
 | `MEDICAL_ASPECTS` | medical | `signOrSymptom` `riskFactor` `possibleTreatment` |
 | `ALBUM_PRODUCTION_TYPES` | music | `CompilationAlbum` `DJMixAlbum` `DemoAlbum` `LiveAlbum` `MixtapeAlbum` `RemixAlbum` `SoundtrackAlbum` `SpokenWordAlbum` `StudioAlbum` |
 | `ALBUM_RELEASE_TYPES` | music | `AlbumRelease` `BroadcastRelease` `EPRelease` `SingleRelease` |
+| `ARTWORK_UNITS` | artwork | `cm` `mm` `in` `m` |
 <!-- /details -->
 
 ---
@@ -1468,7 +1508,7 @@ undocumented in the UCM format spec · `cms/baseline/CLAUDE.md` describing only 
 
 **The reference implementation is `cms/editors/card` (`<editor-card>`).** It renders every
 table in this document from the generated `src/details.data.js` — the schemaType dropdown
-(grouped by the eleven `schema.html` sections), the per-type panels, the materialized lookup
+(grouped by the twelve `schema.html` sections), the per-type panels, the materialized lookup
 vocabularies, the `requires` gates and the round-trip guarantees. A CMS that cannot embed the
 web component can build its own form from the same file, or from `data/details.json` directly;
 nothing in this document needs to be transcribed by hand.

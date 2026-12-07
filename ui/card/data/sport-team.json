@@ -1,0 +1,56 @@
+{
+  "$schema": "../../../cms/baseline/models/card.schema.json",
+  "id": "sport-team-1",
+  "model": "card",
+  "meta": {
+    "createdAt": "2026-12-07T12:00:00Z",
+    "updatedAt": "2026-12-07T12:00:00Z",
+    "locale": "en-US",
+    "status": "published",
+    "folder": "Cards/Sport"
+  },
+  "fields": {
+    "internalName": "Demo — Sports team",
+    "schemaType": "organization",
+    "preset": {
+      "$ref": "card-preset/stack"
+    },
+    "eyebrow": "Handball · Women's league",
+    "headline": "Harbour Handball",
+    "summary": "League champions two years running, playing their home games at Harbour Arena.",
+    "media": [
+      {
+        "mediaType": "image",
+        "src": "/assets/images/sport-team.png",
+        "alt": "The handball squad in navy kit, posed in two rows on the court with their coaches"
+      }
+    ],
+    "details": {
+      "subtype": "SportsTeam",
+      "sport": "Handball",
+      "foundingDate": "1972",
+      "foundingDateDisplay": "1972",
+      "coach": {
+        "name": "Mette Holm"
+      },
+      "athletes": [
+        {
+          "name": "Ida Brandt",
+          "position": "Pivot"
+        },
+        {
+          "name": "Sara Lund",
+          "position": "Goalkeeper"
+        },
+        {
+          "name": "Nora Vik",
+          "position": "Left back"
+        }
+      ]
+    },
+    "tags": [
+      "Handball",
+      "Champions"
+    ]
+  }
+}

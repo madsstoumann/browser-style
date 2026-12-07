@@ -2329,7 +2329,7 @@ describe('one property, one value', () => {
 	   any property repeating on one item that is not declared multi-value here is a
 	   collision between two emitters, which is what went wrong twice. */
 	const REPEATABLE = new Set([
-		'actor', 'album', 'amenityFeature', 'author', 'availableLanguage', 'bed', 'containsSeason', 'dayOfWeek',
+		'actor', 'album', 'amenityFeature', 'athlete', 'author', 'availableLanguage', 'bed', 'containsSeason', 'dayOfWeek',
 		'department', 'distribution', 'genre', 'hasDefinedTerm', 'hasMenuItem', 'hasMenuSection', 'hasPart',
 		'hasTierBenefit', 'hasTiers', 'hasVariant', 'image', 'interactionStatistic', 'itemListElement',
 		'keywords', 'knowsAbout', 'knowsLanguage', 'mainEntity', 'member', 'offers', 'openingHours',
@@ -3760,5 +3760,121 @@ describe('ai disclosure (<ui-ai>)', () => {
 		]);
 		assert.equal(html.match(/<ui-ai /g).length, 1);
 		assert.match(html, /<ui-ai aria-description="The voice is generated with AI\. It shows or imitates[^"]*">MODIFIED<\/ui-ai>/);
+	});
+});
+
+/* SportsEvent is an `event` subtype: homeTeam/awayTeam are its own (domain SportsEvent only),
+   so they emit only when the subtype resolves. schema.org has no score property: the score
+   is visible text. Docs: docs/schema.md § Event */
+describe('event — SportsEvent match', () => {
+	const match = (extra = {}) => render({ schemaType: 'event', headline: 'Gulls vs Rangers', details: {
+		subtype: 'SportsEvent', sport: 'American football', startDate: '2026-11-29T18:30:00+01:00', matchStatus: 'Final',
+		homeTeam: { name: 'Harbour Gulls', score: 27 }, awayTeam: { name: 'Northside Rangers', score: 24 }, ...extra } });
+
+	test('the two teams are SportsTeam scopes around the score', () => {
+		assert.match(match(), /itemtype="https:\/\/schema\.org\/SportsEvent"/);
+		assert.match(match(), /<div data-part="match"><span itemprop="homeTeam" itemscope itemtype="https:\/\/schema\.org\/SportsTeam"><span itemprop="name">Harbour Gulls<\/span><\/span><strong data-part="score">27 – 24<small>Final<\/small><\/strong><span itemprop="awayTeam" itemscope itemtype="https:\/\/schema\.org\/SportsTeam"><span itemprop="name">Northside Rangers<\/span><\/span><\/div>/);
+		assert.match(match(), /<meta itemprop="sport" content="American football">/);
+	});
+
+	test('no score yet reads "vs", and the score never becomes an itemprop', () => {
+		const upcoming = match({ homeTeam: { name: 'Harbour Gulls' }, awayTeam: { name: 'Northside Rangers' }, matchStatus: null });
+		assert.match(upcoming, /<strong data-part="score">vs<\/strong>/);
+		assert.ok(!match().includes('itemprop="score"'));
+	});
+
+	test('teams stay out of a plain Event, where homeTeam is out of domain', () => {
+		const plain = render({ schemaType: 'event', headline: 'E', details: { homeTeam: { name: 'A' }, awayTeam: { name: 'B' }, sport: 'Chess' } });
+		assert.ok(!plain.includes('homeTeam') && !plain.includes('data-part="match"') && !plain.includes('itemprop="sport"'));
+	});
+
+	test('team names and the status are escaped', () => {
+		const hostile = match({ homeTeam: { name: '<b>A</b>', score: 1 }, matchStatus: '<i>x</i>' });
+		assert.ok(hostile.includes('&lt;b&gt;A&lt;/b&gt;') && hostile.includes('&lt;i&gt;x&lt;/i&gt;'));
+	});
+});
+
+/* VisualArtwork: artist, dateCreated, artMedium, artworkSurface, width/height/depth, artEdition
+   are its own. Painting/Photograph are CreativeWork siblings, not subtypes, so there is no
+   subtype list; the eyebrow is `artform`. Docs: docs/schema.md § Artwork */
+describe('artwork — VisualArtwork', () => {
+	const art = (extra = {}) => render({ schemaType: 'artwork', eyebrow: 'Painting', headline: 'Evening, North Shore', details: {
+		artist: { name: 'Astrid Lindqvist' }, dateCreated: '1931', artMedium: 'Oil', artworkSurface: 'Canvas', height: 81, width: 65, unit: 'cm', ...extra } });
+
+	test('itemtype, artform eyebrow and the artist', () => {
+		assert.match(art(), /itemtype="https:\/\/schema\.org\/VisualArtwork"/);
+		assert.match(art(), /<small data-part="eyebrow" itemprop="artform">Painting<\/small>/);
+		assert.match(art(), /<dt>Artist<\/dt><dd itemprop="artist" itemscope itemtype="https:\/\/schema\.org\/Person"><span itemprop="name">Astrid Lindqvist<\/span><\/dd>/);
+	});
+
+	test('the facts are a specs list with typed values', () => {
+		assert.match(art(), /<dl data-part="specs">/);
+		assert.match(art(), /<dt>Year<\/dt><dd><meta itemprop="dateCreated" content="1931">1931<\/dd>/);
+		assert.match(art(), /<dt>Medium<\/dt><dd itemprop="artMedium">Oil<\/dd>/);
+		assert.match(art(), /<dt>Surface<\/dt><dd itemprop="artworkSurface">Canvas<\/dd>/);
+	});
+
+	test('dimensions are QuantitativeValue scopes with a UN/CEFACT unit', () => {
+		assert.match(art(), /<dt>Size<\/dt><dd><span itemprop="height" itemscope itemtype="https:\/\/schema\.org\/QuantitativeValue"><meta itemprop="value" content="81"><meta itemprop="unitCode" content="CMT"><\/span><span itemprop="width" itemscope itemtype="https:\/\/schema\.org\/QuantitativeValue"><meta itemprop="value" content="65"><meta itemprop="unitCode" content="CMT"><\/span>81 × 65 cm<\/dd>/);
+		assert.match(art({ depth: 4, unit: 'in' }), /<meta itemprop="value" content="4"><meta itemprop="unitCode" content="INH">/);
+		assert.ok(!art({ unit: 'furlong' }).includes('unitCode'), 'an unknown unit emits no code');
+	});
+
+	test('an edition and an artist link are optional, and text is escaped', () => {
+		assert.match(art({ artEdition: '12/50' }), /<dt>Edition<\/dt><dd itemprop="artEdition">12\/50<\/dd>/);
+		assert.match(art({ artist: { name: 'A', url: '#schema-artist' } }), /<a itemprop="url" href="#schema-artist"><span itemprop="name">A<\/span><\/a>/);
+		assert.ok(art({ artMedium: '<script>' }).includes('&lt;script&gt;'));
+	});
+});
+
+/* SportsTeam (organization subtype): sport, coach and athlete are SportsOrganization/SportsTeam
+   properties, so they emit only when the subtype resolves. Docs: docs/schema.md § Organization */
+describe('organization — SportsTeam', () => {
+	const team = (extra = {}) => render({ schemaType: 'organization', headline: 'Harbour Handball', details: {
+		subtype: 'SportsTeam', sport: 'Handball', coach: { name: 'Mette Holm' },
+		athletes: [{ name: 'Ida Brandt', position: 'Pivot' }, { name: 'Sara Lund' }], ...extra } });
+
+	test('sport, coach and athletes', () => {
+		assert.match(team(), /itemtype="https:\/\/schema\.org\/SportsTeam"/);
+		assert.match(team(), /<meta itemprop="sport" content="Handball">/);
+		assert.match(team(), /<p data-part="meta"><strong data-part="key">Coach:<\/strong> <span itemprop="coach" itemscope itemtype="https:\/\/schema\.org\/Person"><span itemprop="name">Mette Holm<\/span><\/span><\/p>/);
+		assert.match(team(), /<ul data-part="list"><li itemprop="athlete" itemscope itemtype="https:\/\/schema\.org\/Person"><span itemprop="name">Ida Brandt<\/span> <small itemprop="jobTitle">Pivot<\/small><\/li><li itemprop="athlete" itemscope itemtype="https:\/\/schema\.org\/Person"><span itemprop="name">Sara Lund<\/span><\/li><\/ul>/);
+	});
+
+	test('a plain Organization never gets them', () => {
+		const plain = render({ schemaType: 'organization', headline: 'O', details: { sport: 'x', coach: { name: 'c' }, athletes: [{ name: 'a' }] } });
+		assert.ok(!plain.includes('itemprop="sport"') && !plain.includes('itemprop="coach"') && !plain.includes('itemprop="athlete"'));
+	});
+});
+
+/* A Person's memberOf: a team or a club. Docs: docs/schema.md § Profile */
+describe('profile — memberOf', () => {
+	test('memberOf is a SportsTeam scope, linked when it has a url', () => {
+		const p = render({ schemaType: 'profile', headline: 'Ida Brandt', details: { jobTitle: 'Pivot', memberOf: { name: 'Harbour Handball', url: '#schema-team', type: 'SportsTeam' } } });
+		assert.match(p, /<p data-part="meta">Plays for <span itemprop="memberOf" itemscope itemtype="https:\/\/schema\.org\/SportsTeam"><a itemprop="url" href="#schema-team"><span itemprop="name">Harbour Handball<\/span><\/a><\/span><\/p>/);
+	});
+	test('an unknown type falls back to Organization and "Member of"', () => {
+		const p = render({ schemaType: 'profile', headline: 'P', details: { memberOf: { name: 'Club', type: 'Cult' } } });
+		assert.match(p, /<p data-part="meta">Member of <span itemprop="memberOf" itemscope itemtype="https:\/\/schema\.org\/Organization"><span itemprop="name">Club<\/span><\/span><\/p>/);
+	});
+});
+
+/* ExercisePlan: one plan with its exercises as hasPart ExercisePlan rows. Docs: docs/schema.md § Workout */
+describe('workout — ExercisePlan', () => {
+	const plan = (extra = {}) => render({ schemaType: 'workout', headline: 'Kettlebell circuit', details: {
+		exerciseType: 'Strength', activityDuration: 'PT30M', activityDurationDisplay: '30 min', intensity: 'Moderate', activityFrequency: '3 times a week',
+		exercises: [{ name: 'Kettlebell swing', repetitions: 15, workload: '16 kg', restPeriods: '30 s' }, { name: 'Goblet squat', repetitions: 12 }], ...extra } });
+
+	test('itemtype and the plan facts', () => {
+		assert.match(plan(), /itemtype="https:\/\/schema\.org\/ExercisePlan"/);
+		assert.match(plan(), /<dl data-part="specs"><dt>Type<\/dt><dd itemprop="exerciseType">Strength<\/dd><dt>Duration<\/dt><dd><meta itemprop="activityDuration" content="PT30M">30 min<\/dd><dt>Intensity<\/dt><dd itemprop="intensity">Moderate<\/dd><dt>How often<\/dt><dd itemprop="activityFrequency">3 times a week<\/dd><\/dl>/);
+	});
+
+	test('each exercise is a hasPart ExercisePlan row', () => {
+		assert.match(plan(), /<ol data-part="list"><li itemprop="hasPart" itemscope itemtype="https:\/\/schema\.org\/ExercisePlan"><span itemprop="name">Kettlebell swing<\/span> <small><span itemprop="repetitions">15<\/span> reps · <span itemprop="workload">16 kg<\/span> · rest <span itemprop="restPeriods">30 s<\/span><\/small><\/li><li itemprop="hasPart" itemscope itemtype="https:\/\/schema\.org\/ExercisePlan"><span itemprop="name">Goblet squat<\/span> <small><span itemprop="repetitions">12<\/span> reps<\/small><\/li><\/ol>/);
+	});
+
+	test('text is escaped', () => {
+		assert.ok(plan({ intensity: '<x>' }).includes('&lt;x&gt;'));
 	});
 });

@@ -1,0 +1,51 @@
+{
+  "$schema": "../../../cms/baseline/models/card.schema.json",
+  "id": "sport-stadium-1",
+  "model": "card",
+  "meta": {
+    "createdAt": "2026-12-07T12:00:00Z",
+    "updatedAt": "2026-12-07T12:00:00Z",
+    "locale": "en-US",
+    "status": "published",
+    "folder": "Cards/Sport"
+  },
+  "fields": {
+    "internalName": "Demo — Stadium",
+    "schemaType": "location",
+    "preset": {
+      "$ref": "card-preset/stack"
+    },
+    "eyebrow": "Stadium",
+    "headline": "Harbour Stadium",
+    "summary": "An open-air stadium for 21,000 by the water, home to the Harbour Gulls.",
+    "media": [
+      {
+        "mediaType": "image",
+        "src": "/assets/images/sport-stadium.png",
+        "alt": "An open-air stadium on the waterfront at dusk, its pitch lit, with the city skyline behind"
+      }
+    ],
+    "details": {
+      "subtype": "StadiumOrArena",
+      "address": {
+        "streetAddress": "Kajgade 1",
+        "addressLocality": "Copenhagen",
+        "addressCountry": "Denmark"
+      },
+      "amenities": [
+        {
+          "text": "21,000 seats",
+          "icon": "groups"
+        },
+        {
+          "text": "Step-free access",
+          "icon": "accessible"
+        }
+      ]
+    },
+    "tags": [
+      "Copenhagen",
+      "Stadium"
+    ]
+  }
+}

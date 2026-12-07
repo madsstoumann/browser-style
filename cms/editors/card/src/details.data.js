@@ -132,6 +132,10 @@ export const SCHEMA_TYPE_GROUPS = [
 			{
 				"value": "comicissue",
 				"label": "Comic issue (ComicIssue)"
+			},
+			{
+				"value": "artwork",
+				"label": "Artwork (VisualArtwork)"
 			}
 		]
 	},
@@ -228,6 +232,15 @@ export const SCHEMA_TYPE_GROUPS = [
 			{
 				"value": "vacationrental",
 				"label": "Vacation rental (VacationRental)"
+			}
+		]
+	},
+	{
+		"label": "Sport",
+		"options": [
+			{
+				"value": "workout",
+				"label": "Workout (ExercisePlan)"
 			}
 		]
 	},
@@ -581,6 +594,62 @@ export const DETAILS_SCHEMAS = {
 			"type": "select",
 			"lookup": "SUBTYPES.event",
 			"control": "select"
+		},
+		"sport": {
+			"type": "string",
+			"requires": "subtype",
+			"note": "SportsEvent only",
+			"control": "text"
+		},
+		"homeTeam": {
+			"type": "object",
+			"requires": "subtype",
+			"fields": {
+				"name": {
+					"type": "string",
+					"control": "text"
+				},
+				"url": {
+					"type": "url",
+					"control": "url"
+				},
+				"score": {
+					"type": "number",
+					"note": "visible only: schema.org has no score property",
+					"control": "number"
+				}
+			},
+			"note": "SportsEvent only: a SportsTeam",
+			"control": "fieldset"
+		},
+		"awayTeam": {
+			"type": "object",
+			"requires": "subtype",
+			"fields": {
+				"name": {
+					"type": "string",
+					"control": "text"
+				},
+				"url": {
+					"type": "url",
+					"control": "url"
+				},
+				"score": {
+					"type": "number",
+					"note": "visible only: schema.org has no score property",
+					"control": "number"
+				}
+			},
+			"note": "SportsEvent only: a SportsTeam",
+			"control": "fieldset"
+		},
+		"matchStatus": {
+			"type": "string",
+			"requires": "subtype",
+			"display": true,
+			"noBase": true,
+			"note": "shown under the score, e.g. Final, Half time",
+			"control": "text"
 		},
 		"location": {
 			"type": "object",
@@ -1136,6 +1205,26 @@ export const DETAILS_SCHEMAS = {
 				}
 			},
 			"control": "repeater"
+		},
+		"memberOf": {
+			"type": "object",
+			"fields": {
+				"name": {
+					"type": "string",
+					"control": "text"
+				},
+				"url": {
+					"type": "url",
+					"control": "url"
+				},
+				"type": {
+					"type": "select",
+					"lookup": "MEMBER_OF_TYPES",
+					"control": "select"
+				}
+			},
+			"note": "a team or club: \"Plays for\" when the type is SportsTeam",
+			"control": "fieldset"
 		}
 	},
 	"faq": {
@@ -2312,6 +2401,43 @@ export const DETAILS_SCHEMAS = {
 					}
 				}
 			},
+			"control": "repeater"
+		},
+		"sport": {
+			"type": "string",
+			"requires": "subtype",
+			"note": "SportsTeam / SportsOrganization only",
+			"control": "text"
+		},
+		"coach": {
+			"type": "object",
+			"requires": "subtype",
+			"fields": {
+				"name": {
+					"type": "string",
+					"control": "text"
+				}
+			},
+			"note": "SportsTeam only: a Person",
+			"control": "fieldset"
+		},
+		"athletes": {
+			"type": "array",
+			"requires": "subtype",
+			"items": {
+				"fields": {
+					"name": {
+						"type": "string",
+						"control": "text"
+					},
+					"position": {
+						"type": "string",
+						"note": "Person.jobTitle",
+						"control": "text"
+					}
+				}
+			},
+			"note": "SportsTeam only: athlete → Person",
 			"control": "repeater"
 		}
 	},
@@ -4307,6 +4433,111 @@ export const DETAILS_SCHEMAS = {
 			"control": "text"
 		}
 	},
+	"artwork": {
+		"artist": {
+			"type": "object",
+			"fields": {
+				"name": {
+					"type": "string",
+					"control": "text"
+				},
+				"url": {
+					"type": "url",
+					"control": "url"
+				}
+			},
+			"control": "fieldset"
+		},
+		"dateCreated": {
+			"type": "string",
+			"note": "a year or an ISO date",
+			"control": "text"
+		},
+		"dateCreatedDisplay": {
+			"type": "string",
+			"display": true,
+			"control": "text"
+		},
+		"artMedium": {
+			"type": "string",
+			"control": "text"
+		},
+		"artworkSurface": {
+			"type": "string",
+			"control": "text"
+		},
+		"height": {
+			"type": "number",
+			"control": "number"
+		},
+		"width": {
+			"type": "number",
+			"control": "number"
+		},
+		"depth": {
+			"type": "number",
+			"control": "number"
+		},
+		"unit": {
+			"type": "select",
+			"lookup": "ARTWORK_UNITS",
+			"control": "select"
+		},
+		"artEdition": {
+			"type": "string",
+			"note": "for prints and casts, e.g. 12/50",
+			"control": "text"
+		}
+	},
+	"workout": {
+		"exerciseType": {
+			"type": "string",
+			"control": "text"
+		},
+		"activityDuration": {
+			"type": "string",
+			"note": "ISO 8601 duration, e.g. PT30M",
+			"control": "text"
+		},
+		"activityDurationDisplay": {
+			"type": "string",
+			"display": true,
+			"control": "text"
+		},
+		"intensity": {
+			"type": "string",
+			"control": "text"
+		},
+		"activityFrequency": {
+			"type": "string",
+			"control": "text"
+		},
+		"exercises": {
+			"type": "array",
+			"items": {
+				"fields": {
+					"name": {
+						"type": "string",
+						"control": "text"
+					},
+					"repetitions": {
+						"type": "number",
+						"control": "number"
+					},
+					"workload": {
+						"type": "string",
+						"control": "text"
+					},
+					"restPeriods": {
+						"type": "string",
+						"control": "text"
+					}
+				}
+			},
+			"note": "each a hasPart ExercisePlan",
+			"control": "repeater"
+		}
+	},
 	"artist": {
 		"jobTitle": {
 			"type": "string",
@@ -4943,6 +5174,20 @@ export const LOOKUPS = {
 		{
 			"value": "Service",
 			"label": "Service"
+		}
+	],
+	"MEMBER_OF_TYPES": [
+		{
+			"value": "Organization",
+			"label": "Organization"
+		},
+		{
+			"value": "SportsTeam",
+			"label": "Sports team"
+		},
+		{
+			"value": "SportsOrganization",
+			"label": "Sports organization"
 		}
 	],
 	"HUES": [
@@ -6365,6 +6610,24 @@ export const LOOKUPS = {
 		{
 			"value": "SingleRelease",
 			"label": "Single"
+		}
+	],
+	"ARTWORK_UNITS": [
+		{
+			"value": "cm",
+			"label": "cm"
+		},
+		{
+			"value": "mm",
+			"label": "mm"
+		},
+		{
+			"value": "in",
+			"label": "in"
+		},
+		{
+			"value": "m",
+			"label": "m"
 		}
 	]
 };

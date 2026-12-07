@@ -1,0 +1,42 @@
+{
+  "$schema": "../../../cms/baseline/models/card.schema.json",
+  "id": "sport-athlete-1",
+  "model": "card",
+  "meta": {
+    "createdAt": "2026-12-07T12:00:00Z",
+    "updatedAt": "2026-12-07T12:00:00Z",
+    "locale": "en-US",
+    "status": "published",
+    "folder": "Cards/Sport"
+  },
+  "fields": {
+    "internalName": "Demo — Athlete",
+    "schemaType": "profile",
+    "preset": {
+      "$ref": "card-preset/stack-portrait"
+    },
+    "eyebrow": "Athlete",
+    "headline": "Ida Brandt",
+    "summary": "Top scorer in the league for three seasons, and captain since 2025.",
+    "media": [
+      {
+        "mediaType": "image",
+        "src": "/assets/images/sport-athlete.png",
+        "alt": "A handball player in navy kit on an empty court, holding a ball against her hip"
+      }
+    ],
+    "details": {
+      "jobTitle": "Pivot",
+      "memberOf": {
+        "name": "Harbour Handball",
+        "url": "#schema-sport-team",
+        "type": "SportsTeam"
+      },
+      "location": "Copenhagen, Denmark"
+    },
+    "tags": [
+      "Handball",
+      "Captain"
+    ]
+  }
+}

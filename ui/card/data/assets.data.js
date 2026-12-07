@@ -14,6 +14,10 @@ export default {
 		1024,
 		1024
 	],
+	"/assets/images/artwork-north-shore.png": [
+		848,
+		1264
+	],
 	"/assets/images/aurasoundpro-alpha.png": [
 		1408,
 		768
@@ -433,6 +437,26 @@ export default {
 	"/assets/images/spicycurry.png": [
 		1408,
 		768
+	],
+	"/assets/images/sport-athlete.png": [
+		848,
+		1264
+	],
+	"/assets/images/sport-match.png": [
+		1264,
+		848
+	],
+	"/assets/images/sport-stadium.png": [
+		1264,
+		848
+	],
+	"/assets/images/sport-team.png": [
+		1264,
+		848
+	],
+	"/assets/images/sport-workout.png": [
+		1264,
+		848
 	],
 	"/assets/images/spring.jpg": [
 		1816,

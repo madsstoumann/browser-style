@@ -91,6 +91,8 @@ export const SCHEMA_TYPES = {
 	podcastseries: 'PodcastSeries',
 	comicseries: 'ComicSeries',
 	comicissue: 'ComicIssue',
+	artwork: 'VisualArtwork',
+	workout: 'ExercisePlan',
 	/* schema.org has no Artist TYPE — `artist` is a PROPERTY (domain ComicIssue /
 	   ComicStory / VisualArtwork, range Person). So an artist card is a Person, the
 	   same itemtype `profile` resolves to; the key names the editorial shape, and the
@@ -156,6 +158,10 @@ export const RESTRICTED_DIETS = new Set(['DiabeticDiet', 'GlutenFreeDiet', 'Hala
    domain is Accommodation alone, so neither could carry it. (ApartmentComplex is in
    numberOfBedrooms' domain and nothing else here — not worth a per-property gate.) */
 export const RESIDENCE_TYPES = new Set(['Accommodation', 'Apartment', 'House', 'SingleFamilyResidence', 'Suite', 'Room']);
+/* Person.memberOf itemtypes a profile may name */
+export const MEMBER_OF_TYPES = new Set(['Organization', 'SportsTeam', 'SportsOrganization']);
+/* VisualArtwork width/height/depth unit → UN/CEFACT unitCode (QuantitativeValue) */
+export const ARTWORK_UNITS = { cm: 'CMT', mm: 'MMT', in: 'INH', m: 'MTR' };
 /* schema.org MusicAlbumProductionType / MusicAlbumReleaseType members */
 export const ALBUM_PRODUCTION_TYPES = new Set(['CompilationAlbum', 'DJMixAlbum', 'DemoAlbum', 'LiveAlbum', 'MixtapeAlbum', 'RemixAlbum', 'SoundtrackAlbum', 'SpokenWordAlbum', 'StudioAlbum']);
 export const ALBUM_RELEASE_TYPES = new Set(['AlbumRelease', 'BroadcastRelease', 'EPRelease', 'SingleRelease']);
@@ -218,7 +224,7 @@ const SUMMARY_PROP = { review: 'reviewBody', quote: 'text', announcement: 'text'
    owns it: job's eyebrow is display text, `industry` is details.industry. Docs: schema.md § Job.
    Exported for render.test.js, which re-adds the removed `job: 'industry'` entry to prove the
    duplicate-property guard below still holds when this map grows. */
-export const EYEBROW_PROP = { article: 'articleSection', news: 'articleSection', product: 'category', recipe: 'recipeCategory', course: 'about', video: 'genre', movie: 'genre', movieseries: 'genre', book: 'genre', bookseries: 'genre', tvseries: 'genre', music: 'genre', musicgroup: 'genre', comicseries: 'genre', comicissue: 'genre' };
+export const EYEBROW_PROP = { article: 'articleSection', news: 'articleSection', product: 'category', recipe: 'recipeCategory', course: 'about', video: 'genre', movie: 'genre', movieseries: 'genre', book: 'genre', bookseries: 'genre', tvseries: 'genre', music: 'genre', musicgroup: 'genre', comicseries: 'genre', comicissue: 'genre', artwork: 'artform' };
 /* published itemprop: JobPosting/SpecialAnnouncement use datePosted, VideoObject uploadDate */
 const PUBLISHED_PROP = { job: 'datePosted', announcement: 'datePosted', video: 'uploadDate' };
 /* datePosted is typed Date, so a timestamp is out of range; uploadDate takes a DateTime */
@@ -2315,13 +2321,23 @@ export const DETAILS = {
 		return html;
 	},
 
-	event(d, fields, parts = {}) {
+	event(d, fields, parts = {}, itemtype = null) {
 		/* attendanceMode is data-driven through an ALLOWLIST — the same discipline as
 		   details.subtype; anything else falls back to the offline default */
 		const mode = ATTENDANCE_MODES.has(d.attendanceMode) ? d.attendanceMode : 'Offline';
 		let html = meta('eventStatus', d.status ? SCHEMA + 'Event' + d.status : null)
 			+ meta('eventAttendanceMode', `${SCHEMA}${mode}EventAttendanceMode`)
 			+ meta('startDate', d.startDate) + meta('endDate', d.endDate);
+		/* homeTeam/awayTeam/sport are SportsEvent's own, so only that subtype gets the match row.
+		   schema.org has no score property: the score is visible text. Docs: docs/schema.md § Event */
+		if (itemtype === 'SportsEvent') {
+			html += meta('sport', d.sport);
+			if (d.homeTeam?.name && d.awayTeam?.name) {
+				const team = (prop, t) => `<span${scope(prop, 'SportsTeam')}>${t.url ? `<a itemprop="url" href="${esc(t.url)}"><span itemprop="name">${esc(t.name)}</span></a>` : `<span itemprop="name">${esc(t.name)}</span>`}</span>`;
+				const scored = d.homeTeam.score != null && d.awayTeam.score != null;
+				html += `<div data-part="match">${team('homeTeam', d.homeTeam)}<strong data-part="score">${scored ? `${num(d.homeTeam.score)} – ${num(d.awayTeam.score)}` : 'vs'}${d.matchStatus ? `<small>${esc(d.matchStatus)}</small>` : ''}</strong>${team('awayTeam', d.awayTeam)}</div>`;
+			}
+		}
 		const location = d.location?.name
 			? `<span${scope('location', 'Place')}><span itemprop="name">${esc(d.location.name)}</span>${d.location.address ? `<span${scope('address', 'PostalAddress')}>, <span itemprop="addressLocality">${esc(d.location.address)}</span></span>` : ''}</span>`
 			: '';
@@ -2466,6 +2482,12 @@ export const DETAILS = {
 	profile(d) {
 		let html = '';
 		if (d.location) html += `<p data-part="meta" itemprop="address">${esc(d.location)}</p>`;
+		/* memberOf: a team or a club, typed from an allowlist. Docs: docs/schema.md § Profile */
+		if (d.memberOf?.name) {
+			const type = MEMBER_OF_TYPES.has(d.memberOf.type) ? d.memberOf.type : 'Organization';
+			const name = `<span itemprop="name">${esc(d.memberOf.name)}</span>`;
+			html += `<p data-part="meta">${type === 'SportsTeam' ? 'Plays for' : 'Member of'} <span${scope('memberOf', type)}>${d.memberOf.url ? `<a itemprop="url" href="${esc(d.memberOf.url)}">${name}</a>` : name}</span></p>`;
+		}
 		/* profile URLs double as sameAs — the identity claim Google reads. ABSOLUTE
 		   http(s) only: a relative or placeholder href is not an identity anywhere. */
 		for (const contact of d.contacts || []) {
@@ -2777,7 +2799,7 @@ export const DETAILS = {
 		return html;
 	},
 
-	organization(d, fields, parts = {}) {
+	organization(d, fields, parts = {}, itemtype = null) {
 		let html = meta('foundingDate', d.foundingDate)
 			+ (d.sameAs || []).map((url) => meta('sameAs', url)).join('')
 			+ (d.numberOfEmployees != null ? `<span${scope('numberOfEmployees', 'QuantitativeValue')} hidden>${meta('value', d.numberOfEmployees)}</span>` : '');
@@ -2786,6 +2808,12 @@ export const DETAILS = {
 		if (bits) html += `<p data-part="meta">${bits}</p>`;
 		html += geoViaPlace(d.headquarters?.geo) + addressPart(d.headquarters?.address);
 		if (d.email) html += `<p data-part="meta">${meta('email', d.email)}<a href="mailto:${esc(d.email)}">${esc(d.email)}</a></p>`;
+		/* sport is SportsOrganization's, coach and athlete SportsTeam's. Docs: docs/schema.md § Organization */
+		if (itemtype === 'SportsTeam' || itemtype === 'SportsOrganization') html += meta('sport', d.sport);
+		if (itemtype === 'SportsTeam') {
+			if (d.coach?.name) html += `<p data-part="meta"><strong data-part="key">Coach:</strong> <span${scope('coach', 'Person')}><span itemprop="name">${esc(d.coach.name)}</span></span></p>`;
+			if (d.athletes?.length) html += `<ul data-part="list">${d.athletes.map((a) => `<li${scope('athlete', 'Person')}><span itemprop="name">${esc(a.name)}</span>${a.position ? ` <small itemprop="jobTitle">${esc(a.position)}</small>` : ''}</li>`).join('')}</ul>`;
+		}
 		/* each local office is a department → LocalBusiness (Google's multi-location pattern),
 		   with its own coordinates so each branch geocodes independently */
 		/* parts.office words make each branch a themed plate: `box` turns data-box on, every other
@@ -3377,6 +3405,45 @@ export const DETAILS = {
 				+ meta('availability', availabilityUrl(d.price.availability || 'in stock'))
 				+ priceValue(d.price.currency, d.price.current)
 				+ '</p>';
+		}
+		return html;
+	},
+
+	/* VisualArtwork: the facts are a `specs` <dl>. Dimensions are QuantitativeValue scopes whose
+	   unitCode comes from an allowlist (UN/CEFACT). Docs: docs/schema.md § Artwork */
+	artwork(d) {
+		const unit = ARTWORK_UNITS[d.unit];
+		const size = ['height', 'width', 'depth'].filter((prop) => d[prop] != null);
+		const rows = [
+			d.artist?.name ? `<dt>Artist</dt><dd${scope('artist', 'Person')}>${d.artist.url ? `<a itemprop="url" href="${esc(d.artist.url)}"><span itemprop="name">${esc(d.artist.name)}</span></a>` : `<span itemprop="name">${esc(d.artist.name)}</span>`}</dd>` : '',
+			d.dateCreated ? `<dt>Year</dt><dd>${meta('dateCreated', d.dateCreated)}${esc(d.dateCreatedDisplay || String(d.dateCreated).slice(0, 4))}</dd>` : '',
+			d.artMedium ? `<dt>Medium</dt><dd itemprop="artMedium">${esc(d.artMedium)}</dd>` : '',
+			d.artworkSurface ? `<dt>Surface</dt><dd itemprop="artworkSurface">${esc(d.artworkSurface)}</dd>` : '',
+			size.length ? `<dt>Size</dt><dd>${size.map((prop) => `<span${scope(prop, 'QuantitativeValue')}>${meta('value', d[prop])}${unit ? meta('unitCode', unit) : ''}</span>`).join('')}${size.map((prop) => num(d[prop])).join(' × ')}${d.unit && unit ? ` ${esc(d.unit)}` : ''}</dd>` : '',
+			d.artEdition ? `<dt>Edition</dt><dd itemprop="artEdition">${esc(d.artEdition)}</dd>` : ''
+		].join('');
+		return rows ? `<dl data-part="specs">${rows}</dl>` : '';
+	},
+
+	/* ExercisePlan: the plan's facts in a `specs` <dl>, each exercise a hasPart ExercisePlan row.
+	   Docs: docs/schema.md § Workout */
+	workout(d) {
+		const rows = [
+			d.exerciseType ? `<dt>Type</dt><dd itemprop="exerciseType">${esc(d.exerciseType)}</dd>` : '',
+			d.activityDuration ? `<dt>Duration</dt><dd>${meta('activityDuration', d.activityDuration)}${esc(d.activityDurationDisplay || duration(d.activityDuration))}</dd>` : '',
+			d.intensity ? `<dt>Intensity</dt><dd itemprop="intensity">${esc(d.intensity)}</dd>` : '',
+			d.activityFrequency ? `<dt>How often</dt><dd itemprop="activityFrequency">${esc(d.activityFrequency)}</dd>` : ''
+		].join('');
+		let html = rows ? `<dl data-part="specs">${rows}</dl>` : '';
+		if (d.exercises?.length) {
+			html += `<ol data-part="list">${d.exercises.map((x) => {
+				const bits = [
+					x.repetitions != null ? `<span itemprop="repetitions">${num(x.repetitions)}</span> reps` : null,
+					x.workload ? `<span itemprop="workload">${esc(x.workload)}</span>` : null,
+					x.restPeriods ? `rest <span itemprop="restPeriods">${esc(x.restPeriods)}</span>` : null
+				].filter(Boolean).join(' · ');
+				return `<li${scope('hasPart', 'ExercisePlan')}><span itemprop="name">${esc(x.name)}</span>${bits ? ` <small>${bits}</small>` : ''}</li>`;
+			}).join('')}</ol>`;
 		}
 		return html;
 	},

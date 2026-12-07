@@ -1,0 +1,60 @@
+{
+  "$schema": "../../../cms/baseline/models/card.schema.json",
+  "id": "sport-match-1",
+  "model": "card",
+  "meta": {
+    "createdAt": "2026-12-07T12:00:00Z",
+    "updatedAt": "2026-12-07T12:00:00Z",
+    "locale": "en-US",
+    "status": "published",
+    "folder": "Cards/Sport"
+  },
+  "fields": {
+    "internalName": "Demo — Sports match",
+    "schemaType": "event",
+    "preset": {
+      "$ref": "card-preset/stack"
+    },
+    "eyebrow": "Harbour League · Final",
+    "headline": "Harbour Gulls vs Northside Rangers",
+    "summary": "A last-minute field goal settles the league final in front of a sold-out home crowd.",
+    "media": [
+      {
+        "mediaType": "image",
+        "src": "/assets/images/sport-match.png",
+        "alt": "Players in red celebrating on the field at night under falling confetti"
+      }
+    ],
+    "actions": [
+      {
+        "link": {
+          "url": "#",
+          "text": "Match report"
+        },
+        "style": "primary",
+        "icon": "description"
+      }
+    ],
+    "details": {
+      "subtype": "SportsEvent",
+      "sport": "American football",
+      "startDate": "2026-11-29T18:30:00+01:00",
+      "endDate": "2026-11-29T21:45:00+01:00",
+      "dateDisplay": "Nov 29, 2026, 18:30",
+      "status": "Scheduled",
+      "location": {
+        "name": "Harbour Stadium",
+        "address": "Copenhagen"
+      },
+      "homeTeam": {
+        "name": "Harbour Gulls",
+        "score": 27
+      },
+      "awayTeam": {
+        "name": "Northside Rangers",
+        "score": 24
+      },
+      "matchStatus": "Final"
+    }
+  }
+}

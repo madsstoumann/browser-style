@@ -143,7 +143,14 @@ const PAIRS = [
 	['Organization', 'ui/card/data/organization.json'],
 	/* the two countdown cards, keyed by id: the page's bare Event is Web Summit. Docs: docs/content.md § Countdown */
 	['Event#schema-event-countdown', 'ui/card/data/event-countdown.json'],
-	['SaleEvent#schema-sale', 'ui/card/data/sale-countdown.json']
+	['SaleEvent#schema-sale', 'ui/card/data/sale-countdown.json'],
+	/* the artwork and the Sport section. Docs: docs/schema.md § Artwork, § Sport */
+	['VisualArtwork#schema-artwork', 'ui/card/data/artwork.json'],
+	['SportsEvent#schema-sport-match', 'ui/card/data/sport-match.json'],
+	['SportsTeam#schema-sport-team', 'ui/card/data/sport-team.json'],
+	['StadiumOrArena#schema-sport-stadium', 'ui/card/data/sport-stadium.json'],
+	['Person#schema-sport-athlete', 'ui/card/data/sport-athlete.json'],
+	['ExercisePlan#schema-workout', 'ui/card/data/workout.json']
 ];
 
 /* ── minimal HTML tree parser ── */

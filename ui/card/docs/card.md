@@ -5,7 +5,7 @@ types from the legacy `content/card` package with the modern v4 card engine
 (`<ui-card>` + `<ui-media>` + `<ui-content>`), full inline microdata included — and
 extending the taxonomy in rounds since: nine high-usage types in model v1.3
 (organization, video, howto, qa, podcast, movie, book, dataset, claim), then the
-markup-first additions, to **57 `schemaType` values** today.
+markup-first additions, to **59 `schemaType` values** today.
 (The web-usage research behind the v1.3 picks lived in a coverage plan, removed
 2026-08-19 — recover via `git log --diff-filter=D -- docs/plans`.)
 
@@ -42,12 +42,12 @@ never had.
 
 | File | Role |
 |------|------|
-| [`cms/baseline/models/card.schema.json`](../../../cms/baseline/models/card.schema.json) | **Content model** (UCM). Structured envelope + `schemaType` select (57 values) + `preset` reference + one `details` object per type |
+| [`cms/baseline/models/card.schema.json`](../../../cms/baseline/models/card.schema.json) | **Content model** (UCM). Structured envelope + `schemaType` select (59 values) + `preset` reference + one `details` object per type |
 | [`cms/baseline/models/card-preset.schema.json`](../../../cms/baseline/models/card-preset.schema.json) | **Preset model** (UCM). The attributes on the host element itself |
 | [`data/card.presets.json`](../data/card.presets.json) | Preset instances — **39** named looks |
-| [`data/*.json`](../data) | 79 UCF card instances (at least one per schemaType — the product and quiz families run several — plus the two presentation-only blocks `media-block` and `prose-block`, and cards that exist to be referenced, such as the `faq-*` items) + [`index.json`](../data/index.json) manifest |
+| [`data/*.json`](../data) | 85 UCF card instances (at least one per schemaType — the product and quiz families run several — plus the two presentation-only blocks `media-block` and `prose-block`, and cards that exist to be referenced, such as the `faq-*` items) + [`index.json`](../data/index.json) manifest |
 | [`render.js`](../render.js) | Rendering engine: UCF + presets → DOM with microdata |
-| [`render.html`](../demo/render.html) | Live demo — the 74 cards of `data/index.json` rendered from data |
+| [`render.html`](../demo/render.html) | Live demo — the 80 cards of `data/index.json` rendered from data |
 | [`schema.html`](../demo/schema.html) | Hand-authored reference markup for every type (the spec render.js follows) |
 | [`content.css`](../content.css) | `<ui-content>` parts — all parts styled (incl. the 8 once-proposed structured parts) |
 
@@ -75,7 +75,7 @@ contract — projection DSL, lint rules, editor behaviour — is
 | Field | Type | Notes |
 |-------|------|-------|
 | `internalName` | string | CMS editor label (required, invariant) |
-| `schemaType` | select | 57 values — drives itemtype + microdata mapping |
+| `schemaType` | select | 59 values — drives itemtype + microdata mapping |
 | `preset` | reference → `card-preset` | The look & feel. Swap to restyle |
 | `cover` | url | Makes the whole card a link — an `<a>` in the headline whose `::after` covers the card, so there is one link and no nested anchors |
 | `chip` | `{ text, theme }` | Status flag at the very TOP of the text column, above the eyebrow — "New", "Sold". `theme` is a ui-chip theme string, default `accent-200`. **Not** `furniture.chip`, which is overlaid on the media: a frame gets one chip family, so a furniture chip suppresses the `<ui-chip data-type>` type label |
@@ -687,7 +687,8 @@ Twelve parts added for the typed cards, all styled in [`content.css`](../content
 | `list` | `<ul>` / `<ol>` ordered; `data-variant="checked"` = ✓ rows (included items), `data-variant="crossed"` = muted ✗ rows (excluded items) — both marks are icon-font glyphs (`--icon-check` / `--icon-close`) falling back to a text ✓/✗ when `icon-font.css` is not linked. Marker themes via `--ui-content-list-marker` (any `list-style-type` string, e.g. `"→ "`; `none` for block-content rows) + `--ui-content-list-marker-ink` (`::marker` color) — string markers ride `list-style-type` because `::marker` `content` never shipped in Safari | recipe, job, course, booking, location, membership, howto, qa, dataset |
 | `links` | `<ul>` of plain related-link rows (hairline dividers) — the envelope `links[]` field; deliberately not buttons, no itemprop. Emitted **before** `actions`: the CTA row always closes the text column. Default marker is the ✓ icon glyph (`--icon-check`, text ✓ fallback); override via `--ui-content-links-marker` (e.g. `'"→ "'`), ink via `--ui-content-links-mark` | any type |
 | `address` | `<address>` of stacked lines: street · postal + locality · country (a 2-letter country code stays machine-only) | business, location, event, contact, organization |
-| `specs` | two-column `<dl>` of label/value pairs — `<dt>` label, `<dd>` value, `tabular-nums`. The generic form: system requirements, product specs, technical data. `hours` below is the SAME rule under a semantic name and the two are **not** interchangeable in markup — `ui/map` reads `[data-part="hours"]` to pull opening hours into a map popup, so an hours table must keep that spelling. Override with `--ui-content-specs-*`, which falls back to `--ui-content-hours-*` | video game (system requirements) |
+| `specs` | two-column `<dl>` of label/value pairs — `<dt>` label, `<dd>` value, `tabular-nums`. The generic form: system requirements, product specs, technical data. `hours` below is the SAME rule under a semantic name and the two are **not** interchangeable in markup — `ui/map` reads `[data-part="hours"]` to pull opening hours into a map popup, so an hours table must keep that spelling. Override with `--ui-content-specs-*`, which falls back to `--ui-content-hours-*` | video game (system requirements), artwork, workout |
+| `match` | three-column row: home team, `score`, away team, centred. `score` is a `<strong>` holding the score (or `vs`) with an optional `<small>` status under it (Final, Half time). Override with `--ui-content-match-gap`, `--ui-content-match-fw` and `--ui-content-score-fs` | sports match (`SportsEvent`) |
 | `hours` | two-column `<dl>` — `<dt>` day range, `<dd>` time; one row per opening pattern. Days/times derive from the machine string (`Mo-We 09:00-17:00` → "Mon–Wed 9:00–17:00", `Th 09:00-16:00` → "Thu"), overridable per entry with `days`/`time`. Every row emits a structured `OpeningHoursSpecification`; the flat `openingHours` string only where the type owns it — it is a `LocalBusiness`/`CivicStructure` property, so `location` (plain `Place`) passes `flat: false` | business, location, organization offices |
 | `office` | `<div>` wrapping one `department` → `LocalBusiness`: name + address (in a plain, scope-less wrapper so the office's flex gap separates blocks, not lines — the name must stay on the LocalBusiness, not the PostalAddress), phone, own `hours` table — preset `parts.office: "box brd"` + `parts.officeTheme` turn it into a themed plate with a hairline (`data-theme` + `data-box`, [base/theme.md § Box](../../base/theme.md#box)) | organization |
 | `stat` | `<p>` + `<data>` + unit + trend | statistic |
@@ -985,8 +986,8 @@ navigation; `prefers-reduced-motion` keeps default timing.
 
 | Page | Shows |
 |------|-------|
-| [`schema.html`](../demo/schema.html) | Hand-authored reference — 68 cards, 57 distinct root itemtypes, with microdata ([counting rule](schema.md)) |
-| [`render.html`](../demo/render.html) | The 74 cards of [`data/index.json`](../data/index.json) rendered by `render.js` from UCF data + presets |
+| [`schema.html`](../demo/schema.html) | Hand-authored reference — 74 cards, 62 distinct root itemtypes, with microdata ([counting rule](schema.md)) |
+| [`render.html`](../demo/render.html) | The 80 cards of [`data/index.json`](../data/index.json) rendered by `render.js` from UCF data + presets |
 | [`carousel.render.html`](../demo/carousel.render.html) · [`video.render.html`](../demo/video.render.html) | The original demo pages recreated data-driven: presets from [`data/card.presets.demo.json`](../data/card.presets.demo.json) (139 presets extracted from the originals) + UCF instances in [`data/demo/`](../data/demo). Each page lists its not-expressible demos in a bottom note. The `media` and `reveal` twins were dropped — [`media.html`](../demo/media.html) and [`../reveal/index.html`](../../reveal/index.html) are the better pages |
 | [`article.render.html`](../demo/article.render.html) + [`articles/`](../demo/articles/) | The article pattern above, live and **fully static** (pre-rendered by `articles/build.js`): teaser cards with stretched-link headlines → cross-document view transition morphs the whole card into the per-article page and back (`card-{id}` + nested `hero-{id}` names via `data-view` + CSS `attr()`), body-instead-of-summary via the `prose` preset, plain `<a>` navigation, zero runtime JS |
 | [`products/`](../demo/products/) | The same pattern for commerce, pre-rendered by `products/build.js`: `schema.html`'s ProductGroup collage links to one page per colourway, each a `mrk(rail)` thumbnail carousel + lightbox with the rounded size picker (`variants.control: "buttons"`); the plain Product card links to `aurasound-pro.html`, the same shell on the `product-page-solo` preset (one photo, no rail). The transition behaviour is **pure name matching** — a page carries only its own colourway's `data-view` names, so collage→page pairs (morph) while page→page does not (fade). Deliberately no page-scoped view-transition CSS: the incoming document drives a cross-document transition, so a blanket fade rule would kill the morph too |

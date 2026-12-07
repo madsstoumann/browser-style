@@ -15,26 +15,26 @@
 > goals as `AchieveAction` — target and progress as `object`/`result` `QuantitativeValue`
 > scopes, a `<progress>` bar or `<ui-progress-circular>` ring as the visible face).
 
-**Four counts, four different quantities — do not conflate them.** The page carries **68
-cards** with **57 distinct root itemtypes**; a structured-data validator reports **72 items**;
-the renderer knows **57 `schemaType` keys**. Last validated by hand on 2026-08-28, at 62 cards: validator.schema.org reported the 66 items of that revision, and Google's Rich Results Test **73** valid items — more, because it also counts the nested `LocalBusiness`/`Product` entities as items (`open-items.md` § 36). The `BookSeries` card added on 2026-08-29 and the `MovieSeries` card added on 2026-08-31 (and the two `Statement` fact cards added on 2026-12-06, and the two countdown cards, an `Event` and a `SaleEvent`, added on 2026-12-07) take the mechanical counts to the numbers above and are **not** yet in either validator's tally: both hosts were unreachable at those sessions (the offline route is the vocabulary dump — see [Types authored markup-first](#types-authored-markup-first)), so their itemprops were checked against the schema.org 30.0 dump instead. Re-run both validators next time they are reachable.
+**Four counts, four different quantities — do not conflate them.** The page carries **74
+cards** with **62 distinct root itemtypes**; a structured-data validator reports **78 items**;
+the renderer knows **59 `schemaType` keys**. Last validated by hand on 2026-08-28, at 62 cards: validator.schema.org reported the 66 items of that revision, and Google's Rich Results Test **73** valid items — more, because it also counts the nested `LocalBusiness`/`Product` entities as items (`open-items.md` § 36). The `BookSeries` card added on 2026-08-29 and the `MovieSeries` card added on 2026-08-31 (and the two `Statement` fact cards added on 2026-12-06, and the two countdown cards, an `Event` and a `SaleEvent`, added on 2026-12-07, and the artwork and the five-card Sport section, also added on 2026-12-07) take the mechanical counts to the numbers above and are **not** yet in either validator's tally: both hosts were unreachable at those sessions (the offline route is the vocabulary dump — see [Types authored markup-first](#types-authored-markup-first)), so their itemprops were checked against the schema.org 30.0 dump instead. Re-run both validators next time they are reachable.
 
 | Count | What it measures | Reproduce it |
 |---|---|---|
-| **68** | card hosts on the page — `<ui-card>` plus the one `<ui-reveal>` | `grep -oE '<ui-(card\|reveal)[^>]*itemtype="[^"]*"' ui/card/demo/schema.html \| grep -vc 'itemprop='` |
-| **72** | top-level microdata items — **what schema.org's validator reports** | `grep -o '<[a-z-]*[^<>]*itemscope[^<>]*>' ui/card/demo/schema.html \| grep -v 'itemprop=' \| grep -c 'itemtype='` |
-| **57** | distinct root `itemtype` values | `grep -oE '<ui-(card\|reveal)[^>]*itemtype="[^"]*"' ui/card/demo/schema.html \| grep -v 'itemprop=' \| grep -o 'itemtype="[^"]*"' \| sort -u \| wc -l` |
-| **57** | `schemaType` keys `render.js` supports (`SCHEMA_TYPES`) | `node -e "import('./ui/card/render.js').then(m => console.log(Object.keys(m.SCHEMA_TYPES).length))"` |
+| **74** | card hosts on the page — `<ui-card>` plus the one `<ui-reveal>` | `grep -oE '<ui-(card\|reveal)[^>]*itemtype="[^"]*"' ui/card/demo/schema.html \| grep -vc 'itemprop='` |
+| **78** | top-level microdata items — **what schema.org's validator reports** | `grep -o '<[a-z-]*[^<>]*itemscope[^<>]*>' ui/card/demo/schema.html \| grep -v 'itemprop=' \| grep -c 'itemtype='` |
+| **62** | distinct root `itemtype` values | `grep -oE '<ui-(card\|reveal)[^>]*itemtype="[^"]*"' ui/card/demo/schema.html \| grep -v 'itemprop=' \| grep -o 'itemtype="[^"]*"' \| sort -u \| wc -l` |
+| **59** | `schemaType` keys `render.js` supports (`SCHEMA_TYPES`) | `node -e "import('./ui/card/render.js').then(m => console.log(Object.keys(m.SCHEMA_TYPES).length))"` |
 
 The flashcard Quiz is the page's one **`<ui-reveal>`** host rather than a `<ui-card>` — a
 question on the front face, its answer on the flipside, which is what a flashcard actually is.
 It counts identically in every column below; only the element differs.
 
 **Items ≠ cards.** A validator counts every *top-level* item — an `itemscope` with no `itemprop`
-of its own — so it sees the 68 cards plus **three items that are not cards**: the standalone
+of its own — so it sees the 74 cards plus **three items that are not cards**: the standalone
 `EmployerAggregateRating` on the job card, the page-level `WebSite` (site identity plus the
 sitelinks-searchbox `potentialAction`, which describes the *site*, not any card on it), and the
-page-trail `BreadcrumbList` on the breadcrumb `<ol>` — 72. Nested scopes (`author` → `Person`,
+page-trail `BreadcrumbList` on the breadcrumb `<ol>` — 78. Nested scopes (`author` → `Person`,
 `offers` → `Offer`, …) are properties of their
 parent, not items, and are not counted. The `grep -c 'itemtype='` on the end of that command is
 load-bearing: without it the page's own `<meta name="description">` is counted too, because its
@@ -48,20 +48,20 @@ inside the [ProductGroup collage](#the-collage-presentation)'s `<ui-media>` are 
 nested property scope (`AggregateRating`, a byline `Person`, `Organization`, `ComicIssue`,
 `Occupation`, …) is not an itemtype *on a card host*.
 
-**Cards ≠ types.** `Quiz` runs two card *hosts* (the `<ui-card>` and the `<ui-reveal>`; the third Quiz is a `<section>` deck, not a host), `Review`, `Event`, `EventSeries`, `Place`, `Person`,
-`Statement` and `NewsArticle` run two each, and ItemList four (the comparison card, the two collection cards,
-and the file list) — so 68 − 1 − 7 − 3 = 57. The `grep -v itemprop=` in those commands is load-bearing: the
+**Cards ≠ types.** `Quiz` runs two card *hosts* (the `<ui-card>` and the `<ui-reveal>`; the third Quiz is a `<section>` deck, not a host), `Review`, `Event`, `EventSeries`, `Place`,
+`Statement` and `NewsArticle` run two each, `Person` three (the profile, the artist and the athlete), and ItemList four (the comparison card, the two collection cards,
+and the file list) — so 74 − 1 − 6 − 2 − 3 = 62. The `grep -v itemprop=` in those commands is load-bearing: the
 collage `ProductGroup` nests a `<ui-card>` per variant, and a nested card is a **property** of
 its parent item, not a card of its own. Note the second `grep` in that command: **reduce to the `itemtype=`
 substring before `sort -u`**. Uniquing the whole `<ui-card …>` match counts one type twice
 whenever its two cards differ in any other attribute (an `id`, a `style`) — that is how this
 count once read 50.
 
-**Types ≠ renderer keys.** The 57 is the **54** distinct base itemtypes behind the 57
+**Types ≠ renderer keys.** The 62 is the **56** distinct base itemtypes behind the 59
 `schemaType` keys (`profile` and `artist` both resolve to `Person`; `comparison`, `places` and `filelist` all to `ItemList`), minus the **two** never shown
 plain — `LocalBusiness` and `SoftwareApplication`, whose cards are always sharpened — plus the
-five sharpened [subtypes](#subtypes) `ProductGroup`, `CafeOrCoffeeShop`, `DiscussionForumPosting`,
-`VideoGame` and `SaleEvent`, which `details.subtype` produces with no key of their own. Three further types appear as **top-level items that are not cards**
+eight sharpened [subtypes](#subtypes) `ProductGroup`, `CafeOrCoffeeShop`, `DiscussionForumPosting`,
+`VideoGame`, `SaleEvent`, `SportsEvent`, `SportsTeam` and `StadiumOrArena`, which `details.subtype` produces with no key of their own. Three further types appear as **top-level items that are not cards**
 (`itemscope`, no `itemprop`) and so are outside all three card counts: `EmployerAggregateRating`
 on the job card, the page-level `WebSite`, and the page-trail `BreadcrumbList`. None has a
 renderer key — `WebSite` and the breadcrumb trail are authored
@@ -80,11 +80,11 @@ on the save toggles; every card renders identically without either — see
 [Demo-page head and scripts](#demo-page-head-and-scripts). Each media frame also carries a `<ui-chip data-type>` naming the card's schema.org
 type — a demo affordance, emitted by `render.js` only when `renderCard` gets `{ typeChip: true }`.
 
-## Page structure — eleven sections, and where the heading level comes from
+## Page structure — twelve sections, and where the heading level comes from
 
-The page groups its 64 cards into **eleven sections by what the thing *is*** — Editorial &
+The page groups its 74 cards into **twelve sections by what the thing *is*** — Editorial &
 journalism · Commerce & offers · Screen · Audio · Page & picture · Learning & reference ·
-People, work & history · Food & drink · Places, events & property · Community & support ·
+People, work & history · Food & drink · Places, events & property · Sport · Community & support ·
 Data, health & operations. Each section is a bare `<h2>` followed by its own
 `<lay-out md="columns(2) items(start)">`. The sectioning groups by what the thing *is*
 (the subject), never by schema.org type family — the allocation is the page itself. The
@@ -111,7 +111,7 @@ That is the whole mechanism: sections own `<h2>`, cards render whatever their pr
 >
 > The rationale for the page's **sections** — why the cards are grouped as they are, and why
 > the card and validator-item counts are both correct — is summarised under
-> [Page structure](#page-structure--eleven-sections-and-where-the-heading-level-comes-from)
+> [Page structure](#page-structure--twelve-sections-and-where-the-heading-level-comes-from)
 > above; the counting rules live at the top of this document.
 
 Google has withdrawn or narrowed the search feature behind six of the types on this page.
@@ -590,6 +590,10 @@ sale". A sale campaign is an `Event` with `details.subtype: "SaleEvent"`, counti
 `endDate`: the *30% off all dresses* card, beside *Harbour Web Days 2027*, which counts to its
 start on `stack-dark` (`gray-950 dark`, the Fact card's near-black). Both are paired in `schema.compare.js` by id.
 
+#### Sports match
+
+With `details.subtype: "SportsEvent"` an event gains the fields only that subtype owns: `sport`, `homeTeam` and `awayTeam` (each a name, an optional `url` and a `score`), and `matchStatus`. The teams render as one `match` part, home team · score · away team, each team a `SportsTeam` scope. schema.org has **no score property** on `SportsEvent` (checked against the 30.0 dump), so the score and the status (Final, Half time) are visible text only; with no score the middle reads `vs`. The plain `Event` never shows these fields. Card: *Harbour Gulls vs Northside Rangers*, first in [§ Sport](#sport--five-cards).
+
 ### Recipe — `Recipe`
 
 Ingredients as proposed part `list`. The card is the **teaser** of the recipe app: `cover` on the headline and a
@@ -652,6 +656,8 @@ Proposed part `options`: each answer is a `<label>` + `<progress>`, emitted as `
 ### Profile — `Person`
 
 Square portrait, skills as `tags`, contact links as `contactPoint`.
+
+`details.memberOf` (a name, an optional `url` and a type: `Organization`, `SportsTeam` or `SportsOrganization`) adds one line under the summary: "Plays for" for a team, "Member of" otherwise, as a `memberOf` scope of that type. The athlete card in [§ Sport](#sport--five-cards) links its team card by anchor.
 
 ### FAQ — `FAQPage`
 
@@ -886,6 +892,8 @@ Standard column card — media on top, specs, developer and offer below. Microda
 
 The multi-office shape: HQ address, employees, `sameAs` — and each local office as `department` → `LocalBusiness` (part `office`) with its own address, phone and **per-day opening hours** in the tabular `hours` part (a two-column `<dl>`). Each row carries both the flat `openingHours` string and a structured `OpeningHoursSpecification`, so single days (`Th 09:00-16:00`) and ranges (`Mo-We 09:00-17:00`) both work. The demo card boxes each office as a light-gray plate (preset `stack-boxed-offices`: `parts.office` `box brd` + `parts.officeTheme` `gray light` → `data-theme` + `data-box="brd"`, [base/theme.md § Box](../../base/theme.md#box)); the pair is guarded by the `schema.compare.js` transcription gate.
 
+With `details.subtype: "SportsTeam"` the card adds `sport`, a `coach` line (a `Person`) and the squad as a list of `athlete` `Person` scopes, each with its position as `jobTitle`. `SportsOrganization` gets `sport` only: `coach` and `athlete` are `SportsTeam`'s own.
+
 ### Video — `VideoObject`
 
 The card ROOT is the VideoObject, so media facts (`contentUrl`, `thumbnailUrl`, `uploadDate`, `duration`) emit as root-level props — no nested `video` scope. Eyebrow → `genre`, published → `uploadDate`.
@@ -1052,6 +1060,28 @@ mixed markers ([content.md § Icon markers](content.md)). The size is one human 
 ("2.4 MB") emitted verbatim as `contentSize`, whose range is Text — no display/machine split.
 Always an unordered `<ul>`: the glyphs ride `list-style-type`, so ordinal markers cannot
 coexist with them — no `ordered` switch, no per-row `position`.
+
+### Artwork — `VisualArtwork`
+
+One work of art: painting, print, sculpture, photograph. The eyebrow is `artform` (Painting, Print, …), because schema.org has no `Painting` type and `Photograph` is not a `VisualArtwork` subtype, so the kind of work is a value, not a type. The `specs` part lists Artist (a `Person` scope, linked when it has a url), Year (`dateCreated`), Medium (`artMedium`), Surface (`artworkSurface`), Size and Edition (`artEdition`). Size writes `width`, `height` and `depth` as `QuantitativeValue` scopes with a UN/CEFACT `unitCode` (cm → CMT, mm → MMT, in → INH, m → MTR) and shows them as one line, "81 × 65 cm". Demo: *Evening, North Shore* on `stack-portrait`, in Page & picture.
+
+### Sport — five cards
+
+The Sport section shows what the vocabulary already covers, with one new type:
+
+| Card | Type | How |
+|---|---|---|
+| Match | `SportsEvent` | `event` + subtype, the match row ([§ Sports match](#sports-match)) |
+| Team | `SportsTeam` | `organization` + subtype: sport, coach, athletes ([§ Organization](#organization--organization)) |
+| Stadium | `StadiumOrArena` | `location` + subtype, capacity and amenities as list rows |
+| Athlete | `Person` | `profile` + `memberOf` ([§ Profile](#profile--person)) |
+| Workout | `ExercisePlan` | the new `workout` type, below |
+
+All five are paired in `schema.compare.js` by id.
+
+### Workout — `ExercisePlan`
+
+A training session or programme. The `specs` part lists Type (`exerciseType`), Duration (`activityDuration`, an ISO 8601 duration), Intensity and How often (`activityFrequency`). The exercises are `hasPart` → `ExercisePlan` rows in an ordered `list`, each with optional `repetitions`, `workload` and `restPeriods`, shown small after the name ("15 reps · 16 kg · rest 30 s"). Google has no rich result for it.
 
 ## Types authored markup-first
 

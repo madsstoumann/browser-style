@@ -1,0 +1,61 @@
+{
+  "$schema": "../../../cms/baseline/models/card.schema.json",
+  "id": "workout-1",
+  "model": "card",
+  "meta": {
+    "createdAt": "2026-12-07T12:00:00Z",
+    "updatedAt": "2026-12-07T12:00:00Z",
+    "locale": "en-US",
+    "status": "published",
+    "folder": "Cards/Sport"
+  },
+  "fields": {
+    "internalName": "Demo — Workout",
+    "schemaType": "workout",
+    "preset": {
+      "$ref": "card-preset/stack"
+    },
+    "eyebrow": "Workout",
+    "headline": "Kettlebell circuit",
+    "summary": "A full-body circuit: three rounds, with a minute's rest between rounds.",
+    "media": [
+      {
+        "mediaType": "image",
+        "src": "/assets/images/sport-workout.png",
+        "alt": "A man swinging a kettlebell to chest height in a bright gym"
+      }
+    ],
+    "details": {
+      "exerciseType": "Strength",
+      "activityDuration": "PT30M",
+      "activityDurationDisplay": "30 min",
+      "intensity": "Moderate",
+      "activityFrequency": "3 times a week",
+      "exercises": [
+        {
+          "name": "Kettlebell swing",
+          "repetitions": 15,
+          "workload": "16 kg",
+          "restPeriods": "30 s"
+        },
+        {
+          "name": "Goblet squat",
+          "repetitions": 12,
+          "workload": "16 kg",
+          "restPeriods": "30 s"
+        },
+        {
+          "name": "Push-up",
+          "repetitions": 10
+        },
+        {
+          "name": "Plank, 45 seconds"
+        }
+      ]
+    },
+    "tags": [
+      "Strength",
+      "Full body"
+    ]
+  }
+}
