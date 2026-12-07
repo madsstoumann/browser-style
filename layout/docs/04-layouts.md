@@ -4,6 +4,8 @@ Every layout token has the form `family(variant)`, like `columns(3)`, `grid(3a)`
 `bento(6a)`. There are ten families. Each section below shows one variant, and the matching
 demo page shows all of them, with an icon for each.
 
+![One variant of each of the ten layout families: columns, ratio, grid, asymmetrical, bento, lanes, mosaic, stack, circle and auto](assets/layout-layers/L04-families.webp)
+
 | Family | Variants | Use it for | Demo |
 |---|---|---|---|
 | `columns()` | `1`–`6` | Equal columns | [`columns.html`](https://v4.browser.style/layout/dist/columns.html) |
@@ -191,6 +193,8 @@ scroll away together, each one still a step below the card behind it.
 ```
 
 ![stack(deck): four cards stacked with a small step, each covered card narrower and darker than the one in front](assets/stack-deck.jpg)
+
+![stack(deck) exploded: the newest card on top, and each card behind it scaled down, darkened and tilted back one more step](assets/layout-layers/L08-deck.webp)
 
 | Custom property | Default | Sets |
 |---|---|---|

@@ -26,12 +26,18 @@ item is at a different stage, which is the stagger.*
 Each child animates as its own row arrives, and siblings are offset slightly, so a row
 ripples in instead of appearing all at once.
 
+![The same row at four points of the scroll, from hidden to in place, each item a step behind the one before it](assets/layout-layers/L05-animate.webp)
+
+![The stagger timeline: one bar per item, each starting a little later, beside a bento grid caught mid-stagger](assets/layout-layers/L06-stagger.webp)
+
 ## Animating the whole section
 
 ```html
 <lay-out animate-self="fade-up()" lg="grid(3a)">
 <lay-out animate-self="fade-right()" animate="fade-up()" lg="grid(3a)">  <!-- both -->
 ```
+
+![Three moments of the same scroll. Top row: animate-self moves the section as one block. Bottom row: animate moves each child](assets/layout-layers/L07-self-vs-items.webp)
 
 ## The animations
 
@@ -157,6 +163,8 @@ to show the layer beneath:
 ```
 
 ![A light panel contracting from all edges to reveal a purple gradient underneath](assets/animate-reveal.jpg)
+
+![stack(reveal) exploded: the layer underneath stays pinned while the top layer is clipped from all edges by reveal(inset)](assets/layout-layers/L09-reveal.webp)
 
 *Screenshot: [`reveal-stack.html`](https://v4.browser.style/layout/dist/reveal-stack.html) at 1000px, partway through `reveal(inset)`.*
 

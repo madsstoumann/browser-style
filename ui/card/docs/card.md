@@ -5,7 +5,7 @@ types from the legacy `content/card` package with the modern v4 card engine
 (`<ui-card>` + `<ui-media>` + `<ui-content>`), full inline microdata included — and
 extending the taxonomy in rounds since: nine high-usage types in model v1.3
 (organization, video, howto, qa, podcast, movie, book, dataset, claim), then the
-markup-first additions, to **52 `schemaType` values** today.
+markup-first additions, to **57 `schemaType` values** today.
 (The web-usage research behind the v1.3 picks lived in a coverage plan, removed
 2026-08-19 — recover via `git log --diff-filter=D -- docs/plans`.)
 
@@ -42,12 +42,12 @@ never had.
 
 | File | Role |
 |------|------|
-| [`cms/baseline/models/card.schema.json`](../../../cms/baseline/models/card.schema.json) | **Content model** (UCM). Structured envelope + `schemaType` select (52 values) + `preset` reference + one `details` object per type |
+| [`cms/baseline/models/card.schema.json`](../../../cms/baseline/models/card.schema.json) | **Content model** (UCM). Structured envelope + `schemaType` select (57 values) + `preset` reference + one `details` object per type |
 | [`cms/baseline/models/card-preset.schema.json`](../../../cms/baseline/models/card-preset.schema.json) | **Preset model** (UCM). The attributes on the host element itself |
-| [`data/card.presets.json`](../data/card.presets.json) | Preset instances — **33** named looks |
-| [`data/*.json`](../data) | 63 UCF card instances (at least one per schemaType — the product and quiz families run several — plus two presentation-only blocks) + [`index.json`](../data/index.json) manifest |
+| [`data/card.presets.json`](../data/card.presets.json) | Preset instances — **39** named looks |
+| [`data/*.json`](../data) | 79 UCF card instances (at least one per schemaType — the product and quiz families run several — plus the two presentation-only blocks `media-block` and `prose-block`, and cards that exist to be referenced, such as the `faq-*` items) + [`index.json`](../data/index.json) manifest |
 | [`render.js`](../render.js) | Rendering engine: UCF + presets → DOM with microdata |
-| [`render.html`](../demo/render.html) | Live demo — the 61 cards of `data/index.json` rendered from data |
+| [`render.html`](../demo/render.html) | Live demo — the 74 cards of `data/index.json` rendered from data |
 | [`schema.html`](../demo/schema.html) | Hand-authored reference markup for every type (the spec render.js follows) |
 | [`content.css`](../content.css) | `<ui-content>` parts — all parts styled (incl. the 8 once-proposed structured parts) |
 
@@ -75,7 +75,7 @@ contract — projection DSL, lint rules, editor behaviour — is
 | Field | Type | Notes |
 |-------|------|-------|
 | `internalName` | string | CMS editor label (required, invariant) |
-| `schemaType` | select | 52 values — drives itemtype + microdata mapping |
+| `schemaType` | select | 57 values — drives itemtype + microdata mapping |
 | `preset` | reference → `card-preset` | The look & feel. Swap to restyle |
 | `cover` | url | Makes the whole card a link — an `<a>` in the headline whose `::after` covers the card, so there is one link and no nested anchors |
 | `chip` | `{ text, theme }` | Status flag at the very TOP of the text column, above the eyebrow — "New", "Sold". `theme` is a ui-chip theme string, default `accent-200`. **Not** `furniture.chip`, which is overlaid on the media: a frame gets one chip family, so a furniture chip suppresses the `<ui-chip data-type>` type label |
@@ -310,28 +310,45 @@ content and belong in the card's `media[]` items. Bare booleans like `clip`, `au
 
 | id | Element | Look | Used by (demo data) |
 |----|---------|------|---------------------|
-| `stack` | ui-card | `col` · 16:9 | content, article, recipe, booking, achievement, social, video, qa, podcast, dataset, claim |
-| `stack-boxed-offices` | ui-card | + `parts.office: "box brd"` · `parts.officeTheme: "gray light"` — each office a `data-theme` + `data-box="brd"` plate with a hairline | organization |
-| `showcase` | ui-card | `col` · 4:3 | product, movie, bookseries, book |
-| `stack-square` | ui-card | `col` · 1:1 | music, musicgroup, podcastseries |
-| `stack-portrait` | ui-card | `col` · 2:3 | comicseries, comicissue |
-| `split` | ui-card | `row spl(1/2)` · 4:3 | news, course, business |
-| `split-reverse` | ui-card | `row-r spl(2/1)` · 1:1 | contact |
-| `portrait` | ui-card | `row spl(1/2)` · 1:1 | review |
-| `portrait-top` | ui-card | + `obp(tc)` | profile |
-| `panel` | ui-card | `vis(content)` | job, poll, faq, timeline, comparison |
-| `panel-subtle` | ui-card | + `theme="gray-200"`, `scl(lg)` | quote |
-| `panel-brand` | ui-card | + `theme="gray-800 dark"` (use an `accent-*` step, e.g. `accent-900 dark`, for a branded surface) | statistic, membership |
-| `panel-dark` | ui-card | + `theme="gray-800 dark"` | announcement |
-| `hero` | ui-card | `ovr(bs)` · 4:3 · scrim · `scl(lg)` | event |
-| `poster` | ui-card | `ovr(bs)` · 3:4 · scrim | location |
-| `carousel` | ui-card | `nav(mrk)` | gallery |
-| `media` | ui-media | bare frame · 21:9 · `rds(lg)` | media-block |
-| `prose` | ui-content | bare text column · `text: body` | prose-block |
-| `prose-article` | ui-content | full-article column · `scl(lg)` · `text: body` · `byline: lede` · larger avatar | the `articles/` full views |
-| `flip` | ui-reveal | flip · `ovr(bs) rds(lg-sq)` · `scroll` | software |
-| `flashcard` | ui-reveal | flip · `ovr(bs)` · 4:3 · scrim · question front / answer back | quiz-flashcard |
-| `hero-reveal` | ui-reveal | expand → scale at lg · 21:9 · dark panel via `styles` | — (from the ui/reveal hero demo) |
+| `stack` | ui-card | `variant="col"` · `media="asr(16/9)"` | achievement, article, booking, business, claim, comparison, contact, content, course, dataset, event, filelist, location, medical, news, podcast, poll, profile, qa, quiz-mc, review, service, social, software, timeline, tvepisode, tvseries, video |
+| `stack-dark` | ui-card | `variant="col"` · `media="asr(16/9)"` · `theme="gray-950 dark"` | event-countdown |
+| `stack-gate` | ui-card | `variant="col"` · `media="asr(16/9)"` · `content="gate"` | news-paywall |
+| `showcase` | ui-card | `variant="col"` · `media="asr(4/3)"` | book, bookseries, movie, movieseries, product-group, product, sale-countdown |
+| `split` | ui-card | `variant="row spl(1/2)"` · `media="asr(4/3)"` | — |
+| `split-reverse` | ui-card | `variant="row-r spl(2/1)"` · `media="asr(1/1)"` | — |
+| `portrait` | ui-card | `variant="row spl(1/2)"` · `media="asr(1/1)"` | — |
+| `portrait-top` | ui-card | `variant="row spl(1/2)"` · `media="asr(1/1) obp(tc)"` | — |
+| `panel` | ui-card | `variant="vis(content)"` | — |
+| `panel-accordion` | ui-card | `variant="vis(content)"` · parts: `accordion: divided` | — |
+| `panel-accordion-boxed` | ui-card | `variant="vis(content)"` · parts: `accordion: bordered rounded divided` | — |
+| `stack-subtle` | ui-card | `variant="col"` · `media="asr(16/9)"` · `content="scl(lg)"` · `theme="gray-200"` | quote |
+| `stack-brand` | ui-card | `variant="col"` · `media="asr(16/9)"` · `theme="gray-800 dark"` | announcement, statistic |
+| `stack-accordion-divided` | ui-card | `variant="col"` · `media="asr(16/9)"` · parts: `accordion: divided` | faq, glossary |
+| `stack-offer` | ui-card | `variant="col"` · `media="asr(16/9)"` · `theme="gray-100"` | membership |
+| `stack-accordion` | ui-card | `variant="col"` · `media="asr(16/9)"` · parts: `accordion: bordered rounded divided` | job, loyalty, menu, quiz, recipe |
+| `stack-accordion-popover` | ui-card | `variant="col"` · `media="asr(16/9)"` · parts: `accordion: bordered rounded divided popover` | howto |
+| `stack-boxed-offices` | ui-card | `variant="col"` · `media="asr(16/9)"` · parts: `office: box brd`, `officeTheme: gray-200 light` | organization |
+| `stack-square` | ui-card | `variant="col"` · `media="asr(1/1)"` | music, musicgroup, podcastseries |
+| `stack-portrait` | ui-card | `variant="col"` · `media="asr(2/3)"` | artist, comicissue, comicseries |
+| `panel-subtle` | ui-card | `variant="vis(content)"` · `content="scl(lg)"` · `theme="gray-200"` | — |
+| `panel-brand` | ui-card | `variant="vis(content)"` · `theme="gray-800 dark"` | subscription |
+| `panel-dark` | ui-card | `variant="vis(content)"` · `theme="gray-800 dark"` | — |
+| `fact` | ui-card | `variant="vis(content)"` · `theme="gray-950 dark"` · styles: `--ui-content-stat-fs` | fact |
+| `fact-gray` | ui-card | `variant="vis(content)"` · `theme="gray-800 dark"` · styles: `--ui-content-stat-fs` | fact-bridge |
+| `hero` | ui-card | `variant="ovr(bs)"` · `media="asr(4/3) scm"` · `content="scl(lg)"` | — |
+| `goal` | ui-card | `variant="ovr(ts)"` · `media="asr(1/1) hov(blur) scm(lg) chip(te)"` · `content="eb(inv)"` | goal |
+| `poster` | ui-card | `variant="ovr(bs)"` · `media="asr(3/4) scm"` · `content="scl(lg) hl(3xl)"` | — |
+| `media` | ui-media | `media="asr(21/9) rds(lg)"` | media-block |
+| `prose` | ui-content | `content="scl(md)"` · text: `body` | prose-block |
+| `prose-article` | ui-content | `content="scl(lg)"` · text: `body` · byline: `lede` · styles: `--ui-avatar-size`, `--ui-content-byline-fs` | — |
+| `prose-article-gate` | ui-content | `content="scl(lg) gate"` · text: `body` · byline: `lede` · styles: `--ui-avatar-size`, `--ui-content-byline-fs` | — |
+| `testimonial` | ui-card | `variant="col"` · styles: `--ui-rating-c` | — |
+| `carousel` | ui-card | `variant="col"` · `media="asr(16/9) nav(mrk) nav(arw)"` | gallery, realestate, vacationrental |
+| `flip` | ui-reveal | `variant="ovr(bs) rds(lg-sq)"` · `media="asr(3/4) hov(zoom) scm"` · reveal: `{"type":"flip","icon":"top right sm","iconClose":"dark","scroll":true}` | — |
+| `flashcard` | ui-reveal | `variant="ovr(bs)"` · `media="asr(4/3) obp(cc) scm"` · `content="scl(lg)"` · reveal: `{"type":"flip","icon":"top right sm","iconClose":"dark","scroll":true,"name":"quiz-flashcard"}` | quiz-flashcard |
+| `quiz-carousel` | lay-out | `variant="col shd(non)"` · `media="asr(16/9)"` · `content="wid(2xl)"` · `theme="quantum dark"` · carousel: `{"media":"nav(end) arw(drk) gate"}` | quiz-carousel |
+| `quiz-carousel-free` | lay-out | `variant="col"` · `media="asr(16/9)"` · `content="wid(2xl)"` · carousel: `{"media":"nav(end) arw(drk)"}` | — |
+| `hero-reveal` | ui-reveal | `variant="ovr(bs) rds(md-sq)"` · `media="asr(21/9) obp(cc) scm"` · `content="scl(xl) pad(lg)"` · reveal: `{"type":"expand","typeLg":"scale","icon":"top right","scroll":true}` · styles: `--ui-reveal-content-bg`, `--ui-reveal-content-c` | — |
 
 Restyling any card = changing its reference:
 
@@ -968,8 +985,8 @@ navigation; `prefers-reduced-motion` keeps default timing.
 
 | Page | Shows |
 |------|-------|
-| [`schema.html`](../demo/schema.html) | Hand-authored reference — 63 cards, 54 distinct itemtypes, with microdata ([counting rule](schema.md)) |
-| [`render.html`](../demo/render.html) | The 61 cards of [`data/index.json`](../data/index.json) rendered by `render.js` from UCF data + presets |
+| [`schema.html`](../demo/schema.html) | Hand-authored reference — 68 cards, 57 distinct root itemtypes, with microdata ([counting rule](schema.md)) |
+| [`render.html`](../demo/render.html) | The 74 cards of [`data/index.json`](../data/index.json) rendered by `render.js` from UCF data + presets |
 | [`carousel.render.html`](../demo/carousel.render.html) · [`video.render.html`](../demo/video.render.html) | The original demo pages recreated data-driven: presets from [`data/card.presets.demo.json`](../data/card.presets.demo.json) (139 presets extracted from the originals) + UCF instances in [`data/demo/`](../data/demo). Each page lists its not-expressible demos in a bottom note. The `media` and `reveal` twins were dropped — [`media.html`](../demo/media.html) and [`../reveal/index.html`](../../reveal/index.html) are the better pages |
 | [`article.render.html`](../demo/article.render.html) + [`articles/`](../demo/articles/) | The article pattern above, live and **fully static** (pre-rendered by `articles/build.js`): teaser cards with stretched-link headlines → cross-document view transition morphs the whole card into the per-article page and back (`card-{id}` + nested `hero-{id}` names via `data-view` + CSS `attr()`), body-instead-of-summary via the `prose` preset, plain `<a>` navigation, zero runtime JS |
 | [`products/`](../demo/products/) | The same pattern for commerce, pre-rendered by `products/build.js`: `schema.html`'s ProductGroup collage links to one page per colourway, each a `mrk(rail)` thumbnail carousel + lightbox with the rounded size picker (`variants.control: "buttons"`); the plain Product card links to `aurasound-pro.html`, the same shell on the `product-page-solo` preset (one photo, no rail). The transition behaviour is **pure name matching** — a page carries only its own colourway's `data-view` names, so collage→page pairs (morph) while page→page does not (fade). Deliberately no page-scoped view-transition CSS: the incoming document drives a cross-document transition, so a blanket fade rule would kill the morph too |

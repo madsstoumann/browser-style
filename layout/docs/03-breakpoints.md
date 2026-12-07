@@ -26,6 +26,8 @@ From 720px, `lg="bento(6a)"` takes over:
 
 *Screenshots: [`bento.html`](https://v4.browser.style/layout/dist/bento.html), second example, at 360px, 600px and 1000px.*
 
+![The same six children as one column below 540px, as grid(3a) from 540px and as bento(6a) from 720px](assets/layout-layers/L02-breakpoints.webp)
+
 Nothing in the markup changed between these three pictures. Each breakpoint swaps in a new
 arrangement:
 
@@ -47,6 +49,10 @@ mosaic once there is room for it:
 | ![grid(4c): wide items on the left, tall items on the right](assets/switch-mosaic-lg.png) | ![mosaic(scatter): eight overlapping items of different sizes](assets/switch-mosaic-xl.png) |
 
 *Screenshots: [`mosaic.html`](https://v4.browser.style/layout/dist/mosaic.html), second example.*
+
+The same idea with eight items, as `columns(2)`, `bento(8a)` and `mosaic(scatter)`:
+
+![Eight items as columns(2) at md, bento(8a) at lg and mosaic(scatter) at xl, with lines tracing each item from one layout to the next](assets/layout-layers/L03-morph.webp)
 
 ## Why this is worth having
 

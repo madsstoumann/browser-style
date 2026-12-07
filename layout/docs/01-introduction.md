@@ -43,6 +43,8 @@ includes everything; a site build can include only the layouts and spacing it us
 
 ## How it works, briefly
 
+![A lay-out exploded into four layers: the section band, the spacing, the grid tracks and gaps, and the items](assets/layout-layers/L01-anatomy.webp)
+
 `<lay-out>` is a CSS grid. Each layout name turns into a few custom properties: the column
 template and, for patterned layouts, where each child goes. The breakpoint attributes are
 matched by attribute selectors inside `@media` rules, so the arrangement changes as the

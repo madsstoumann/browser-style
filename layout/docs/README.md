@@ -35,3 +35,7 @@ and motion icons an editor can show.
 > **About the screenshots.** They were taken in Chromium from the demo pages in this
 > repository, at the viewport widths given under each image. The coloured boxes stand in for
 > your content, such as cards, images or text.
+>
+> The 3D layer images in [`assets/layout-layers/`](assets/layout-layers/) are rendered from
+> real `<lay-out>` markup with `layout.min.css`. They explain a feature; the screenshots show
+> it on a demo page.

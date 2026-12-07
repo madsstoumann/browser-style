@@ -10,6 +10,8 @@ A CSS-first **card engine**. `<ui-card>` is a thin **composition** over two prim
 
 > **Status:** shipped (v4). `<ui-card>` composes the `<ui-media>` + `<ui-content>` primitives. This documents the implemented API.
 
+> **New here? Read the guide.** [The card system guide](https://github.com/madsstoumann/browser-style/tree/v4/ui/card/docs) builds a card step by step, from the media frame to cards rendered from data.
+
 The three docs this file links to are authoritative for their surfaces:
 
 - **[media.md](docs/media.md)** — the `media=` DSL and the `--ui-media-*` tokens (frame, scrim, carousel, overlay furniture).
@@ -90,17 +92,19 @@ Or via CSS `@import`:
 @import '@browser.style/card';
 ```
 
-`index.css` imports `media.css` and `content.css`, so installing `card` brings both primitives' styles with it.
+`index.css` imports `ui-card.css`, which imports every sheet of the media area and the text area, so installing `card` brings both primitives' styles with it. The opt-in sheets `media.shapes.css` and `media.tint.css` stay out; link them where you use `shp()` or `tnt()`.
 
-> **`<cq-box>` is required in CSS-only usage.** The card is the size container, and a container can't query its own size — so the layout grid (and the responsive `md:` / `lg:` tiers) lives on a queryable descendant. Wrap the card's children in `<cq-box>` by hand. (A web-component build auto-inserts it.)
+> **Write `<cq-box>` by hand, in every card.** The card is the size container, and a container can't query its own size, so the layout grid (and the responsive `md:` / `lg:` tiers) lives on a queryable descendant. Nothing inserts it for you: wrap the card's two areas in `<cq-box>` yourself, as every example below does. (The renderer, `render.js`, writes it into its output.)
 
-### Web Component
+### JavaScript (optional)
 
-A JS module, when imported, only registers the element and auto-inserts `<cq-box>`; the HTML is otherwise identical to CSS-only:
+`<ui-card>`, `<cq-box>` and `<ui-content>` are unregistered custom elements, styled by CSS alone. The one optional module adds media extras:
 
 ```js
-import '@browser.style/card';
+import '@browser.style/card/index.js';
 ```
+
+It bundles `hover.js` (cursor-tracked `hov(track|drift|tilt)`), `carousel.js` (`loop`, `auto()`), `video.js` (preview facades, `vid()` tools, the `<ui-play>` command) and `lightbox.js` (`media-open=`, back-button close). Each is also importable on its own. `ui-media-srcset.js` registers `<ui-media>` for responsive `srcset`s on markup that wasn't rendered on the server.
 
 The frame, overlays, scrim, layout and marker controls are all pure CSS — JS is only progressive enhancement (carousel wiring, interactive `<ui-play>` / `hov(track)`).
 
@@ -375,7 +379,7 @@ Separately, `import '@browser.style/card/ui-media-srcset.js'` upgrades each `<ui
 
 ## Framework examples
 
-`<ui-card>` is a light-DOM custom element, so the markup is identical across frameworks — there is no wrapper component or prop API to learn. Import the package once (to register the element + auto-insert `<cq-box>`), then write the same HTML.
+`<ui-card>` is a light-DOM custom element, so the markup is identical across frameworks — there is no wrapper component or prop API to learn. Load the CSS once, then write the same HTML, `<cq-box>` included.
 
 ### React
 
