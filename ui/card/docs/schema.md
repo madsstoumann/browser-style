@@ -588,7 +588,7 @@ The words name the ticket ("Ticket sale" when it has none). A ticket's `availabi
 written twice, as `availabilityStarts` and `validFrom`: Google reads `validFrom` as "tickets go on
 sale". A sale campaign is an `Event` with `details.subtype: "SaleEvent"`, counting to its
 `endDate`: the *30% off all dresses* card, beside *Harbour Web Days 2027*, which counts to its
-start. Both are paired in `schema.compare.js` by id.
+start on `stack-dark` (`gray-950 dark`, the Fact card's near-black). Both are paired in `schema.compare.js` by id.
 
 ### Recipe — `Recipe`
 

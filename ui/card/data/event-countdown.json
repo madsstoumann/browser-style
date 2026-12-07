@@ -13,7 +13,7 @@
     "internalName": "Demo — Event with a countdown to its start",
     "schemaType": "event",
     "preset": {
-      "$ref": "card-preset/stack"
+      "$ref": "card-preset/stack-dark"
     },
     "eyebrow": "Conference",
     "headline": "Harbour Web Days 2027",
