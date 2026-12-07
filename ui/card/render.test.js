@@ -1657,7 +1657,7 @@ describe('countdown — an event or an offer counting to one of its dates', () =
 
 	test('to the start: the date in words, the words for before, during and after, and the four tiles', () => {
 		const html = event();
-		assert.match(html, /<div data-part="countdown" data-end="2027-05-20T17:00:00\+02:00"><time datetime="2027-05-19T09:00:00\+02:00">Starts May 19, 2027, 09:00<\/time>/);
+		assert.match(html, /<div data-part="countdown" data-end="2027-05-20T17:00:00\+02:00"><time datetime="2027-05-19T09:00:00\+02:00">Starts May 19, 2027, 09:00 UTC\+2<\/time>/);
 		assert.match(html, /<span data-when="before" aria-hidden="true">Starts in<\/span><span data-when="after">On now<\/span><span data-when="ended">Ended<\/span>/);
 		assert.match(html, /<ol aria-hidden="true"><li data-unit="d">days<\/li><li data-unit="h">hours<\/li><li data-unit="m">minutes<\/li><li data-unit="s">seconds<\/li><\/ol><\/div>/);
 		assert.ok(html.indexOf('data-part="countdown"') < html.indexOf('itemprop="offers"'), 'an event date sits under the date row, above the tickets');
@@ -1680,9 +1680,9 @@ describe('countdown — an event or an offer counting to one of its dates', () =
 		const html = event({ countdown: 'offers.validThrough' });
 		assert.match(html, /<time datetime="2027-03-01T00:00:00">Early bird ends February 28, 2027<\/time><span data-when="before" aria-hidden="true">Early bird ends in<\/span><span data-when="after">Early bird has ended<\/span>/);
 		assert.ok(html.lastIndexOf('itemprop="offers"') < html.indexOf('data-part="countdown"'));
-		assert.match(event({ countdown: 'offers.availabilityStarts' }), /<time datetime="2026-12-01T10:00:00\+01:00">On sale December 1, 2026, 10:00<\/time><span data-when="before" aria-hidden="true">On sale in<\/span><span data-when="after">On sale now<\/span>/);
+		assert.match(event({ countdown: 'offers.availabilityStarts' }), /<time datetime="2026-12-01T10:00:00\+01:00">On sale December 1, 2026, 10:00 UTC\+1<\/time><span data-when="before" aria-hidden="true">On sale in<\/span><span data-when="after">On sale now<\/span>/);
 		const unnamed = event({ countdown: 'offers.availabilityEnds', offers: [{ price: 10, currency: 'DKK', availabilityEnds: '2027-01-31T12:00:00+01:00' }] });
-		assert.match(unnamed, /Ticket sale ends January 31, 2027, 12:00<\/time><span data-when="before" aria-hidden="true">Ticket sale ends in<\/span>/);
+		assert.match(unnamed, /Ticket sale ends January 31, 2027, 12:00 UTC\+1<\/time><span data-when="before" aria-hidden="true">Ticket sale ends in<\/span>/);
 		assert.doesNotMatch(event({ countdown: 'offers.availabilityEnds', offers: [{ name: 'Standard', price: 10, currency: 'DKK' }] }), /data-part="countdown"/, 'no ticket has the date');
 	});
 
@@ -1695,11 +1695,22 @@ describe('countdown — an event or an offer counting to one of its dates', () =
 		assert.match(html, /<meta itemprop="priceValidUntil" content="2027-01-15"><meta itemprop="availabilityStarts" content="2027-01-02T08:00:00\+01:00"><meta itemprop="availabilityEnds" content="2027-01-31">/);
 		assert.match(html, /<time datetime="2027-02-01T00:00:00">Available until January 31, 2027<\/time><span data-when="before" aria-hidden="true">Ends in<\/span><span data-when="after">No longer available<\/span>/);
 		assert.match(product({ validUntil: '2027-01-15', countdown: 'validUntil' }), /Offer ends January 15, 2027<\/time>/);
-		assert.match(product({ availabilityStarts: '2027-01-02T08:00:00+01:00', countdown: 'availabilityStarts' }), /<time datetime="2027-01-02T08:00:00\+01:00">Available January 2, 2027, 08:00<\/time><span data-when="before" aria-hidden="true">Available in<\/span><span data-when="after">Available now<\/span>/);
+		assert.match(product({ availabilityStarts: '2027-01-02T08:00:00+01:00', countdown: 'availabilityStarts' }), /<time datetime="2027-01-02T08:00:00\+01:00">Available January 2, 2027, 08:00 UTC\+1<\/time><span data-when="before" aria-hidden="true">Available in<\/span><span data-when="after">Available now<\/span>/);
 	});
 
 	test('the date is written in the card\'s language', () => {
-		assert.match(event({}, { locale: 'da-DK' }), /<time datetime="2027-05-19T09:00:00\+02:00">Starts 19\. maj 2027, 09:00<\/time>/);
+		assert.match(event({}, { locale: 'da-DK' }), /<time datetime="2027-05-19T09:00:00\+02:00">Starts 19\. maj 2027, 09:00 UTC\+2<\/time>/);
+	});
+
+	test('a time is told in the offset it was written in; a time with none, or a date, in the reader\'s own', () => {
+		const at = (startDate) => event({ startDate, endDate: undefined }).match(/<time datetime="[^"]*">([^<]*)<\/time>/)?.[1];
+		assert.equal(at('2027-05-19T09:00:00+02:00'), 'Starts May 19, 2027, 09:00 UTC+2');
+		assert.equal(at('2027-05-19T09:00:00+05:30'), 'Starts May 19, 2027, 09:00 UTC+5:30');
+		assert.equal(at('2027-05-19T09:00:00-03:00'), 'Starts May 19, 2027, 09:00 UTC-3');
+		assert.equal(at('2027-05-19T07:00Z'), 'Starts May 19, 2027, 07:00 UTC');
+		assert.equal(at('2027-05-19T07:00:00+00:00'), 'Starts May 19, 2027, 07:00 UTC');
+		assert.equal(at('2027-05-19T09:00'), 'Starts May 19, 2027, 09:00');
+		assert.equal(at('2027-05-19'), 'Starts May 19, 2027');
 	});
 
 	test('no countdown: no choice, an unknown choice, an empty or unreadable date, or a preset that hides it', () => {

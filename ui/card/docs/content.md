@@ -804,7 +804,7 @@ writes the part, and the page loads one script:
 
 ```html
 <div data-part="countdown" data-end="2027-05-20T17:00:00+02:00">
-  <time datetime="2027-05-19T09:00:00+02:00">Starts May 19, 2027, 09:00</time>
+  <time datetime="2027-05-19T09:00:00+02:00">Starts May 19, 2027, 09:00 UTC+2</time>
   <span data-when="before" aria-hidden="true">Starts in</span>
   <span data-when="after">On now</span>
   <span data-when="ended">Ended</span>
@@ -839,10 +839,11 @@ shows until the end and "Ended" after it.
 | `--ui-content-countdown-digits-fs` | the digits, relative to a tile; `2.25em` |
 | `--ui-content-countdown-ink` / `-word-ink` / `-weight` | the part's ink, the words' ink, the date's weight |
 
-A date with a time and an offset counts to that instant everywhere. A date with no offset counts
-in the reader's own zone; a date with no time counts to the start of that day, or, when it is an
-end, to the midnight after it (`countdownAt` in `render.js`). A CMS that knows its site's zone
-writes the offset.
+A date with a time and an offset counts to that instant everywhere, and its text names the offset
+("09:00 UTC+2", `countdownZone`), so a reader in another zone knows it is not their clock. A date
+with no offset counts in the reader's own zone and names none; a date with no time counts to the
+start of that day, or, when it is an end, to the midnight after it (`countdownAt` in `render.js`).
+A CMS that knows its site's zone writes the offset.
 
 **Reduced motion.** `prefers-reduced-motion: reduce` gets no ticking: the date stays in words
 until it passes, then the word ("On now", "Ended"). A preset leaves the part out with
