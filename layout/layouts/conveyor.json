@@ -24,8 +24,9 @@
             "--_cva": "conveyor",
             "--_cvx": "1",
             "--_cvy": "1",
+            "container-type": "inline-size",
             "grid-auto-rows": "var(--layout-conveyor-step, 40dvh)",
-            "overflow-x": "clip",
+            "overflow": "clip",
             "row-gap": "0",
             "view-timeline": "--conveyor-run"
           }
@@ -64,8 +65,9 @@
             "--_cva": "conveyor",
             "--_cvx": "-1",
             "--_cvy": "-1",
+            "container-type": "inline-size",
             "grid-auto-rows": "var(--layout-conveyor-step, 40dvh)",
-            "overflow-x": "clip",
+            "overflow": "clip",
             "row-gap": "0",
             "view-timeline": "--conveyor-run"
           }
@@ -104,8 +106,9 @@
             "--_cva": "conveyor",
             "--_cvx": "1",
             "--_cvy": "-1",
+            "container-type": "inline-size",
             "grid-auto-rows": "var(--layout-conveyor-step, 40dvh)",
-            "overflow-x": "clip",
+            "overflow": "clip",
             "row-gap": "0",
             "view-timeline": "--conveyor-run"
           }
@@ -144,8 +147,9 @@
             "--_cva": "conveyor",
             "--_cvx": "-1",
             "--_cvy": "1",
+            "container-type": "inline-size",
             "grid-auto-rows": "var(--layout-conveyor-step, 40dvh)",
-            "overflow-x": "clip",
+            "overflow": "clip",
             "row-gap": "0",
             "view-timeline": "--conveyor-run"
           }

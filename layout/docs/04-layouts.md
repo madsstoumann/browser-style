@@ -291,7 +291,7 @@ Change the look with these custom properties on the element:
 | `--layout-conveyor-size` | `min(60%, 20rem)` | Width of each item |
 | `--layout-conveyor-step` | `40dvh` | Scroll per item |
 | `--layout-conveyor-scale` | `0.4` | Size of the items on either side, relative to the middle one |
-| `--layout-conveyor-x` | `min(45dvi, 32rem)` | How far the items travel sideways from the middle |
+| `--layout-conveyor-x` | `50cqi` less a fifth of the item size | How far the items travel sideways from the middle. The default keeps them inside the layout, which clips anything outside it |
 | `--layout-conveyor-y` | `40dvh` | How far the items travel up and down from the middle |
 
 Set `--layout-conveyor-x` and `--layout-conveyor-y` to different values to make the
