@@ -80,7 +80,7 @@ breakpoint. From the breakpoint up, the items sit in the layout that breakpoint 
 visible. Eight items as a carousel on phones and tablets, and as a grid on desktops:
 
 ```html
-<lay-out md="columns(2)" lg="grid(4a)" overflow="preview until(lg)">
+<lay-out md="columns(2)" lg="grid(4a)" overflow="preview until(lg)" media="nav(arw)">
 ```
 
 Below `md`, one item and a preview fill the view:
@@ -89,13 +89,13 @@ Below `md`, one item and a preview fill the view:
 
 From `md`, two items and a preview:
 
-![Two items and part of a third](assets/carousel-until-md.jpg)
+![Two items and part of a third, with arrows to scroll](assets/carousel-until-md.jpg)
 
-From `lg`, the `grid(4a)` layout shows all eight:
+From `lg`, the `grid(4a)` layout shows every item: one large tile and three small ones, and the next four repeat the pattern below:
 
-![All eight items in a grid of one large and three small tiles, twice](assets/carousel-until-lg.jpg)
+![The first four items in grid(4a): one large tile and three small ones](assets/carousel-until-lg.jpg)
 
-*Screenshots: [`overflow.html`](https://v4.browser.style/layout/dist/overflow.html) at 375px, 600px
+*Screenshots: [`overflow.html`](https://v4.browser.style/layout/dist/overflow.html) with `media="nav(arw)"` added, at 375px, 600px
 and 1000px.*
 
 `until()` takes `md`, `lg`, `xl` or `xxl`. At and above it, the
