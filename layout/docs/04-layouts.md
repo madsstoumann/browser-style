@@ -33,7 +33,7 @@ Equal-width columns, from one to six. Items fill the columns row by row.
 <lay-out md="columns(2)" lg="columns(3)">
 ```
 
-![columns(3): three equal columns](assets/family-columns.png)
+![columns(3): three equal columns](assets/family-columns.jpg)
 
 The columns are truly equal. One item with long, unbreakable content can't push its column
 wider than the others.
@@ -47,7 +47,7 @@ Columns with fixed proportions. `ratio(33:66)` is a classic sidebar and main col
 <lay-out md="columns(2)" lg="ratio(33:66)">
 ```
 
-![ratio(33:66): a narrow column next to a wide one](assets/family-ratio.png)
+![ratio(33:66): a narrow column next to a wide one](assets/family-ratio.jpg)
 
 ## Grid
 
@@ -60,7 +60,7 @@ small ones next to it.
 <lay-out md="columns(3)" lg="grid(3a)">
 ```
 
-![grid(3a): two items side by side, one full-width item below](assets/family-grid.png)
+![grid(3a): two items side by side, one full-width item below](assets/family-grid.jpg)
 
 ## Asymmetrical
 
@@ -72,7 +72,7 @@ teasers.
 <lay-out md="columns(3)" lg="asym(tl-br)">
 ```
 
-![asym(tl-br): three items stepping diagonally](assets/family-asym.png)
+![asym(tl-br): three items stepping diagonally](assets/family-asym.jpg)
 
 ## Bento
 
@@ -83,7 +83,7 @@ layouts work best when you have exactly the number of items in the name.
 <lay-out md="columns(3)" lg="bento(7b)">
 ```
 
-![bento(7b): seven items of mixed sizes with a large lead item](assets/family-bento.png)
+![bento(7b): seven items of mixed sizes with a large lead item](assets/family-bento.jpg)
 
 ## Lanes (masonry)
 
@@ -97,7 +97,7 @@ lane width.
 <lay-out sm="lanes(auto)" lanes-min="12rem">
 ```
 
-![lanes(3): three columns of items with different heights](assets/family-lanes.png)
+![lanes(3): three columns of items with different heights](assets/family-lanes.jpg)
 
 Safari uses native CSS masonry (`display: grid-lanes`). Chrome uses a CSS columns fallback
 that produces the same number of lanes.
@@ -111,7 +111,7 @@ hexagons. They're best used at wide breakpoints, with a simpler layout below.
 <lay-out md="columns(2)" lg="grid(4d)" xl="mosaic(hex)">
 ```
 
-![mosaic(hex): eight hexagons in a honeycomb](assets/family-mosaic.png)
+![mosaic(hex): eight hexagons in a honeycomb](assets/family-mosaic.jpg)
 
 ## Stack
 
@@ -462,13 +462,13 @@ the two look the same.
 <lay-out sm="auto(fit)">
 ```
 
-![auto(fit): three items stretch across the row](assets/family-auto.png)
+![auto(fit): three items stretch across the row](assets/family-auto.jpg)
 
 ```html
 <lay-out sm="auto(fill)">
 ```
 
-![auto(fill): three items keep their column width, the rest of the row stays empty](assets/family-auto-fill.png)
+![auto(fill): three items keep their column width, the rest of the row stays empty](assets/family-auto-fill.jpg)
 
 ## Lining up the rows inside cards: `subgrid`
 
