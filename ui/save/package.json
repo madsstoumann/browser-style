@@ -46,7 +46,7 @@
   },
   "homepage": "https://browser.style/ui/save",
   "peerDependencies": {
-    "@browser.style/base": "^2.0.0-next.0",
-    "@browser.style/icon": "^4.1.0-next.0"
+    "@browser.style/base": "^2.0.0-next.1",
+    "@browser.style/icon": "^4.1.0-next.1"
   }
 }

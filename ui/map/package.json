@@ -54,7 +54,7 @@
   },
   "homepage": "https://browser.style/ui/map",
   "peerDependencies": {
-    "@browser.style/base": "^2.0.0-next.0"
+    "@browser.style/base": "^2.0.0-next.1"
   },
   "devDependencies": {
     "leaflet": "1.9.4",
