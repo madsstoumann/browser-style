@@ -118,10 +118,18 @@
 	@container style(--_subgrid: on) {
 		:where(lay-out) > :where(ui-card):where([variant~="sub"]) { --_sub: 1; }
 	}
-	/* hop 2 — the wrappers read the inherited relay and dissolve */
+	/* hop 2 — the wrappers read the inherited relay and become subgrids; the text area keeps its box */
 	@container style(--_sub: 1) {
-		:where(ui-card[variant~="sub"]) > cq-box,
-		:where(ui-card[variant~="sub"]) > cq-box > ui-content { display: contents; }
+		:where(ui-card[variant~="sub"]) > cq-box { grid-row: 1 / -1; grid-template-rows: subgrid; }
+		:where(ui-card[variant~="sub"]) > cq-box > ui-content {
+			align-items: start;
+			display: grid;
+			grid-row: 2 / -1;
+			grid-template-columns: minmax(0, 1fr);
+			grid-template-rows: subgrid;
+			justify-items: var(--ui-content-ov-align, var(--ui-content-place-inline, normal));
+		}
+		:where(ui-card[variant~="sub"]) > cq-box > ui-content:first-child { grid-row: 1 / -1; }
 	}
 
 	/* === ALIGN-CONTENT — stacked layouts collect slack; row/overlay/single stretch === */

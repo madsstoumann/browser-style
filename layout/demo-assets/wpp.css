@@ -67,17 +67,7 @@ lay-out ui-content { --ui-content-p: 0; padding-block-start: 0.75rem; }
 
 lay-out[lg~="subgrid"] ui-media img { block-size: 100%; object-fit: cover; }
 
-/* Card subgrid — the wrapper flattening is NO LONGER demo-local: the cards carry
-   `variant="col sub"`, and the card system's `sub` variant (ui/card/ui-card.css)
-   dissolves `> cq-box` and `> cq-box > ui-content` for exactly as long as the
-   parent lay-out's `subgrid` flag is on, so the leaf parts (media · eyebrow ·
-   headline · CTA) become the card's own grid items on the N shared rows. It syncs
-   to the flag, not to a breakpoint — moving `subgrid` from lg= to xl= here needs
-   no CSS change on either side.
-
-   What is left below is purely this demo's media sizing: the first card's media
-   sets the shared media-row height and the rest fill it (aspect-ratio: auto +
-   object-fit: cover), which is a look, not a mechanism. */
+/* the shared rows come from `variant="col sub"` (ui/card/docs/ui-card-tokens.md § sub); below is this demo's media sizing only */
 @media (min-width: 45rem) {
 	lay-out[lg~="subgrid"] > ui-card:not(:first-child) ui-media { aspect-ratio: auto; }
 }

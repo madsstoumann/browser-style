@@ -97,6 +97,7 @@
 	/* cd() — countdown place, size and face. Docs: docs/content.md § Countdown */
 	:where([content~="cd(top)"])  { --ui-content-countdown-order: -1; }
 	:where([content~="cd(head)"]) { --ui-content-countdown-order: -1; --ui-content-head-order: -2; }
+	:where([content~="cd(end)"])  { --ui-content-countdown-order: 1; }
 	:where([content~="cd(md)"])   { --ui-content-countdown-tiles-fs: initial; --ui-content-countdown-digits-fs: initial; --ui-content-countdown-word-fs: initial; }
 	:where([content~="cd(lg)"])   { --ui-content-countdown-tiles-fs: 1.12em; --ui-content-countdown-digits-fs: 2.6em;  --ui-content-countdown-word-fs: 1em; }
 	:where([content~="cd(xl)"])   { --ui-content-countdown-tiles-fs: 1.25em; --ui-content-countdown-digits-fs: 3em;    --ui-content-countdown-word-fs: 1.15em; }

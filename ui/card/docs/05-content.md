@@ -160,6 +160,7 @@ the message, `cd()` on `content=` moves it up and makes it bigger:
 |---|---|
 | `cd(top)` | puts the countdown first, above the eyebrow and headline |
 | `cd(head)` | puts it right under the eyebrow and headline |
+| `cd(end)` | puts it last, after every part: for a listing whose cards share rows |
 | `cd(md)` | the size of the text: the default |
 | `cd(lg)` `cd(xl)` | bigger tiles and digits, for a card |
 | `cd(2xl)` `cd(3xl)` | digits that grow with the card's width, for a hero |
@@ -170,6 +171,11 @@ The three kinds combine, one of each: `cd(head) cd(3xl) cd(bare)`. The move is v
 the HTML, and the order a screen reader reads it in, stay as they are. The countdown follows
 the text's alignment, from `tal()` or the [`ovr()` cell](09-overlay-and-themes.md#a-countdown-hero),
 and `wid()` never squeezes it.
+
+In a listing whose cards share rows (`sub`, see [Cards in a subgrid](07-card.md#cards-in-a-subgrid)),
+the rows are counted: a countdown on one card pushes every row after it on that card. Put it
+last with `cd(end)`, and the headlines, prices and buttons still line up. Boxed tiles need a
+card about 13rem wide at `scl(sm)`, which is why the demo's listing has three columns, not four.
 
 [`countdown.html`](https://v4.browser.style/ui/card/demo/countdown.html) shows every place,
 size and face: three heroes, cards, a product beside its buy button, a deal in a listing and

@@ -93,8 +93,10 @@ for the image and one per text part:
 ```
 
 `sub` follows whichever breakpoint the layout turns `subgrid` on at, so the card needs no
-breakpoint of its own. While the rows are shared, the space between the parts is the
-layout's row gap (`rg()`), and the card's `md:` and `lg:` tokens pause. The layout guide shows
+breakpoint of its own. While the rows are shared, the card keeps its padding and `gap()`, and
+its `md:` and `lg:` tokens pause. Rows are counted, so a part only some cards have goes last:
+a countdown on the one product on sale takes [`cd(end)`](05-content.md#where-it-goes-and-how-big-cd),
+as in [countdown.html](https://v4.browser.style/ui/card/demo/countdown.html). The layout guide shows
 it step by step: [Lining up the rows inside cards](../../../layout/docs/04-layouts.md#lining-up-the-rows-inside-cards-subgrid).
 
 ### Filling the row: `items(fill)`

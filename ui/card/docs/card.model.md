@@ -1437,7 +1437,7 @@ is live. One value per token instance — `chip(ts) chip(red-700)`, never `chip(
 | `plc()` | **pos** | ts tc te cs cc ce bs bc be | — |
 | `wid()` | **size** | sm md lg xl 2xl | — |
 | `tal()` | **value** | start ctr end | — |
-| `cd()` | **place** | top head | — |
+| `cd()` | **place** | top head end | — |
 | `cd()` | **size** | md lg xl 2xl 3xl | — |
 | `cd()` | **face** | box bare | — |
 | `pnl()` | **variant** | sld | — |
