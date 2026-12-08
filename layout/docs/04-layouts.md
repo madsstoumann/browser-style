@@ -16,7 +16,8 @@ demo page shows all of them, with an icon for each.
 | `lanes()` | `auto` `2`–`6` | Masonry: columns of items with different heights | [`lanes.html`](https://v4.browser.style/layout/dist/lanes.html) |
 | `mosaic()` | `photo` `scatter` `hex` `pinwheel` `cornerstone` | Editorial and gallery arrangements, some overlapping | [`mosaic.html`](https://v4.browser.style/layout/dist/mosaic.html) |
 | `stack()` | `layers` `pin` `reveal` `seq` `deck` `pan` `depth` | Children layered on top of each other, and scroll-driven scenes | [`stack.html`](https://v4.browser.style/layout/dist/stack.html) |
-| `conveyor()` | `tl-br` `br-tl` `bl-tr` `tr-bl` | Items gliding along a diagonal as the page scrolls, one at a time in the middle | [`conveyor.html`](https://v4.browser.style/layout/dist/conveyor.html) |
+| `conveyor()` | `tl-br` `br-tl` `bl-tr` `tr-bl`, plus `flow` | Items gliding along a diagonal as the page scrolls, one at a time in the middle | [`conveyor.html`](https://v4.browser.style/layout/dist/conveyor.html) |
+| `overflow="tilt"` | | A row that turns in 3D as you scroll sideways, the centred item facing you. It is an `overflow` word, so it sits on the `overflow` attribute: see [Carousels](09-carousels.md#a-3d-scroller-tilt) | [`tilt.html`](https://v4.browser.style/layout/dist/tilt.html) |
 | `circle()` | `ring` `hub` | Items around a circle, like the numbers on a clock | [`circle.html`](https://v4.browser.style/layout/dist/circle.html) |
 | `auto()` | `fit` `fill` | As many columns as fit, with no breakpoints needed | [`autofit.html`](https://v4.browser.style/layout/dist/autofit.html) |
 

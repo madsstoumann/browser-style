@@ -1,9 +1,9 @@
 {
   "tilt": [
-    { "w": 14, "h": 40, "x": 0, "y": 30, "shape": "trap", "narrow": "e", "class": "light", "label": false },
+    { "w": 14, "h": 40, "x": 0, "y": 30, "shape": "trap", "narrow": "e", "label": false },
     { "w": 16, "h": 48, "x": 12, "y": 26, "shape": "trap", "narrow": "e", "class": "mid", "label": false },
     { "w": 40, "h": 60, "x": 31, "y": 20, "label": false },
     { "w": 16, "h": 48, "x": 74, "y": 26, "shape": "trap", "narrow": "s", "class": "mid", "label": false },
-    { "w": 14, "h": 40, "x": 88, "y": 30, "shape": "trap", "narrow": "s", "class": "light", "label": false }
+    { "w": 14, "h": 40, "x": 88, "y": 30, "shape": "trap", "narrow": "s", "label": false }
   ]
 }

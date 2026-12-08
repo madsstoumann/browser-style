@@ -597,6 +597,7 @@ const INDEX_GROUPS = [
 		['mosaic.html', 'Mosaic', '5 patterns, including hex'],
 		['stack.html', 'Stack', 'Layers in one cell, and the scroll stacks pin, reveal, seq, deck, pan and depth'],
 		['conveyor.html', 'Conveyor', 'Items glide along a diagonal as the page scrolls, in four directions'],
+		['tilt.html', 'Tilt', 'A row that turns in 3D as you scroll sideways, the centred item facing you'],
 		['circle.html', 'Circle', 'Items around a circle, like a clock face'],
 		['autofit.html', 'Autofit', 'auto(fit) and auto(fill)'],
 	]],
@@ -606,7 +607,6 @@ const INDEX_GROUPS = [
 		['bleed.html', 'Bleed', 'Escaping the page column, full-bleed bands'],
 		['overflow.html', 'Overflow', 'Horizontal scroller — preview, snap, fade, center/frame'],
 		['carousel.html', 'Carousel', 'media= controls: dots, arrows, paging, autoplay'],
-		['tilt.html', 'Tilt', 'overflow="tilt": neighbours turn away in 3D, the centred item faces you'],
 		['gapdeco.html', 'Gap decorations', 'Rules drawn in the grid gaps'],
 	]],
 	['Motion', 'Scroll-driven animation. The engine lives in @browser.style/base; load it alongside layout.css.', [
