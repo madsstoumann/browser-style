@@ -318,7 +318,7 @@ drops its media ratio and fills the row the first card sets (`core/base.md` § i
 
 The `overflow` attribute (full reference: `core/base.md`) turns a layout into a
 horizontal scroller/carousel — its `preview*` / `center` / `frame` / `gaps` / `fade*` /
-`none` / `stop` vocabulary is unchanged in v4. `tilt` (2026-12-08) is the 3D scroller: a scroll-driven `layout-tilt` animation per item on `view(inline)`, which also animates `scroll-margin-inline` because a snap area is the *transformed* box (without it the snap points drifted between items; WebKit snaps on the untransformed box, so a `-webkit-hyphens` arm sets `--_tm: 0px` there); details in `core/base.md` § overflow, demo `dist/tilt.html`. **The carousel controls, however, moved
+`none` / `stop` vocabulary is unchanged in v4. `tilt` (2026-12-08) is the 3D scroller: a scroll-driven `layout-tilt` animation per item on `view(inline)`, which also animates `scroll-margin-inline` because a snap area is the *transformed* box (without it the snap points drifted between items). The item rules skip the Safari polyfill's prepended `<ui-carousel-controls>`, and the row has `touch-action: pan-x pinch-zoom`; details in `core/base.md` § overflow, demo `dist/tilt.html`. **The carousel controls, however, moved
 from individual attributes into the `media=` token attribute**: the `nav`, `arrow=`,
 `dot=`, `pages`, `auto=` and carousel `loop` attributes were removed from `<lay-out>`.
 

@@ -56,7 +56,7 @@ through the middle, then turns away again.
 
 *Screenshot: [`tilt.html`](https://v4.browser.style/layout/dist/tilt.html), the With controls section.*
 
-Items snap to the middle, and the `media=` controls work as on any scroller. The items take
+Items snap to the middle, and the `media=` controls work as on any scroller. On a touch screen the row only pans sideways (`touch-action: pan-x`), so a swipe can't move the items up or down. The items take
 their width from `--layout-tilt-size`, not from a `columns()` token. Change the look with
 these custom properties:
 
