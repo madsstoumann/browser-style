@@ -45,14 +45,14 @@ in the middle faces you, larger and on top. As you scroll, each item turns to fa
 through the middle, then turns away again.
 
 ```html
-<lay-out overflow="tilt" media="nav">
+<lay-out overflow="tilt" media="nav(arw)">
   <img src="cover-1.jpg" alt="…">
   <img src="cover-2.jpg" alt="…">
   …
 </lay-out>
 ```
 
-![A tilt scroller with arrows and dots: the middle item faces you, the others stand at an angle on both sides](assets/carousel-tilt.jpg)
+![A tilt scroller with arrows: the middle item faces you, the others stand at an angle on both sides](assets/carousel-tilt.jpg)
 
 *Screenshot: [`tilt.html`](https://v4.browser.style/layout/dist/tilt.html), the With controls section.*
 

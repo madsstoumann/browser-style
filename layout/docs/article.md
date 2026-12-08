@@ -1062,10 +1062,10 @@ on a desktop. `overflow="preview"` leaves room for a peek of the next item, and
 angle, with the one in the middle facing you, larger and on top:
 
 ```html
-<lay-out overflow="tilt" media="nav">…</lay-out>
+<lay-out overflow="tilt" media="nav(arw)">…</lay-out>
 ```
 
-![A tilt scroller with arrows and dots: the middle item faces you, the others stand at an angle on both sides](assets/carousel-tilt.jpg)
+![A tilt scroller with arrows: the middle item faces you, the others stand at an angle on both sides](assets/carousel-tilt.jpg)
 
 Each item runs one animation on its own `view(inline)` timeline: `translateX` toward its
 side, `perspective()` and `rotateY()` — flat in the middle, turned at the sides. Easy. Then I
