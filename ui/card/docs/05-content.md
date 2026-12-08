@@ -147,6 +147,34 @@ The script reads the dates once. From then on, CSS counts the seconds, and swaps
 ("Starts in", "On now", "Ended") when a date passes. `data-end` is optional. Without the
 script, and with `prefers-reduced-motion`, the part shows the date in words.
 
+#### Where it goes, and how big: `cd()`
+
+The countdown sits where it is in the HTML, at the size of the text. When the deadline is
+the message, `cd()` on `content=` moves it up and makes it bigger:
+
+```html
+<ui-card content="cd(head) cd(lg)">…</ui-card>
+```
+
+| Token | What it does |
+|---|---|
+| `cd(top)` | puts the countdown first, above the eyebrow and headline |
+| `cd(head)` | puts it right under the eyebrow and headline |
+| `cd(md)` | the size of the text: the default |
+| `cd(lg)` `cd(xl)` | bigger tiles and digits, for a card |
+| `cd(2xl)` `cd(3xl)` | digits that grow with the card's width, for a hero |
+| `cd(box)` | the default look: tinted tiles |
+| `cd(bare)` | no tiles, a thin line between the units |
+
+The three kinds combine, one of each: `cd(head) cd(3xl) cd(bare)`. The move is visual only:
+the HTML, and the order a screen reader reads it in, stay as they are. The countdown follows
+the text's alignment, from `tal()` or the [`ovr()` cell](09-overlay-and-themes.md#a-countdown-hero),
+and `wid()` never squeezes it.
+
+[`countdown.html`](https://v4.browser.style/ui/card/demo/countdown.html) shows every place,
+size and face: three heroes, cards, a product beside its buy button, a deal in a listing and
+a band.
+
 ### Tags as chips
 
 `data-part="tags"` takes plain links, which become grey pills, or `<ui-chip>`s, which take

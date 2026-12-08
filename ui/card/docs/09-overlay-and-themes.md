@@ -50,6 +50,28 @@ An overlaid headline is usually a label rather than a section heading, which is 
 example uses `<strong>`. Use a heading element when the card's text belongs in the page
 outline.
 
+### A countdown hero
+
+When the deadline is the message, the [countdown](05-content.md#a-countdown) becomes the
+hero. There is no extra token to put it on the picture: `ovr()` already puts the whole text
+area there, and [`cd()`](05-content.md#where-it-goes-and-how-big-cd) sizes it.
+
+```html
+<ui-card variant="ovr(cc) rds(non) shd(non)"
+  media="asr(3/4) md:asr(21/9) scm(cc) scm(xl) scm(drk)"
+  content="hl(lg) eb(inv) mt(inv) cd(head) cd(3xl) cd(bare)">
+```
+
+![A conference hero: the eyebrow and headline, "Starts in", then 162 days, 00 hours, 50 minutes and 15 seconds in very large white digits over a city skyline, with the date and a Get tickets button below](assets/guide/countdown-hero.jpg)
+
+*Screenshot: [`countdown.html`](https://v4.browser.style/ui/card/demo/countdown.html), the
+first hero, 1024px wide.*
+
+`ovr(cc)` centres the text, and the countdown follows it with no `tal()`. `cd(head)` puts it
+under the headline, `cd(3xl)` makes the digits grow with the card, and `cd(bare)` drops the
+tiles, which look heavy on a photo. Keep a hero to the eyebrow, headline, date and one
+button. With `cd(top)` the countdown comes first, above the headline.
+
 ## Colour: `theme=`
 
 `theme=` colours the card's surface, and the text colour follows:

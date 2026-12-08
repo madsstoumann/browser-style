@@ -19,8 +19,8 @@ first time; after that, each one stands on its own.
    `variant=`, and lining cards up with `subgrid` and `items(fill)`.
 8. [Responsive cards](08-responsive.md): a card that changes its arrangement at its own
    width, and cards inside a `<lay-out>`.
-9. [Text over media, and themes](09-overlay-and-themes.md): hero cards with `ovr()`, and
-   colour with `theme=`, your own colours and site-wide defaults.
+9. [Text over media, and themes](09-overlay-and-themes.md): hero cards with `ovr()`, a
+   countdown hero, and colour with `theme=`, your own colours and site-wide defaults.
 10. [Carousels, collages, lightboxes and video](10-carousels.md): the frame with more than
     one image, including several cards on one slide.
 11. [Cards that open](11-reveal.md): `<ui-reveal>`, the flip, slide, grow and expand card.

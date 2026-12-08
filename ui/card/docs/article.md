@@ -278,15 +278,22 @@ minutes and seconds with `round()` and `mod()`. CSS has no clock, though, so a t
 touches the page — the words "Starts in", "On now" and "Ended" swap with `visibility`
 animations, delayed by the same number of seconds.
 
+**Where it goes.** On most cards the countdown is one line among many. Where the deadline is
+the message, one token moves it: `cd(top)` puts it first, `cd(head)` right under the
+headline. That's flex `order`, so the HTML, and what a screen reader reads, stay put.
+`cd(lg)` to `cd(3xl)` make it bigger (the hero sizes grow with the card's width, in `cqi`),
+and `cd(bare)` drops the tiles for thin lines. A countdown *hero* needs no new placement code
+at all: `ovr(cc)` already puts the whole text area on the picture.
+
 ### The second language: `content=`
 
 ```html
 <ui-content content="scl(lg) pad(md) hl(xl) eb(drk)">
 ```
 
-22 token families: padding (`pad`, `pb`, `pi`…), `gap`, the type scale `scl()`, per-group
+23 token families: padding (`pad`, `pb`, `pi`…), `gap`, the type scale `scl()`, per-group
 sizes `hl()` (headline), `eb()` (eyebrow), `tx()` (text), `mt()` (meta), plus alignment,
-width, radius, clamping, a "paywall" fade (`gate`) and a few more.
+width, radius, clamping, a "paywall" fade (`gate`), the countdown's `cd()` and a few more.
 
 `content=` is different from `media=` in one important way: it's *pure* custom-property
 inheritance, and it flows through **anything**. Put `content="scl(sm)"` on a section, and every
