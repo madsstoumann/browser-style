@@ -279,7 +279,7 @@ The token names where the items come from and where they go:
 *Screenshot: [`conveyor.html`](https://v4.browser.style/layout/dist/conveyor.html), each
 conveyor halfway down.*
 
-The layout is a full screen tall, plus `--layout-conveyor-step` (default `40dvh`) of scroll
+The layout is a full screen tall, plus half of `--layout-conveyor-height` (default `80dvh`, so `40dvh`) of scroll
 for every item after the first. Items one to ten therefore take `100dvh + 9 × 40dvh` of page.
 Each item gets its turn in the middle at an equal share of that scroll, worked out from
 `sibling-index()` and `sibling-count()`, so any number of items works.
@@ -288,14 +288,26 @@ Change the look with these custom properties on the element:
 
 | Property | Default | What it sets |
 |---|---|---|
+| `--layout-conveyor-height` | `80dvh` | How tall the diagonal is. Sets the angle and the scroll in one go: the items travel half of it up and down, and each item gets half of it in scroll |
 | `--layout-conveyor-size` | `min(60%, 20rem)` | Width of each item |
-| `--layout-conveyor-step` | `40dvh` | Scroll per item |
+| `--layout-conveyor-step` | half the height | Scroll per item |
 | `--layout-conveyor-scale` | `0.4` | Size of the items on either side, relative to the middle one |
 | `--layout-conveyor-x` | `50cqi` less a fifth of the item size | How far the items travel sideways from the middle. The default keeps them inside the layout, which clips anything outside it |
-| `--layout-conveyor-y` | `40dvh` | How far the items travel up and down from the middle |
+| `--layout-conveyor-y` | half the height | How far the items travel up and down from the middle |
 
-Set `--layout-conveyor-x` and `--layout-conveyor-y` to different values to make the
-diagonal steeper or flatter. Use `bleed="0"` to let the items travel across the whole width
+Lower `--layout-conveyor-height` for a flatter, shorter conveyor. With ten items, `40dvh`
+halves the angle and makes the layout `280dvh` tall; `22dvh` is nearly flat at about `200dvh`.
+
+```html
+<lay-out xs="conveyor(tl-br)" style="--layout-conveyor-height: 22dvh">
+```
+
+`--layout-conveyor-step` and `--layout-conveyor-y` set the scroll and the angle apart from each other.
+
+![The same conveyor at three heights: 80dvh, 40dvh and 22dvh. The lower the height, the flatter the diagonal](assets/family-conveyor-height.jpg)
+
+*Screenshot: [`conveyor.html`](https://v4.browser.style/layout/dist/conveyor.html), the default,
+Half the height and Nearly flat sections, halfway down.* Use `bleed="0"` to let the items travel across the whole width
 of the screen.
 
 When the visitor asks for reduced motion, the items don't move: each one takes the middle in
