@@ -81,6 +81,14 @@ motion more than once (triggers, easing, pace), the rest of the hand-written hea
 in a `<small>`, `Fade: Up trigger-exit`; elsewhere the code line under it carries the tuning
 words. A section whose value has no icon keeps its headline, and the build warns.
 
+The hand-written family pages (`circle.html`, `conveyor.html`, `stack.html` and `tilt.html`)
+keep their own headline text and get the layout icon in front of it (`layoutHeadlines()` and
+`ICON_PAGES` in `src/demo.js`). The icon comes from a family token in the headline itself
+(`stack(seq)`), or else from the first `<lay-out>` in the section: its breakpoint attributes,
+or `overflow=` for tilt. Each token gets its own icon, so `conveyor(tl-br) conveyor(flow)` shows
+two, and a name without an icon of its own uses the family's (`circle(ring)` → `circle.svg`).
+A new hand-written family page goes into `ICON_PAGES`.
+
 ### JSON format
 
 A set: `name`, `desc`, `order` (the order on the preview page), `prefix` (the file-name

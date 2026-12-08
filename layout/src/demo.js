@@ -80,6 +80,30 @@ function motionHeadlines(html, page, iconsDir) {
 	return html
 }
 
+/* Hand-written family pages: each headline gets its layout icon before the name, as the generated pages' headlines have (docs/icons.md § Demo headlines) */
+const ICON_PAGES = { 'circle.html': 'circle', 'conveyor.html': 'conveyor', 'stack.html': 'stack', 'tilt.html': 'overflow' }
+
+function layoutHeadlines(html, family, iconsDir) {
+	const tokenRe = new RegExp(`(?<![\\w-])${family}(?:\\([^)]*\\))?(?![\\w-])`, 'g')
+	const iconFor = token => [token, family].map(t => path.join(iconsDir, `${t}.svg`)).find(f => fs.existsSync(f))
+	const heads = []
+	for (const m of html.matchAll(/<(h[23])>([^<]*)<\/\1>([\s\S]*?)(?=<h[23]>|<\/body>)/g)) {
+		let tokens = m[2].match(tokenRe) || []
+		if (!tokens.length) {
+			const tag = m[3].match(/<lay-out\s[^>]*>/)?.[0] || ''
+			tokens = family === 'overflow'
+				? (tag.match(/overflow="([^"]*)"/)?.[1].split(/\s+/) || []).map(w => `overflow(${w})`)
+				: [...tag.matchAll(/(?:xs|sm|md|lg|xl|xxl)="([^"]*)"/g)].flatMap(a => a[1].match(tokenRe) || [])
+		}
+		const files = [...new Set(tokens.map(iconFor).filter(Boolean))]
+		if (!files.length) continue
+		const svgs = files.map(f => fs.readFileSync(f, 'utf8').trim().replace('<svg ', '<svg aria-hidden="true" '))
+		heads.push({ at: m.index, old: `<${m[1]}>${m[2]}</${m[1]}>`, title: `<${m[1]} class="demo-icon">${svgs.join('')}${m[2]}</${m[1]}>` })
+	}
+	for (const h of heads.reverse()) html = html.slice(0, h.at) + h.title + html.slice(h.at + h.old.length)
+	return html
+}
+
 function generateLayoutHTML(layoutName, layoutData, layoutType, iconsDir) {
 	const title = layoutType.name || `${layoutName.charAt(0).toUpperCase() + layoutName.slice(1)} Layouts`
 	const prefix = layoutType.prefix || layoutName
@@ -766,6 +790,7 @@ export function buildDemoFiles(layoutsDir, outputDir) {
 			.replaceAll('/ui/layout/', '/layout/')
 		if (DEMO_IMAGE_PAGES.has(page)) pageContent = fillDemoImages(pageContent)
 		if (MOTION_PAGES.has(page)) pageContent = motionHeadlines(pageContent, page, iconsDir)
+		if (ICON_PAGES[page]) pageContent = layoutHeadlines(pageContent, ICON_PAGES[page], iconsDir)
 		fs.writeFileSync(path.join(outputDir, page), pageContent)
 		generatedFiles.add(page)
 		demoCount++

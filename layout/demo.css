@@ -144,7 +144,7 @@
 		padding-block: 1ch;
 		text-box: cap alphabetic;
 	}
-	h3 {
+	h3, body > h2.demo-icon {
 		align-items: center;
 		display: flex;
 		font-weight: 500;
@@ -183,11 +183,11 @@
 			fill: white;
 			font-size: 11px;
 		}
-		rect.light {
+		:is(rect, path).light {
 			fill: #CCC;
 			& + text { fill: #333; }
 		}
-		rect.mid {
+		:is(rect, path).mid {
 			fill: #999;
 			& + text { fill: #111; }
 		}

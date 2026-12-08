@@ -90,7 +90,12 @@
 	places the text and adds a scrim. For badges and labels on an image, use media furniture
 	(<code>ui-chip</code>, <code>ui-sticker</code>, <code>ui-beacon</code>).</p>
 
-	<h2>Layers</h2>
+	<h2 class="demo-icon"><svg aria-hidden="true" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+        <rect rx="4" width="78" height="68" x="5" y="25" class="light" />
+        <text x="41" y="62%">1</text>
+        <rect rx="4" width="78" height="68" x="15" y="5" />
+        <text x="51" y="42%">2</text>
+    </svg>Layers</h2>
 	<section>
 		<small>Three children in one cell. Each layer paints over the one before it.</small>
 		<p><code>&lt;lay-out xs="stack(layers)"&gt;</code></p>
@@ -104,12 +109,29 @@
 	<h2>Scroll stacks</h2>
 	<p>The scroll stacks below are full-bleed scenes.</p>
 
-	<h3>stack(pin) and stack(reveal)</h3>
+	<h3 class="demo-icon"><svg aria-hidden="true" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+        <rect rx="4" width="88" height="88" x="5" y="5" class="light" />
+        <text x="46" y="52%">1</text>
+        <rect rx="4" width="88" height="28" x="5" y="5" />
+        <text x="46" y="22%">2</text>
+    </svg><svg aria-hidden="true" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+        <rect rx="4" width="88" height="88" x="5" y="5" class="light" />
+        <text x="46" y="52%">1</text>
+        <rect rx="24" width="48" height="48" x="25" y="25" />
+        <text x="46" y="52%">2</text>
+    </svg>stack(pin) and stack(reveal)</h3>
 	<p><code>stack(pin)</code> pins the layers while your own scroll-driven animation runs, and
 	<code>stack(reveal)</code> pins them and clips the top layer away. Both have full-page scenes on
 	<a href="reveal-stack.html">Stack: reveal and pin</a>.</p>
 
-	<h3>stack(seq)</h3>
+	<h3 class="demo-icon"><svg aria-hidden="true" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+        <rect rx="4" width="74" height="74" x="2" y="2" class="light" />
+        <text x="36" y="42%">1</text>
+        <rect rx="4" width="74" height="74" x="12" y="12" class="mid" />
+        <text x="46" y="52%">2</text>
+        <rect rx="4" width="74" height="74" x="22" y="22" />
+        <text x="56" y="62%">3</text>
+    </svg>stack(seq)</h3>
 	<p>The layers stay pinned, and each layer after the first wipes in over its own share of the
 	scroll. Four layers give three steps.</p>
 	<p><code>&lt;lay-out bleed="0" xs="stack(seq)"&gt;</code></p>
@@ -122,7 +144,12 @@
 </lay-out>
 
 <section>
-	<h3>stack(deck)</h3>
+	<h3 class="demo-icon"><svg aria-hidden="true" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+        <rect rx="4" width="78" height="48" x="10" y="2" class="light" />
+        <rect rx="4" width="88" height="48" x="5" y="18" class="mid" />
+        <rect rx="4" width="98" height="58" x="0" y="38" />
+        <text x="46" y="70%">3</text>
+    </svg>stack(deck)</h3>
 	<p>Stacking cards. The first card sticks 1rem from the top, each next card 1rem lower, and slides
 	over the one before. The covered cards step back: each one further back is narrower, darker and
 	tilted a little more. When the last card lands, the deck holds for 50dvh of scroll and then
@@ -138,7 +165,14 @@
 </lay-out>
 
 <section>
-	<h3>stack(pan)</h3>
+	<h3 class="demo-icon"><svg aria-hidden="true" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+        <rect rx="4" width="24" height="78" x="0" y="10" class="light" />
+        <text x="9" y="52%">1</text>
+        <rect rx="4" width="38" height="98" x="30" y="0" />
+        <text x="46" y="52%">2</text>
+        <rect rx="4" width="24" height="78" x="74" y="10" class="light" />
+        <text x="83" y="52%">3</text>
+    </svg>stack(pan)</h3>
 	<p>The panels stay pinned and slide sideways while the page scrolls down, one panel per
 	100dvh of scroll.</p>
 	<p><code>&lt;lay-out bleed="0" xs="stack(pan)"&gt;</code></p>
@@ -152,7 +186,13 @@
 </lay-out>
 
 <section>
-	<h3>stack(depth)</h3>
+	<h3 class="demo-icon"><svg aria-hidden="true" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor">
+        <rect rx="4" width="98" height="98" x="0" y="0" class="light" />
+        <rect rx="4" width="42" height="30" x="8" y="58" />
+        <text x="26" y="76%">2</text>
+        <rect rx="4" width="42" height="30" x="48" y="12" />
+        <text x="66" y="30%">3</text>
+    </svg>stack(depth)</h3>
 	<p>Parallax. The layers drift at different speeds while the stack crosses the viewport, and
 	each later layer moves 3rem further.</p>
 	<p><code>&lt;lay-out bleed="0" xs="stack(depth)"&gt;</code></p>
