@@ -262,7 +262,9 @@
         {
           "selector": "*",
           "properties": {
-            "animation-range": "cover calc(25% + (sibling-index() - 4) / (sibling-count() - 1) * 50%) cover calc(25% + (sibling-index() + 2) / (sibling-count() - 1) * 50%)"
+            "--_cvf0": "calc(25% + (sibling-index() - 4) / (sibling-count() - 1) * 50%)",
+            "--_cvf1": "calc(25% + (sibling-index() + 2) / (sibling-count() - 1) * 50%)",
+            "animation-range": "cover var(--_cvf0) cover var(--_cvf1)"
           }
         }
       ]

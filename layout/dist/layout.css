@@ -31,6 +31,13 @@
 @property --_cs { syntax: "<length-percentage>"; inherits: false; initial-value: 0%; }
 @property --_cr { syntax: "<length-percentage>"; inherits: false; initial-value: 0%; }
 
+/* conveyor() — range offsets computed on the item, so no sibling-index()/sibling-count() reaches an animation. Docs: layout/AGENTS.md § Conveyor */
+@property --_cv0 { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --_cv1 { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --_cvr { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --_cvf0 { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+@property --_cvf1 { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+
 @layer layout.base {
 	/* Page wrapper — mark the element that DIRECTLY contains the top-level
 	   <lay-out> sections (usually <body>, sometimes <main>) with `data-layout-root`
@@ -698,16 +705,16 @@
 		}
 	}
 	:where([xs*="conveyor("], [sm*="conveyor("], [md*="conveyor("], [lg*="conveyor("], [xl*="conveyor("], [xxl*="conveyor("]) > * {
+		--_cv0: calc((sibling-index() - 4) * var(--_cvs, 0px) - var(--layout-conveyor-top, 0px));
+		--_cv1: calc((sibling-index() + 2) * var(--_cvs, 0px) - var(--layout-conveyor-top, 0px));
+		--_cvr: calc((sibling-count() - 1) * var(--_cvs, 0px));
 		@supports (animation-timeline: view()) {
 			animation: var(--_cva) linear both, var(--_cvq) linear both, var(--_cvz) linear both;
 			animation-timeline: --conveyor-run;
 			animation-range:
-				exit-crossing calc((sibling-index() - 4) * var(--_cvs) - var(--layout-conveyor-top, 0px))
-				exit-crossing calc((sibling-index() + 2) * var(--_cvs) - var(--layout-conveyor-top, 0px)),
-				exit-crossing calc(-1 * var(--layout-conveyor-top, 0px))
-				exit-crossing calc((sibling-count() - 1) * var(--_cvs) - var(--layout-conveyor-top, 0px)),
-				exit-crossing calc((sibling-index() - 4) * var(--_cvs) - var(--layout-conveyor-top, 0px))
-				exit-crossing calc((sibling-index() + 2) * var(--_cvs) - var(--layout-conveyor-top, 0px));
+				exit-crossing var(--_cv0) exit-crossing var(--_cv1),
+				exit-crossing calc(-1 * var(--layout-conveyor-top, 0px)) exit-crossing calc(var(--_cvr) - var(--layout-conveyor-top, 0px)),
+				exit-crossing var(--_cv0) exit-crossing var(--_cv1);
 			transform: translateY(-50%);
 			@media (prefers-reduced-motion: reduce) { --layout-conveyor-scale: 1; --layout-conveyor-x: 0px; --layout-conveyor-y: 0px; }
 		}
@@ -758,7 +765,7 @@
 		100% { opacity: 0; transform: translate(calc(1 * var(--_cvx) * var(--layout-conveyor-x, calc(50cqi - 0.2 * var(--layout-conveyor-size, min(60cqi, 20rem)) - 0.5rem))), calc(-50% + 1 * var(--_cvy) * var(--layout-conveyor-y, calc(var(--layout-conveyor-height, 40dvh) / 2)))) scale(var(--layout-conveyor-scale, 0.4)); }
 	}
 	@keyframes conveyor-z { 0%, 100% { z-index: 0; } 33.33%, 66.67% { z-index: 1; } 50% { z-index: 2; } }
-	@keyframes conveyor-pin { to { translate: 0 calc((sibling-count() - 1) * var(--_cvs, 0px)); } }
+	@keyframes conveyor-pin { to { translate: 0 var(--_cvr); } }
 	@keyframes conveyor-band { to { translate: 0 calc(100% - var(--_cvb)); } }
 	@keyframes circle-burst {
 		from {
@@ -989,7 +996,9 @@
   }
 
   lay-out[xs*="conveyor(flow)"] > * {
-    animation-range: cover calc(25% + (sibling-index() - 4) / (sibling-count() - 1) * 50%) cover calc(25% + (sibling-index() + 2) / (sibling-count() - 1) * 50%);
+    --_cvf0: calc(25% + (sibling-index() - 4) / (sibling-count() - 1) * 50%);
+    --_cvf1: calc(25% + (sibling-index() + 2) / (sibling-count() - 1) * 50%);
+    animation-range: cover var(--_cvf0) cover var(--_cvf1);
   }
 
   lay-out[xs*="stack("] {

@@ -29,6 +29,13 @@
 @property --_cs { syntax: "<length-percentage>"; inherits: false; initial-value: 0%; }
 @property --_cr { syntax: "<length-percentage>"; inherits: false; initial-value: 0%; }
 
+/* conveyor() — range offsets computed on the item, so no sibling-index()/sibling-count() reaches an animation. Docs: layout/AGENTS.md § Conveyor */
+@property --_cv0 { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --_cv1 { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --_cvr { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --_cvf0 { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+@property --_cvf1 { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+
 @layer layout.base {
 	/* Page wrapper — mark the element that DIRECTLY contains the top-level
 	   <lay-out> sections (usually <body>, sometimes <main>) with `data-layout-root`
