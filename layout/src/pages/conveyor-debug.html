@@ -30,6 +30,14 @@
 </head>
 <body>
 	<h1>Conveyor debug</h1>
+	<p>
+		<label><input type="checkbox" id="nob"> Hide the band</label>
+		<label><input type="checkbox" id="noa"> Stop the tile animations</label>
+	</p>
+	<style>
+		body:has(#nob:checked) lay-out::before { display: none; }
+		body:has(#noa:checked) lay-out > * { animation: none !important; }
+	</style>
 	<p>Scroll down slowly. The panel shows what the browser computes for the band and each tile. Take a screenshot when the band is empty.</p>
 	<div style="block-size: 40dvh"></div>
 	<h2>Debug: conveyor(tl-br)</h2>

@@ -842,6 +842,7 @@
     background: none;
     container-type: inline-size;
     grid-auto-rows: var(--_cvs);
+    isolation: isolate;
     overflow: clip;
     position: relative;
     row-gap: 0;
@@ -863,6 +864,7 @@
     content: "";
     inset: 0;
     position: absolute;
+    z-index: -1;
   }
 
   lay-out[xs*="conveyor(br-tl)"] {
@@ -878,6 +880,7 @@
     background: none;
     container-type: inline-size;
     grid-auto-rows: var(--_cvs);
+    isolation: isolate;
     overflow: clip;
     position: relative;
     row-gap: 0;
@@ -899,6 +902,7 @@
     content: "";
     inset: 0;
     position: absolute;
+    z-index: -1;
   }
 
   lay-out[xs*="conveyor(bl-tr)"] {
@@ -914,6 +918,7 @@
     background: none;
     container-type: inline-size;
     grid-auto-rows: var(--_cvs);
+    isolation: isolate;
     overflow: clip;
     position: relative;
     row-gap: 0;
@@ -935,6 +940,7 @@
     content: "";
     inset: 0;
     position: absolute;
+    z-index: -1;
   }
 
   lay-out[xs*="conveyor(tr-bl)"] {
@@ -950,6 +956,7 @@
     background: none;
     container-type: inline-size;
     grid-auto-rows: var(--_cvs);
+    isolation: isolate;
     overflow: clip;
     position: relative;
     row-gap: 0;
@@ -971,6 +978,7 @@
     content: "";
     inset: 0;
     position: absolute;
+    z-index: -1;
   }
 
   lay-out[xs*="conveyor(flow)"] {

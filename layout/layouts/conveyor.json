@@ -31,6 +31,7 @@
             "background": "none",
             "container-type": "inline-size",
             "grid-auto-rows": "var(--_cvs)",
+            "isolation": "isolate",
             "overflow": "clip",
             "position": "relative",
             "row-gap": "0",
@@ -55,7 +56,8 @@
             "clip-path": "inset(0 0 calc(100% - var(--_cvb)) round var(--layout-bdrs, 0))",
             "content": "\"\"",
             "inset": "0",
-            "position": "absolute"
+            "position": "absolute",
+            "z-index": "-1"
           }
         }
       ]
@@ -88,6 +90,7 @@
             "background": "none",
             "container-type": "inline-size",
             "grid-auto-rows": "var(--_cvs)",
+            "isolation": "isolate",
             "overflow": "clip",
             "position": "relative",
             "row-gap": "0",
@@ -112,7 +115,8 @@
             "clip-path": "inset(0 0 calc(100% - var(--_cvb)) round var(--layout-bdrs, 0))",
             "content": "\"\"",
             "inset": "0",
-            "position": "absolute"
+            "position": "absolute",
+            "z-index": "-1"
           }
         }
       ]
@@ -145,6 +149,7 @@
             "background": "none",
             "container-type": "inline-size",
             "grid-auto-rows": "var(--_cvs)",
+            "isolation": "isolate",
             "overflow": "clip",
             "position": "relative",
             "row-gap": "0",
@@ -169,7 +174,8 @@
             "clip-path": "inset(0 0 calc(100% - var(--_cvb)) round var(--layout-bdrs, 0))",
             "content": "\"\"",
             "inset": "0",
-            "position": "absolute"
+            "position": "absolute",
+            "z-index": "-1"
           }
         }
       ]
@@ -202,6 +208,7 @@
             "background": "none",
             "container-type": "inline-size",
             "grid-auto-rows": "var(--_cvs)",
+            "isolation": "isolate",
             "overflow": "clip",
             "position": "relative",
             "row-gap": "0",
@@ -226,7 +233,8 @@
             "clip-path": "inset(0 0 calc(100% - var(--_cvb)) round var(--layout-bdrs, 0))",
             "content": "\"\"",
             "inset": "0",
-            "position": "absolute"
+            "position": "absolute",
+            "z-index": "-1"
           }
         }
       ]
