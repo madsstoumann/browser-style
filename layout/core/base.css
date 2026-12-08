@@ -29,9 +29,6 @@
 @property --_cs { syntax: "<length-percentage>"; inherits: false; initial-value: 0%; }
 @property --_cr { syntax: "<length-percentage>"; inherits: false; initial-value: 0%; }
 
-/* conveyor() — the pin distance, computed on the item; keep sibling-count() out of the keyframes. Docs: layout/AGENTS.md § Conveyor */
-@property --_cvr { syntax: "<length>"; inherits: false; initial-value: 0px; }
-
 @layer layout.base {
 	/* Page wrapper — mark the element that DIRECTLY contains the top-level
 	   <lay-out> sections (usually <body>, sometimes <main>) with `data-layout-root`
