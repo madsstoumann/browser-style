@@ -23,6 +23,7 @@
           "properties": {
             "--_cva": "conveyor",
             "--_cvq": "conveyor-pin",
+            "--_cvz": "conveyor-z",
             "--_cvb": "calc(var(--layout-conveyor-height, 40dvh) + var(--layout-conveyor-size, min(60cqi, 20rem)))",
             "--_cvs": "var(--layout-conveyor-step, 15dvh)",
             "--_cvx": "1",
@@ -79,6 +80,7 @@
           "properties": {
             "--_cva": "conveyor",
             "--_cvq": "conveyor-pin",
+            "--_cvz": "conveyor-z",
             "--_cvb": "calc(var(--layout-conveyor-height, 40dvh) + var(--layout-conveyor-size, min(60cqi, 20rem)))",
             "--_cvs": "var(--layout-conveyor-step, 15dvh)",
             "--_cvx": "-1",
@@ -135,6 +137,7 @@
           "properties": {
             "--_cva": "conveyor",
             "--_cvq": "conveyor-pin",
+            "--_cvz": "conveyor-z",
             "--_cvb": "calc(var(--layout-conveyor-height, 40dvh) + var(--layout-conveyor-size, min(60cqi, 20rem)))",
             "--_cvs": "var(--layout-conveyor-step, 15dvh)",
             "--_cvx": "1",
@@ -191,6 +194,7 @@
           "properties": {
             "--_cva": "conveyor",
             "--_cvq": "conveyor-pin",
+            "--_cvz": "conveyor-z",
             "--_cvb": "calc(var(--layout-conveyor-height, 40dvh) + var(--layout-conveyor-size, min(60cqi, 20rem)))",
             "--_cvs": "var(--layout-conveyor-step, 15dvh)",
             "--_cvx": "-1",

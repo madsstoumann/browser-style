@@ -688,7 +688,7 @@
 	}
 
 	/* conveyor: the band sticks to the top while its items run, one --layout-conveyor-step each; flow scrolls it (cover 25%–75%). Docs: docs/04-layouts.md § Conveyor */
-	:where([xs*="conveyor("], [sm*="conveyor("], [md*="conveyor("], [lg*="conveyor("], [xl*="conveyor("], [xxl*="conveyor("]) { --_cva: none; --_cvq: none; }
+	:where([xs*="conveyor("], [sm*="conveyor("], [md*="conveyor("], [lg*="conveyor("], [xl*="conveyor("], [xxl*="conveyor("]) { --_cva: none; --_cvq: none; --_cvz: none; }
 	:where([xs*="conveyor("], [sm*="conveyor("], [md*="conveyor("], [lg*="conveyor("], [xl*="conveyor("], [xxl*="conveyor("])::before {
 		@supports (animation-timeline: view()) {
 			animation: conveyor-band linear both;
@@ -698,13 +698,15 @@
 	}
 	:where([xs*="conveyor("], [sm*="conveyor("], [md*="conveyor("], [lg*="conveyor("], [xl*="conveyor("], [xxl*="conveyor("]) > * {
 		@supports (animation-timeline: view()) {
-			animation: var(--_cva) linear both, var(--_cvq) linear both;
+			animation: var(--_cva) linear both, var(--_cvq) linear both, var(--_cvz) linear both;
 			animation-timeline: --conveyor-run;
 			animation-range:
 				exit-crossing calc((sibling-index() - 4) * var(--_cvs) - var(--layout-conveyor-top, 0px))
 				exit-crossing calc((sibling-index() + 2) * var(--_cvs) - var(--layout-conveyor-top, 0px)),
 				exit-crossing calc(-1 * var(--layout-conveyor-top, 0px))
-				exit-crossing calc((sibling-count() - 1) * var(--_cvs) - var(--layout-conveyor-top, 0px));
+				exit-crossing calc((sibling-count() - 1) * var(--_cvs) - var(--layout-conveyor-top, 0px)),
+				exit-crossing calc((sibling-index() - 4) * var(--_cvs) - var(--layout-conveyor-top, 0px))
+				exit-crossing calc((sibling-index() + 2) * var(--_cvs) - var(--layout-conveyor-top, 0px));
 			transform: translateY(-50%);
 			@media (prefers-reduced-motion: reduce) { --layout-conveyor-scale: 1; --layout-conveyor-x: 0px; --layout-conveyor-y: 0px; }
 		}
@@ -747,13 +749,14 @@
 		to { translate: 0 calc(-1 * var(--_sd, 0px)); }
 	}
 	@keyframes conveyor {
-		0% { opacity: 0; transform: translate(calc(-1 * var(--_cvx) * var(--layout-conveyor-x, calc(50cqi - 0.2 * var(--layout-conveyor-size, min(60cqi, 20rem)) - 0.5rem))), calc(-50% - 1 * var(--_cvy) * var(--layout-conveyor-y, calc(var(--layout-conveyor-height, 40dvh) / 2)))) scale(var(--layout-conveyor-scale, 0.4)); z-index: 0; }
+		0% { opacity: 0; transform: translate(calc(-1 * var(--_cvx) * var(--layout-conveyor-x, calc(50cqi - 0.2 * var(--layout-conveyor-size, min(60cqi, 20rem)) - 0.5rem))), calc(-50% - 1 * var(--_cvy) * var(--layout-conveyor-y, calc(var(--layout-conveyor-height, 40dvh) / 2)))) scale(var(--layout-conveyor-scale, 0.4)); }
 		15%, 85% { opacity: 1; }
-		33.33% { transform: translate(calc(-0.55 * var(--_cvx) * var(--layout-conveyor-x, calc(50cqi - 0.2 * var(--layout-conveyor-size, min(60cqi, 20rem)) - 0.5rem))), calc(-50% - 0.55 * var(--_cvy) * var(--layout-conveyor-y, calc(var(--layout-conveyor-height, 40dvh) / 2)))) scale(var(--layout-conveyor-scale, 0.4)); z-index: 1; }
-		50% { opacity: 1; transform: translate(0, -50%) scale(1); z-index: 2; }
-		66.67% { transform: translate(calc(0.55 * var(--_cvx) * var(--layout-conveyor-x, calc(50cqi - 0.2 * var(--layout-conveyor-size, min(60cqi, 20rem)) - 0.5rem))), calc(-50% + 0.55 * var(--_cvy) * var(--layout-conveyor-y, calc(var(--layout-conveyor-height, 40dvh) / 2)))) scale(var(--layout-conveyor-scale, 0.4)); z-index: 1; }
-		100% { opacity: 0; transform: translate(calc(1 * var(--_cvx) * var(--layout-conveyor-x, calc(50cqi - 0.2 * var(--layout-conveyor-size, min(60cqi, 20rem)) - 0.5rem))), calc(-50% + 1 * var(--_cvy) * var(--layout-conveyor-y, calc(var(--layout-conveyor-height, 40dvh) / 2)))) scale(var(--layout-conveyor-scale, 0.4)); z-index: 0; }
+		33.33% { transform: translate(calc(-0.55 * var(--_cvx) * var(--layout-conveyor-x, calc(50cqi - 0.2 * var(--layout-conveyor-size, min(60cqi, 20rem)) - 0.5rem))), calc(-50% - 0.55 * var(--_cvy) * var(--layout-conveyor-y, calc(var(--layout-conveyor-height, 40dvh) / 2)))) scale(var(--layout-conveyor-scale, 0.4)); }
+		50% { opacity: 1; transform: translate(0, -50%) scale(1); }
+		66.67% { transform: translate(calc(0.55 * var(--_cvx) * var(--layout-conveyor-x, calc(50cqi - 0.2 * var(--layout-conveyor-size, min(60cqi, 20rem)) - 0.5rem))), calc(-50% + 0.55 * var(--_cvy) * var(--layout-conveyor-y, calc(var(--layout-conveyor-height, 40dvh) / 2)))) scale(var(--layout-conveyor-scale, 0.4)); }
+		100% { opacity: 0; transform: translate(calc(1 * var(--_cvx) * var(--layout-conveyor-x, calc(50cqi - 0.2 * var(--layout-conveyor-size, min(60cqi, 20rem)) - 0.5rem))), calc(-50% + 1 * var(--_cvy) * var(--layout-conveyor-y, calc(var(--layout-conveyor-height, 40dvh) / 2)))) scale(var(--layout-conveyor-scale, 0.4)); }
 	}
+	@keyframes conveyor-z { 0%, 100% { z-index: 0; } 33.33%, 66.67% { z-index: 1; } 50% { z-index: 2; } }
 	@keyframes conveyor-pin { to { translate: 0 calc((sibling-count() - 1) * var(--_cvs, 0px)); } }
 	@keyframes conveyor-band { to { translate: 0 calc(100% - var(--_cvb)); } }
 	@keyframes circle-burst {
@@ -831,6 +834,7 @@
     --layout-gtr: var(--_cvb);
     --_cva: conveyor;
     --_cvq: conveyor-pin;
+    --_cvz: conveyor-z;
     --_cvb: calc(var(--layout-conveyor-height, 40dvh) + var(--layout-conveyor-size, min(60cqi, 20rem)));
     --_cvs: var(--layout-conveyor-step, 15dvh);
     --_cvx: 1;
@@ -866,6 +870,7 @@
     --layout-gtr: var(--_cvb);
     --_cva: conveyor;
     --_cvq: conveyor-pin;
+    --_cvz: conveyor-z;
     --_cvb: calc(var(--layout-conveyor-height, 40dvh) + var(--layout-conveyor-size, min(60cqi, 20rem)));
     --_cvs: var(--layout-conveyor-step, 15dvh);
     --_cvx: -1;
@@ -901,6 +906,7 @@
     --layout-gtr: var(--_cvb);
     --_cva: conveyor;
     --_cvq: conveyor-pin;
+    --_cvz: conveyor-z;
     --_cvb: calc(var(--layout-conveyor-height, 40dvh) + var(--layout-conveyor-size, min(60cqi, 20rem)));
     --_cvs: var(--layout-conveyor-step, 15dvh);
     --_cvx: 1;
@@ -936,6 +942,7 @@
     --layout-gtr: var(--_cvb);
     --_cva: conveyor;
     --_cvq: conveyor-pin;
+    --_cvz: conveyor-z;
     --_cvb: calc(var(--layout-conveyor-height, 40dvh) + var(--layout-conveyor-size, min(60cqi, 20rem)));
     --_cvs: var(--layout-conveyor-step, 15dvh);
     --_cvx: -1;
