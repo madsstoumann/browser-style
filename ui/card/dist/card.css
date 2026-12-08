@@ -1576,6 +1576,9 @@ ui-media[popover] > ui-carousel-controls:not(:where([data-media~=nav], [data-med
     --ui-content-countdown-order: -1;
     --ui-content-head-order: -2;
   }
+  :where([content~="cd(end)"]) {
+    --ui-content-countdown-order: 1;
+  }
   :where([content~="cd(md)"]) {
     --ui-content-countdown-tiles-fs: initial;
     --ui-content-countdown-digits-fs: initial;
@@ -3428,9 +3431,20 @@ ui-media[popover] > ui-carousel-controls:not(:where([data-media~=nav], [data-med
     }
   }
   @container style(--_sub: 1) {
-    :where(ui-card[variant~=sub]) > cq-box,
+    :where(ui-card[variant~=sub]) > cq-box {
+      grid-row: 1 / -1;
+      grid-template-rows: subgrid;
+    }
     :where(ui-card[variant~=sub]) > cq-box > ui-content {
-      display: contents;
+      align-items: start;
+      display: grid;
+      grid-row: 2 / -1;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: subgrid;
+      justify-items: var(--ui-content-ov-align, var(--ui-content-place-inline, normal));
+    }
+    :where(ui-card[variant~=sub]) > cq-box > ui-content:first-child {
+      grid-row: 1 / -1;
     }
   }
   :where([variant]) :is(cq-box, summary) {

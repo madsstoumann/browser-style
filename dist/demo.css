@@ -6059,7 +6059,7 @@
     @supports (animation-timeline: view()) {
       animation: var(--_cva) linear both;
       animation-timeline: --conveyor-run;
-      animation-range: contain calc((sibling-index() - 4) / (sibling-count() - 1) * 100%) contain calc((sibling-index() + 2) / (sibling-count() - 1) * 100%);
+      animation-range: cover calc(25% + (sibling-index() - 4) / (sibling-count() - 1) * 50%) cover calc(25% + (sibling-index() + 2) / (sibling-count() - 1) * 50%);
       translate: 0 -50%;
       @media (prefers-reduced-motion: reduce) {
         --layout-conveyor-scale: 1;
@@ -6103,7 +6103,7 @@
     0% {
       opacity: 0;
       scale: var(--layout-conveyor-scale, 0.4);
-      translate: calc(-1 * var(--_cvx) * var(--layout-conveyor-x, calc(50cqi - 0.2 * var(--layout-conveyor-size, min(60cqi, 20rem)) - 0.5rem))) calc(-50% - var(--_cvy) * var(--layout-conveyor-y, calc(var(--layout-conveyor-height, 80dvh) / 2)));
+      translate: calc(-1 * var(--_cvx) * var(--layout-conveyor-x, calc(50cqi - 0.2 * var(--layout-conveyor-size, min(60cqi, 20rem)) - 0.5rem))) calc(-50% - var(--_cvy) * var(--layout-conveyor-y, calc(var(--layout-conveyor-height, 40dvh) / 2)));
       z-index: 0;
     }
     15%, 85% {
@@ -6111,12 +6111,12 @@
     }
     33.33% {
       scale: var(--layout-conveyor-scale, 0.4);
-      translate: calc(-0.55 * var(--_cvx) * var(--layout-conveyor-x, calc(50cqi - 0.2 * var(--layout-conveyor-size, min(60cqi, 20rem)) - 0.5rem))) calc(-50% - 0.55 * var(--_cvy) * var(--layout-conveyor-y, calc(var(--layout-conveyor-height, 80dvh) / 2)));
+      translate: calc(-0.55 * var(--_cvx) * var(--layout-conveyor-x, calc(50cqi - 0.2 * var(--layout-conveyor-size, min(60cqi, 20rem)) - 0.5rem))) calc(-50% - 0.55 * var(--_cvy) * var(--layout-conveyor-y, calc(var(--layout-conveyor-height, 40dvh) / 2)));
       z-index: 1;
     }
     66.67% {
       scale: var(--layout-conveyor-scale, 0.4);
-      translate: calc(0.55 * var(--_cvx) * var(--layout-conveyor-x, calc(50cqi - 0.2 * var(--layout-conveyor-size, min(60cqi, 20rem)) - 0.5rem))) calc(-50% + 0.55 * var(--_cvy) * var(--layout-conveyor-y, calc(var(--layout-conveyor-height, 80dvh) / 2)));
+      translate: calc(0.55 * var(--_cvx) * var(--layout-conveyor-x, calc(50cqi - 0.2 * var(--layout-conveyor-size, min(60cqi, 20rem)) - 0.5rem))) calc(-50% + 0.55 * var(--_cvy) * var(--layout-conveyor-y, calc(var(--layout-conveyor-height, 40dvh) / 2)));
       z-index: 1;
     }
     50% {
@@ -6128,7 +6128,7 @@
     100% {
       opacity: 0;
       scale: var(--layout-conveyor-scale, 0.4);
-      translate: calc(var(--_cvx) * var(--layout-conveyor-x, calc(50cqi - 0.2 * var(--layout-conveyor-size, min(60cqi, 20rem)) - 0.5rem))) calc(-50% + var(--_cvy) * var(--layout-conveyor-y, calc(var(--layout-conveyor-height, 80dvh) / 2)));
+      translate: calc(var(--_cvx) * var(--layout-conveyor-x, calc(50cqi - 0.2 * var(--layout-conveyor-size, min(60cqi, 20rem)) - 0.5rem))) calc(-50% + var(--_cvy) * var(--layout-conveyor-y, calc(var(--layout-conveyor-height, 40dvh) / 2)));
       z-index: 0;
     }
   }
@@ -6181,12 +6181,11 @@
   }
   lay-out[xs*="conveyor(tl-br)"] {
     --layout-gtc: minmax(0, 1fr);
-    --layout-gtr: 100dvh;
+    --layout-gtr: calc(var(--layout-conveyor-height, 40dvh) + var(--layout-conveyor-size, min(60cqi, 20rem)));
     --_cva: conveyor;
     --_cvx: 1;
     --_cvy: 1;
     container-type: inline-size;
-    grid-auto-rows: var(--layout-conveyor-step, calc(var(--layout-conveyor-height, 80dvh) / 2));
     overflow: clip;
     row-gap: 0;
     view-timeline: --conveyor-run;
@@ -6195,45 +6194,42 @@
   lay-out[xs*="conveyor(br-tl)"] > *,
   lay-out[xs*="conveyor(bl-tr)"] > *,
   lay-out[xs*="conveyor(tr-bl)"] > * {
-    --layout-ga: 1 / 1 / span sibling-count() / 2;
+    --layout-ga: 1 / 1;
     align-self: start;
     inline-size: var(--layout-conveyor-size, min(60%, 20rem));
-    inset-block-start: 50dvh;
+    inset-block-start: 50%;
     justify-self: center;
-    position: sticky;
+    position: relative;
   }
   lay-out[xs*="conveyor(br-tl)"] {
     --layout-gtc: minmax(0, 1fr);
-    --layout-gtr: 100dvh;
+    --layout-gtr: calc(var(--layout-conveyor-height, 40dvh) + var(--layout-conveyor-size, min(60cqi, 20rem)));
     --_cva: conveyor;
     --_cvx: -1;
     --_cvy: -1;
     container-type: inline-size;
-    grid-auto-rows: var(--layout-conveyor-step, calc(var(--layout-conveyor-height, 80dvh) / 2));
     overflow: clip;
     row-gap: 0;
     view-timeline: --conveyor-run;
   }
   lay-out[xs*="conveyor(bl-tr)"] {
     --layout-gtc: minmax(0, 1fr);
-    --layout-gtr: 100dvh;
+    --layout-gtr: calc(var(--layout-conveyor-height, 40dvh) + var(--layout-conveyor-size, min(60cqi, 20rem)));
     --_cva: conveyor;
     --_cvx: 1;
     --_cvy: -1;
     container-type: inline-size;
-    grid-auto-rows: var(--layout-conveyor-step, calc(var(--layout-conveyor-height, 80dvh) / 2));
     overflow: clip;
     row-gap: 0;
     view-timeline: --conveyor-run;
   }
   lay-out[xs*="conveyor(tr-bl)"] {
     --layout-gtc: minmax(0, 1fr);
-    --layout-gtr: 100dvh;
+    --layout-gtr: calc(var(--layout-conveyor-height, 40dvh) + var(--layout-conveyor-size, min(60cqi, 20rem)));
     --_cva: conveyor;
     --_cvx: -1;
     --_cvy: 1;
     container-type: inline-size;
-    grid-auto-rows: var(--layout-conveyor-step, calc(var(--layout-conveyor-height, 80dvh) / 2));
     overflow: clip;
     row-gap: 0;
     view-timeline: --conveyor-run;
@@ -18063,6 +18059,9 @@ ui-media[popover] > ui-carousel-controls:not(:where([data-media~=nav], [data-med
     --ui-content-countdown-order: -1;
     --ui-content-head-order: -2;
   }
+  :where([content~="cd(end)"]) {
+    --ui-content-countdown-order: 1;
+  }
   :where([content~="cd(md)"]) {
     --ui-content-countdown-tiles-fs: initial;
     --ui-content-countdown-digits-fs: initial;
@@ -19915,9 +19914,20 @@ ui-media[popover] > ui-carousel-controls:not(:where([data-media~=nav], [data-med
     }
   }
   @container style(--_sub: 1) {
-    :where(ui-card[variant~=sub]) > cq-box,
+    :where(ui-card[variant~=sub]) > cq-box {
+      grid-row: 1 / -1;
+      grid-template-rows: subgrid;
+    }
     :where(ui-card[variant~=sub]) > cq-box > ui-content {
-      display: contents;
+      align-items: start;
+      display: grid;
+      grid-row: 2 / -1;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: subgrid;
+      justify-items: var(--ui-content-ov-align, var(--ui-content-place-inline, normal));
+    }
+    :where(ui-card[variant~=sub]) > cq-box > ui-content:first-child {
+      grid-row: 1 / -1;
     }
   }
   :where([variant]) :is(cq-box, summary) {

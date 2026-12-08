@@ -12,7 +12,7 @@
 	<meta name="referrer" content="no-referrer">
 	<!-- preconnect: CDN handshake parallel to the CSS download. Docs: docs/performance.md -->
 	<link rel="preconnect" href="https://v4.browser.style">
-	<link rel="stylesheet" href="/dist/demo.a1456738.min.css">
+	<link rel="stylesheet" href="/dist/demo.b8ab4c76.min.css">
 	<link rel="stylesheet" href="/dist/icon-font.c6950688.min.css">
 	<style>
 		main > lay-out { margin-block-end: var(--spacing-2xl); }
@@ -28,11 +28,6 @@
 		.colourways ui-media { --ui-media-bg: light-dark(hsl(220, 20%, 96%), hsl(220, 10%, 18%)); }
 		/* the price row's small print: monthly price, minimum price (mindstepris) */
 		.legal { font-size: 0.8125em; }
-		/* sub dissolves <ui-content>, so its parts take back the padding. Docs: layout/AGENTS.md § Subgrid */
-		@container style(--_sub: 1) {
-			.colourways > cq-box > ui-content > * { margin-inline: var(--spacing-md); }
-			.colourways > cq-box > ui-content > :last-child { margin-block-end: var(--spacing-md); }
-		}
 	</style>
 	<style>
 		/* Page-scoped WCAG AA contrast overrides — pending a token retune in ui/base/tokens.css.

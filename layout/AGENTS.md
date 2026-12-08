@@ -265,8 +265,10 @@ section) and is a **two-hop flag relay**:
 }
 /* hop 2 — --_sub INHERITS, so the wrappers can read it (--_subgrid does not) */
 @container style(--_sub: 1) {
-  :where(ui-card[variant~="sub"]) > cq-box,
-  :where(ui-card[variant~="sub"]) > cq-box > ui-content { display: contents; }
+  :where(ui-card[variant~="sub"]) > cq-box { grid-row: 1 / -1; grid-template-rows: subgrid; }
+  :where(ui-card[variant~="sub"]) > cq-box > ui-content {
+    display: grid; grid-row: 2 / -1; grid-template-rows: subgrid; /* + columns minmax(0, 1fr), align-items start */
+  }
 }
 ```
 
@@ -276,7 +278,7 @@ that property is registered `inherits: false` — the single-hop form
 (`@container style(--_subgrid: on) { … > cq-box }`) matches nothing in Chromium
 (verified). Hop 1 therefore relays into `--_sub`, an ordinary inheriting custom
 property. A host nested inside another host resets `--_sub` to `0`, so a subgridded
-outer card can't flatten an inner one.
+outer card can't pull an inner one into its rows.
 
 **`sub` names no breakpoint — it follows the flag.** Because it syncs to the live
 `--_subgrid` value rather than to a breakpoint of its own, changing
@@ -285,12 +287,15 @@ change**: the flag goes on and off with the layout's own breakpoint and `sub` fo
 `dist/section.html` syncs at `md`, `demo-assets/wpp.html` at `lg`, with identical card
 markup.
 
-Known consequences, by design: `display: contents` drops `<ui-content>`'s own box
-(padding/gap), so vertical rhythm comes from the layout's row gaps (`rg(N)`); and the
-subgrid engine's `container-type: normal` on the child suspends the card's own
-`md:`/`lg:` **container** tiers for as long as the flag is on. `<ui-media>` is
-deliberately *not* flattened — it is the row-1 grid item. `<ui-reveal>` is **not**
-supported (`details > summary` cannot be dissolved without destroying the disclosure).
+The wrappers are nested subgrids, not `display: contents` (that was the form until card
+4.0.0-next.8, and it dropped `<ui-content>`'s padding): the text area keeps its box, so
+`pad()`, `gap()` and the `cd()` moves still apply, and `<ui-media>` is the row-1 grid item.
+Rows are counted, not named: a part only some cards carry goes last (`cd(end)`) or every
+part after it slips a row. Known consequence, by design: a size container cannot be a
+subgrid, so the engine's `container-type: normal` on the child suspends the card's own
+`md:`/`lg:` **container** tiers, and `cqi` type follows the next container up, for as long
+as the flag is on. `<ui-reveal>` is **not** supported (`details > summary` cannot join
+the rows without destroying the disclosure).
 Full token reference: `ui/card/docs/ui-card-tokens.md`.
 
 ### Item alignment — `items()` breakpoint token

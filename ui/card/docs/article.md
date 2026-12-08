@@ -549,8 +549,9 @@ its title two wrappers deep, in `<cq-box>` and `<ui-content>`. So the card has a
 </lay-out>
 ```
 
-While the layout's flag is on, `sub` dissolves the wrappers with `display: contents`, and the
-image, eyebrow, headline and actions become the card's own grid items. The flag is a
+While the layout's flag is on, `sub` turns both wrappers into subgrids of the card's rows: the
+image takes the first row, and the text area spans the rest, one part per row. The text area
+stays a box, so it keeps its padding and its gap. The flag is a
 non-inheriting registered property on the `<lay-out>`, and a style query asks the *parent* of
 the element it styles. `<cq-box>`'s parent is the card, which doesn't have the flag. So it takes
 two hops:
@@ -562,13 +563,19 @@ two hops:
 }
 /* hop 2 — --_sub inherits, so the wrappers can ask the card */
 @container style(--_sub: 1) {
-  :where(ui-card[variant~="sub"]) > cq-box,
-  :where(ui-card[variant~="sub"]) > cq-box > ui-content { display: contents; }
+  :where(ui-card[variant~="sub"]) > cq-box { grid-row: 1 / -1; grid-template-rows: subgrid; }
+  :where(ui-card[variant~="sub"]) > cq-box > ui-content {
+    display: grid; grid-row: 2 / -1; grid-template-rows: subgrid;
+  }
 }
 ```
 
 The nice part: `sub` names no breakpoint. Move the layout's `subgrid` from `lg` to `xl`, and the
 cards follow.
+
+The catch: rows are counted, not named. A part that only one card has, like the countdown on
+the one product that's on sale, pushes every row after it. So it goes last, with `cd(end)`, and
+the others simply leave the last row empty.
 
 Its sibling is `items(fill)`. In `lg="ratio(50:25:25) items(fill)"`, the first card sets the row
 height, and the others drop their image ratio and let the image fill what's left after their
