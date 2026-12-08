@@ -366,9 +366,10 @@
 					--_tp: calc(var(--_ts) * var(--layout-tilt-pitch, 0.35));
 					--_tr: calc(sin(var(--layout-tilt-angle, 60deg)) / (2 * var(--layout-tilt-depth, 4)));
 					--_tm: calc(2 * var(--_ts) * (var(--layout-tilt-gap, 0.4) + cos(var(--layout-tilt-angle, 60deg)) * var(--_tr) / (2 * (1 - var(--_tr) * var(--_tr)))));
-					align-items: center;
 					padding-block: var(--layout-tilt-room, 2rem);
-					& > *:not(lay-out) {
+					touch-action: pan-x pinch-zoom;
+					& > *:not(lay-out, ui-carousel-controls) {
+						align-self: center;
 						animation: layout-tilt linear both;
 						animation-range: cover calc(50% - var(--_tp)) cover calc(50% + var(--_tp));
 						animation-timeline: view(inline);
@@ -377,8 +378,10 @@
 						scroll-margin-inline: 0;
 						scroll-snap-align: center;
 					}
-					& > *:not(lay-out):first-child { margin-inline-start: calc(50% - var(--_ts) / 2); }
-					& > *:not(lay-out):last-child { margin-inline-end: calc(50% - var(--_ts) / 2); }
+					/* Safari polyfill controls: span the padding box, and "of" skips them below */
+					& > ui-carousel-controls { margin-block-start: calc(-1 * var(--layout-tilt-room, 2rem)); }
+					& > :nth-child(1 of :not(lay-out, ui-carousel-controls)) { margin-inline-start: calc(50% - var(--_ts) / 2); }
+					& > :nth-last-child(1 of :not(lay-out, ui-carousel-controls)) { margin-inline-end: calc(50% - var(--_ts) / 2); }
 				}
 			}
 		}
