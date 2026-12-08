@@ -38,6 +38,7 @@ that look the same. Without either, the carousel is still a swipeable row.
 | `nav(arw)` | Arrows only |
 | `nav(blw)`, `nav(abv)` | Arrows and dots in a band below or above the image |
 | `nav(non)` | No controls: a plain swipe row |
+| `nav(fine)` | Add to any of the above: arrows show only for a mouse or trackpad. On touch screens people swipe, and the dots stay |
 
 Then style them, each axis its own token:
 

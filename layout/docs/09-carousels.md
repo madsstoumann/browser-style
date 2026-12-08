@@ -45,7 +45,7 @@ in the middle faces you, larger and on top. As you scroll, each item turns to fa
 through the middle, then turns away again.
 
 ```html
-<lay-out overflow="tilt" media="nav(arw)">
+<lay-out overflow="tilt" media="nav(arw) nav(fine)">
   <img src="cover-1.jpg" alt="…">
   <img src="cover-2.jpg" alt="…">
   …
@@ -149,6 +149,7 @@ Controls are set with the `media` attribute, using the same tokens as image caro
 | `nav` | Arrows and dots |
 | `nav(arw)` / `nav(mrk)` | Arrows only, or dots only |
 | `nav(blw)` / `nav(abv)` | Put the controls in their own band below or above the scroller |
+| `nav(fine)` | Show the arrows only for a mouse or trackpad (see below) |
 | `arw(…)` | Arrow style, size and position, such as `arw(bare)`, `arw(lg)` or `arw(bc)` |
 | `mrk(…)` | Dot style, such as pills `mrk(pll)` or thumbnails `mrk(tmb)` |
 | `pages` | One dot per page of items instead of one per item |
@@ -159,6 +160,23 @@ Controls are set with the `media` attribute, using the same tokens as image caro
 <lay-out bleed md="columns(1)" overflow="preview-2xl center"
          media="nav(blw) arw(bare) mrk(pll) pages auto(4s) loop">
 ```
+
+### Arrows for mouse users only: `nav(fine)`
+
+On a phone or tablet, people swipe a carousel, so the arrows only cover the items. Add
+`nav(fine)` next to the other `nav` token, and the arrows show only when a mouse or trackpad
+is available. Dots and thumbnails stay on every device, because they also show where you are.
+
+```html
+<lay-out overflow="tilt" media="nav(arw) nav(fine)">
+```
+
+![The same tilt scroller twice: with arrows for a mouse, without arrows on a touch screen](assets/carousel-fine.png)
+
+*Screenshot: [`tilt.html`](https://v4.browser.style/layout/dist/tilt.html), the With controls section, with a mouse (left) and on a touch screen (right).*
+
+A tablet with a mouse or trackpad attached keeps its arrows. Without `nav(fine)`, the arrows
+show on every device.
 
 [`carousel.html`](https://v4.browser.style/layout/dist/carousel.html) shows every control style. The full token reference is in
 [`ui/card/docs/carousel.md`](../../ui/card/docs/carousel.md).

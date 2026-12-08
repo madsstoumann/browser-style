@@ -327,7 +327,7 @@ from individual attributes into the `media=` token attribute**: the `nav`, `arro
 ```
 
 - **Shared vocabulary** with `<ui-media>` (styles in `ui/carousel/carousel.css`): bare
-  `nav`, `nav(mrk|arw|blw|abv)`,
+  `nav`, `nav(mrk|arw|blw|abv)`, `nav(fine)` (arrows only where `any-pointer: fine`),
   `arw(arr|sm|lg|xl|sqr|sft|hid|lgt|drk|bare|set|rev|ts|tc|te|cs|cc|bs|bc|be|blw|abv)`,
   `mrk(sm|md|lg|xl|pll|hyb|tmb|bar|lbl|non|lgt|drk|ts…be|blw|abv)`, `tmb(<ratio>)`,
   `pages` (bare token, `~=` matched), `auto` / `auto(4s)` and `loop`. `loop`/`auto` are

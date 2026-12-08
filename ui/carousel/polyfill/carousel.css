@@ -324,6 +324,11 @@ ui-carousel-controls [data-nav]:disabled { cursor: default; opacity: var(--ui-ca
 ui-carousel-controls [data-nav="prev"] { inset-inline-start: var(--ui-carousel-overlay-gap); --_arw-rot: 180deg; }
 ui-carousel-controls [data-nav="next"] { inset-inline-end: var(--ui-carousel-overlay-gap); }
 
+/* nav(fine) — arrows only where a fine pointer is available (port of the native rule) */
+@media not (any-pointer: fine) {
+	ui-carousel-controls[data-media~="nav(fine)"] [data-nav] { display: none; }
+}
+
 /* arw(set) — both arrows as an adjacent pair at the inline-end */
 :where(ui-card, ui-reveal):where([media*="arw(set)"]) ui-media ui-carousel-controls [data-nav="prev"],
 ui-media:where([media*="arw(set)"]) > ui-carousel-controls [data-nav="prev"] {

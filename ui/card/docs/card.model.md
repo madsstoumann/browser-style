@@ -1342,7 +1342,7 @@ is live. One value per token instance — `chip(ts) chip(red-700)`, never `chip(
 | `vid()` | **mode** | cc pip fls | — |
 | `vid()` | **size** | sm md lg xl | — |
 | `load()` | **mode** | eager lazy | — |
-| `nav()` | **mode** | mrk arw blw abv end non | — |
+| `nav()` | **mode** | mrk arw blw abv end non fine | — |
 | `arw()` | **variant** | arr bare sqr sft lgt drk hid rev set | — |
 | `arw()` | **size** | sm lg xl | — |
 | `arw()` | **pos** | ts tc te cs cc bs bc be | — |
