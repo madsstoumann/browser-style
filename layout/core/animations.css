@@ -125,11 +125,11 @@
 		to { translate: 0 calc(-1 * var(--_sd, 0px)); }
 	}
 	@keyframes conveyor {
-		0% { opacity: 0; scale: var(--layout-conveyor-scale, 0.4); translate: calc(-1 * var(--_cvx) * var(--layout-conveyor-x, calc(50cqi - 0.2 * var(--layout-conveyor-size, min(60cqi, 20rem)) - 0.5rem))) calc(-50% - var(--_cvy) * var(--layout-conveyor-y, calc(var(--layout-conveyor-height, 80dvh) / 2))); z-index: 0; }
+		0% { opacity: 0; scale: var(--layout-conveyor-scale, 0.4); translate: calc(-1 * var(--_cvx) * var(--layout-conveyor-x, calc(50cqi - 0.2 * var(--layout-conveyor-size, min(60cqi, 20rem)) - 0.5rem))) calc(-50% - var(--_cvy) * var(--layout-conveyor-y, calc(var(--layout-conveyor-height, 40dvh) / 2))); z-index: 0; }
 		15%, 85% { opacity: 1; }
-		33.33% { scale: var(--layout-conveyor-scale, 0.4); translate: calc(-0.55 * var(--_cvx) * var(--layout-conveyor-x, calc(50cqi - 0.2 * var(--layout-conveyor-size, min(60cqi, 20rem)) - 0.5rem))) calc(-50% - 0.55 * var(--_cvy) * var(--layout-conveyor-y, calc(var(--layout-conveyor-height, 80dvh) / 2))); z-index: 1; }
-		66.67% { scale: var(--layout-conveyor-scale, 0.4); translate: calc(0.55 * var(--_cvx) * var(--layout-conveyor-x, calc(50cqi - 0.2 * var(--layout-conveyor-size, min(60cqi, 20rem)) - 0.5rem))) calc(-50% + 0.55 * var(--_cvy) * var(--layout-conveyor-y, calc(var(--layout-conveyor-height, 80dvh) / 2))); z-index: 1; }
+		33.33% { scale: var(--layout-conveyor-scale, 0.4); translate: calc(-0.55 * var(--_cvx) * var(--layout-conveyor-x, calc(50cqi - 0.2 * var(--layout-conveyor-size, min(60cqi, 20rem)) - 0.5rem))) calc(-50% - 0.55 * var(--_cvy) * var(--layout-conveyor-y, calc(var(--layout-conveyor-height, 40dvh) / 2))); z-index: 1; }
+		66.67% { scale: var(--layout-conveyor-scale, 0.4); translate: calc(0.55 * var(--_cvx) * var(--layout-conveyor-x, calc(50cqi - 0.2 * var(--layout-conveyor-size, min(60cqi, 20rem)) - 0.5rem))) calc(-50% + 0.55 * var(--_cvy) * var(--layout-conveyor-y, calc(var(--layout-conveyor-height, 40dvh) / 2))); z-index: 1; }
 		50% { opacity: 1; scale: 1; translate: 0 -50%; z-index: 2; }
-		100% { opacity: 0; scale: var(--layout-conveyor-scale, 0.4); translate: calc(var(--_cvx) * var(--layout-conveyor-x, calc(50cqi - 0.2 * var(--layout-conveyor-size, min(60cqi, 20rem)) - 0.5rem))) calc(-50% + var(--_cvy) * var(--layout-conveyor-y, calc(var(--layout-conveyor-height, 80dvh) / 2))); z-index: 0; }
+		100% { opacity: 0; scale: var(--layout-conveyor-scale, 0.4); translate: calc(var(--_cvx) * var(--layout-conveyor-x, calc(50cqi - 0.2 * var(--layout-conveyor-size, min(60cqi, 20rem)) - 0.5rem))) calc(-50% + var(--_cvy) * var(--layout-conveyor-y, calc(var(--layout-conveyor-height, 40dvh) / 2))); z-index: 0; }
 	}
 }
