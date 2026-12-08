@@ -76,7 +76,7 @@
 			"srcsetMin": "240px",
 			"layouts": [
 				"autofit",
-				"circle",
+				{ "circle": ["circle(*)", "circle(hub)"] },
 				"conveyor",
 				"stack"
 			]
@@ -104,7 +104,7 @@
 			"type": "@media",
 			"min": "540px",
 			"layouts": [
-				"circle",
+				{ "circle": ["circle(*)", "circle(hub)"] },
 				"columns",
 				"lanes",
 				{
