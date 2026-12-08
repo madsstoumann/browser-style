@@ -708,23 +708,21 @@
 		}
 	}
 
-	/* circle(hub-burst): the ring items leave a pile on the hub one by one while the circle is pinned; static circle without motion. Docs: docs/04-layouts.md § Circle */
+	/* circle(hub-burst): ring items leave a pile on the hub while the circle is pinned; a plain hub without motion. Docs: docs/04-layouts.md § Circle */
 	:where([xs*="circle(hub-burst)"], [sm*="circle(hub-burst)"], [md*="circle(hub-burst)"], [lg*="circle(hub-burst)"], [xl*="circle(hub-burst)"], [xxl*="circle(hub-burst)"]) {
 		--_cba: none;
-		--_cbc: 50cqi;
-		--_cbh: auto;
+		--_cbp: 0px;
 		--_cbx: 1;
 		&:dir(rtl) { --_cbx: -1; }
 		@media (prefers-reduced-motion: no-preference) {
 		@supports (animation-timeline: view()) {
-			--_cbc: 50dvh;
-			--_cbh: calc(100dvh + var(--layout-circle-pad, 200dvh));
+			--_cbp: var(--layout-circle-pad, 100dvh);
 			& > :not(:first-child) {
 				animation: var(--_cba) linear both;
 				animation-timeline: --circle-run;
 				animation-range:
-					contain calc(var(--_cp) / var(--_cn) * (100% - var(--layout-circle-hold, 10%)))
-					contain calc((var(--_cp) + 1) / var(--_cn) * (100% - var(--layout-circle-hold, 10%)));
+					cover calc(100dvh - var(--_cbd) + var(--_cp) / var(--_cn) * (var(--_cbp) - var(--layout-circle-hold, 20dvh)))
+					cover calc(100dvh - var(--_cbd) + (var(--_cp) + 1) / var(--_cn) * (var(--_cbp) - var(--layout-circle-hold, 20dvh)));
 			}
 		}
 		}
@@ -2164,18 +2162,23 @@
 
   lay-out[lg*="circle(hub-burst)"] {
     --_cba: var(--layout-circle-burst, circle-burst);
-    min-block-size: var(--_cbh);
     view-timeline: --circle-run;
+  }
+
+  lay-out[lg*="circle(hub-burst)"]::before {
+    block-size: calc(100cqi + var(--_cbp));
   }
 
   lay-out[lg*="circle(hub-burst)"] > * {
     --_cn: max(1, sibling-count() - 1);
     --_cp: calc(sibling-index() - 2);
-    --_cbm: calc(var(--_cbc) - var(--_cs) / 2 - cos(var(--_ca)) * var(--_cr));
+    --_cbd: max(0px, 50dvh - 50cqi);
+    --_cbm: calc(50cqi - var(--_cs) / 2 - cos(var(--_ca)) * var(--_cr));
     align-self: start;
-    inset-block-start: var(--_cbm);
+    inset-block-start: calc(var(--_cbm) + var(--_cbd));
     inset-inline-start: auto;
     justify-self: center;
+    margin-block-end: calc(100cqi - var(--_cbm) - var(--_cs));
     margin-block-start: var(--_cbm);
     margin-inline-start: calc(2 * sin(var(--_ca)) * var(--_cr));
     position: sticky;

@@ -107,8 +107,13 @@
           "selector": "&",
           "properties": {
             "--_cba": "var(--layout-circle-burst, circle-burst)",
-            "min-block-size": "var(--_cbh)",
             "view-timeline": "--circle-run"
+          }
+        },
+        {
+          "selector": "&::before",
+          "properties": {
+            "block-size": "calc(100cqi + var(--_cbp))"
           }
         },
         {
@@ -116,11 +121,13 @@
           "properties": {
             "--_cn": "max(1, sibling-count() - 1)",
             "--_cp": "calc(sibling-index() - 2)",
-            "--_cbm": "calc(var(--_cbc) - var(--_cs) / 2 - cos(var(--_ca)) * var(--_cr))",
+            "--_cbd": "max(0px, 50dvh - 50cqi)",
+            "--_cbm": "calc(50cqi - var(--_cs) / 2 - cos(var(--_ca)) * var(--_cr))",
             "align-self": "start",
-            "inset-block-start": "var(--_cbm)",
+            "inset-block-start": "calc(var(--_cbm) + var(--_cbd))",
             "inset-inline-start": "auto",
             "justify-self": "center",
+            "margin-block-end": "calc(100cqi - var(--_cbm) - var(--_cs))",
             "margin-block-start": "var(--_cbm)",
             "margin-inline-start": "calc(2 * sin(var(--_ca)) * var(--_cr))",
             "position": "sticky"

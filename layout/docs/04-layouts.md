@@ -414,17 +414,18 @@ places one by one, item 1 first:
 
 ![circle(hub-burst) at four scroll positions: the pile on the hub, item 1 out, four items out, the full ring](assets/family-circle-burst.png)
 
-The circle stays pinned for an extra `--layout-circle-pad` of scroll (`200dvh`), and each
-item gets an equal share of it. Keep the circle shorter than the screen, for example with
-`width="sm"`, so the whole ring fits while it is pinned. With reduced motion it is a plain
-`circle(hub)`. The shipped config builds `hub-burst` at `lg` only, so start it there and
-use `circle(hub)` below it, as in the example. To use it at a smaller breakpoint, list
-`circle(hub-burst)` for that breakpoint in your `layout.config.json`. Four more custom properties adjust it:
+The circle pins when it reaches the middle of the screen and stays pinned for an extra
+`--layout-circle-pad` of scroll (`100dvh`), and each item gets an equal share of it. Keep the
+circle shorter than the screen, for example with `width="sm"`, so the whole ring fits while
+it is pinned. With reduced motion it is a plain `circle(hub)`. The shipped config builds
+`hub-burst` at `lg` only, so start it there and use `circle(hub)` below it, as in the
+example. To use it at a smaller breakpoint, list `circle(hub-burst)` for that breakpoint in
+your `layout.config.json`. Four more custom properties adjust it:
 
 | Property | What it does | Default |
 |---|---|---|
-| `--layout-circle-pad` | How much scroll the burst takes | `200dvh` |
-| `--layout-circle-hold` | The share of that scroll where the full ring stays pinned at the end | `10%` |
+| `--layout-circle-pad` | How much scroll the burst takes | `100dvh` |
+| `--layout-circle-hold` | The part of that scroll where the full ring stays pinned at the end | `20dvh` |
 | `--layout-circle-tilt` | How much the items in the pile are rotated | `8deg` |
 | `--layout-circle-burst` | Your own `@keyframes` for the items; `from` is the pile, the ring is the end | `circle-burst` |
 
