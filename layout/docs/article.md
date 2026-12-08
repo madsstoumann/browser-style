@@ -1109,11 +1109,11 @@ and it lives on the `overflow` attribute, not on a breakpoint:
 Below `lg` it scrolls — one item and a peek on a phone, two from `md`. From `lg` up, it's a
 plain `grid(4a)` with every item visible:
 
-![Phone: one item and a peek](assets/carousel-until-xs.png)
+![Phone: one item and a peek, with arrows to scroll](assets/carousel-until-xs.jpg)
 
-![Tablet: two items and a peek](assets/carousel-until-md.png)
+![Tablet: two items and a peek](assets/carousel-until-md.jpg)
 
-![Desktop: all eight items in grid(4a)](assets/carousel-until-lg.png)
+![Desktop: all eight items in grid(4a)](assets/carousel-until-lg.jpg)
 
 The build emits one reset per breakpoint, in that breakpoint's layer, which undoes
 everything `[overflow]` added:

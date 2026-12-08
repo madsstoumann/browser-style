@@ -85,15 +85,15 @@ visible. Eight items as a carousel on phones and tablets, and as a grid on deskt
 
 Below `md`, one item and a preview fill the view:
 
-![One item and part of the next](assets/carousel-until-xs.png)
+![One item and part of the next, with arrows to scroll](assets/carousel-until-xs.jpg)
 
 From `md`, two items and a preview:
 
-![Two items and part of a third](assets/carousel-until-md.png)
+![Two items and part of a third](assets/carousel-until-md.jpg)
 
 From `lg`, the `grid(4a)` layout shows all eight:
 
-![All eight items in a grid of one large and three small tiles, twice](assets/carousel-until-lg.png)
+![All eight items in a grid of one large and three small tiles, twice](assets/carousel-until-lg.jpg)
 
 *Screenshots: [`overflow.html`](https://v4.browser.style/layout/dist/overflow.html) at 375px, 600px
 and 1000px.*
