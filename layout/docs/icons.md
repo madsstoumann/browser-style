@@ -9,6 +9,7 @@ the motion icons on [dist/icons-motion.html](https://v4.browser.style/layout/dis
 |---|---|---|
 | `layouts/*.json`, each layout's `icon` | `dist/icons/<token>.svg` | one icon per layout token, `grid(3a).svg` |
 | `icons/motion/*.json` | `dist/icons/motion/<name>.svg` | one icon per animation in `animate=` and `animate-self=` |
+| `icons/overflow.json` | `dist/icons/overflow(<word>).svg` | one icon per `overflow` word that changes the look, `overflow(tilt).svg` |
 
 `npm run build:icons` in `layout` builds both (`src/icons.js`, which calls `src/motion-icons.js`);
 `npm run build:demo` and `build:all` run it too. The build is idempotent and fails on two
@@ -21,7 +22,7 @@ and numbered like the items they stand for. The builder takes a 2-unit gap off e
 and height. A box is a rounded rect by default (`rx`, 4); `"shape": "hex"` draws a pointy-top
 hexagon that fills the box instead, with 2-unit corners, as in `mosaic(hex)`. `"shape": "corner"` with `"corner": "ts" | "te" | "bs" | "be"` draws a right triangle
 with its right angle in that corner of the box (no gap taken off), the direction arrow in the
-`conveyor()` icons. `"label": false`
+`conveyor()` icons. `"shape": "trap"` with `"narrow": "s" | "e"` draws a turned panel, a trapezoid whose start or end edge is a fifth shorter, as in `overflow(tilt)`. `"label": false`
 leaves the number out, and `"class": "light"` or `"mid"` draws a rect in a lighter grey.
 
 ## Motion icons

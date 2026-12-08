@@ -352,9 +352,9 @@ later.
 > proposal, not something that ships yet. Resizing a browser window is mostly a developer
 > pastime, after all — rotating a tablet is the real-world case.
 
-### Ten families
+### Eleven families
 
-Columns, patterns and mosaics are three of ten families. Every layout token has the form
+Columns, patterns and mosaics are three of eleven families. Every layout token has the form
 `family(variant)`:
 
 ![One variant of each of the ten families: columns, ratio, grid, asymmetrical, bento, lanes, mosaic, stack, circle and auto](assets/layout-layers/layers-only/L04-families.webp)
@@ -370,6 +370,7 @@ Columns, patterns and mosaics are three of ten families. Every layout token has 
 | `mosaic()` | `photo` `scatter` `hex` `pinwheel` `cornerstone` | Editorial and gallery arrangements |
 | `stack()` | `layers` `pin` `reveal` `seq` `deck` `pan` `depth` | Layers on top of each other, and scroll scenes |
 | `circle()` | `ring` `hub` | Items around a circle, like a clock face |
+| `conveyor()` | `tl-br` `br-tl` `bl-tr` `tr-bl`, plus `flow` | Items gliding along a diagonal while you scroll |
 | `auto()` | `fit` `fill` | As many columns as fit — no breakpoints needed |
 
 A few of them deserve a closer look, because they each needed a different trick.
@@ -882,7 +883,7 @@ lay-out[xs*="stack(layers)"] > * { grid-area: 1 / 1; }
 Later children paint on top; the tallest child sets the height. On its own that's just
 layering. But combine a stack with `position: sticky` and a named view timeline, and the
 layers can *perform* while the page scrolls. There are six of these scroll stacks. Let's
-look at two.
+look at two, and then at their cousin, the conveyor.
 
 ### `stack(deck)` — cards that stack as you scroll
 
@@ -982,6 +983,59 @@ of scroll, `stack(pan)` slides full-width panels sideways while you scroll down,
 `stack(depth)` is parallax. They're all on
 [the stack demo page](https://v4.browser.style/layout/dist/stack.html).
 
+### `conveyor()` — a band that sticks while it runs
+
+```html
+<lay-out xs="conveyor(tl-br)">
+  <img src="cover-1.jpg" alt="…">
+  <img src="cover-2.jpg" alt="…">
+  …
+</lay-out>
+```
+
+![A conveyor arriving, stuck to the top of the screen halfway through its run, and scrolling away with the last item](assets/family-conveyor-pin.jpg)
+
+A band sticks to the top of the screen, and while it's stuck the items glide along a
+diagonal, one after another: the one in the middle full size, three on either side smaller,
+on their way in and on their way out. When the last item has reached the middle, the band
+scrolls away. The token names the start and the end corner.
+
+Every item gets its own share of the scroll from `sibling-index()`, so the number of items
+doesn't matter:
+
+```css
+animation-range:
+  exit-crossing calc((sibling-index() - 4) * var(--_cvs) - var(--layout-conveyor-top, 0px))
+  exit-crossing calc((sibling-index() + 2) * var(--_cvs) - var(--layout-conveyor-top, 0px));
+```
+
+`exit-crossing 0` is the moment the layout's top reaches the top of the screen, which is
+exactly when the band sticks. `--_cvs` is `--layout-conveyor-step`, the scroll per item.
+
+Two war stories again:
+
+- **The band can't be `position: sticky`.** A sticky item lets go when its *bottom* meets the
+  bottom of its grid area — so where it lets go depends on its height, which CSS doesn't
+  know. Instead, the band (a `::before`) and every item are *translated* down by exactly the
+  distance you've scrolled, on the same timeline. No height involved.
+- **The flicker.** My first version folded that counter-scroll into the items' main
+  keyframes. Chromium didn't run that part on the compositor, so while you scrolled, the
+  band (on the compositor) and the items (on the main thread) were a frame apart, and the
+  items jumped 20 pixels up and down like an old television. The fix was a second,
+  translate-only animation for the pin, which *does* run on the compositor:
+
+```css
+@keyframes conveyor-pin {
+  to { translate: 0 calc((sibling-count() - 1) * var(--_cvs)); }
+}
+```
+
+The path itself is `transform: translate(…) scale(…)`. `translate` is applied *outside*
+`transform`, so the item's scale doesn't shrink the pin.
+
+If you'd rather have the band scroll with the page and run its items while it crosses the
+screen, add `conveyor(flow)`.
+
 ### Carousels, while we're at it
 
 Add `overflow` to any `<lay-out>` and it becomes a horizontal scroller. And there's
@@ -1003,6 +1057,46 @@ lay-out[overflow] {
 So `md="columns(2)" lg="columns(4)" overflow` shows two items at a time on a tablet and four
 on a desktop. `overflow="preview"` leaves room for a peek of the next item, and
 `media="nav"` adds native `::scroll-button()` arrows and `::scroll-marker` dots.
+
+**A 3D scroller: `tilt`.** One more `overflow` word stands the items close together at an
+angle, with the one in the middle facing you, larger and on top:
+
+```html
+<lay-out overflow="tilt" media="nav">…</lay-out>
+```
+
+![A tilt scroller with arrows and dots: the middle item faces you, the others stand at an angle on both sides](assets/carousel-tilt.jpg)
+
+Each item runs one animation on its own `view(inline)` timeline: `translateX` toward its
+side, `perspective()` and `rotateY()` — flat in the middle, turned at the sides. Easy. Then I
+clicked the arrows, and sometimes it took two clicks to reach the next slide: the first one
+stopped in the air *between* two slides.
+
+It turns out a snap area is the *transformed* border box. Every turned item reported a box
+that was shifted sideways — by the `translateX`, and a bit more, because perspective makes
+the near edge of a turned panel wider than the far edge. So every slide had a second, wrong
+snap point a few pixels from the right one. The fix is to animate `scroll-margin-inline` in
+the same keyframes, by exactly twice that shift, so the snap area is centred on the item
+again:
+
+```css
+@keyframes layout-tilt {
+  0% {
+    transform: translateX(calc(var(--_ts) * 0.4)) perspective(…) rotateY(-60deg);
+    scroll-margin-inline: var(--_tm) 0px;
+  }
+  45%, 55% {
+    transform: translateX(0) perspective(…) rotateY(0deg) translateZ(4rem);
+    scroll-margin-inline: 0px;
+  }
+  100% { /* the mirror of 0% */ }
+}
+```
+
+The perspective bulge is `(size / 2) × cos(angle) × r / (1 − r²)`, with
+`r = sin(angle) / (2 × depth)` — which is why the depth is a multiple of the item width and
+not a length: dividing one length by another needs typed arithmetic, and I didn't want to
+depend on it. Now every arrow click and every arrow key lands on the next slide.
 
 **A carousel *until* a breakpoint.** A row of eight cards is a fine carousel on a phone, but
 on a desktop I'd rather see all eight at once. That's the one exception to the one-way rule —
@@ -1082,13 +1176,14 @@ We started with three equal columns and a `minmax(0, 1fr)` bug. We ended up with
 - spacing that scales from one unit,
 - full-bleed bands painted with `border-image`,
 - scroll-driven animations and a stagger that follows the reading order,
-- and pinned scroll scenes built on `sibling-index()`.
+- pinned scroll scenes and a sticky conveyor built on `sibling-index()`,
+- and a 3D scroller whose snap points survive its own transforms.
 
 All of it is CSS. The only JavaScript is a polyfill for one missing Safari feature.
 
 ## Demos
 
-Every family, every animation and every scroll stack has a demo page. Start at the index:
+Every family, every animation, every scroll stack, the conveyor and the tilt scroller have a demo page. Start at the index:
 [v4.browser.style/layout](https://v4.browser.style/layout/). The full guide, chapter by
 chapter, is in [`layout/docs/`](README.md).
 

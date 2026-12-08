@@ -8,6 +8,13 @@ function cornerPath(x, y, w, h, corner) {
 	return p.map(([px, py], i) => `${i ? 'L' : 'M'}${+px.toFixed(2)} ${+py.toFixed(2)}`).join('') + 'Z'
 }
 
+/* Turned panel: a trapezoid whose `narrow` edge (s or e) is shorter by a fifth of the height, the tilt() icon's side items */
+function trapPath(x, y, w, h, narrow) {
+	const d = h / 5
+	const p = narrow === 's' ? [[x, y + d / 2], [x + w, y], [x + w, y + h], [x, y + h - d / 2]] : [[x, y], [x + w, y + d / 2], [x + w, y + h - d / 2], [x, y + h]]
+	return p.map(([px, py], i) => `${i ? 'L' : 'M'}${+px.toFixed(2)} ${+py.toFixed(2)}`).join('') + 'Z'
+}
+
 /* Pointy-top hexagon filling the box, corners rounded by r */
 function hexPath(x, y, w, h, r) {
 	const v = [[x + w / 2, y], [x + w, y + h / 4], [x + w, y + h * 3 / 4], [x + w / 2, y + h], [x, y + h * 3 / 4], [x, y + h / 4]]
@@ -32,7 +39,9 @@ export function renderIcons(layouts, gap = 2, borderRadius = 4) {
 					? `<path d="${hexPath(rect.x, rect.y, rect.w - gap, rect.h - gap, rect.rx ?? borderRadius / 2)}"${cls} />`
 					: rect.shape === 'corner'
 						? `<path d="${cornerPath(rect.x, rect.y, rect.w, rect.h, rect.corner)}"${cls} />`
-						: null
+						: rect.shape === 'trap'
+							? `<path d="${trapPath(rect.x, rect.y, rect.w - gap, rect.h, rect.narrow)}"${cls} />`
+							: null
 				return `
         ${shape ?? `<rect rx="${rect.rx ?? borderRadius}" width="${rect.w - gap}" height="${rect.h - gap}" x="${rect.x}" y="${rect.y}"${rect.class ? ` class="${rect.class}"` : ''} />`}${rect.label === false ? '' : `
         <text x="${tX}" y="${tY}%">${index + 1}</text>`}`
@@ -96,6 +105,17 @@ export function buildIcons(layoutsDir, outputDir, gap = 2, borderRadius = 4) {
 				console.log(`✓ Generated ${icons.length} icons from ${jsonFile}`)
 			}
 		})
+
+		/* icons/overflow.json: one icon per overflow word, overflow(<word>).svg */
+		const overflowSource = path.join(layoutsDir, '..', 'icons', 'overflow.json')
+		if (fs.existsSync(overflowSource)) {
+			const entries = Object.entries(JSON.parse(fs.readFileSync(overflowSource, 'utf8')))
+			renderIcons(entries.map(([id, icon]) => ({ id, icon })), gap, borderRadius).forEach((icon, index) => {
+				fs.writeFileSync(path.join(outputDir, `overflow(${entries[index][0]}).svg`), icon)
+			})
+			totalIcons += entries.length
+			console.log(`✓ Generated ${entries.length} overflow icons from icons/overflow.json`)
+		}
 
 		totalIcons += buildMotionIcons(path.join(outputDir, 'motion'))
 

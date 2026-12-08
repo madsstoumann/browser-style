@@ -364,6 +364,8 @@
 				&[overflow~="tilt"] {
 					--_ts: var(--layout-tilt-size, 16rem);
 					--_tp: calc(var(--_ts) * var(--layout-tilt-pitch, 0.35));
+					--_tr: calc(sin(var(--layout-tilt-angle, 60deg)) / (2 * var(--layout-tilt-depth, 4)));
+					--_tm: calc(2 * var(--_ts) * (var(--layout-tilt-gap, 0.4) + cos(var(--layout-tilt-angle, 60deg)) * var(--_tr) / (2 * (1 - var(--_tr) * var(--_tr)))));
 					align-items: center;
 					padding-block: var(--layout-tilt-room, 2rem);
 					& > *:not(lay-out) {

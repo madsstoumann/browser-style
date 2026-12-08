@@ -67,7 +67,7 @@ these custom properties:
 | `--layout-tilt-pitch` | `0.35` | The distance between neighbours, as a share of the item width |
 | `--layout-tilt-gap` | `0.4` | How far the items on the sides move away from the middle one, as a share of the item width |
 | `--layout-tilt-lift` | `4rem` | How far the middle item comes towards you |
-| `--layout-tilt-perspective` | `60rem` | The depth of the 3D view. Lower is more dramatic |
+| `--layout-tilt-depth` | `4` | The depth of the 3D view, as a multiple of the item width. Lower is more dramatic |
 | `--layout-tilt-room` | `2rem` | Space above and below for the turned items |
 
 When the visitor asks for reduced motion, `tilt` is a plain row of items that snap to the
