@@ -7,7 +7,7 @@
       "id": "tl-br",
       "description": "Items glide along a diagonal from top left to bottom right as the page scrolls, growing as they pass the middle",
       "columns": "minmax(0, 1fr)",
-      "rows": "100dvh",
+      "rows": "calc(var(--layout-conveyor-height, 40dvh) + var(--layout-conveyor-size, min(60cqi, 20rem)))",
       "items": 8,
       "srcset": "60%",
       "icon": [
@@ -25,7 +25,6 @@
             "--_cvx": "1",
             "--_cvy": "1",
             "container-type": "inline-size",
-            "grid-auto-rows": "var(--layout-conveyor-step, calc(var(--layout-conveyor-height, 40dvh) / 2))",
             "overflow": "clip",
             "row-gap": "0",
             "view-timeline": "--conveyor-run"
@@ -34,12 +33,12 @@
         {
           "selector": "*",
           "properties": {
-            "--layout-ga": "1 / 1 / span sibling-count() / 2",
+            "--layout-ga": "1 / 1",
             "align-self": "start",
             "inline-size": "var(--layout-conveyor-size, min(60%, 20rem))",
-            "inset-block-start": "50dvh",
+            "inset-block-start": "50%",
             "justify-self": "center",
-            "position": "sticky"
+            "position": "relative"
           }
         }
       ]
@@ -48,7 +47,7 @@
       "id": "br-tl",
       "description": "Items glide along a diagonal from bottom right to top left as the page scrolls, growing as they pass the middle",
       "columns": "minmax(0, 1fr)",
-      "rows": "100dvh",
+      "rows": "calc(var(--layout-conveyor-height, 40dvh) + var(--layout-conveyor-size, min(60cqi, 20rem)))",
       "items": 8,
       "srcset": "60%",
       "icon": [
@@ -66,7 +65,6 @@
             "--_cvx": "-1",
             "--_cvy": "-1",
             "container-type": "inline-size",
-            "grid-auto-rows": "var(--layout-conveyor-step, calc(var(--layout-conveyor-height, 40dvh) / 2))",
             "overflow": "clip",
             "row-gap": "0",
             "view-timeline": "--conveyor-run"
@@ -75,12 +73,12 @@
         {
           "selector": "*",
           "properties": {
-            "--layout-ga": "1 / 1 / span sibling-count() / 2",
+            "--layout-ga": "1 / 1",
             "align-self": "start",
             "inline-size": "var(--layout-conveyor-size, min(60%, 20rem))",
-            "inset-block-start": "50dvh",
+            "inset-block-start": "50%",
             "justify-self": "center",
-            "position": "sticky"
+            "position": "relative"
           }
         }
       ]
@@ -89,7 +87,7 @@
       "id": "bl-tr",
       "description": "Items glide along a diagonal from bottom left to top right as the page scrolls, growing as they pass the middle",
       "columns": "minmax(0, 1fr)",
-      "rows": "100dvh",
+      "rows": "calc(var(--layout-conveyor-height, 40dvh) + var(--layout-conveyor-size, min(60cqi, 20rem)))",
       "items": 8,
       "srcset": "60%",
       "icon": [
@@ -107,7 +105,6 @@
             "--_cvx": "1",
             "--_cvy": "-1",
             "container-type": "inline-size",
-            "grid-auto-rows": "var(--layout-conveyor-step, calc(var(--layout-conveyor-height, 40dvh) / 2))",
             "overflow": "clip",
             "row-gap": "0",
             "view-timeline": "--conveyor-run"
@@ -116,12 +113,12 @@
         {
           "selector": "*",
           "properties": {
-            "--layout-ga": "1 / 1 / span sibling-count() / 2",
+            "--layout-ga": "1 / 1",
             "align-self": "start",
             "inline-size": "var(--layout-conveyor-size, min(60%, 20rem))",
-            "inset-block-start": "50dvh",
+            "inset-block-start": "50%",
             "justify-self": "center",
-            "position": "sticky"
+            "position": "relative"
           }
         }
       ]
@@ -130,7 +127,7 @@
       "id": "tr-bl",
       "description": "Items glide along a diagonal from top right to bottom left as the page scrolls, growing as they pass the middle",
       "columns": "minmax(0, 1fr)",
-      "rows": "100dvh",
+      "rows": "calc(var(--layout-conveyor-height, 40dvh) + var(--layout-conveyor-size, min(60cqi, 20rem)))",
       "items": 8,
       "srcset": "60%",
       "icon": [
@@ -148,7 +145,6 @@
             "--_cvx": "-1",
             "--_cvy": "1",
             "container-type": "inline-size",
-            "grid-auto-rows": "var(--layout-conveyor-step, calc(var(--layout-conveyor-height, 40dvh) / 2))",
             "overflow": "clip",
             "row-gap": "0",
             "view-timeline": "--conveyor-run"
@@ -157,12 +153,12 @@
         {
           "selector": "*",
           "properties": {
-            "--layout-ga": "1 / 1 / span sibling-count() / 2",
+            "--layout-ga": "1 / 1",
             "align-self": "start",
             "inline-size": "var(--layout-conveyor-size, min(60%, 20rem))",
-            "inset-block-start": "50dvh",
+            "inset-block-start": "50%",
             "justify-self": "center",
-            "position": "sticky"
+            "position": "relative"
           }
         }
       ]

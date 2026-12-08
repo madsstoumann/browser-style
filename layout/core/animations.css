@@ -94,15 +94,15 @@
 		}
 	}
 
-	/* conveyor: item n is full size in the middle at step n-1 of the run, three neighbours either side; reduced motion swaps in place. Docs: docs/04-layouts.md § Conveyor */
+	/* conveyor: the run plays while the band crosses the screen (cover 25%–75%), three neighbours either side; reduced motion swaps in place. Docs: docs/04-layouts.md § Conveyor */
 	:where([xs*="conveyor("], [sm*="conveyor("], [md*="conveyor("], [lg*="conveyor("], [xl*="conveyor("], [xxl*="conveyor("]) { --_cva: none; }
 	:where([xs*="conveyor("], [sm*="conveyor("], [md*="conveyor("], [lg*="conveyor("], [xl*="conveyor("], [xxl*="conveyor("]) > * {
 		@supports (animation-timeline: view()) {
 			animation: var(--_cva) linear both;
 			animation-timeline: --conveyor-run;
 			animation-range:
-				contain calc((sibling-index() - 4) / (sibling-count() - 1) * 100%)
-				contain calc((sibling-index() + 2) / (sibling-count() - 1) * 100%);
+				cover calc(25% + (sibling-index() - 4) / (sibling-count() - 1) * 50%)
+				cover calc(25% + (sibling-index() + 2) / (sibling-count() - 1) * 50%);
 			translate: 0 -50%;
 			@media (prefers-reduced-motion: reduce) { --layout-conveyor-scale: 1; --layout-conveyor-x: 0px; --layout-conveyor-y: 0px; }
 		}

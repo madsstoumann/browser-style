@@ -253,8 +253,8 @@ Safari 26.2+.
 
 ## Conveyor
 
-`conveyor()` pins its items in the middle of the screen and moves them one after another
-along a diagonal while the page scrolls down. The item in the middle is full size. Up to three
+`conveyor()` is a band that moves its items one after another along a diagonal while it
+scrolls across the screen. The item in the middle is full size. Up to three
 items on either side are smaller, on their way in and on their way out.
 
 The token names where the items come from and where they go:
@@ -277,44 +277,43 @@ The token names where the items come from and where they go:
 ![The four conveyors halfway through their run: tl-br, br-tl, bl-tr and tr-bl](assets/family-conveyor.jpg)
 
 *Screenshot: [`conveyor.html`](https://v4.browser.style/layout/dist/conveyor.html), each
-conveyor halfway down.*
+conveyor halfway across the screen.*
 
-The layout is a full screen tall, plus half of `--layout-conveyor-height` (default `40dvh`, so `20dvh`) of scroll
-for every item after the first. Items one to ten therefore take `100dvh + 9 × 20dvh` of page.
-Each item gets its turn in the middle at an equal share of that scroll, worked out from
-`sibling-index()` and `sibling-count()`, so any number of items works.
+The band is `--layout-conveyor-height` plus one item tall, and the page scrolls on as
+normal. The whole run plays while the band crosses the screen: the first item is in the
+middle as the band comes in at the bottom, the last as it leaves at the top. Each item gets
+an equal share of that, worked out from `sibling-index()` and `sibling-count()`, so any
+number of items works; more items pass faster.
 
 Change the look with these custom properties on the element:
 
 | Property | Default | What it sets |
 |---|---|---|
-| `--layout-conveyor-height` | `40dvh` | How tall the diagonal is. Sets the angle and the scroll in one go: the items travel half of it up and down, and each item gets half of it in scroll |
+| `--layout-conveyor-height` | `40dvh` | How tall the diagonal is. Sets the angle and the band's height in one go: the items travel half of it up and down |
 | `--layout-conveyor-size` | `min(60%, 20rem)` | Width of each item |
-| `--layout-conveyor-step` | half the height | Scroll per item |
 | `--layout-conveyor-scale` | `0.4` | Size of the items on either side, relative to the middle one |
 | `--layout-conveyor-x` | `50cqi` less a fifth of the item size | How far the items travel sideways from the middle. The default keeps them inside the layout, which clips anything outside it |
 | `--layout-conveyor-y` | half the height | How far the items travel up and down from the middle |
 
-Lower `--layout-conveyor-height` for a flatter, shorter conveyor, raise it for a steeper, longer one.
-With ten items, the default makes the layout `280dvh` tall; `22dvh` is nearly flat at about
-`200dvh`, and `80dvh` is twice as steep at `460dvh`.
+Lower `--layout-conveyor-height` for a flatter, lower band, raise it for a steeper, taller one.
+At the default, items of `20rem`, the band is `40dvh + 20rem`; `22dvh` is nearly flat, and `80dvh` is twice as steep.
 
 ```html
 <lay-out xs="conveyor(tl-br)" style="--layout-conveyor-height: 22dvh">
 ```
 
-`--layout-conveyor-step` and `--layout-conveyor-y` set the scroll and the angle apart from each other.
+`--layout-conveyor-y` sets the angle apart from the band's height.
 
 ![The same conveyor at three heights: 40dvh (the default), 22dvh and 80dvh. The lower the height, the flatter the diagonal](assets/family-conveyor-height.jpg)
 
 *Screenshot: [`conveyor.html`](https://v4.browser.style/layout/dist/conveyor.html), the default,
-Nearly flat and Tall sections, halfway down.*
+Nearly flat and Tall sections, halfway across the screen.*
 
 Use `bleed="0"` to let the items travel across the whole width
 of the screen.
 
 When the visitor asks for reduced motion, the items don't move: each one takes the middle in
-turn, full size, and the next one replaces it. Like the scroll stacks, a conveyor stays a
+turn, full size, and the next one replaces it. A conveyor stays a
 conveyor at larger breakpoints, and it needs Chrome or Safari 26.2+. The directions are
 physical, so `tl-br` also runs from top left to bottom right on a right-to-left page.
 

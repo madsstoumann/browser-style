@@ -31,14 +31,14 @@
 <body>
 	<label class="demo-images"><input type="checkbox" id="demo-images" switch> Images</label>
 	<h1>Conveyor Layouts</h1>
-	<p>The <strong>conveyor()</strong> layout pins its children in the middle of the screen and
-	moves them one after another along a diagonal as you scroll down. The item in the middle is
+	<p>The <strong>conveyor()</strong> layout is a band that moves its children one after another
+	along a diagonal while it scrolls across the screen. The item in the middle is
 	shown full size, and three neighbours on either side are shown smaller on the way in and on
 	the way out. The token names the start corner and the end corner.</p>
-	<p>It is CSS only: a sticky cage, a <code>view-timeline</code> on the layout and
-	<code>sibling-index()</code> to give each item its own share of the scroll. <code>--layout-conveyor-height</code>
-	(40dvh) sets the angle and the scroll in one go: each item adds half of it in scroll. With reduced motion, the items swap
-	in place without moving.</p>
+	<p>It is CSS only: a <code>view-timeline</code> on the layout and <code>sibling-index()</code>
+	give each item its own share of the band's trip across the screen.
+	<code>--layout-conveyor-height</code> (40dvh) sets the angle and the band's height in one go.
+	With reduced motion, the items swap in place without moving.</p>
 
 	<h2>Top left to bottom right</h2>
 	<section>
@@ -114,7 +114,7 @@
 
 	<h2>Nearly flat</h2>
 	<section>
-		<small>A low conveyor: the items glide almost straight across, and ten items take about 200dvh of page instead of 280dvh.</small>
+		<small>A low conveyor: the items glide almost straight across, and and the band is lower.</small>
 		<p><code>&lt;lay-out xs="conveyor(tl-br)" style="--layout-conveyor-height: 22dvh"&gt;</code></p>
 		<lay-out xs="conveyor(tl-br)" style="--layout-conveyor-height: 22dvh">
 			<div class="tile" style="--h:210"><img class="demo-img" src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/hubble.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=240/assets/images/hubble.png 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/hubble.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/hubble.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=640/assets/images/hubble.png 640w" sizes="min(60vw, 20rem)" alt="" loading="lazy" decoding="async">1</div>
@@ -132,7 +132,7 @@
 
 	<h2>Tall</h2>
 	<section>
-		<small>A steep conveyor: the diagonal is twice as steep as the default, and ten items take 460dvh of page instead of 280dvh.</small>
+		<small>A steep conveyor: the diagonal is twice as steep as the default, in a taller band.</small>
 		<p><code>&lt;lay-out xs="conveyor(tl-br)" style="--layout-conveyor-height: 80dvh"&gt;</code></p>
 		<lay-out xs="conveyor(tl-br)" style="--layout-conveyor-height: 80dvh">
 			<div class="tile" style="--h:210"><img class="demo-img" src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/hubble.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=240/assets/images/hubble.png 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/hubble.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/hubble.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=640/assets/images/hubble.png 640w" sizes="min(60vw, 20rem)" alt="" loading="lazy" decoding="async">1</div>
