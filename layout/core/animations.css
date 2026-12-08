@@ -116,6 +116,12 @@
 				exit-crossing var(--_cv0) exit-crossing var(--_cv1);
 			transform: translateY(-50%);
 			@media (prefers-reduced-motion: reduce) { --layout-conveyor-scale: 1; --layout-conveyor-x: 0px; --layout-conveyor-y: 0px; }
+			@supports (-webkit-hyphens: none) {
+				--_cvq: none;
+				inset-block-start: calc(var(--layout-conveyor-top, 0px) + var(--_cvb) / 2) !important;
+				margin-block: calc(var(--_cvb) / 2) calc(var(--_cvb) / 2 - var(--layout-conveyor-size, min(60%, 20rem))) !important;
+				position: sticky !important;
+			}
 		}
 	}
 
