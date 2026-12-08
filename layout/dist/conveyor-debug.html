@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<head>
+	<title>Conveyor debug</title>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<meta name="text-scale" content="scale">
+	<meta name="color-scheme" content="light dark">
+	<meta name="description" content="Conveyor debug readout">
+	<link rel="stylesheet" href="/ui/base/index.css">
+	<link rel="stylesheet" href="layout.min.css">
+	<link rel="stylesheet" href="/layout/demo.css">
+	<script type="module" src="../polyfills/attr-fallback.js"></script>
+	<style>
+		/* Demo-only tile paint: conveyor() places, sizes and moves the tiles */
+		lay-out[xs*="conveyor("] { --layout-bg: light-dark(#EEF1F6, #14171D); --layout-bdrs: 0.5rem; }
+		.tile {
+			aspect-ratio: 1;
+			background: hsl(var(--h) 55% 38%);
+			border-radius: 0.5rem;
+			box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 0.3);
+			color: #FFF;
+			display: grid;
+			font-size: 2.5rem;
+			font-weight: 700;
+			place-content: center;
+		}
+	</style>
+	<script type="module" src="/layout/demo-images.js"></script>
+</head>
+<body>
+	<h1>Conveyor debug</h1>
+	<p>Scroll down slowly. The panel shows what the browser computes for the band and each tile. Take a screenshot when the band is empty.</p>
+	<div style="block-size: 40dvh"></div>
+	<h2>Debug: conveyor(tl-br)</h2>
+	<section>
+		<small>Items come in from the top left and leave at the bottom right.</small>
+		<p><code>&lt;lay-out xs="conveyor(tl-br)"&gt;</code></p>
+		<lay-out xs="conveyor(tl-br)">
+			<div class="tile" style="--h:210"><img class="demo-img" src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/hubble.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=240/assets/images/hubble.png 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/hubble.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/hubble.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=640/assets/images/hubble.png 640w" sizes="min(60vw, 20rem)" alt="" loading="lazy" decoding="async">1</div>
+			<div class="tile" style="--h:234"><img class="demo-img" src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/elephants.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=240/assets/images/elephants.png 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/elephants.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/elephants.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=640/assets/images/elephants.png 640w" sizes="min(60vw, 20rem)" alt="" loading="lazy" decoding="async">2</div>
+			<div class="tile" style="--h:258"><img class="demo-img" src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/gastronomy.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=240/assets/images/gastronomy.png 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/gastronomy.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/gastronomy.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=640/assets/images/gastronomy.png 640w" sizes="min(60vw, 20rem)" alt="" loading="lazy" decoding="async">3</div>
+			<div class="tile" style="--h:282"><img class="demo-img" src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/hammershus.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=240/assets/images/hammershus.png 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/hammershus.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/hammershus.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=640/assets/images/hammershus.png 640w" sizes="min(60vw, 20rem)" alt="" loading="lazy" decoding="async">4</div>
+			<div class="tile" style="--h:306"><img class="demo-img" src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/destinations.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=240/assets/images/destinations.png 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/destinations.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/destinations.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=640/assets/images/destinations.png 640w" sizes="min(60vw, 20rem)" alt="" loading="lazy" decoding="async">5</div>
+			<div class="tile" style="--h:330"><img class="demo-img" src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/mindfulness.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=240/assets/images/mindfulness.png 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/mindfulness.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/mindfulness.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=640/assets/images/mindfulness.png 640w" sizes="min(60vw, 20rem)" alt="" loading="lazy" decoding="async">6</div>
+			<div class="tile" style="--h:354"><img class="demo-img" src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/nordic-table-series.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=240/assets/images/nordic-table-series.png 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/nordic-table-series.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/nordic-table-series.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=640/assets/images/nordic-table-series.png 640w" sizes="min(60vw, 20rem)" alt="" loading="lazy" decoding="async">7</div>
+			<div class="tile" style="--h:18"><img class="demo-img" src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/quantum.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=240/assets/images/quantum.png 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/quantum.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/quantum.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=640/assets/images/quantum.png 640w" sizes="min(60vw, 20rem)" alt="" loading="lazy" decoding="async">8</div>
+			<div class="tile" style="--h:42"><img class="demo-img" src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/summersalad.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=240/assets/images/summersalad.png 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/summersalad.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/summersalad.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=640/assets/images/summersalad.png 640w" sizes="min(60vw, 20rem)" alt="" loading="lazy" decoding="async">9</div>
+			<div class="tile" style="--h:66"><img class="demo-img" src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/techpeople.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=240/assets/images/techpeople.png 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/techpeople.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/techpeople.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=640/assets/images/techpeople.png 640w" sizes="min(60vw, 20rem)" alt="" loading="lazy" decoding="async">10</div>
+		</lay-out>
+	</section>
+
+	<div style="block-size: 150dvh"></div>
+	<pre id="dbg" style="position: fixed; inset: auto 0 0 auto; margin: 0; padding: .5em; font: 11px/1.3 ui-monospace, monospace; background: rgb(0 0 0 / .8); color: #FFF; z-index: 10; max-inline-size: 60ch; white-space: pre-wrap"></pre>
+	<script type="module">
+		const lay = document.querySelector('lay-out'), out = document.getElementById('dbg')
+		const f = n => n == null ? '-' : (Math.round(n * 100) / 100)
+		function tick() {
+			const r = lay.getBoundingClientRect(), b = getComputedStyle(lay, '::before')
+			const lines = [`${navigator.userAgent.match(/Version\/[\d.]+|Chrome\/[\d]+/)?.[0]}  top ${f(r.top)}  h ${f(r.height)}  vh ${innerHeight}`,
+				`band: translate ${b.translate}  anim ${b.animationName}`]
+			for (const [i, c] of [...lay.children].entries()) {
+				const cs = getComputedStyle(c), cr = c.getBoundingClientRect()
+				const an = c.getAnimations().map(a => `${a.animationName}:${f(a.effect.getComputedTiming().progress)}`).join(' ')
+				lines.push(`${i + 1} y${f(cr.top)} op${cs.opacity.slice(0, 4)} tr[${cs.translate}] ${an}`)
+			}
+			out.textContent = lines.join('\n')
+			requestAnimationFrame(tick)
+		}
+		tick()
+	</script>
+</body>
+</html>
