@@ -379,6 +379,8 @@
 					}
 					& > *:not(lay-out):first-child { margin-inline-start: calc(50% - var(--_ts) / 2); }
 					& > *:not(lay-out):last-child { margin-inline-end: calc(50% - var(--_ts) / 2); }
+					/* WebKit snaps on the untransformed box: no snap margin there. Docs: core/base.md § overflow */
+					@supports (-webkit-hyphens: none) { --_tm: 0px; }
 				}
 			}
 		}
