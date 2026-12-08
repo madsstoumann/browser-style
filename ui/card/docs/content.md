@@ -119,7 +119,7 @@ Argument vocabularies, the custom properties each token writes, and which tokens
 | `plc()` | placement | **pos** ts tc te cs cc ce bs bc be | — | — | --ui-content-place-block --ui-content-place-inline | — | — |
 | `wid()` | measure | **size** sm md lg xl 2xl | — | — | --ui-content-max | — | — |
 | `tal()` | alignment | **value** start ctr end | — | — | --ui-content-text-align | — | — |
-| `cd()` | countdown | **place** top head · **size** md lg xl 2xl 3xl · **face** box bare | — | — | --ui-content-countdown-order --ui-content-head-order --ui-content-countdown-tiles-fs --ui-content-countdown-digits-fs --ui-content-countdown-word-fs --ui-content-countdown-bg --ui-content-countdown-tiles-gap --ui-content-countdown-tile-min --ui-content-countdown-tile-pad --ui-content-countdown-rule | — | — |
+| `cd()` | countdown | **place** top head end · **size** md lg xl 2xl 3xl · **face** box bare | — | — | --ui-content-countdown-order --ui-content-head-order --ui-content-countdown-tiles-fs --ui-content-countdown-digits-fs --ui-content-countdown-word-fs --ui-content-countdown-bg --ui-content-countdown-tiles-gap --ui-content-countdown-tile-min --ui-content-countdown-tile-pad --ui-content-countdown-rule | — | — |
 | `pnl()` | panel | **variant** sld | — | — | --ui-content-ov-ink --ui-content-heading-text-shadow --ui-content-eyebrow-text-shadow | — | — |
 | `hdr()` | section-header | **variant** ctr spl | — | — | — | — | — |
 | `scr()` | scroll | **value** x y | — | yes | --ui-scroll-fade-dir --ui-scroll-fade-start --ui-scroll-fade-end | — | — |
@@ -853,6 +853,7 @@ compose (`cd(head) cd(3xl) cd(bare)`). Demo: `demo/countdown.html`.
 | no place | where `render.js` puts the part: after the date line (an event), under the price (a product) |
 | `cd(top)` | the first row of the column |
 | `cd(head)` | right under the eyebrow and headline, which move up with it |
+| `cd(end)` | after every part (`order: 1`): the place in a `sub` listing, where rows are counted and a part only one card has must come last |
 | `cd(md)` | the default size |
 | `cd(lg)` `cd(xl)` | tiles `1.12em` / `1.25em`, digits `2.6em` / `3em`, words `1em` / `1.15em` |
 | `cd(2xl)` | tiles `1.35em`, digits `clamp(3em, 10cqi, 4em)`, words `1.3em` |
@@ -860,7 +861,7 @@ compose (`cd(head) cd(3xl) cd(bare)`). Demo: `demo/countdown.html`.
 | `cd(box)` | the default face: tinted tiles |
 | `cd(bare)` | no plates, no gaps, a thin rule between the units |
 
-The move is visual (flex `order`); the DOM order, and so what a screen reader reads, stays. The
+The move is visual (`order`, flex or, in a `sub` card, grid); the DOM order, and so what a screen reader reads, stays. The
 part is not prose: it follows the text's alignment (`tal()`, or the host's `ovr()` cell, through
 `justify-items`), and the `wid()` measure that caps the text rows does not cap it. A row too
 tight for its tiles never squeezes one below its digits (`grid-auto-columns:

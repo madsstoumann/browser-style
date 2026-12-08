@@ -496,10 +496,14 @@ shared rows themselves:
 
 - **It stays on.** Once a breakpoint turns `subgrid` on, every larger breakpoint keeps it, like
   every other breakpoint token.
-- **Spacing comes from the layout.** While the rows are shared, the space between a card's
-  parts is the layout's row gap, so set it with `rg()`, such as `xs="rg(0.75)"`.
+- **The card keeps its spacing.** Its text area keeps its padding and `gap()`, so a card in
+  shared rows looks like the same card on its own.
+- **Rows are counted, not named.** Each part takes the next row. A part that only some cards
+  have goes last, or every part after it slips a row: a countdown on the one product on sale
+  takes `cd(end)`. Count `subgrid="N"` for the card with the most parts.
 - **The card's own `md:` and `lg:` tokens pause** while the rows are shared, and resume below
-  the breakpoint.
+  the breakpoint. Text that follows the card's width follows the page instead, so it sits at
+  the larger end of its range.
 - **`<ui-reveal>` keeps its own rows.** A disclosure has to stay in one piece.
 - **Safari** reads `subgrid="N"` through the layout polyfill (`polyfills/attr-fallback.js`).
 

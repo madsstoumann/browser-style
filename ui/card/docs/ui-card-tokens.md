@@ -94,11 +94,11 @@ What each arrangement token does:
 | `spl(1/1 · 1/2 · 2/1 · 1/3 · 3/1)` | column ratio for `row`/`row-r` (writes `--ui-card-split`) |
 | `vis(media)` | show only the media (hide `<ui-content>`) |
 | `vis(content)` | show only the content (hide `<ui-media>`) |
-| `sub` | join the parent `<lay-out>`'s subgrid rows — dissolves `> cq-box` and `> cq-box > ui-content` so the leaf parts become the card's own grid items (see below) |
+| `sub` | join the parent `<lay-out>`'s subgrid rows — `> cq-box` and `> cq-box > ui-content` become subgrids, so each part takes a shared row (see below) |
 
 ### `sub` — join the parent layout's subgrid
 
-`<lay-out lg="columns(3) subgrid" subgrid="4">` gives every **direct** child N shared rows. A card's parts sit two wrappers deep (`ui-card > cq-box > ui-content > eyebrow/headline/CTA`) and every wrapper breaks the subgrid chain, so `sub` flattens the wrappers with `display: contents`: media lands in row 1, then one content part per row, aligned across the whole deck however differently the headlines wrap.
+`<lay-out lg="columns(3) subgrid" subgrid="4">` gives every **direct** child N shared rows. A card's parts sit two wrappers deep (`ui-card > cq-box > ui-content > eyebrow/headline/CTA`) and an ordinary wrapper breaks the subgrid chain, so `sub` makes both wrappers subgrids of the card's rows: media lands in row 1, the text area spans the rest, and each of its parts takes the next row, aligned across the whole deck however differently the headlines wrap.
 
 ```html
 <lay-out lg="columns(3) subgrid" subgrid="4">
@@ -112,10 +112,12 @@ What each arrangement token does:
 
 **`sub` names no breakpoint — it follows the layout's flag.** The bare `subgrid` token only flips `--_subgrid: on` on the `<lay-out>` inside whichever `@media` the layout builder emitted it for; `sub` syncs to that live flag. Moving the markup from `lg="columns(3) subgrid"` to `xl="…"` (or `md=`, or several breakpoints) therefore needs **no card-side change at all** — the flag goes on and off with the layout's own breakpoint, and `sub` goes on and off with the flag. Below that breakpoint the card is an ordinary card again.
 
-Three things to know:
+Four things to know:
 
-- **`<ui-media>` is not flattened** — it *is* the row-1 grid item. Dissolving it would drop `asr()`/`rds()`/`scm` and spill its `<img>` plus any furniture across several rows.
-- **While flattened, `<ui-content>`'s box is gone**, so its `pad()`/`gap()` have nothing to apply to; vertical rhythm comes from the layout's row gaps (`rg(N)` / `--layout-rg`). The subgrid engine also neutralises the card's `container-type`, so the card's own `md:`/`lg:` **container** tiers are suspended for as long as the flag is on. Both are by design.
+- **`<ui-media>` stays one box** — it *is* the row-1 grid item, so `asr()`/`rds()`/`scm` and its furniture stay together.
+- **The text area keeps its box.** `<ui-content>` is a subgrid, not dissolved, so its `pad()`, `gap()`, background and the `cd()` moves still apply; its parts sit at the top of their row. Until card 4.0.0-next.8 both wrappers were `display: contents`, which dropped the padding and let `cd(top)` jump above the picture.
+- **Rows are counted, not named.** Each part takes the next row, so a part only some cards carry goes last (`cd(end)` for a countdown) or every part after it slips a row. Count `subgrid="N"` for the card with the most parts.
+- **The card is not a size container while the rows are shared.** A size container cannot be a subgrid, so the subgrid engine sets the card's `container-type` to `normal`: its own `md:`/`lg:` tiers pause, and type that follows the card's width (`cqi`) follows the next container up instead, which usually puts it at the top of its clamp.
 - **`<ui-reveal>` is not a host for `sub`** — its front face is `details > summary`, and dissolving those destroys the disclosure surface and its `::details-content` animation. Use `<ui-card>` for subgridded decks.
 
 See [layout/AGENTS.md](../../../layout/AGENTS.md#subgrid--subgrid) for the layout half, and `layout/demo-assets/wpp.html` + `layout/dist/section.html` for working demos.
@@ -345,7 +347,7 @@ resolves against the subject's **parent**:
 | Hop | Subject | Parent | Reads / writes |
 |---|---|---|---|
 | 1 | the `<ui-card>` | the `<lay-out>` | reads `--_subgrid` (non-inheriting, set by the layout's bare `subgrid` token) → writes `--_sub: 1` |
-| 2 | `<cq-box>` | the `<ui-card>` | reads the inherited `--_sub` → `display: contents` on `> cq-box` and `> cq-box > ui-content` |
+| 2 | `<cq-box>` | the `<ui-card>` | reads the inherited `--_sub` → `> cq-box` and `> cq-box > ui-content` become subgrids (`grid-template-rows: subgrid`) |
 
 Hop 2 cannot read `--_subgrid` directly: the card has none of its own, precisely because
 that property does not inherit. So hop 1 relays the state into `--_sub`, an ordinary
