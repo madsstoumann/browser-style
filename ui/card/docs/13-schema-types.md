@@ -120,6 +120,10 @@ definition on schema.org. The fields of each type are in
 
 The other sport cards use existing types with a subtype: a match is an `event` (`SportsEvent`), a team an `organization` (`SportsTeam`), a stadium a `location` (`StadiumOrArena`), and an athlete a `profile` with `memberOf`. [schema.md § Sport](schema.md#sport--five-cards) shows all five.
 
+A quiz deck finishes the section: one offset card per question, each with its own image, and a step bar above the slides. It is the `quiz` type with the `quiz-steps` preset. Add `image` and `imageAlt` to a question to give it its own picture.
+
+![The sport quiz deck: a dark text panel with the question and four options, overlapping a stadium photo, with a step bar and arrows above](assets/guide/sport-quiz.jpg)
+
 ### Community and support
 
 | `schemaType` | schema.org type | Use it for |

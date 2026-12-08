@@ -2003,6 +2003,76 @@
 			</cq-box>
 		</ui-card>
 	</lay-out>
+	<p>A quiz deck from <code>data/sport-quiz.json</code> with the <code>quiz-steps</code> preset: one <code>off(md)</code> card per question, each with its own image, and a <code>mrk(stp)</code> step bar above the slides. Pick an answer to unlock the next question.</p>
+	<section id="schema-sport-quiz" itemscope itemtype="https://schema.org/Quiz">
+		<meta itemprop="name" content="Sport quiz"><meta itemprop="description" content="Three questions about the games on this page, one per slide. Pick an answer to unlock the next question."><meta itemprop="learningResourceType" content="Practice problem">
+		<div itemprop="about" itemscope itemtype="https://schema.org/Thing" hidden><meta itemprop="name" content="Sport"></div><div itemprop="educationalAlignment" itemscope itemtype="https://schema.org/AlignmentObject" hidden><meta itemprop="alignmentType" content="educationalSubject"><meta itemprop="targetName" content="Sport"></div>
+		<lay-out md="columns(1)" overflow media="nav(abv) nav(fine) mrk(stp) mrk(te) arw(drk) gate" style="--ui-carousel-controls-ink: light-dark(var(--color-blue-800), var(--color-blue-200))">
+		<ui-card variant="col md:row-r off(md) rds(non)" theme="blue-950 dark">
+			<cq-box>
+				<ui-media media="asr(4/3) obp(cc) chip(te)"><img src="/assets/images/sport-match.png" alt="Players in red celebrating on the field at night under falling confetti" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=240,height=180/assets/images/sport-match.png 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=320,height=240/assets/images/sport-match.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=480,height=360/assets/images/sport-match.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=560,height=420/assets/images/sport-match.png 560w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=720,height=540/assets/images/sport-match.png 720w" sizes="auto, (min-width: 540px) min(50vw, 512px), 100vw" loading="lazy" decoding="async" itemprop="image"><ui-chip data-type>Quiz</ui-chip></ui-media>
+				<ui-content content="plc(cs)">
+					<small data-part="eyebrow">Question 1 of 3</small>
+					<h3 data-part="headline">Sport quiz</h3>
+					<fieldset itemprop="hasPart" itemscope itemtype="https://schema.org/Question">
+					<legend itemprop="text">How many players does each side have on the field in American football?</legend><meta itemprop="eduQuestionType" content="Multiple choice">
+					<ul data-part="options" aria-live="polite"><li itemprop="suggestedAnswer" itemscope itemtype="https://schema.org/Answer"><meta itemprop="position" content="1">
+						<label><input type="radio" class="--check" name="quiz-sport-quiz-q1" required> <span itemprop="text">Nine</span></label> <ui-chip data-verdict="wrong" theme="red-200">Wrong</ui-chip>
+					</li><li itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><meta itemprop="position" content="2">
+						<label><input type="radio" class="--check" name="quiz-sport-quiz-q1"> <span itemprop="text">Eleven</span></label> <ui-chip data-verdict="correct" theme="green-100">Correct</ui-chip>
+					</li><li itemprop="suggestedAnswer" itemscope itemtype="https://schema.org/Answer"><meta itemprop="position" content="3">
+						<label><input type="radio" class="--check" name="quiz-sport-quiz-q1"> <span itemprop="text">Twelve</span></label> <ui-chip data-verdict="wrong" theme="red-200">Wrong</ui-chip>
+					</li><li itemprop="suggestedAnswer" itemscope itemtype="https://schema.org/Answer"><meta itemprop="position" content="4">
+						<label><input type="radio" class="--check" name="quiz-sport-quiz-q1"> <span itemprop="text">Fifteen</span></label> <ui-chip data-verdict="wrong" theme="red-200">Wrong</ui-chip>
+					</li></ul>
+				</fieldset>
+				</ui-content>
+			</cq-box>
+		</ui-card>
+		<ui-card variant="col md:row-r off(md) rds(non)" theme="blue-950 dark">
+			<cq-box>
+				<ui-media media="asr(4/3) obp(cc) chip(te)"><img src="/assets/images/sport-stadium.png" alt="An open-air stadium on the waterfront at dusk, its pitch lit, with the city skyline behind" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=240,height=180/assets/images/sport-stadium.png 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=320,height=240/assets/images/sport-stadium.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=480,height=360/assets/images/sport-stadium.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=560,height=420/assets/images/sport-stadium.png 560w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=720,height=540/assets/images/sport-stadium.png 720w" sizes="auto, (min-width: 540px) min(50vw, 512px), 100vw" loading="lazy" decoding="async" itemprop="image"><ui-chip data-type>Quiz</ui-chip></ui-media>
+				<ui-content content="plc(cs)">
+					<small data-part="eyebrow">Question 2 of 3</small>
+					<h3 data-part="headline">Sport quiz</h3>
+					<fieldset itemprop="hasPart" itemscope itemtype="https://schema.org/Question">
+					<legend itemprop="text">How long is a football match, not counting stoppage time?</legend><meta itemprop="eduQuestionType" content="Multiple choice">
+					<ul data-part="options" aria-live="polite"><li itemprop="suggestedAnswer" itemscope itemtype="https://schema.org/Answer"><meta itemprop="position" content="1">
+						<label><input type="radio" class="--check" name="quiz-sport-quiz-q2" required> <span itemprop="text">60 minutes</span></label> <ui-chip data-verdict="wrong" theme="red-200">Wrong</ui-chip>
+					</li><li itemprop="suggestedAnswer" itemscope itemtype="https://schema.org/Answer"><meta itemprop="position" content="2">
+						<label><input type="radio" class="--check" name="quiz-sport-quiz-q2"> <span itemprop="text">80 minutes</span></label> <ui-chip data-verdict="wrong" theme="red-200">Wrong</ui-chip>
+					</li><li itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><meta itemprop="position" content="3">
+						<label><input type="radio" class="--check" name="quiz-sport-quiz-q2"> <span itemprop="text">90 minutes</span></label> <ui-chip data-verdict="correct" theme="green-100">Correct</ui-chip>
+					</li><li itemprop="suggestedAnswer" itemscope itemtype="https://schema.org/Answer"><meta itemprop="position" content="4">
+						<label><input type="radio" class="--check" name="quiz-sport-quiz-q2"> <span itemprop="text">120 minutes</span></label> <ui-chip data-verdict="wrong" theme="red-200">Wrong</ui-chip>
+					</li></ul>
+				</fieldset>
+				</ui-content>
+			</cq-box>
+		</ui-card>
+		<ui-card variant="col md:row-r off(md) rds(non)" theme="blue-950 dark">
+			<cq-box>
+				<ui-media media="asr(4/3) obp(cc) chip(te)"><img src="/assets/images/sport-athlete.png" alt="A handball player in navy kit on an empty court, holding a ball against her hip" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=240,height=180/assets/images/sport-athlete.png 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=320,height=240/assets/images/sport-athlete.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=480,height=360/assets/images/sport-athlete.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=560,height=420/assets/images/sport-athlete.png 560w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=720,height=540/assets/images/sport-athlete.png 720w" sizes="auto, (min-width: 540px) min(50vw, 512px), 100vw" loading="lazy" decoding="async" itemprop="image"><ui-chip data-type>Quiz</ui-chip></ui-media>
+				<ui-content content="plc(cs)">
+					<small data-part="eyebrow">Question 3 of 3</small>
+					<h3 data-part="headline">Sport quiz</h3>
+					<fieldset itemprop="hasPart" itemscope itemtype="https://schema.org/Question">
+					<legend itemprop="text">How many players does a handball team have on the court, goalkeeper included?</legend><meta itemprop="eduQuestionType" content="Multiple choice">
+					<ul data-part="options" aria-live="polite"><li itemprop="suggestedAnswer" itemscope itemtype="https://schema.org/Answer"><meta itemprop="position" content="1">
+						<label><input type="radio" class="--check" name="quiz-sport-quiz-q3" required> <span itemprop="text">Five</span></label> <ui-chip data-verdict="wrong" theme="red-200">Wrong</ui-chip>
+					</li><li itemprop="suggestedAnswer" itemscope itemtype="https://schema.org/Answer"><meta itemprop="position" content="2">
+						<label><input type="radio" class="--check" name="quiz-sport-quiz-q3"> <span itemprop="text">Six</span></label> <ui-chip data-verdict="wrong" theme="red-200">Wrong</ui-chip>
+					</li><li itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><meta itemprop="position" content="3">
+						<label><input type="radio" class="--check" name="quiz-sport-quiz-q3"> <span itemprop="text">Seven</span></label> <ui-chip data-verdict="correct" theme="green-100">Correct</ui-chip>
+					</li><li itemprop="suggestedAnswer" itemscope itemtype="https://schema.org/Answer"><meta itemprop="position" content="4">
+						<label><input type="radio" class="--check" name="quiz-sport-quiz-q3"> <span itemprop="text">Eight</span></label> <ui-chip data-verdict="wrong" theme="red-200">Wrong</ui-chip>
+					</li></ul>
+				</fieldset>
+				</ui-content>
+			</cq-box>
+		</ui-card>
+		</lay-out>
+	</section>
 
 	<h2>Community &amp; support</h2>
 	<lay-out md="columns(2) items(start)">

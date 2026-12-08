@@ -3413,6 +3413,20 @@ describe('quiz — carousel deck (lay-out preset)', () => {
 		assert.deepEqual(slides, deck);
 	});
 
+	test('a question image gets its own frame; the rest share the deck image', () => {
+		const own = { ...details, cards: [{ ...cards[0], image: '/one.png', imageAlt: 'One' }, cards[1], cards[2]] };
+		const html = quiz('gated', own);
+		assert.equal(count(html, '<img src="/one.png" alt="One"'), 1);
+		assert.equal(count(html, '<img src="/q.png" alt="Q"'), 2);
+		assert.equal(count(html, '<ui-media media="asr(16/9)">'), 3, 'an own frame keeps the preset media tokens');
+	});
+
+	test('carousel.styles lands on the scroller, only custom properties', () => {
+		const styled = { ...presets, styled: { ...presets.gated, carousel: { media: 'nav(abv) mrk(stp) gate', styles: { '--ui-carousel-controls-ink': 'red', color: 'blue' } } } };
+		const html = renderCard({ fields: { schemaType: 'quiz', headline: 'Check yourself', details, preset: { $ref: 'card-preset/styled' } } }, styled);
+		assert.match(html, /<lay-out md="columns\(1\)" overflow media="nav\(abv\) mrk\(stp\) gate" style="--ui-carousel-controls-ink: red">/);
+	});
+
 	test('a flashcard deck declines the scroller — the card renders, with a loud comment', () => {
 		const html = quiz('gated', { format: 'flashcard', cards: [{ question: 'What is a qubit?', answer: 'The quantum unit.' }] });
 		assert.match(html, /^<ui-card /);

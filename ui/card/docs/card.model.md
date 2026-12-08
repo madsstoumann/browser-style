@@ -905,7 +905,7 @@ card scrolls into view; a preset with `parts.stat: "still"` shows it without cou
 | `format` | select | select | QUIZ_FORMATS · falls back to flashcard |
 | `subject` | string | text |  |
 | `pace` | string | text |  |
-| `cards` | array | repeater | {question, answer, options} |
+| `cards` | array | repeater | {question, answer, image, imageAlt, options} |
 <!-- /details -->
 
 ### `service` — Service

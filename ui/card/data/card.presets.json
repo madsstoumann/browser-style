@@ -337,6 +337,21 @@
         "media": "nav(end) arw(drk)"
       }
     },
+    "quiz-steps": {
+      "name": "Quiz Steps Preset",
+      "description": "Graded quiz as a step deck — one offset card per question (media above on phones, beside the text from md:), a step bar and the arrows in a band above the slides, arrows for mouse and trackpad only; gate keeps the next arrow disabled until the current question is answered. Give each question its own image with cards[].image",
+      "element": "lay-out",
+      "variant": "col md:row-r off(md) rds(non)",
+      "theme": "blue-950 dark",
+      "media": "asr(4/3) obp(cc)",
+      "content": "plc(cs)",
+      "carousel": {
+        "media": "nav(abv) nav(fine) mrk(stp) mrk(te) arw(drk) gate",
+        "styles": {
+          "--ui-carousel-controls-ink": "light-dark(var(--color-blue-800), var(--color-blue-200))"
+        }
+      }
+    },
     "hero-reveal": {
       "name": "Hero Reveal Preset",
       "description": "Full-width reveal hero — expand on small containers, scale on large; dark panel — from the ui/reveal hero demo",

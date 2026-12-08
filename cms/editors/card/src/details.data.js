@@ -3143,6 +3143,15 @@ export const DETAILS_SCHEMAS = {
 						"type": "text",
 						"control": "textarea"
 					},
+					"image": {
+						"type": "url",
+						"note": "carousel deck: this question's own frame instead of the quiz media",
+						"control": "url"
+					},
+					"imageAlt": {
+						"type": "string",
+						"control": "text"
+					},
 					"options": {
 						"type": "array",
 						"items": {

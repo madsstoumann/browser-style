@@ -3805,9 +3805,16 @@ const renderQuizCarousel = (fields, type, schemaType, preset, cardId) => {
 	const gated = scroller.includes('gate');
 	const group = `quiz-${slug(plain(fields.headline))}`;
 	const heading = preset.headingTag || 'h3';
+	/* a question with its own image gets its own frame; the rest share the quiz media */
+	const frameOf = (card) => {
+		if (!card.image) return frame;
+		const ownTokens = { media: [] };
+		const own = buildMedia({ ...fields, media: [{ mediaType: 'image', src: card.image, alt: card.imageAlt || '' }] }, type, ownTokens, preset, {}, cardId);
+		return withMedia(own?.html || '', mergeMediaTokens(preset.media, ownTokens.media));
+	};
 	const slides = cards.map((card, index) => `<ui-card${attrs({ variant: preset.variant || 'col', theme: preset.theme || null, style: styleAttr(preset.styles) })}>
 		<cq-box>
-			${frame}
+			${frameOf(card)}
 			<ui-content${attrs({ content: preset.content || null })}>
 				<small data-part="eyebrow">Question ${index + 1} of ${cards.length}</small>
 				<${heading} data-part="headline">${renderInline(fields.headline)}</${heading}>
@@ -3818,7 +3825,7 @@ const renderQuizCarousel = (fields, type, schemaType, preset, cardId) => {
 	return `<section${attrs({ itemscope: true, itemtype: SCHEMA + schemaType })}>
 	${meta('name', plain(fields.headline))}${meta('description', plain(fields.summary))}${meta('learningResourceType', words.resource)}
 	${d.subject ? `<div${scope('about', 'Thing')} hidden>${meta('name', d.subject)}</div><div${scope('educationalAlignment', 'AlignmentObject')} hidden>${meta('alignmentType', 'educationalSubject')}${meta('targetName', d.subject)}</div>` : ''}
-	<lay-out${attrs({ md: 'columns(1)', overflow: true, media: scroller.join(' ') })}>
+	<lay-out${attrs({ md: 'columns(1)', overflow: true, media: scroller.join(' '), style: styleAttr(preset.carousel?.styles) })}>
 	${slides}
 	</lay-out>
 </section>`;

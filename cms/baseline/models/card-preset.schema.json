@@ -190,6 +190,12 @@
           "description": "The lay-out's own control token string — the same media= vocabulary as a card frame: nav(end) puts dots + arrows inside each slide's content end, arw(drk) fills the arrows, and the bare gate token keeps the next arrow disabled until the current slide's question is answered (one required radio per question). Default: nav(end).",
           "localized": false,
           "default": "nav(end)"
+        },
+        "styles": {
+          "type": "object",
+          "title": "Style overrides (scroller)",
+          "description": "CSS custom properties written to the lay-out's style attribute, e.g. { \"--ui-carousel-controls-ink\": \"light-dark(var(--color-blue-800), var(--color-blue-200))\" } to ink band controls against the page rather than the slides. Keys must start with --.",
+          "localized": false
         }
       }
     },
