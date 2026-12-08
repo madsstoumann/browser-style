@@ -1,10 +1,10 @@
 # 4. The layouts
 
 Every layout token has the form `family(variant)`, like `columns(3)`, `grid(3a)` or
-`bento(6a)`. There are eleven families. Each section below shows one variant, and the matching
+`bento(6a)`. There are twelve families. Each section below shows one variant, and the matching
 demo page shows all of them, with an icon for each.
 
-![One variant of each of the ten layout families: columns, ratio, grid, asymmetrical, bento, lanes, mosaic, stack, circle and auto](assets/layout-layers/L04-families.webp)
+![One variant of each of the twelve layout families: columns, ratio, grid, asymmetrical, bento, lanes, mosaic, stack, conveyor, tilt, circle and auto](assets/layout-layers/L04-families.webp)
 
 | Family | Variants | Use it for | Demo |
 |---|---|---|---|

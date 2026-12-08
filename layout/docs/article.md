@@ -352,12 +352,12 @@ later.
 > proposal, not something that ships yet. Resizing a browser window is mostly a developer
 > pastime, after all — rotating a tablet is the real-world case.
 
-### Eleven families
+### Twelve families
 
-Columns, patterns and mosaics are three of eleven families. Every layout token has the form
+Columns, patterns and mosaics are three of twelve families. Every layout token has the form
 `family(variant)`:
 
-![One variant of each of the ten families: columns, ratio, grid, asymmetrical, bento, lanes, mosaic, stack, circle and auto](assets/layout-layers/layers-only/L04-families.webp)
+![One variant of each of the twelve layout families: columns, ratio, grid, asymmetrical, bento, lanes, mosaic, stack, conveyor, tilt, circle and auto](assets/layout-layers/layers-only/L04-families.webp)
 
 | Family | Variants | Use it for |
 |---|---|---|
