@@ -1,7 +1,7 @@
 {
   "name": "Circle Layouts",
   "prefix": "circle",
-  "desc": "Items placed around a circle, like the numbers on a clock. Use <strong>circle(ring)</strong>, or <strong>circle(hub)</strong> to put the first item in the centre. Item 1 starts at 12 o'clock; items size themselves from the item count.",
+  "desc": "Items placed around a circle, like the numbers on a clock. Use <strong>circle(ring)</strong>, or <strong>circle(hub)</strong> to put the first item in the centre. <strong>circle(hub-burst)</strong> pins the circle while the page scrolls and sends the ring items out from the hub one by one. Item 1 starts at 12 o'clock; items size themselves from the item count.",
   "layouts": [
     {
       "id": "*",
@@ -81,6 +81,63 @@
           "properties": {
             "--_cs": "var(--layout-circle-hub, max(calc(100cqi - 2 * (var(--_ck) * 100cqi - var(--layout-colmg) * var(--layout-space-unit)) / (1 + var(--_ck)) - 2 * var(--layout-colmg) * var(--layout-space-unit)), 25cqi))",
             "--_cr": "0%"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hub-burst",
+      "description": "circle(hub) as a scroll scene: the ring items start piled on the hub and fly out to the ring one by one while the circle stays pinned",
+      "items": 7,
+      "icon": [
+        { "w": 32, "h": 32, "x": 35, "y": 35, "rx": 15 },
+        { "w": 26, "h": 26, "x": 38, "y": 1, "rx": 12 },
+        { "w": 26, "h": 26, "x": 70.04, "y": 19.5, "rx": 12 },
+        { "w": 26, "h": 26, "x": 58, "y": 46, "rx": 12, "class": "mid" },
+        { "w": 26, "h": 26, "x": 44, "y": 52, "rx": 12, "class": "light" },
+        { "w": 26, "h": 26, "x": 30, "y": 48, "rx": 12, "class": "light" },
+        { "w": 26, "h": 26, "x": 38, "y": 38, "rx": 12, "class": "light" }
+      ],
+      "srcset": "30%",
+      "breakpoints": {
+        "lg": "circle(hub-burst)"
+      },
+      "rules": [
+        {
+          "selector": "&",
+          "properties": {
+            "--_cba": "var(--layout-circle-burst, circle-burst)",
+            "min-block-size": "var(--_cbh)",
+            "view-timeline": "--circle-run"
+          }
+        },
+        {
+          "selector": "*",
+          "properties": {
+            "--_cn": "max(1, sibling-count() - 1)",
+            "--_cp": "calc(sibling-index() - 2)",
+            "--_cbm": "calc(var(--_cbc) - var(--_cs) / 2 - cos(var(--_ca)) * var(--_cr))",
+            "align-self": "start",
+            "inset-block-start": "var(--_cbm)",
+            "inset-inline-start": "auto",
+            "justify-self": "center",
+            "margin-block-start": "var(--_cbm)",
+            "margin-inline-start": "calc(2 * sin(var(--_ca)) * var(--_cr))",
+            "position": "sticky"
+          }
+        },
+        {
+          "selector": ":first-child",
+          "properties": {
+            "--_cs": "var(--layout-circle-hub, max(calc(100cqi - 2 * (var(--_ck) * 100cqi - var(--layout-colmg) * var(--layout-space-unit)) / (1 + var(--_ck)) - 2 * var(--layout-colmg) * var(--layout-space-unit)), 25cqi))",
+            "--_cr": "0%"
+          }
+        },
+        {
+          "selector": ":not(:first-child)",
+          "properties": {
+            "--_cbs": "var(--layout-circle-hub, max(calc(100cqi - 2 * (var(--_ck) * 100cqi - var(--layout-colmg) * var(--layout-space-unit)) / (1 + var(--_ck)) - 2 * var(--layout-colmg) * var(--layout-space-unit)), 25cqi))",
+            "z-index": "calc(sibling-count() - sibling-index() + 1)"
           }
         }
       ]
