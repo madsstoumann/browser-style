@@ -1,10 +1,10 @@
 # 4. The layouts
 
 Every layout token has the form `family(variant)`, like `columns(3)`, `grid(3a)` or
-`bento(6a)`. There are eleven families. Each section below shows one variant, and the matching
+`bento(6a)`. There are twelve families. Each section below shows one variant, and the matching
 demo page shows all of them, with an icon for each.
 
-![One variant of each of the ten layout families: columns, ratio, grid, asymmetrical, bento, lanes, mosaic, stack, circle and auto](assets/layout-layers/L04-families.webp)
+![One variant of each of the twelve layout families: columns, ratio, grid, asymmetrical, bento, lanes, mosaic, stack, conveyor, tilt, circle and auto](assets/layout-layers/L04-families.webp)
 
 | Family | Variants | Use it for | Demo |
 |---|---|---|---|
@@ -18,7 +18,7 @@ demo page shows all of them, with an icon for each.
 | `stack()` | `layers` `pin` `reveal` `seq` `deck` `pan` `depth` | Children layered on top of each other, and scroll-driven scenes | [`stack.html`](https://v4.browser.style/layout/dist/stack.html) |
 | `conveyor()` | `tl-br` `br-tl` `bl-tr` `tr-bl`, plus `flow` | Items gliding along a diagonal as the page scrolls, one at a time in the middle | [`conveyor.html`](https://v4.browser.style/layout/dist/conveyor.html) |
 | `overflow="tilt"` | | A row that turns in 3D as you scroll sideways, the centred item facing you. It is an `overflow` word, so it sits on the `overflow` attribute: see [Carousels](09-carousels.md#a-3d-scroller-tilt) | [`tilt.html`](https://v4.browser.style/layout/dist/tilt.html) |
-| `circle()` | `ring` `hub` | Items around a circle, like the numbers on a clock | [`circle.html`](https://v4.browser.style/layout/dist/circle.html) |
+| `circle()` | `ring` `hub` `hub-burst` | Items around a circle, like the numbers on a clock | [`circle.html`](https://v4.browser.style/layout/dist/circle.html) |
 | `auto()` | `fit` `fill` | As many columns as fit, with no breakpoints needed | [`autofit.html`](https://v4.browser.style/layout/dist/autofit.html) |
 
 The patterned families (`grid`, `bento`, `mosaic`, `asym`) are designed for a certain number
@@ -33,7 +33,7 @@ Equal-width columns, from one to six. Items fill the columns row by row.
 <lay-out md="columns(2)" lg="columns(3)">
 ```
 
-![columns(3): three equal columns](assets/family-columns.png)
+![columns(3): three equal columns](assets/family-columns.jpg)
 
 The columns are truly equal. One item with long, unbreakable content can't push its column
 wider than the others.
@@ -47,7 +47,7 @@ Columns with fixed proportions. `ratio(33:66)` is a classic sidebar and main col
 <lay-out md="columns(2)" lg="ratio(33:66)">
 ```
 
-![ratio(33:66): a narrow column next to a wide one](assets/family-ratio.png)
+![ratio(33:66): a narrow column next to a wide one](assets/family-ratio.jpg)
 
 ## Grid
 
@@ -60,7 +60,7 @@ small ones next to it.
 <lay-out md="columns(3)" lg="grid(3a)">
 ```
 
-![grid(3a): two items side by side, one full-width item below](assets/family-grid.png)
+![grid(3a): two items side by side, one full-width item below](assets/family-grid.jpg)
 
 ## Asymmetrical
 
@@ -72,7 +72,7 @@ teasers.
 <lay-out md="columns(3)" lg="asym(tl-br)">
 ```
 
-![asym(tl-br): three items stepping diagonally](assets/family-asym.png)
+![asym(tl-br): three items stepping diagonally](assets/family-asym.jpg)
 
 ## Bento
 
@@ -83,7 +83,7 @@ layouts work best when you have exactly the number of items in the name.
 <lay-out md="columns(3)" lg="bento(7b)">
 ```
 
-![bento(7b): seven items of mixed sizes with a large lead item](assets/family-bento.png)
+![bento(7b): seven items of mixed sizes with a large lead item](assets/family-bento.jpg)
 
 ## Lanes (masonry)
 
@@ -97,7 +97,7 @@ lane width.
 <lay-out sm="lanes(auto)" lanes-min="12rem">
 ```
 
-![lanes(3): three columns of items with different heights](assets/family-lanes.png)
+![lanes(3): three columns of items with different heights](assets/family-lanes.jpg)
 
 Safari uses native CSS masonry (`display: grid-lanes`). Chrome uses a CSS columns fallback
 that produces the same number of lanes.
@@ -111,7 +111,7 @@ hexagons. They're best used at wide breakpoints, with a simpler layout below.
 <lay-out md="columns(2)" lg="grid(4d)" xl="mosaic(hex)">
 ```
 
-![mosaic(hex): eight hexagons in a honeycomb](assets/family-mosaic.png)
+![mosaic(hex): eight hexagons in a honeycomb](assets/family-mosaic.jpg)
 
 ## Stack
 
@@ -400,6 +400,37 @@ adds space above and below it:
 
 ![circle(hub): a hub in the centre with six items around it](assets/family-circle-hub.png)
 
+`circle(hub-burst)` turns the hub into a scroll scene. The circle pins in the middle of the
+screen, the ring items start in a pile on the hub, and as you scroll they fly out to their
+places one by one, item 1 first:
+
+```html
+<lay-out width="sm" md="circle(hub)" lg="circle(hub-burst)">
+  <div>Hub</div>
+  <div>1</div>
+  …
+</lay-out>
+```
+
+![circle(hub-burst) at four scroll positions: the pile on the hub, item 1 out, four items out, the full ring](assets/family-circle-burst.png)
+
+The circle pins when it reaches the middle of the screen and stays pinned for an extra
+`--layout-circle-pad` of scroll (`100dvh`), and each item gets an equal share of it. Keep the
+circle shorter than the screen, for example with `width="sm"`, so the whole ring fits while
+it is pinned. With reduced motion it is a plain `circle(hub)`. The shipped config builds
+`hub-burst` at `lg` only, so start it there and use `circle(hub)` below it, as in the
+example. To use it at a smaller breakpoint, list `circle(hub-burst)` for that breakpoint in
+your `layout.config.json`. Four more custom properties adjust it:
+
+| Property | What it does | Default |
+|---|---|---|
+| `--layout-circle-pad` | How much scroll the burst takes | `100dvh` |
+| `--layout-circle-hold` | The part of that scroll where the full ring stays pinned at the end | `20dvh` |
+| `--layout-circle-tilt` | How much the items in the pile are rotated | `8deg` |
+| `--layout-circle-burst` | Your own `@keyframes` for the items; `from` is the pile, the ring is the end | `circle-burst` |
+
+Demo: [Hub burst](https://v4.browser.style/layout/dist/circle.html).
+
 Four custom properties adjust it:
 
 | Property | What it does | Default |
@@ -431,13 +462,13 @@ the two look the same.
 <lay-out sm="auto(fit)">
 ```
 
-![auto(fit): three items stretch across the row](assets/family-auto.png)
+![auto(fit): three items stretch across the row](assets/family-auto.jpg)
 
 ```html
 <lay-out sm="auto(fill)">
 ```
 
-![auto(fill): three items keep their column width, the rest of the row stays empty](assets/family-auto-fill.png)
+![auto(fill): three items keep their column width, the rest of the row stays empty](assets/family-auto-fill.jpg)
 
 ## Lining up the rows inside cards: `subgrid`
 

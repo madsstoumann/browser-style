@@ -2364,6 +2364,13 @@
 							"answer": {
 								"type": "text"
 							},
+							"image": {
+								"type": "url",
+								"note": "carousel deck: this question's own frame instead of the quiz media"
+							},
+							"imageAlt": {
+								"type": "string"
+							},
 							"options": {
 								"type": "array",
 								"items": {

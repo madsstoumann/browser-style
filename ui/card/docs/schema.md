@@ -16,13 +16,13 @@
 > scopes, a `<progress>` bar or `<ui-progress-circular>` ring as the visible face).
 
 **Four counts, four different quantities — do not conflate them.** The page carries **74
-cards** with **62 distinct root itemtypes**; a structured-data validator reports **78 items**;
-the renderer knows **59 `schemaType` keys**. Last validated by hand on 2026-08-28, at 62 cards: validator.schema.org reported the 66 items of that revision, and Google's Rich Results Test **73** valid items — more, because it also counts the nested `LocalBusiness`/`Product` entities as items (`open-items.md` § 36). The `BookSeries` card added on 2026-08-29 and the `MovieSeries` card added on 2026-08-31 (and the two `Statement` fact cards added on 2026-12-06, and the two countdown cards, an `Event` and a `SaleEvent`, added on 2026-12-07, and the artwork and the five-card Sport section, also added on 2026-12-07) take the mechanical counts to the numbers above and are **not** yet in either validator's tally: both hosts were unreachable at those sessions (the offline route is the vocabulary dump — see [Types authored markup-first](#types-authored-markup-first)), so their itemprops were checked against the schema.org 30.0 dump instead. Re-run both validators next time they are reachable.
+cards** with **62 distinct root itemtypes**; a structured-data validator reports **79 items**;
+the renderer knows **59 `schemaType` keys**. Last validated by hand on 2026-08-28, at 62 cards: validator.schema.org reported the 66 items of that revision, and Google's Rich Results Test **73** valid items — more, because it also counts the nested `LocalBusiness`/`Product` entities as items (`open-items.md` § 36). The `BookSeries` card added on 2026-08-29 and the `MovieSeries` card added on 2026-08-31 (and the two `Statement` fact cards added on 2026-12-06, and the two countdown cards, an `Event` and a `SaleEvent`, added on 2026-12-07, and the artwork and the five-card Sport section, also added on 2026-12-07, and the Sport quiz deck added on 2026-12-08) take the mechanical counts to the numbers above and are **not** yet in either validator's tally: both hosts were unreachable at those sessions (the offline route is the vocabulary dump — see [Types authored markup-first](#types-authored-markup-first)), so their itemprops were checked against the schema.org 30.0 dump instead. Re-run both validators next time they are reachable.
 
 | Count | What it measures | Reproduce it |
 |---|---|---|
 | **74** | card hosts on the page — `<ui-card>` plus the one `<ui-reveal>` | `grep -oE '<ui-(card\|reveal)[^>]*itemtype="[^"]*"' ui/card/demo/schema.html \| grep -vc 'itemprop='` |
-| **78** | top-level microdata items — **what schema.org's validator reports** | `grep -o '<[a-z-]*[^<>]*itemscope[^<>]*>' ui/card/demo/schema.html \| grep -v 'itemprop=' \| grep -c 'itemtype='` |
+| **79** | top-level microdata items — **what schema.org's validator reports** | `grep -o '<[a-z-]*[^<>]*itemscope[^<>]*>' ui/card/demo/schema.html \| grep -v 'itemprop=' \| grep -c 'itemtype='` |
 | **62** | distinct root `itemtype` values | `grep -oE '<ui-(card\|reveal)[^>]*itemtype="[^"]*"' ui/card/demo/schema.html \| grep -v 'itemprop=' \| grep -o 'itemtype="[^"]*"' \| sort -u \| wc -l` |
 | **59** | `schemaType` keys `render.js` supports (`SCHEMA_TYPES`) | `node -e "import('./ui/card/render.js').then(m => console.log(Object.keys(m.SCHEMA_TYPES).length))"` |
 
@@ -31,10 +31,10 @@ question on the front face, its answer on the flipside, which is what a flashcar
 It counts identically in every column below; only the element differs.
 
 **Items ≠ cards.** A validator counts every *top-level* item — an `itemscope` with no `itemprop`
-of its own — so it sees the 74 cards plus **three items that are not cards**: the standalone
+of its own — so it sees the 74 cards, the two quiz decks (each a `Quiz` on a `<section>`), and **three items that are not cards**: the standalone
 `EmployerAggregateRating` on the job card, the page-level `WebSite` (site identity plus the
 sitelinks-searchbox `potentialAction`, which describes the *site*, not any card on it), and the
-page-trail `BreadcrumbList` on the breadcrumb `<ol>` — 78. Nested scopes (`author` → `Person`,
+page-trail `BreadcrumbList` on the breadcrumb `<ol>` — 79. Nested scopes (`author` → `Person`,
 `offers` → `Offer`, …) are properties of their
 parent, not items, and are not counted. The `grep -c 'itemtype='` on the end of that command is
 load-bearing: without it the page's own `<meta name="description">` is counted too, because its
@@ -1079,6 +1079,10 @@ The Sport section shows what the vocabulary already covers, with one new type:
 
 All five are paired in `schema.compare.js` by id.
 
+Below the cards sits a **quiz deck**: `data/sport-quiz.json`, a `quiz` with the `quiz-steps` preset
+and an image per question ([§ Quiz](#quiz--quiz-three-cards-one-type-different-eligibility)). It is paired as
+`section:Quiz#schema-sport-quiz`.
+
 ### Workout — `ExercisePlan`
 
 A training session or programme. The `specs` part lists Type (`exerciseType`), Duration (`activityDuration`, an ISO 8601 duration), Intensity and How often (`activityFrequency`). The exercises are `hasPart` → `ExercisePlan` rows in an ordered `list`, each with optional `repetitions`, `workload` and `restPeriods`, shown small after the name ("15 reps · 16 kg · rest 30 s"). Google has no rich result for it.
@@ -1233,7 +1237,13 @@ token string — `nav(end) arw(drk)` puts filled arrows and dots inside each sli
 and its bare `gate` token is the one behaviour: the renderer marks the first radio of every question
 `required`, and the token hides every slide after an unanswered one, so the next arrow stays
 natively disabled until the current question is answered
-([carousel.md § gate](./carousel.md)). `quiz-carousel-free` is the same deck without the gate. A
+([carousel.md § gate](./carousel.md)). `quiz-carousel-free` is the same deck without the gate.
+
+`quiz-steps` is the step deck (the Sport section, `data/sport-quiz.json`): one `off(md)` card per
+question, `nav(abv) nav(fine) mrk(stp) mrk(te) arw(drk) gate` on the scroller, and
+`carousel.styles` to ink the band against the page. A question with `image` (and `imageAlt`) gets its
+own frame; questions without one share the quiz media. Each image stays the Quiz's `image`, because
+the frame sits beside the question's fieldset, not inside it. A
 flashcard deck sent through a lay-out preset renders the card with a loud comment — the reveal idiom
 is the accordion's. The page's graded Quiz is the gated deck; the single-card form stays renderable
 (`data/quiz-mc.json`, `stack` preset) and covered by the renderer suite.

@@ -1,0 +1,95 @@
+{
+  "$schema": "../../../cms/baseline/models/card.schema.json",
+  "id": "sport-quiz-1",
+  "model": "card",
+  "meta": {
+    "createdAt": "2026-12-08T12:00:00Z",
+    "updatedAt": "2026-12-08T12:00:00Z",
+    "locale": "en-US",
+    "status": "published",
+    "folder": "Cards/Sport"
+  },
+  "fields": {
+    "internalName": "Demo — Sport quiz (step deck)",
+    "schemaType": "quiz",
+    "preset": {
+      "$ref": "card-preset/quiz-steps"
+    },
+    "eyebrow": "Quiz",
+    "headline": "Sport quiz",
+    "summary": "Three questions about the games on this page, one per slide. Pick an answer to unlock the next question.",
+    "media": [
+      {
+        "mediaType": "image",
+        "src": "/assets/images/sport-match.png",
+        "alt": "Players in red celebrating on the field at night under falling confetti"
+      }
+    ],
+    "details": {
+      "format": "multiple-choice",
+      "subject": "Sport",
+      "cards": [
+        {
+          "question": "How many players does each side have on the field in American football?",
+          "image": "/assets/images/sport-match.png",
+          "imageAlt": "Players in red celebrating on the field at night under falling confetti",
+          "options": [
+            {
+              "text": "Nine"
+            },
+            {
+              "text": "Eleven",
+              "correct": true
+            },
+            {
+              "text": "Twelve"
+            },
+            {
+              "text": "Fifteen"
+            }
+          ]
+        },
+        {
+          "question": "How long is a football match, not counting stoppage time?",
+          "image": "/assets/images/sport-stadium.png",
+          "imageAlt": "An open-air stadium on the waterfront at dusk, its pitch lit, with the city skyline behind",
+          "options": [
+            {
+              "text": "60 minutes"
+            },
+            {
+              "text": "80 minutes"
+            },
+            {
+              "text": "90 minutes",
+              "correct": true
+            },
+            {
+              "text": "120 minutes"
+            }
+          ]
+        },
+        {
+          "question": "How many players does a handball team have on the court, goalkeeper included?",
+          "image": "/assets/images/sport-athlete.png",
+          "imageAlt": "A handball player in navy kit on an empty court, holding a ball against her hip",
+          "options": [
+            {
+              "text": "Five"
+            },
+            {
+              "text": "Six"
+            },
+            {
+              "text": "Seven",
+              "correct": true
+            },
+            {
+              "text": "Eight"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

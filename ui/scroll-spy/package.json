@@ -37,6 +37,6 @@
   },
   "homepage": "https://browser.style/ui/scroll-spy",
   "peerDependencies": {
-    "@browser.style/base": "^2.0.0-next.0"
+    "@browser.style/base": "^2.0.0-next.1"
   }
 }

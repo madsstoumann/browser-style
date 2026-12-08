@@ -104,7 +104,7 @@
     "media": {
       "type": "string",
       "title": "media=",
-      "description": "Media frame tokens: asr(16/9 …), obf(), obp(), hov(), scm, clip … Carousel controls live here too — the ONLY form (no nav=/arrow=/dot= attributes): bare nav (markers + arrows), nav(mrk|arw|blw|abv), arw(arr|sm|lg|xl|sqr|sft|hid|lgt|drk|bare|set|ts…be|blw|abv), mrk(sm|md|lg|xl|pll|hyb|tmb|non|lgt|drk|ts…be|blw|abv), axis(y), auto, auto(4s), loop, stagger. Furniture styling also lives here, as single-value tokens (the CSS matches them by substring, so combine one value per token, not chip(ts red-700)): position chip|sticker|save|play|beacon(ts…be); hue chip|sticker|save|beacon(<hue>-<step>, e.g. red-700, or white | black); sticker shape sticker(sh:burst|sh:spark|sh:sunburst|sh:heart|sh:blob|text|spl|spr) — clip silhouettes use the sh: prefix, custom ones too (sticker(sh:myshape) + inline --ui-sticker-clip-path); chip variant chip(lgt|out) and size chip(sm|lg|xl|2xl); save size save(sm|lg|xl) and disc save(crc|sqr|rnd|non); play size play(sm|lg|xl); beacon face beacon(dts|pll|sld|tck), animation beacon(bln|pls|brt|non), size beacon(xs|sm|md|lg|xl|2xl) and corner beacon(rnd|sqr). The renderer emits the furniture elements from the card's content.furniture object and appends each item's optional style= override after these tokens (a same-axis override replaces the preset's token).",
+      "description": "Media frame tokens: asr(16/9 …), obf(), obp(), hov(), scm, clip … Carousel controls live here too — the ONLY form (no nav=/arrow=/dot= attributes): bare nav (markers + arrows), nav(mrk|arw|blw|abv|fine), arw(arr|sm|lg|xl|sqr|sft|hid|lgt|drk|bare|set|ts…be|blw|abv), mrk(sm|md|lg|xl|pll|hyb|tmb|non|lgt|drk|ts…be|blw|abv), axis(y), auto, auto(4s), loop, stagger. Furniture styling also lives here, as single-value tokens (the CSS matches them by substring, so combine one value per token, not chip(ts red-700)): position chip|sticker|save|play|beacon(ts…be); hue chip|sticker|save|beacon(<hue>-<step>, e.g. red-700, or white | black); sticker shape sticker(sh:burst|sh:spark|sh:sunburst|sh:heart|sh:blob|text|spl|spr) — clip silhouettes use the sh: prefix, custom ones too (sticker(sh:myshape) + inline --ui-sticker-clip-path); chip variant chip(lgt|out) and size chip(sm|lg|xl|2xl); save size save(sm|lg|xl) and disc save(crc|sqr|rnd|non); play size play(sm|lg|xl); beacon face beacon(dts|pll|sld|tck), animation beacon(bln|pls|brt|non), size beacon(xs|sm|md|lg|xl|2xl) and corner beacon(rnd|sqr). The renderer emits the furniture elements from the card's content.furniture object and appends each item's optional style= override after these tokens (a same-axis override replaces the preset's token).",
       "localized": false
     },
     "media-open": {
@@ -190,6 +190,12 @@
           "description": "The lay-out's own control token string — the same media= vocabulary as a card frame: nav(end) puts dots + arrows inside each slide's content end, arw(drk) fills the arrows, and the bare gate token keeps the next arrow disabled until the current slide's question is answered (one required radio per question). Default: nav(end).",
           "localized": false,
           "default": "nav(end)"
+        },
+        "styles": {
+          "type": "object",
+          "title": "Style overrides (scroller)",
+          "description": "CSS custom properties written to the lay-out's style attribute, e.g. { \"--ui-carousel-controls-ink\": \"light-dark(var(--color-blue-800), var(--color-blue-200))\" } to ink band controls against the page rather than the slides. Keys must start with --.",
+          "localized": false
         }
       }
     },

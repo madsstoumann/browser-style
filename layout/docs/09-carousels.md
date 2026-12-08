@@ -45,14 +45,14 @@ in the middle faces you, larger and on top. As you scroll, each item turns to fa
 through the middle, then turns away again.
 
 ```html
-<lay-out overflow="tilt" media="nav">
+<lay-out overflow="tilt" media="nav(arw) nav(fine)">
   <img src="cover-1.jpg" alt="…">
   <img src="cover-2.jpg" alt="…">
   …
 </lay-out>
 ```
 
-![A tilt scroller with arrows and dots: the middle item faces you, the others stand at an angle on both sides](assets/carousel-tilt.jpg)
+![A tilt scroller with arrows: the middle item faces you, the others stand at an angle on both sides](assets/carousel-tilt.jpg)
 
 *Screenshot: [`tilt.html`](https://v4.browser.style/layout/dist/tilt.html), the With controls section.*
 
@@ -80,22 +80,22 @@ breakpoint. From the breakpoint up, the items sit in the layout that breakpoint 
 visible. Eight items as a carousel on phones and tablets, and as a grid on desktops:
 
 ```html
-<lay-out md="columns(2)" lg="grid(4a)" overflow="preview until(lg)">
+<lay-out md="columns(2)" lg="grid(4a)" overflow="preview until(lg)" media="nav(arw)">
 ```
 
 Below `md`, one item and a preview fill the view:
 
-![One item and part of the next](assets/carousel-until-xs.png)
+![One item and part of the next, with arrows to scroll](assets/carousel-until-xs.jpg)
 
 From `md`, two items and a preview:
 
-![Two items and part of a third](assets/carousel-until-md.png)
+![Two items and part of a third, with arrows to scroll](assets/carousel-until-md.jpg)
 
-From `lg`, the `grid(4a)` layout shows all eight:
+From `lg`, the `grid(4a)` layout shows every item: one large tile and three small ones, and the next four repeat the pattern below:
 
-![All eight items in a grid of one large and three small tiles, twice](assets/carousel-until-lg.png)
+![The first four items in grid(4a): one large tile and three small ones](assets/carousel-until-lg.jpg)
 
-*Screenshots: [`overflow.html`](https://v4.browser.style/layout/dist/overflow.html) at 375px, 600px
+*Screenshots: [`overflow.html`](https://v4.browser.style/layout/dist/overflow.html) with `media="nav(arw)"` added, at 375px, 600px
 and 1000px.*
 
 `until()` takes `md`, `lg`, `xl` or `xxl`. At and above it, the
@@ -149,6 +149,7 @@ Controls are set with the `media` attribute, using the same tokens as image caro
 | `nav` | Arrows and dots |
 | `nav(arw)` / `nav(mrk)` | Arrows only, or dots only |
 | `nav(blw)` / `nav(abv)` | Put the controls in their own band below or above the scroller |
+| `nav(fine)` | Show the arrows only for a mouse or trackpad (see below) |
 | `arw(…)` | Arrow style, size and position, such as `arw(bare)`, `arw(lg)` or `arw(bc)` |
 | `mrk(…)` | Dot style, such as pills `mrk(pll)` or thumbnails `mrk(tmb)` |
 | `pages` | One dot per page of items instead of one per item |
@@ -159,6 +160,23 @@ Controls are set with the `media` attribute, using the same tokens as image caro
 <lay-out bleed md="columns(1)" overflow="preview-2xl center"
          media="nav(blw) arw(bare) mrk(pll) pages auto(4s) loop">
 ```
+
+### Arrows for mouse users only: `nav(fine)`
+
+On a phone or tablet, people swipe a carousel, so the arrows only cover the items. Add
+`nav(fine)` next to the other `nav` token, and the arrows show only when a mouse or trackpad
+is available. Dots and thumbnails stay on every device, because they also show where you are.
+
+```html
+<lay-out overflow="tilt" media="nav(arw) nav(fine)">
+```
+
+![The same tilt scroller twice: with arrows for a mouse, without arrows on a touch screen](assets/carousel-fine.png)
+
+*Screenshot: [`tilt.html`](https://v4.browser.style/layout/dist/tilt.html), the With controls section, with a mouse (left) and on a touch screen (right).*
+
+A tablet with a mouse or trackpad attached keeps its arrows. Without `nav(fine)`, the arrows
+show on every device.
 
 [`carousel.html`](https://v4.browser.style/layout/dist/carousel.html) shows every control style. The full token reference is in
 [`ui/card/docs/carousel.md`](../../ui/card/docs/carousel.md).

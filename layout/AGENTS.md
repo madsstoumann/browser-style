@@ -18,7 +18,7 @@ layout/
 ├── core/                 # Core CSS files
 │   ├── base.css          # Base styles
 │   ├── group.css         # <lay-out-group> section-header styles
-│   └── animations.css    # Scroll stacks stack(pin|reveal|seq|deck|pan|depth) + conveyor() + the overflow="tilt" keyframes
+│   └── animations.css    # Scroll stacks stack(pin|reveal|seq|deck|pan|depth) + conveyor() + circle(hub-burst) + the overflow="tilt" keyframes
 ├── layouts/              # Layout JSON definitions
 │   ├── columns.json      # Equal column layouts
 │   ├── grid.json         # Advanced grid patterns
@@ -28,7 +28,7 @@ layout/
 │   ├── ratios.json       # Aspect ratio layouts
 │   ├── autofit.json      # Auto-fit/fill layouts
 │   ├── stack.json        # Overlapping layers + scroll stacks
-│   ├── circle.json       # Items around a circle (circle(ring), circle(hub))
+│   ├── circle.json       # Items around a circle (circle(ring), circle(hub), circle(hub-burst))
 │   ├── conveyor.json     # Scroll-driven diagonal conveyor, four directions
 │   └── lanes.json        # Masonry/lanes layouts (CSS grid-lanes)
 ├── icons/motion/         # Motion icon JSON: none, items (animate=), layout (animate-self=); docs/icons.md
@@ -181,6 +181,7 @@ Demo: `dist/conveyor.html` (source `src/pages/conveyor.html`). User guide: `docs
 ```html
 <lay-out width="sm" md="circle(ring)">...</lay-out>
 <lay-out width="sm" md="circle(hub)">...</lay-out>
+<lay-out width="sm" md="circle(hub)" lg="circle(hub-burst)">...</lay-out>
 ```
 Places the children around a circle, item 1 at 12 o'clock, clockwise (counter-clockwise under `dir="rtl"`, because the offsets are logical). Like `stack()`, the body sits on the wildcard `circle(` needle, so any name works; `hub` is the one reserved name and only overrides three values. Demo: `dist/circle.html` (source `src/pages/circle.html`). User guide: `docs/04-layouts.md` § Circle.
 
@@ -193,7 +194,8 @@ How it works (`layouts/circle.json`):
 - `--_cn`, `--_cp`, `--_ca`, `--_ck`, `--_cs`, `--_cr` are `@property`-registered, non-inheriting, at the top of `core/base.css`. **Keep them registered.** An unregistered property holding `sibling-count()` is substituted as text, so every property reading it counts the siblings again; registering them counted once per item and cut first render from 406 to 226 ms on a 3,600-item stress page (Chromium 158). The trig itself cost about 30 ms of that. `translate` was rejected (its percentages are the item's own size, so non-square items land wrong) and `offset-path: circle()` too (starts at 3 o'clock in Chromium, and doubles resize cost).
 - Knobs: `--layout-circle-start` (angle, default `0turn`), `--layout-circle-item` (fixed size), `--layout-circle-ratio` (item aspect ratio, default `1`; `auto` for text labels), `--layout-circle-hub` (hub size). Custom properties, not attributes, so nothing goes through typed `attr()` or the Safari polyfill.
 - `sibling-index()`/`sibling-count()`: Chrome 138, Safari 26.2, Firefox 154, inside the support baseline, so there is no fallback. Hidden children (`display: none`, `<template>`) still count and leave a gap on the ring.
-- **One-way, like `subgrid`.** The child rule sets `position`, insets, `inline-size`, `aspect-ratio` and `place-self`, which the per-breakpoint reset does not clear, and `@media (min-width)` keeps the rule matching at larger widths. `md="circle(ring)" lg="grid(3a)"` therefore stays circular at `lg`. Generated at `xs`, `md` and `lg` in the shipped config.
+- **`circle(hub-burst)`** (2026-12-08): `circle(hub)` as a scroll scene, built like the scroll stacks. Per breakpoint (`circle.json`): the container takes `view-timeline: --circle-run` and the keyframe switch `--_cba`; `::before` becomes `100cqi + --_cbp` tall (the runway). Every child is `position: sticky; align-self: start; justify-self: center`, and the ring offset moves from the insets into margins: `margin-block-start: --_cbm` (`50cqi − s/2 − cos(a) × R`), `margin-block-end: 100cqi − --_cbm − s` (every item's margin box is the full 100cqi ring box, so they all reach the end of the runway together; without it the sticky constraint flattened the ring into a row on the way out, Mads 2026-12-08), `inset-block-start: --_cbm + --_cbd` (`--_cbd = max(0px, 50dvh − 50cqi)`: the same extra for every item, so the ring arrives and pins intact, centred in the viewport), `margin-inline-start: 2 × sin(a) × R` (a centred box moves by half its margin; logical, so it mirrors). Repeats hub's `--_cn`/`--_cp`/first-child values, because `[md*="circle(hub)"]` does not match `circle(hub-burst)`. Ring items carry `--_cbs` (the hub size) and `z-index: n − i + 1` (item 1 on top of the pile). Once (`core/animations.css`): `--_cba: none`, `--_cbp: 0px`, `--_cbx` (±1); only under `prefers-reduced-motion: no-preference` and `@supports (animation-timeline: view())` does the runway become `--layout-circle-pad` and the ring items get `animation: var(--_cba)` over `cover calc(100dvh − --_cbd + cp/cn × (pad − hold))` → `… (cp + 1)/cn …` (the pinned stretch in `cover` lengths). So reduced motion or no scroll timelines give a plain hub. Keyframe `circle-burst`: `from` only (the ring is the underlying value): `translate` back to the centre, `scale: var(--_cbs) / var(--_cs)` (typed division; where it is unsupported the declaration drops and the pile is item-sized), `rotate: sin(i × 137.5deg) × tilt`. `translate` is physical, so `--_cbx` is a local `:dir(rtl)` sign: base's resolver only has keywords (`--_dir-s/-e`), see § Scroll stacks on `pan`. Knobs: `--layout-circle-pad` (`100dvh`), `-hold` (`20dvh`), `-tilt` (`8deg`), `-burst` (keyframe name). Config (Mads, 2026-12-08): built at `lg` only; `xs` and `md` list `{ "circle": ["circle(*)", "circle(hub)"] }` (variant ids carry the prefix, and the wildcard is `circle(*)`). Cost at lg only: +1.7 KB `layout.min.css`. Chromium-verified (LTR, RTL, reduced motion, entry, exit); WebKit unverified, as for the stacks.
+- **One-way, like `subgrid`.** The child rule sets `position`, insets, `inline-size`, `aspect-ratio` and `place-self`, which the per-breakpoint reset does not clear, and `@media (min-width)` keeps the rule matching at larger widths. `md="circle(ring)" lg="grid(3a)"` therefore stays circular at `lg`. Generated at `xs`, `md` and `lg` in the shipped config (`hub-burst` at `lg` only).
 
 ### Breakpoint Spacing Tokens
 
@@ -326,7 +328,7 @@ from individual attributes into the `media=` token attribute**: the `nav`, `arro
 ```
 
 - **Shared vocabulary** with `<ui-media>` (styles in `ui/carousel/carousel.css`): bare
-  `nav`, `nav(mrk|arw|blw|abv)`,
+  `nav`, `nav(mrk|arw|blw|abv)`, `nav(fine)` (arrows only where `any-pointer: fine`),
   `arw(arr|sm|lg|xl|sqr|sft|hid|lgt|drk|bare|set|rev|ts|tc|te|cs|cc|bs|bc|be|blw|abv)`,
   `mrk(sm|md|lg|xl|pll|hyb|tmb|bar|lbl|non|lgt|drk|ts…be|blw|abv)`, `tmb(<ratio>)`,
   `pages` (bare token, `~=` matched), `auto` / `auto(4s)` and `loop`. `loop`/`auto` are
@@ -953,7 +955,7 @@ Each layout file follows this structure:
 `conveyor(tl-br)`, `conveyor(br-tl)`, `conveyor(bl-tr)`, `conveyor(tr-bl)` — scroll-driven, the band sticks while items glide along a diagonal from the first corner to the second. `conveyor(flow)` lets the band scroll with the page.
 
 ### Circle (any name, plus `hub`)
-`circle(<name>)` — items around a circle, item 1 at 12 o'clock (`circle(ring)` is the documented name). `circle(hub)` puts the first child in the centre.
+`circle(<name>)` — items around a circle, item 1 at 12 o'clock (`circle(ring)` is the documented name). `circle(hub)` puts the first child in the centre; `circle(hub-burst)` pins it and sends the ring items out from a pile on the hub while the page scrolls.
 
 ## File Structure (Detailed)
 
@@ -977,7 +979,7 @@ layout/
 │   ├── ratios.json       # Ratio-based (9 variants)
 │   ├── autofit.json      # Auto-fit/fill (2 variants)
 │   ├── stack.json        # Overlapping layers (stack(<name>)) + scroll stacks
-│   ├── circle.json       # Items around a circle (circle(ring), circle(hub))
+│   ├── circle.json       # Items around a circle (circle(ring), circle(hub), circle(hub-burst))
 │   ├── conveyor.json     # Scroll-driven diagonal conveyor (4 variants + flow)
 │   └── lanes.json        # Masonry/lanes (6 variants)
 ├── icons/motion/         # Motion icons: none.json, items.json, layout.json (docs/icons.md)

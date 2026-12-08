@@ -198,7 +198,8 @@ every chip option, such as `theme="green-200"`:
 In an `options` list of radio buttons, each option can carry a verdict chip with
 `data-verdict="correct"` or `"wrong"`. The chips stay hidden until the reader picks an
 option, and then only the chosen option shows its verdict, all in CSS. See the
-[quiz demo](https://v4.browser.style/ui/card/demo/schema.quiz.html) and
+[quiz demo](https://v4.browser.style/ui/card/demo/schema.quiz.html), the step deck in the
+[Sport section](https://v4.browser.style/ui/card/demo/schema.html#schema-sport-quiz) and
 [content.md § Options](content.md#options--quiz-grading-is-css-only).
 
 ## Four type groups

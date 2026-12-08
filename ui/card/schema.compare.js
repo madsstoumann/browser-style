@@ -27,7 +27,7 @@
  *                          of the same machine block extract identically and a diff
  *                          between them is a false positive. Visible nodes keep their
  *                          order, where sequence is the reading order and does matter.
- *   H3  identity           id= / data-view= on the <ui-card> root are page-authoring
+ *   H3  identity           id= / data-view= on the card root (or a deck's <section>) are page-authoring
  *                          hooks — anchor targets, view-transition names, and the
  *                          selector this script uses to tell two cards of one type
  *                          apart. Both are dropped on the root; data-view is dropped
@@ -64,6 +64,8 @@ const PAIRS = [
 	/* the third Quiz shape: one flashcard as a <ui-reveal> flip card, question front,
 	   answer back — the page's only reveal, so the host name is the disambiguator */
 	['ui-reveal:Quiz', 'ui/card/data/quiz-flashcard.json'],
+	/* the sport step deck — the page's second Quiz <section>, keyed by id */
+	['section:Quiz#schema-sport-quiz', 'ui/card/data/sport-quiz.json'],
 	/* pairable since the visible ISBN dropped its U+2060 word joiners (docs/schema.md § Book):
 	   the two sides used to spell the same ISBN differently and could never match */
 	/* paired when the popover mode landed — the outer Steps wrapper renders as a
@@ -223,7 +225,7 @@ function hoistMedia(tree) {
 const ROOT_IDENTITY = new Set(['id', 'data-view']);
 function dropRootIdentity(tree) {
 	walk(tree, (n) => {
-		if (n.tag === 'ui-card' || n.tag === 'ui-reveal') n.attrs = n.attrs.filter(([k]) => !ROOT_IDENTITY.has(k));
+		if (n.tag === 'ui-card' || n.tag === 'ui-reveal' || (n.tag === 'section' && hasAttr(n, 'itemscope'))) n.attrs = n.attrs.filter(([k]) => !ROOT_IDENTITY.has(k));
 		else n.attrs = n.attrs?.filter(([k]) => k !== 'data-view') ?? n.attrs;
 	});
 	return tree;

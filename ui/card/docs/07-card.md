@@ -22,6 +22,7 @@ it arranges the media area and the text area inside `<cq-box>`. Its own attribut
 | `row` | Media at the start, text at the end |
 | `row-r` | Text at the start, media at the end |
 | `ovr()` | Text over the media. See [Text over media](09-overlay-and-themes.md) |
+| `off()` | Media and text staggered and overlapping. See [Offset](#offset) |
 | `vis(media)`, `vis(content)` | Only one of the two areas: a picture card, or a text-only card |
 
 ![The same card in six arrangements: media above, media below, media at the start, media at the end, text over media, and text only](assets/card-layers/C05-arrangements.webp)
@@ -46,6 +47,28 @@ The first number is the column at the start, so in `row-r` it is the text.
 
 In a row card the frame stretches to the height of the text. Add `hug` to `media=` when the
 frame should keep its own aspect ratio instead.
+
+### Offset
+
+`off()` staggers the media and the text so they overlap. On a narrow card the image sits
+above and the text panel below, pulled toward the end; in a row the second part moves down.
+Add it to any arrangement:
+
+```html
+<ui-card variant="col md:row-r off(md)" theme="blue-950 dark" media="asr(4/3)">
+```
+
+| Token | Effect |
+|---|---|
+| `off(sm)` `off(md)` `off(lg)` | How far the parts shift and overlap |
+| `off(txt)` | The text panel sits on top of the media |
+
+The text area gets the card's background, so `theme=` colours the panel, and the media sits
+on top unless you add `off(txt)`.
+
+![A quiz card with the offset arrangement: the question panel at the start and a stadium photo lower at the end, overlapping it](assets/guide/offset.jpg)
+
+![The same quiz card on a phone: the photo above, the question panel below and shifted to the end](assets/guide/offset-mobile.jpg)
 
 ## Corners, shadow and border
 

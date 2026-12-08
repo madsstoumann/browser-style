@@ -118,6 +118,26 @@
 		}
 	}
 
+	/* circle(hub-burst): ring items leave a pile on the hub while the circle is pinned; a plain hub without motion. Docs: docs/04-layouts.md § Circle */
+	:where([xs*="circle(hub-burst)"], [sm*="circle(hub-burst)"], [md*="circle(hub-burst)"], [lg*="circle(hub-burst)"], [xl*="circle(hub-burst)"], [xxl*="circle(hub-burst)"]) {
+		--_cba: none;
+		--_cbp: 0px;
+		--_cbx: 1;
+		&:dir(rtl) { --_cbx: -1; }
+		@media (prefers-reduced-motion: no-preference) {
+		@supports (animation-timeline: view()) {
+			--_cbp: var(--layout-circle-pad, 100dvh);
+			& > :not(:first-child) {
+				animation: var(--_cba) linear both;
+				animation-timeline: --circle-run;
+				animation-range:
+					cover calc(100dvh - var(--_cbd) + var(--_cp) / var(--_cn) * (var(--_cbp) - var(--layout-circle-hold, 20dvh)))
+					cover calc(100dvh - var(--_cbd) + (var(--_cp) + 1) / var(--_cn) * (var(--_cbp) - var(--layout-circle-hold, 20dvh)));
+			}
+		}
+		}
+	}
+
 	@keyframes stack-seq { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
 	@keyframes stack-recede {
 		to {
@@ -144,6 +164,13 @@
 	}
 	@keyframes conveyor-pin { to { translate: 0 var(--_cvr); } }
 	@keyframes conveyor-band { to { translate: 0 calc(100% - var(--_cvb)); } }
+	@keyframes circle-burst {
+		from {
+			rotate: calc(sin((var(--_cp) + 1) * 137.5deg) * var(--layout-circle-tilt, 8deg));
+			scale: calc(var(--_cbs) / var(--_cs));
+			translate: calc(-1 * var(--_cbx) * sin(var(--_ca)) * var(--_cr)) calc(cos(var(--_ca)) * var(--_cr));
+		}
+	}
 	@keyframes layout-tilt {
 		0% { transform: translateX(calc(var(--_ts) * var(--layout-tilt-gap, 0.4))) perspective(calc(var(--_ts) * var(--layout-tilt-depth, 4))) rotateY(calc(-1 * var(--layout-tilt-angle, 60deg))); scroll-margin-inline: var(--_tm) 0px; z-index: 0; }
 		45%, 55% { transform: translateX(0px) perspective(calc(var(--_ts) * var(--layout-tilt-depth, 4))) rotateY(0deg) translateZ(var(--layout-tilt-lift, 4rem)); scroll-margin-inline: 0px 0px; z-index: 1; }

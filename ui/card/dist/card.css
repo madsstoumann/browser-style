@@ -1118,7 +1118,7 @@
     box-sizing: content-box;
   }
   @supports (scroll-marker-group: after) {
-    ui-media:where(:is([media*=nav]:not([media*="nav("]), [media*="nav(mrk)"], [media*="nav(arw)"], [media*="nav(blw)"], [media*="nav(abv)"]), :is(ui-card, ui-reveal):is([media*=nav]:not([media*="nav("]), [media*="nav(mrk)"], [media*="nav(arw)"], [media*="nav(blw)"], [media*="nav(abv)"]) *) {
+    ui-media:where(:is([media~=nav], [media*="nav(mrk)"], [media*="nav(arw)"], [media*="nav(blw)"], [media*="nav(abv)"]), :is(ui-card, ui-reveal):is([media~=nav], [media*="nav(mrk)"], [media*="nav(arw)"], [media*="nav(blw)"], [media*="nav(abv)"]) *) {
       scrollbar-width: none;
     }
   }
@@ -4129,6 +4129,163 @@ ui-media[popover] > ui-carousel-controls:not(:where([data-media~=nav], [data-med
     :where([media~="lg:asr(21/9)"]) :is(cq-box, summary),
     :where(ui-media[media~="lg:asr(21/9)"]) {
       --ui-media-ar: 21 / 9;
+    }
+  }
+  :where([variant~="off(sm)"]) {
+    --_ofs: var(--ui-card-off-shift, var(--spacing-md));
+    --_ofo: var(--ui-card-off-overlap, var(--spacing-xl));
+  }
+  :where([variant~="off(md)"]) {
+    --_ofs: var(--ui-card-off-shift, var(--spacing-lg));
+    --_ofo: var(--ui-card-off-overlap, 4rem);
+  }
+  :where([variant~="off(lg)"]) {
+    --_ofs: var(--ui-card-off-shift, var(--spacing-2xl));
+    --_ofo: var(--ui-card-off-overlap, 8rem);
+  }
+  :where([variant~="off(txt)"]) {
+    --_omt: 0;
+  }
+  :where([variant~="off(sm)"], [variant~="off(md)"], [variant~="off(lg)"]) {
+    --_oc: var(--_ofs) minmax(0, 1fr) var(--_ofs);
+    --_or: auto var(--_ofo) 1fr;
+    --_om: 1 / 1 / 3 / 3;
+    --_ot: 2 / 2 / 4 / 4;
+    --_obs: 1;
+    --_obe: 0;
+    --_ois: 0;
+    --_oie: 0;
+    background: none;
+    box-shadow: none;
+    overflow: visible;
+  }
+  :where([variant~="off(sm)"], [variant~="off(md)"], [variant~="off(lg)"]):where([variant~=col-r]) {
+    --_om: 2 / 2 / 4 / 4;
+    --_ot: 1 / 1 / 3 / 3;
+    --_obs: 0;
+    --_obe: 1;
+  }
+  :where([variant~="off(sm)"], [variant~="off(md)"], [variant~="off(lg)"]):where([variant~=row]) {
+    --_oc: minmax(0, 1fr) var(--_ofo) minmax(0, 1fr);
+    --_or: var(--_ofs) 1fr var(--_ofs);
+    --_om: 1 / 1 / 3 / 3;
+    --_ot: 2 / 2 / 4 / 4;
+    --_obs: 0;
+    --_ois: 1;
+  }
+  :where([variant~="off(sm)"], [variant~="off(md)"], [variant~="off(lg)"]):where([variant~=row-r]) {
+    --_oc: minmax(0, 1fr) var(--_ofo) minmax(0, 1fr);
+    --_or: var(--_ofs) 1fr var(--_ofs);
+    --_om: 2 / 2 / 4 / 4;
+    --_ot: 1 / 1 / 3 / 3;
+    --_obs: 0;
+    --_oie: 1;
+  }
+  :where(ui-card):where([variant~="off(sm)"], [variant~="off(md)"], [variant~="off(lg)"]) > cq-box {
+    grid-template-columns: var(--_oc);
+    grid-template-rows: var(--_or);
+    > ui-media {
+      border-radius: var(--ui-card-radius);
+      box-shadow: var(--ui-card-off-shadow, none);
+      grid-area: var(--_om);
+      overflow: hidden;
+      z-index: var(--_omt, 1);
+    }
+    > ui-content {
+      --_oco: calc(var(--_ofo) * var(--_omt, 1));
+      background: var(--ui-card-bg);
+      border-radius: var(--ui-card-radius);
+      box-shadow: var(--ui-card-off-shadow, none);
+      grid-area: var(--_ot);
+      z-index: calc(1 - var(--_omt, 1));
+      padding-block-start: calc(var(--ui-content-pbs, var(--ui-content-pb, var(--ui-content-p, var(--spacing-md)))) + var(--_obs) * var(--_oco));
+      padding-block-end: calc(var(--_pbe) * (1 + var(--ui-carousel-nav-end, 0)) + var(--ui-carousel-nav-end, 0) * var(--ui-carousel-arrow-size, 2.25rem) + var(--_obe) * var(--_oco));
+      padding-inline-start: calc(var(--ui-content-pis, var(--ui-content-pi, var(--ui-content-p, var(--spacing-md)))) + var(--_ois) * var(--_oco));
+      padding-inline-end: calc(var(--ui-content-pie, var(--ui-content-pi, var(--ui-content-p, var(--spacing-md)))) + var(--_oie) * var(--_oco));
+    }
+  }
+  @container bs-card (inline-size >= 25rem) {
+    :where([variant~="md:col"]) cq-box {
+      --_oc: var(--_ofs) minmax(0, 1fr) var(--_ofs);
+      --_or: auto var(--_ofo) 1fr;
+      --_om: 1 / 1 / 3 / 3;
+      --_ot: 2 / 2 / 4 / 4;
+      --_obs: 1;
+      --_obe: 0;
+      --_ois: 0;
+      --_oie: 0;
+    }
+    :where([variant~="md:col-r"]) cq-box {
+      --_oc: var(--_ofs) minmax(0, 1fr) var(--_ofs);
+      --_or: auto var(--_ofo) 1fr;
+      --_om: 2 / 2 / 4 / 4;
+      --_ot: 1 / 1 / 3 / 3;
+      --_obs: 0;
+      --_obe: 1;
+      --_ois: 0;
+      --_oie: 0;
+    }
+    :where([variant~="md:row"]) cq-box {
+      --_oc: minmax(0, 1fr) var(--_ofo) minmax(0, 1fr);
+      --_or: var(--_ofs) 1fr var(--_ofs);
+      --_om: 1 / 1 / 3 / 3;
+      --_ot: 2 / 2 / 4 / 4;
+      --_obs: 0;
+      --_obe: 0;
+      --_ois: 1;
+      --_oie: 0;
+    }
+    :where([variant~="md:row-r"]) cq-box {
+      --_oc: minmax(0, 1fr) var(--_ofo) minmax(0, 1fr);
+      --_or: var(--_ofs) 1fr var(--_ofs);
+      --_om: 2 / 2 / 4 / 4;
+      --_ot: 1 / 1 / 3 / 3;
+      --_obs: 0;
+      --_obe: 0;
+      --_ois: 0;
+      --_oie: 1;
+    }
+  }
+  @container bs-card (inline-size >= 44rem) {
+    :where([variant~="lg:col"]) cq-box {
+      --_oc: var(--_ofs) minmax(0, 1fr) var(--_ofs);
+      --_or: auto var(--_ofo) 1fr;
+      --_om: 1 / 1 / 3 / 3;
+      --_ot: 2 / 2 / 4 / 4;
+      --_obs: 1;
+      --_obe: 0;
+      --_ois: 0;
+      --_oie: 0;
+    }
+    :where([variant~="lg:col-r"]) cq-box {
+      --_oc: var(--_ofs) minmax(0, 1fr) var(--_ofs);
+      --_or: auto var(--_ofo) 1fr;
+      --_om: 2 / 2 / 4 / 4;
+      --_ot: 1 / 1 / 3 / 3;
+      --_obs: 0;
+      --_obe: 1;
+      --_ois: 0;
+      --_oie: 0;
+    }
+    :where([variant~="lg:row"]) cq-box {
+      --_oc: minmax(0, 1fr) var(--_ofo) minmax(0, 1fr);
+      --_or: var(--_ofs) 1fr var(--_ofs);
+      --_om: 1 / 1 / 3 / 3;
+      --_ot: 2 / 2 / 4 / 4;
+      --_obs: 0;
+      --_obe: 0;
+      --_ois: 1;
+      --_oie: 0;
+    }
+    :where([variant~="lg:row-r"]) cq-box {
+      --_oc: minmax(0, 1fr) var(--_ofo) minmax(0, 1fr);
+      --_or: var(--_ofs) 1fr var(--_ofs);
+      --_om: 2 / 2 / 4 / 4;
+      --_ot: 1 / 1 / 3 / 3;
+      --_obs: 0;
+      --_obe: 0;
+      --_ois: 0;
+      --_oie: 1;
     }
   }
 }

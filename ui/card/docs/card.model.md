@@ -905,7 +905,7 @@ card scrolls into view; a preset with `parts.stat: "still"` shows it without cou
 | `format` | select | select | QUIZ_FORMATS · falls back to flashcard |
 | `subject` | string | text |  |
 | `pace` | string | text |  |
-| `cards` | array | repeater | {question, answer, options} |
+| `cards` | array | repeater | {question, answer, image, imageAlt, options} |
 <!-- /details -->
 
 ### `service` — Service
@@ -1342,12 +1342,12 @@ is live. One value per token instance — `chip(ts) chip(red-700)`, never `chip(
 | `vid()` | **mode** | cc pip fls | — |
 | `vid()` | **size** | sm md lg xl | — |
 | `load()` | **mode** | eager lazy | — |
-| `nav()` | **mode** | mrk arw blw abv end non | — |
+| `nav()` | **mode** | mrk arw blw abv end non fine | — |
 | `arw()` | **variant** | arr bare sqr sft lgt drk hid rev set | — |
 | `arw()` | **size** | sm lg xl | — |
 | `arw()` | **pos** | ts tc te cs cc bs bc be | — |
 | `arw()` | **mode** | blw abv out | — |
-| `mrk()` | **variant** | pll hyb bar tmb tml rail non lgt drk sbr lbl dyn | — |
+| `mrk()` | **variant** | pll hyb bar stp tmb tml rail non lgt drk sbr lbl dyn | — |
 | `mrk()` | **size** | sm md lg xl | — |
 | `mrk()` | **pos** | ts tc te cs cc ce bs bc be | — |
 | `mrk()` | **mode** | blw abv | — |
@@ -1380,6 +1380,8 @@ is live. One value per token instance — `chip(ts) chip(red-700)`, never `chip(
 | `spl()` | **ratio** | 1/1 1/2 2/1 1/3 3/1 | — |
 | `vis()` | **value** | media content | — |
 | `ovr()` | **pos** | ts tc te cs cc ce bs bc be | — |
+| `off()` | **size** | sm md lg | — |
+| `off()` | **flag** | txt | — |
 | `flp()` | **pos** | top btm lft rgt | — |
 | `sld()` | **pos** | top btm lft rgt | — |
 | `grw()` | **pos** | ts te bs be | — |

@@ -65,6 +65,7 @@ marks which sets an editor needs first.
 | Legibility | `scm` `pnl(sld)` glass | Text on media |
 | Fade strength, Fade reach | `scm(shr … sld)`, `scm(sm … xl)` | Legibility is Fade |
 | Split | `spl()` | Media left, Media right |
+| Offset | `off()` | Stacked, Text first, Media left, Media right |
 | Media aspect | `asr()` | Stacked, Text first, Text on media, Media only |
 | Text alignment | `tal()` | Stacked, Text first, Text only |
 | Text size, Text width | `scl()`, `wid()` | any layout with text |

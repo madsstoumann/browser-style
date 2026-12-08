@@ -75,9 +75,9 @@ inventory cannot drift from the CSS. The prose tables under it explain what the 
 <!-- tokens:summary attr=media stems=nav,arw,mrk,tmb,axis,auto,ani,crd,load,clip,loop,stagger,pages -->
 | token | axis | args | aliases | bare | writes | md:/lg: | deprecated |
 |---|---|---|---|---|---|---|---|
-| `nav()` | carousel | **mode** mrk arw blw abv end non | — | yes | --ui-media-bg --ui-carousel-* | — | — |
+| `nav()` | carousel | **mode** mrk arw blw abv end non fine | — | yes | --ui-media-bg --ui-carousel-* | — | — |
 | `arw()` | arrows | **variant** arr bare sqr sft lgt drk hid rev set · **size** sm lg xl · **pos** ts tc te cs cc bs bc be · **mode** blw abv out | — | — | --ui-carousel-arrow-glyph --ui-carousel-arrow-size --ui-carousel-arrow-radius --ui-carousel-arrow-bg --ui-carousel-arrow-bg-hover --ui-carousel-arrow-color --ui-carousel-arrow-color-hover --ui-carousel-arrow-ink --ui-carousel-arrow-ink-hover --ui-carousel-arrow-plate --ui-carousel-arrow-plate-hover --ui-carousel-arrow-shadow --ui-carousel-arrow-hover-ring --ui-carousel-arrow-nudge --ui-carousel-arrow-disabled-opacity --ui-carousel-arrow-top --_arw-rot --_arw-scale | — | — |
-| `mrk()` | markers | **variant** pll hyb bar tmb tml rail non lgt drk sbr lbl dyn · **size** sm md lg xl · **pos** ts tc te cs cc ce bs bc be · **mode** blw abv | — | — | --ui-carousel-marker-size --ui-carousel-marker-bg --ui-carousel-marker-active --ui-carousel-marker-inset --ui-carousel-pill-width --ui-carousel-pill-height --ui-carousel-pill-track --ui-carousel-pill-fill --ui-carousel-thumb-size --ui-carousel-bar-* --ui-carousel-band --ui-carousel-rail --ui-carousel-sbr-* --ui-carousel-label-* --ui-carousel-tml-* --ui-carousel-dyn-* | — | — |
+| `mrk()` | markers | **variant** pll hyb bar stp tmb tml rail non lgt drk sbr lbl dyn · **size** sm md lg xl · **pos** ts tc te cs cc ce bs bc be · **mode** blw abv | — | — | --ui-carousel-band --ui-carousel-bar-* --ui-carousel-dyn-* --ui-carousel-label-* --ui-carousel-marker-active --ui-carousel-marker-bg --ui-carousel-marker-inset --ui-carousel-marker-size --ui-carousel-pill-fill --ui-carousel-pill-height --ui-carousel-pill-track --ui-carousel-pill-width --ui-carousel-rail --ui-carousel-sbr-* --ui-carousel-stp-gap --ui-carousel-stp-width --ui-carousel-thumb-size --ui-carousel-tml-* | — | — |
 | `tmb()` | thumbs | **ratio** 1/1 4/3 3/4 16/9 3/2 2/3 | — | — | --ui-carousel-thumb-ratio --ui-carousel-thumb-ratio-n | — | — |
 | `axis()` | carousel | **value** y | — | — | — | — | — |
 | `auto()` | carousel | **value** &lt;n&gt; &lt;n&gt;s &lt;n&gt;ms | — | yes | --ui-carousel-autoplay --ui-carousel-play-state --ui-carousel-thumb-timer-name --_play-block --_play-inline --_play-justify --_play-size | — | — |
@@ -101,7 +101,8 @@ inventory cannot drift from the CSS. The prose tables under it explain what the 
 | `nav(abv)` | Markers + arrows in a reserved **band above** the media (mirror of `nav(blw)`) |
 | `gate` | **Scroller-deck gate** — `<lay-out overflow>` only, bare whole-token. Every slide after one holding an `:invalid` control is hidden, so the scroller ends at the current slide and the next arrow stays natively disabled until it validates (one `required` control per slide is what it keys on; the card renderer's `quiz-carousel` preset supplies it). Dots grow as slides unlock |
 | `nav(end)` | Markers + arrows **inside the slides' content column**, at its end — `<lay-out overflow>` only. Every `<ui-content>` in the scroller grows its `padding-block-end` to *pbe · control row · pbe*, so the column's own end padding repeats above and below the controls; arrows align to the content's inline padding. Band ink (currentColor) — add `arw(drk)` for filled discs, `arw(sqr)`/`arw(sft)` for shape. Author the `content=` padding on the lay-out, not on a slide (the row reads it on the host). The scroller keeps `--ui-carousel-nav-end-room` (2.5rem) below the cards so their shadow is not clipped |
-| `nav(non)` | **Scroller only, no controls** — a bare swipe carousel. The parenthesised arg suppresses the bare-`nav` needle (so neither dots nor arrows are declared) while the `nav` substring still enables the scroll-snap scroller |
+| `nav(non)` | **Scroller only, no controls** — a bare swipe carousel. Written alone, it adds no control needle (so neither dots nor arrows are declared) while the `nav` substring still enables the scroll-snap scroller |
+| `nav(fine)` | **Arrows on fine pointers only** — a modifier, added next to another `nav` form (`media="nav nav(fine)"`, `"nav(arw) nav(fine)"`). Inside `@media not (any-pointer: fine)` the arrows get `display: none`, so touch-only phones and tablets swipe instead. Dots, thumbnails and bands stay. `any-pointer` keeps the arrows on a tablet with a mouse or trackpad attached. The Safari polyfill hides its `[data-nav]` buttons with the same query |
 
 ### `axis()` — scroll direction
 
@@ -272,10 +273,11 @@ Contract and limits (ui-media context):
 | `media=` token | Result |
 |----------------|--------|
 | *(default)* | Circular dots (no token needed) |
-| `mrk(pll)` | Rounded-rect pills; the active pill **fills L→R** over the autoplay duration as a timer hint |
-| `mrk(hyb)` | **Hybrid** — markers stay circle dots; the active one morphs into a pill and runs the same fill timer as `mrk(pll)` |
+| `mrk(pll)` | Rounded-rect pills. With `auto`/`auto()` the active pill **fills L→R** over the autoplay duration as a timer; without autoplay it is solid |
+| `mrk(hyb)` | **Hybrid** — markers stay circle dots; the active one morphs into a pill (with the same timer as `mrk(pll)` under autoplay) |
+| `mrk(stp)` | **Step markers** — one segment per slide, filled up to the current one (`2 of 5` reads as two filled segments). Progress only; see [Step markers](#step-markers--mrkstp) |
 | `mrk(bar)` | **Thin styled scrollbar** — one continuous hairline track spanning the container; the current slide's stretch renders thicker in the active ink (the thumb, 1/N of the width). Click-to-jump + keyboard-navigable. See [Styled scrollbar](#styled-scrollbar--mrkbar) |
-| `mrk(lgt)` `mrk(drk)` | Ink — light / dark (`bg` + active). Bands don't need either: they ink themselves (see [Automatic band ink](#automatic-band-ink)) |
+| `mrk(lgt)` `mrk(drk)` | Ink — light / dark, for dots and the bar (`bg` + active) and for pills and steps (track + fill). Bands ink themselves from the surface (see [Automatic band ink](#automatic-band-ink)); use these when the slides set another text colour, as a dark-themed card on a light page does |
 | `mrk(sm)` `mrk(md)` `mrk(lg)` `mrk(xl)` | Size (`md` = default) — one scale for dots, pills **and** thumbnails, so `mrk(tmb) mrk(lg)` = large thumbnails. With `mrk(bar)` the scale sets the bar **width** instead: 33% · 50% · 75% (`lg` = default) · 100% |
 | **In a band** — `mrk(bs/bc/be)` (below) · `mrk(ts/tc/te)` (above) | **Position within a band** — the row is locked by `nav(blw)`/`nav(abv)`, so the cell's inline letter aligns the markers: start / center (default) / end. Start/end clear the arrow on that side (or the `arw(set)` pair). |
 | `mrk(bc)` | `axis(y)`: dots centered at the **bottom** (e.g. with a pill timer) |
@@ -348,6 +350,49 @@ Net effect per bundle — furniture and arrow agree in every one:
 the derived values — they are declared after this binding in the component sheets. While a
 lightbox is **open**, the close button ignores all of it and pins light-on-dark, because the
 fullscreen surface is always dark (`--ui-lightbox-open-c` / `-open-bg` retune it).
+
+### Step markers — `mrk(stp)`
+
+A step bar for decks that are read in order: a quiz, an onboarding flow, a form in steps.
+Every slide gets a segment, and the segments up to and including the current slide are
+filled.
+
+```html
+<lay-out md="columns(1)" overflow
+  media="nav(abv) nav(fine) mrk(stp) mrk(te) gate">
+  <ui-card>…question 1…</ui-card>
+  <ui-card>…question 2…</ui-card>
+  <ui-card>…question 3…</ui-card>
+</lay-out>
+```
+
+Only the current slide's `::scroll-marker` is drawn. It is sized to the whole bar with
+`sibling-count()` and filled with `sibling-index()`, so the bar reads correctly from that
+one marker; the other markers keep zero size so `:target-current` still tracks the scroll.
+Slides hidden by `gate` are still siblings, so a gated quiz shows every question from the
+first step on.
+
+It uses the pill ink and placement: `--ui-carousel-pill-fill`, `--ui-carousel-pill-track`
+and `--ui-carousel-pill-height`, the nine `mrk()` cells and the `nav(blw)`/`nav(abv)`
+bands. `mrk(sm|md|lg|xl)` scales it like pills.
+
+| Property | Default | Purpose |
+|----------|---------|---------|
+| `--ui-carousel-stp-width` | `--ui-carousel-pill-width` | Width of one segment |
+| `--ui-carousel-stp-gap` | `0.25rem` | Gap between segments |
+
+Things to know:
+
+- The segments are progress, not buttons. Move with the arrows, swipe or the keyboard.
+- One slide per view. With several slides in view the bar shows the first of them.
+- Furniture in a `<ui-media>` frame (a chip, a save button) counts as a sibling and adds a
+  segment. Put furniture on the slides, or use `mrk(stp)` on a `<lay-out overflow>`.
+- In Safari the controls polyfill draws the same bar from its current dot.
+- In a band the bar takes the ink of the slides, as every band control does. Slides on a dark
+  `theme=` in a light page draw it light on light: give the deck `mrk(drk)` (or set
+  `--ui-carousel-controls-ink`).
+
+Demo: [media.carousel.html § Step markers](https://v4.browser.style/ui/card/demo/media.carousel.html#markerstp).
 
 ### Thumbnail navigation — `mrk(tmb)`
 
@@ -626,7 +671,7 @@ All optional — sensible defaults baked in. Set via `style="--token: value"` on
 | `--ui-carousel-pill-width` | `1.5rem` | Pill width |
 | `--ui-carousel-pill-height` | `0.35rem` | Pill height |
 | `--ui-carousel-pill-track` | `rgb(255 255 255 / 0.35)` | Pill track (unfilled) |
-| `--ui-carousel-pill-fill` | `#fff` | Pill fill (timer) |
+| `--ui-carousel-pill-fill` | `#fff` | Pill fill (active pill, timer, step bar) |
 | `--ui-carousel-autoplay` | `5s` | Pill / thumb timer duration (auto-set by `auto(Ns)`) |
 | `--ui-carousel-play-state` | `running` | `running` / `paused` for the pill/thumb fill timer — `carousel.js` sets `paused` when a `<ui-play>` control pauses autoplay |
 

@@ -9,7 +9,7 @@ title or captions, on a transparent background, with the numbered circles kept.
 | `L01-anatomy` | Section band, spacing, grid tracks and gaps, items |
 | `L02-breakpoints` | No attribute, `md="grid(3a)"`, `lg="bento(6a)"` on the same six children |
 | `L03-morph` | Eight items as `columns(2)`, `bento(8a)` and `mosaic(scatter)` |
-| `L04-families` | One variant of each of the ten layout families |
+| `L04-families` | One variant of each of the twelve layout families |
 | `L05-animate` | `animate="fade-up()"` at four points of the scroll |
 | `L06-stagger` | The stagger timeline and a bento grid mid-stagger |
 | `L07-self-vs-items` | `animate-self` against `animate` |

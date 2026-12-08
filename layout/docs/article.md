@@ -352,12 +352,12 @@ later.
 > proposal, not something that ships yet. Resizing a browser window is mostly a developer
 > pastime, after all — rotating a tablet is the real-world case.
 
-### Eleven families
+### Twelve families
 
-Columns, patterns and mosaics are three of eleven families. Every layout token has the form
+Columns, patterns and mosaics are three of twelve families. Every layout token has the form
 `family(variant)`:
 
-![One variant of each of the ten families: columns, ratio, grid, asymmetrical, bento, lanes, mosaic, stack, circle and auto](assets/layout-layers/layers-only/L04-families.webp)
+![One variant of each of the twelve layout families: columns, ratio, grid, asymmetrical, bento, lanes, mosaic, stack, conveyor, tilt, circle and auto](assets/layout-layers/layers-only/L04-families.webp)
 
 | Family | Variants | Use it for |
 |---|---|---|
@@ -1062,10 +1062,10 @@ on a desktop. `overflow="preview"` leaves room for a peek of the next item, and
 angle, with the one in the middle facing you, larger and on top:
 
 ```html
-<lay-out overflow="tilt" media="nav">…</lay-out>
+<lay-out overflow="tilt" media="nav(arw) nav(fine)">…</lay-out>
 ```
 
-![A tilt scroller with arrows and dots: the middle item faces you, the others stand at an angle on both sides](assets/carousel-tilt.jpg)
+![A tilt scroller with arrows: the middle item faces you, the others stand at an angle on both sides](assets/carousel-tilt.jpg)
 
 Each item runs one animation on its own `view(inline)` timeline: `translateX` toward its
 side, `perspective()` and `rotateY()` — flat in the middle, turned at the sides. Easy. Then I
@@ -1103,17 +1103,17 @@ on a desktop I'd rather see all eight at once. That's the one exception to the o
 and it lives on the `overflow` attribute, not on a breakpoint:
 
 ```html
-<lay-out md="columns(2)" lg="grid(4a)" overflow="preview until(lg)">
+<lay-out md="columns(2)" lg="grid(4a)" overflow="preview until(lg)" media="nav(arw)">
 ```
 
 Below `lg` it scrolls — one item and a peek on a phone, two from `md`. From `lg` up, it's a
 plain `grid(4a)` with every item visible:
 
-![Phone: one item and a peek](assets/carousel-until-xs.png)
+![Phone: one item and a peek, with arrows to scroll](assets/carousel-until-xs.jpg)
 
-![Tablet: two items and a peek](assets/carousel-until-md.png)
+![Tablet: two items and a peek, with arrows to scroll](assets/carousel-until-md.jpg)
 
-![Desktop: all eight items in grid(4a)](assets/carousel-until-lg.png)
+![Desktop: grid(4a), one large item and three small ones (the other four repeat the pattern below)](assets/carousel-until-lg.jpg)
 
 The build emits one reset per breakpoint, in that breakpoint's layer, which undoes
 everything `[overflow]` added:

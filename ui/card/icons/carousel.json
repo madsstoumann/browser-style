@@ -99,6 +99,16 @@
       ]
     },
     {
+      "id": "mrk(stp)",
+      "label": "Steps",
+      "icon": [
+        { "x": 0, "y": 0, "w": 100, "h": 78 },
+        { "x": 24, "y": 87, "w": 15, "h": 6 },
+        { "x": 42.5, "y": 87, "w": 15, "h": 6 },
+        { "x": 61, "y": 87, "w": 15, "h": 6, "class": "light" }
+      ]
+    },
+    {
       "id": "mrk(dyn)",
       "label": "Dynamic dots",
       "icon": [
