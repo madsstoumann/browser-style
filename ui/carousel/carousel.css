@@ -132,7 +132,7 @@
 	:where(lay-out[overflow]):where([media~="gate"]) > :has(:invalid) ~ * { display: none; }
 	/* arrows present: base glyph vars */
 	:where(ui-card, ui-reveal, ui-media, lay-out[overflow]) {
-		&:where([media*="nav"]:not([media*="nav("]), [media*="nav(arw)"], [media*="nav(blw)"], [media*="nav(abv)"], [media*="nav(end)"]) {
+		&:where([media~="nav"], [media*="nav(arw)"], [media*="nav(blw)"], [media*="nav(abv)"], [media*="nav(end)"]) {
 			--ui-carousel-chevron-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18l6-6-6-6'/%3E%3C/svg%3E");
 			--ui-carousel-chevron-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18l6-6-6-6'/%3E%3C/svg%3E");
 			--ui-carousel-arrow-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M12 5l7 7-7 7'/%3E%3C/svg%3E");
@@ -233,8 +233,8 @@
 	@supports (scroll-marker-group: after) {
 
 		/* ---- DOTS present: bare nav · nav(mrk) · nav(blw) · nav(abv) · nav(end) ---- */
-		:where(ui-card, ui-reveal):where([media*="nav"]:not([media*="nav("]), [media*="nav(mrk)"], [media*="nav(blw)"], [media*="nav(abv)"], [media*="nav(end)"]) :where(ui-media),
-		:where(ui-media, lay-out[overflow]):where([media*="nav"]:not([media*="nav("]), [media*="nav(mrk)"], [media*="nav(blw)"], [media*="nav(abv)"], [media*="nav(end)"]) {
+		:where(ui-card, ui-reveal):where([media~="nav"], [media*="nav(mrk)"], [media*="nav(blw)"], [media*="nav(abv)"], [media*="nav(end)"]) :where(ui-media),
+		:where(ui-media, lay-out[overflow]):where([media~="nav"], [media*="nav(mrk)"], [media*="nav(blw)"], [media*="nav(abv)"], [media*="nav(end)"]) {
 			scroll-marker-group: after;
 
 			&::scroll-marker-group {
@@ -623,8 +623,8 @@
 			scrollbar-width: var(--ui-carousel-tml-group-scrollbar, none);
 		}
 
-		:where(ui-card, ui-reveal):where([media*="nav"]:not([media*="nav("]), [media*="nav(arw)"], [media*="nav(blw)"], [media*="nav(abv)"], [media*="nav(end)"]) :where(ui-media),
-		:where(ui-media, lay-out[overflow]):where([media*="nav"]:not([media*="nav("]), [media*="nav(arw)"], [media*="nav(blw)"], [media*="nav(abv)"], [media*="nav(end)"]) {
+		:where(ui-card, ui-reveal):where([media~="nav"], [media*="nav(arw)"], [media*="nav(blw)"], [media*="nav(abv)"], [media*="nav(end)"]) :where(ui-media),
+		:where(ui-media, lay-out[overflow]):where([media~="nav"], [media*="nav(arw)"], [media*="nav(blw)"], [media*="nav(abv)"], [media*="nav(end)"]) {
 			&::scroll-button(*) {
 				aspect-ratio: 1;
 				background: var(--ui-carousel-arrow-glyph) calc(50% + var(--ui-carousel-arrow-nudge)) center / var(--ui-carousel-arrow-glyph-size, 75%) no-repeat var(--ui-carousel-arrow-bg);
@@ -1163,6 +1163,14 @@
 	@keyframes ui-carousel-thumb-timer {
 		from { --ui-carousel-thumb-timer-progress: 0%; }
 		to   { --ui-carousel-thumb-timer-progress: 100%; }
+	}
+
+	/* nav(fine) — modifier: arrows only where a fine pointer (mouse, trackpad) is available.
+	   Touch-only devices swipe; dots/thumbnails stay. any-pointer keeps the arrows on a tablet
+	   with a mouse attached. Docs: ui/card/docs/carousel.md § nav() */
+	@media not (any-pointer: fine) {
+		:where(ui-card, ui-reveal):where([media~="nav(fine)"]) :where(ui-media)::scroll-button(*),
+		:where(ui-media, lay-out[overflow]):where([media~="nav(fine)"])::scroll-button(*) { display: none; }
 	}
 
 	/* mrk(dyn) — the frame's scroll progress 0→1, inherited into its markers */

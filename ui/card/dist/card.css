@@ -1118,7 +1118,7 @@
     box-sizing: content-box;
   }
   @supports (scroll-marker-group: after) {
-    ui-media:where(:is([media*=nav]:not([media*="nav("]), [media*="nav(mrk)"], [media*="nav(arw)"], [media*="nav(blw)"], [media*="nav(abv)"]), :is(ui-card, ui-reveal):is([media*=nav]:not([media*="nav("]), [media*="nav(mrk)"], [media*="nav(arw)"], [media*="nav(blw)"], [media*="nav(abv)"]) *) {
+    ui-media:where(:is([media~=nav], [media*="nav(mrk)"], [media*="nav(arw)"], [media*="nav(blw)"], [media*="nav(abv)"]), :is(ui-card, ui-reveal):is([media~=nav], [media*="nav(mrk)"], [media*="nav(arw)"], [media*="nav(blw)"], [media*="nav(abv)"]) *) {
       scrollbar-width: none;
     }
   }

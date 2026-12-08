@@ -4411,7 +4411,7 @@
     display: none;
   }
   :where(ui-card, ui-reveal, ui-media, lay-out[overflow]) {
-    &:where([media*=nav]:not([media*="nav("]), [media*="nav(arw)"], [media*="nav(blw)"], [media*="nav(abv)"], [media*="nav(end)"]) {
+    &:where([media~=nav], [media*="nav(arw)"], [media*="nav(blw)"], [media*="nav(abv)"], [media*="nav(end)"]) {
       --ui-carousel-chevron-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18l6-6-6-6'/%3E%3C/svg%3E");
       --ui-carousel-chevron-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18l6-6-6-6'/%3E%3C/svg%3E");
       --ui-carousel-arrow-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M12 5l7 7-7 7'/%3E%3C/svg%3E");
@@ -4534,8 +4534,8 @@
     }
   }
   @supports (scroll-marker-group: after) {
-    :where(ui-card, ui-reveal):where([media*=nav]:not([media*="nav("]), [media*="nav(mrk)"], [media*="nav(blw)"], [media*="nav(abv)"], [media*="nav(end)"]) :where(ui-media),
-    :where(ui-media, lay-out[overflow]):where([media*=nav]:not([media*="nav("]), [media*="nav(mrk)"], [media*="nav(blw)"], [media*="nav(abv)"], [media*="nav(end)"]) {
+    :where(ui-card, ui-reveal):where([media~=nav], [media*="nav(mrk)"], [media*="nav(blw)"], [media*="nav(abv)"], [media*="nav(end)"]) :where(ui-media),
+    :where(ui-media, lay-out[overflow]):where([media~=nav], [media*="nav(mrk)"], [media*="nav(blw)"], [media*="nav(abv)"], [media*="nav(end)"]) {
       scroll-marker-group: after;
       &::scroll-marker-group {
         display: flex;
@@ -4878,8 +4878,8 @@
       padding: var(--ui-carousel-tml-group-padding, 0);
       scrollbar-width: var(--ui-carousel-tml-group-scrollbar, none);
     }
-    :where(ui-card, ui-reveal):where([media*=nav]:not([media*="nav("]), [media*="nav(arw)"], [media*="nav(blw)"], [media*="nav(abv)"], [media*="nav(end)"]) :where(ui-media),
-    :where(ui-media, lay-out[overflow]):where([media*=nav]:not([media*="nav("]), [media*="nav(arw)"], [media*="nav(blw)"], [media*="nav(abv)"], [media*="nav(end)"]) {
+    :where(ui-card, ui-reveal):where([media~=nav], [media*="nav(arw)"], [media*="nav(blw)"], [media*="nav(abv)"], [media*="nav(end)"]) :where(ui-media),
+    :where(ui-media, lay-out[overflow]):where([media~=nav], [media*="nav(arw)"], [media*="nav(blw)"], [media*="nav(abv)"], [media*="nav(end)"]) {
       &::scroll-button(*) {
         aspect-ratio: 1;
         background: var(--ui-carousel-arrow-glyph) calc(50% + var(--ui-carousel-arrow-nudge)) center / var(--ui-carousel-arrow-glyph-size, 75%) no-repeat var(--ui-carousel-arrow-bg);
@@ -5497,6 +5497,12 @@
       --ui-carousel-thumb-timer-progress: 100%;
     }
   }
+  @media not (any-pointer: fine) {
+    :where(ui-card, ui-reveal):where([media~="nav(fine)"]) :where(ui-media)::scroll-button(*),
+    :where(ui-media, lay-out[overflow]):where([media~="nav(fine)"])::scroll-button(*) {
+      display: none;
+    }
+  }
   @keyframes ui-carousel-dyn-progress {
     from {
       --ui-carousel-dyn-progress: 0;
@@ -5785,6 +5791,33 @@
         margin-inline-end: calc(var(--layout-colmg) * var(--layout-space-unit));
       }
     }
+    @supports (animation-timeline: view()) {
+      @media (prefers-reduced-motion: no-preference) {
+        &[overflow~=tilt] {
+          --_ts: var(--layout-tilt-size, 16rem);
+          --_tp: calc(var(--_ts) * var(--layout-tilt-pitch, 0.35));
+          --_tr: calc(sin(var(--layout-tilt-angle, 60deg)) / (2 * var(--layout-tilt-depth, 4)));
+          --_tm: calc(2 * var(--_ts) * (var(--layout-tilt-gap, 0.4) + cos(var(--layout-tilt-angle, 60deg)) * var(--_tr) / (2 * (1 - var(--_tr) * var(--_tr)))));
+          align-items: center;
+          padding-block: var(--layout-tilt-room, 2rem);
+          & > *:not(lay-out) {
+            animation: layout-tilt linear both;
+            animation-range: cover calc(50% - var(--_tp)) cover calc(50% + var(--_tp));
+            animation-timeline: view(inline);
+            flex: 0 0 var(--_ts);
+            margin-inline: calc((var(--_tp) - var(--_ts)) / 2 - var(--layout-colmg) * var(--layout-space-unit) / 2);
+            scroll-margin-inline: 0;
+            scroll-snap-align: center;
+          }
+          & > *:not(lay-out):first-child {
+            margin-inline-start: calc(50% - var(--_ts) / 2);
+          }
+          & > *:not(lay-out):last-child {
+            margin-inline-end: calc(50% - var(--_ts) / 2);
+          }
+        }
+      }
+    }
     @supports (scroll-marker-group: after) {
       &[overflow][media*=nav] {
         scrollbar-width: none;
@@ -6054,13 +6087,21 @@
   }
   :where([xs*="conveyor("], [sm*="conveyor("], [md*="conveyor("], [lg*="conveyor("], [xl*="conveyor("], [xxl*="conveyor("]) {
     --_cva: none;
+    --_cvq: none;
+  }
+  :where([xs*="conveyor("], [sm*="conveyor("], [md*="conveyor("], [lg*="conveyor("], [xl*="conveyor("], [xxl*="conveyor("])::before {
+    @supports (animation-timeline: view()) {
+      animation: conveyor-band linear both;
+      animation-timeline: --conveyor-run;
+      animation-range: exit-crossing calc(-1 * var(--layout-conveyor-top, 0px)) exit-crossing calc(100% - var(--_cvb) - var(--layout-conveyor-top, 0px));
+    }
   }
   :where([xs*="conveyor("], [sm*="conveyor("], [md*="conveyor("], [lg*="conveyor("], [xl*="conveyor("], [xxl*="conveyor("]) > * {
     @supports (animation-timeline: view()) {
-      animation: var(--_cva) linear both;
+      animation: var(--_cva) linear both, var(--_cvq) linear both;
       animation-timeline: --conveyor-run;
-      animation-range: cover calc(25% + (sibling-index() - 4) / (sibling-count() - 1) * 50%) cover calc(25% + (sibling-index() + 2) / (sibling-count() - 1) * 50%);
-      translate: 0 -50%;
+      animation-range: exit-crossing calc((sibling-index() - 4) * var(--_cvs) - var(--layout-conveyor-top, 0px)) exit-crossing calc((sibling-index() + 2) * var(--_cvs) - var(--layout-conveyor-top, 0px)), exit-crossing calc(-1 * var(--layout-conveyor-top, 0px)) exit-crossing calc((sibling-count() - 1) * var(--_cvs) - var(--layout-conveyor-top, 0px));
+      transform: translateY(-50%);
       @media (prefers-reduced-motion: reduce) {
         --layout-conveyor-scale: 1;
         --layout-conveyor-x: 0px;
@@ -6102,33 +6143,55 @@
   @keyframes conveyor {
     0% {
       opacity: 0;
-      scale: var(--layout-conveyor-scale, 0.4);
-      translate: calc(-1 * var(--_cvx) * var(--layout-conveyor-x, calc(50cqi - 0.2 * var(--layout-conveyor-size, min(60cqi, 20rem)) - 0.5rem))) calc(-50% - var(--_cvy) * var(--layout-conveyor-y, calc(var(--layout-conveyor-height, 40dvh) / 2)));
+      transform: translate(calc(-1 * var(--_cvx) * var(--layout-conveyor-x, calc(50cqi - 0.2 * var(--layout-conveyor-size, min(60cqi, 20rem)) - 0.5rem))), calc(-50% - 1 * var(--_cvy) * var(--layout-conveyor-y, calc(var(--layout-conveyor-height, 40dvh) / 2)))) scale(var(--layout-conveyor-scale, 0.4));
       z-index: 0;
     }
     15%, 85% {
       opacity: 1;
     }
     33.33% {
-      scale: var(--layout-conveyor-scale, 0.4);
-      translate: calc(-0.55 * var(--_cvx) * var(--layout-conveyor-x, calc(50cqi - 0.2 * var(--layout-conveyor-size, min(60cqi, 20rem)) - 0.5rem))) calc(-50% - 0.55 * var(--_cvy) * var(--layout-conveyor-y, calc(var(--layout-conveyor-height, 40dvh) / 2)));
-      z-index: 1;
-    }
-    66.67% {
-      scale: var(--layout-conveyor-scale, 0.4);
-      translate: calc(0.55 * var(--_cvx) * var(--layout-conveyor-x, calc(50cqi - 0.2 * var(--layout-conveyor-size, min(60cqi, 20rem)) - 0.5rem))) calc(-50% + 0.55 * var(--_cvy) * var(--layout-conveyor-y, calc(var(--layout-conveyor-height, 40dvh) / 2)));
+      transform: translate(calc(-0.55 * var(--_cvx) * var(--layout-conveyor-x, calc(50cqi - 0.2 * var(--layout-conveyor-size, min(60cqi, 20rem)) - 0.5rem))), calc(-50% - 0.55 * var(--_cvy) * var(--layout-conveyor-y, calc(var(--layout-conveyor-height, 40dvh) / 2)))) scale(var(--layout-conveyor-scale, 0.4));
       z-index: 1;
     }
     50% {
       opacity: 1;
-      scale: 1;
-      translate: 0 -50%;
+      transform: translate(0, -50%) scale(1);
       z-index: 2;
+    }
+    66.67% {
+      transform: translate(calc(0.55 * var(--_cvx) * var(--layout-conveyor-x, calc(50cqi - 0.2 * var(--layout-conveyor-size, min(60cqi, 20rem)) - 0.5rem))), calc(-50% + 0.55 * var(--_cvy) * var(--layout-conveyor-y, calc(var(--layout-conveyor-height, 40dvh) / 2)))) scale(var(--layout-conveyor-scale, 0.4));
+      z-index: 1;
     }
     100% {
       opacity: 0;
-      scale: var(--layout-conveyor-scale, 0.4);
-      translate: calc(var(--_cvx) * var(--layout-conveyor-x, calc(50cqi - 0.2 * var(--layout-conveyor-size, min(60cqi, 20rem)) - 0.5rem))) calc(-50% + var(--_cvy) * var(--layout-conveyor-y, calc(var(--layout-conveyor-height, 40dvh) / 2)));
+      transform: translate(calc(1 * var(--_cvx) * var(--layout-conveyor-x, calc(50cqi - 0.2 * var(--layout-conveyor-size, min(60cqi, 20rem)) - 0.5rem))), calc(-50% + 1 * var(--_cvy) * var(--layout-conveyor-y, calc(var(--layout-conveyor-height, 40dvh) / 2)))) scale(var(--layout-conveyor-scale, 0.4));
+      z-index: 0;
+    }
+  }
+  @keyframes conveyor-pin {
+    to {
+      translate: 0 calc((sibling-count() - 1) * var(--_cvs, 0px));
+    }
+  }
+  @keyframes conveyor-band {
+    to {
+      translate: 0 calc(100% - var(--_cvb));
+    }
+  }
+  @keyframes layout-tilt {
+    0% {
+      transform: translateX(calc(var(--_ts) * var(--layout-tilt-gap, 0.4))) perspective(calc(var(--_ts) * var(--layout-tilt-depth, 4))) rotateY(calc(-1 * var(--layout-tilt-angle, 60deg)));
+      scroll-margin-inline: var(--_tm) 0px;
+      z-index: 0;
+    }
+    45%, 55% {
+      transform: translateX(0px) perspective(calc(var(--_ts) * var(--layout-tilt-depth, 4))) rotateY(0deg) translateZ(var(--layout-tilt-lift, 4rem));
+      scroll-margin-inline: 0px 0px;
+      z-index: 1;
+    }
+    100% {
+      transform: translateX(calc(-1 * var(--_ts) * var(--layout-tilt-gap, 0.4))) perspective(calc(var(--_ts) * var(--layout-tilt-depth, 4))) rotateY(var(--layout-tilt-angle, 60deg));
+      scroll-margin-inline: 0px var(--_tm);
       z-index: 0;
     }
   }
@@ -6181,58 +6244,139 @@
   }
   lay-out[xs*="conveyor(tl-br)"] {
     --layout-gtc: minmax(0, 1fr);
-    --layout-gtr: calc(var(--layout-conveyor-height, 40dvh) + var(--layout-conveyor-size, min(60cqi, 20rem)));
+    --layout-gtr: var(--_cvb);
     --_cva: conveyor;
+    --_cvq: conveyor-pin;
+    --_cvb: calc(var(--layout-conveyor-height, 40dvh) + var(--layout-conveyor-size, min(60cqi, 20rem)));
+    --_cvs: var(--layout-conveyor-step, 15dvh);
     --_cvx: 1;
     --_cvy: 1;
+    background: none;
     container-type: inline-size;
+    grid-auto-rows: var(--_cvs);
     overflow: clip;
+    position: relative;
     row-gap: 0;
     view-timeline: --conveyor-run;
   }
-  lay-out[xs*="conveyor(tl-br)"] > *,
-  lay-out[xs*="conveyor(br-tl)"] > *,
-  lay-out[xs*="conveyor(bl-tr)"] > *,
-  lay-out[xs*="conveyor(tr-bl)"] > * {
-    --layout-ga: 1 / 1;
+  lay-out[xs*="conveyor(tl-br)"] > * {
+    --layout-ga: 1 / 1 / span sibling-count() / 2;
     align-self: start;
     inline-size: var(--layout-conveyor-size, min(60%, 20rem));
-    inset-block-start: 50%;
+    inset-block-start: calc(var(--_cvb) / 2);
     justify-self: center;
     position: relative;
   }
+  lay-out[xs*="conveyor(tl-br)"]::before {
+    background: var(--layout-bg, var(--_theme-bg, #0000));
+    clip-path: inset(0 0 calc(100% - var(--_cvb)) round var(--layout-bdrs, 0));
+    content: "";
+    inset: 0;
+    position: absolute;
+  }
   lay-out[xs*="conveyor(br-tl)"] {
     --layout-gtc: minmax(0, 1fr);
-    --layout-gtr: calc(var(--layout-conveyor-height, 40dvh) + var(--layout-conveyor-size, min(60cqi, 20rem)));
+    --layout-gtr: var(--_cvb);
     --_cva: conveyor;
+    --_cvq: conveyor-pin;
+    --_cvb: calc(var(--layout-conveyor-height, 40dvh) + var(--layout-conveyor-size, min(60cqi, 20rem)));
+    --_cvs: var(--layout-conveyor-step, 15dvh);
     --_cvx: -1;
     --_cvy: -1;
+    background: none;
     container-type: inline-size;
+    grid-auto-rows: var(--_cvs);
     overflow: clip;
+    position: relative;
     row-gap: 0;
     view-timeline: --conveyor-run;
+  }
+  lay-out[xs*="conveyor(br-tl)"] > * {
+    --layout-ga: 1 / 1 / span sibling-count() / 2;
+    align-self: start;
+    inline-size: var(--layout-conveyor-size, min(60%, 20rem));
+    inset-block-start: calc(var(--_cvb) / 2);
+    justify-self: center;
+    position: relative;
+  }
+  lay-out[xs*="conveyor(br-tl)"]::before {
+    background: var(--layout-bg, var(--_theme-bg, #0000));
+    clip-path: inset(0 0 calc(100% - var(--_cvb)) round var(--layout-bdrs, 0));
+    content: "";
+    inset: 0;
+    position: absolute;
   }
   lay-out[xs*="conveyor(bl-tr)"] {
     --layout-gtc: minmax(0, 1fr);
-    --layout-gtr: calc(var(--layout-conveyor-height, 40dvh) + var(--layout-conveyor-size, min(60cqi, 20rem)));
+    --layout-gtr: var(--_cvb);
     --_cva: conveyor;
+    --_cvq: conveyor-pin;
+    --_cvb: calc(var(--layout-conveyor-height, 40dvh) + var(--layout-conveyor-size, min(60cqi, 20rem)));
+    --_cvs: var(--layout-conveyor-step, 15dvh);
     --_cvx: 1;
     --_cvy: -1;
+    background: none;
     container-type: inline-size;
+    grid-auto-rows: var(--_cvs);
     overflow: clip;
+    position: relative;
     row-gap: 0;
     view-timeline: --conveyor-run;
   }
+  lay-out[xs*="conveyor(bl-tr)"] > * {
+    --layout-ga: 1 / 1 / span sibling-count() / 2;
+    align-self: start;
+    inline-size: var(--layout-conveyor-size, min(60%, 20rem));
+    inset-block-start: calc(var(--_cvb) / 2);
+    justify-self: center;
+    position: relative;
+  }
+  lay-out[xs*="conveyor(bl-tr)"]::before {
+    background: var(--layout-bg, var(--_theme-bg, #0000));
+    clip-path: inset(0 0 calc(100% - var(--_cvb)) round var(--layout-bdrs, 0));
+    content: "";
+    inset: 0;
+    position: absolute;
+  }
   lay-out[xs*="conveyor(tr-bl)"] {
     --layout-gtc: minmax(0, 1fr);
-    --layout-gtr: calc(var(--layout-conveyor-height, 40dvh) + var(--layout-conveyor-size, min(60cqi, 20rem)));
+    --layout-gtr: var(--_cvb);
     --_cva: conveyor;
+    --_cvq: conveyor-pin;
+    --_cvb: calc(var(--layout-conveyor-height, 40dvh) + var(--layout-conveyor-size, min(60cqi, 20rem)));
+    --_cvs: var(--layout-conveyor-step, 15dvh);
     --_cvx: -1;
     --_cvy: 1;
+    background: none;
     container-type: inline-size;
+    grid-auto-rows: var(--_cvs);
     overflow: clip;
+    position: relative;
     row-gap: 0;
     view-timeline: --conveyor-run;
+  }
+  lay-out[xs*="conveyor(tr-bl)"] > * {
+    --layout-ga: 1 / 1 / span sibling-count() / 2;
+    align-self: start;
+    inline-size: var(--layout-conveyor-size, min(60%, 20rem));
+    inset-block-start: calc(var(--_cvb) / 2);
+    justify-self: center;
+    position: relative;
+  }
+  lay-out[xs*="conveyor(tr-bl)"]::before {
+    background: var(--layout-bg, var(--_theme-bg, #0000));
+    clip-path: inset(0 0 calc(100% - var(--_cvb)) round var(--layout-bdrs, 0));
+    content: "";
+    inset: 0;
+    position: absolute;
+  }
+  lay-out[xs*="conveyor(flow)"] {
+    --layout-gtc: minmax(0, 1fr);
+    --layout-gtr: var(--_cvb);
+    --_cvs: 0px;
+  }
+  lay-out[xs*="conveyor(flow)"] > * {
+    animation-range: cover calc(25% + (sibling-index() - 4) / (sibling-count() - 1) * 50%) cover calc(25% + (sibling-index() + 2) / (sibling-count() - 1) * 50%);
   }
   lay-out[xs*="stack("] {
     --layout-gtc: 1fr;
@@ -17601,7 +17745,7 @@ lay-out:has(ui-reveal[variant~=exp][variant~=pop] > details[open]) {
     box-sizing: content-box;
   }
   @supports (scroll-marker-group: after) {
-    ui-media:where(:is([media*=nav]:not([media*="nav("]), [media*="nav(mrk)"], [media*="nav(arw)"], [media*="nav(blw)"], [media*="nav(abv)"]), :is(ui-card, ui-reveal):is([media*=nav]:not([media*="nav("]), [media*="nav(mrk)"], [media*="nav(arw)"], [media*="nav(blw)"], [media*="nav(abv)"]) *) {
+    ui-media:where(:is([media~=nav], [media*="nav(mrk)"], [media*="nav(arw)"], [media*="nav(blw)"], [media*="nav(abv)"]), :is(ui-card, ui-reveal):is([media~=nav], [media*="nav(mrk)"], [media*="nav(arw)"], [media*="nav(blw)"], [media*="nav(abv)"]) *) {
       scrollbar-width: none;
     }
   }
