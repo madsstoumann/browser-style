@@ -12,7 +12,7 @@
 	<meta name="referrer" content="no-referrer">
 	<!-- preconnect: CDN handshake parallel to the CSS download. Docs: docs/performance.md -->
 	<link rel="preconnect" href="https://v4.browser.style">
-	<link rel="stylesheet" href="/dist/demo.acf1c92f.min.css">
+	<link rel="stylesheet" href="/dist/demo.cf2e1a17.min.css">
 	<link rel="stylesheet" href="/dist/icon-font.c6950688.min.css">
 	<link rel="stylesheet" href="../demo.layout.css">
 	<style>
@@ -346,6 +346,87 @@
 			</ui-content>
 		</cq-box>
 	</ui-card>
+	</lay-out>
+
+	<!-- ============================================================
+	     Offset — off(): media and text staggered and overlapping
+	     ============================================================ -->
+	<h2>Offset</h2>
+	<p class="note"><code>off(sm|md|lg)</code> staggers the media and the text and lets them overlap. On a narrow card the image sits on top and the text below; from <code>md:</code> the text moves to the start and the image to the end. The quiz is a gated deck: the next arrow unlocks once a question is answered.</p>
+	<lay-out md="columns(1)" overflow media="nav(abv) nav(fine) mrk(stp) mrk(te) arw(drk) gate" style="--ui-carousel-controls-ink: light-dark(var(--color-blue-800), var(--color-blue-200))">
+		<ui-card variant="col md:row-r off(md) rds(non)" theme="blue-950 dark" media="asr(4/3) obp(cc)" content="md:plc(cs)">
+			<cq-box>
+				<ui-media><img src="/assets/images/sport-match.png" alt="Two football teams contesting the ball in a stadium match" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=240/assets/images/sport-match.png 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/sport-match.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/sport-match.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/sport-match.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1200/assets/images/sport-match.png 1200w" sizes="(min-width: 720px) min(55vw, 600px), 100vw" loading="lazy" decoding="async"></ui-media>
+				<ui-content>
+					<small data-part="eyebrow">Quiz</small>
+					<h3 data-part="headline" id="offset-quiz-q1">How many players does each football team have on the pitch at kick-off?</h3>
+					<fieldset aria-labelledby="offset-quiz-q1">
+						<ul data-part="options" aria-live="polite">
+						<li><label><input type="radio" class="--check" name="offset-quiz-q1" required> Nine</label> <ui-chip data-verdict="wrong" theme="red-200">Wrong</ui-chip></li>
+						<li><label><input type="radio" class="--check" name="offset-quiz-q1"> Ten</label> <ui-chip data-verdict="wrong" theme="red-200">Wrong</ui-chip></li>
+						<li><label><input type="radio" class="--check" name="offset-quiz-q1"> Eleven</label> <ui-chip data-verdict="correct" theme="green-100">Correct</ui-chip></li>
+						<li><label><input type="radio" class="--check" name="offset-quiz-q1"> Twelve</label> <ui-chip data-verdict="wrong" theme="red-200">Wrong</ui-chip></li>
+						</ul>
+					</fieldset>
+				</ui-content>
+			</cq-box>
+		</ui-card>
+		<ui-card variant="col md:row-r off(md) rds(non)" theme="blue-950 dark" media="asr(4/3) obp(cc)" content="md:plc(cs)">
+			<cq-box>
+				<ui-media><img src="/assets/images/sport-stadium.png" alt="A floodlit stadium seen from the stands" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=240/assets/images/sport-stadium.png 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/sport-stadium.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/sport-stadium.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/sport-stadium.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1200/assets/images/sport-stadium.png 1200w" sizes="(min-width: 720px) min(55vw, 600px), 100vw" loading="lazy" decoding="async"></ui-media>
+				<ui-content>
+					<small data-part="eyebrow">Quiz</small>
+					<h3 data-part="headline" id="offset-quiz-q2">How long is a marathon?</h3>
+					<fieldset aria-labelledby="offset-quiz-q2">
+						<ul data-part="options" aria-live="polite">
+						<li><label><input type="radio" class="--check" name="offset-quiz-q2" required> 21.1 km</label> <ui-chip data-verdict="wrong" theme="red-200">Wrong</ui-chip></li>
+						<li><label><input type="radio" class="--check" name="offset-quiz-q2"> 42.195 km</label> <ui-chip data-verdict="correct" theme="green-100">Correct</ui-chip></li>
+						<li><label><input type="radio" class="--check" name="offset-quiz-q2"> 50 km</label> <ui-chip data-verdict="wrong" theme="red-200">Wrong</ui-chip></li>
+						<li><label><input type="radio" class="--check" name="offset-quiz-q2"> 26.2 km</label> <ui-chip data-verdict="wrong" theme="red-200">Wrong</ui-chip></li>
+						</ul>
+					</fieldset>
+				</ui-content>
+			</cq-box>
+		</ui-card>
+		<ui-card variant="col md:row-r off(md) rds(non)" theme="blue-950 dark" media="asr(4/3) obp(cc)" content="md:plc(cs)">
+			<cq-box>
+				<ui-media><img src="/assets/images/sport-athlete.png" alt="An athlete in the starting blocks" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=240/assets/images/sport-athlete.png 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/sport-athlete.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/sport-athlete.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/sport-athlete.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1200/assets/images/sport-athlete.png 1200w" sizes="(min-width: 720px) min(55vw, 600px), 100vw" loading="lazy" decoding="async"></ui-media>
+				<ui-content>
+					<small data-part="eyebrow">Quiz</small>
+					<h3 data-part="headline" id="offset-quiz-q3">How many rings are there on the Olympic flag?</h3>
+					<fieldset aria-labelledby="offset-quiz-q3">
+						<ul data-part="options" aria-live="polite">
+						<li><label><input type="radio" class="--check" name="offset-quiz-q3" required> Five</label> <ui-chip data-verdict="correct" theme="green-100">Correct</ui-chip></li>
+						<li><label><input type="radio" class="--check" name="offset-quiz-q3"> Six</label> <ui-chip data-verdict="wrong" theme="red-200">Wrong</ui-chip></li>
+						<li><label><input type="radio" class="--check" name="offset-quiz-q3"> Four</label> <ui-chip data-verdict="wrong" theme="red-200">Wrong</ui-chip></li>
+						<li><label><input type="radio" class="--check" name="offset-quiz-q3"> Seven</label> <ui-chip data-verdict="wrong" theme="red-200">Wrong</ui-chip></li>
+						</ul>
+					</fieldset>
+				</ui-content>
+			</cq-box>
+		</ui-card>
+	</lay-out>
+	<lay-out lg="columns(2)">
+		<ui-card variant="row off(sm)" theme="gray-100" media="asr(1/1)">
+			<cq-box>
+				<ui-media><img src="/assets/images/sport-team.png" alt="A football team lined up for a photo before a match" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=240/assets/images/sport-team.png 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/sport-team.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/sport-team.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/sport-team.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1200/assets/images/sport-team.png 1200w" sizes="(min-width: 720px) min(55vw, 600px), 100vw" loading="lazy" decoding="async"></ui-media>
+				<ui-content>
+					<small data-part="eyebrow">Team</small>
+					<h3 data-part="headline">Eleven players, one shape</h3>
+					<p data-part="summary"><code>row off(sm)</code>: the image at the start, the text shifted down and tucked under it.</p>
+				</ui-content>
+			</cq-box>
+		</ui-card>
+		<ui-card variant="col off(lg) off(txt)" theme="yellow-300" media="asr(16/9)">
+			<cq-box>
+				<ui-media><img src="/assets/images/sport-workout.png" alt="An athlete training with kettlebells" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=240/assets/images/sport-workout.png 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/sport-workout.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/sport-workout.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/sport-workout.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=1200/assets/images/sport-workout.png 1200w" sizes="(min-width: 720px) min(55vw, 600px), 100vw" loading="lazy" decoding="async"></ui-media>
+				<ui-content>
+					<small data-part="eyebrow">Workout</small>
+					<h3 data-part="headline">Twenty minutes, no excuses</h3>
+					<p data-part="summary"><code>col off(lg) off(txt)</code>: the text panel sits on top of the image.</p>
+				</ui-content>
+			</cq-box>
+		</ui-card>
 	</lay-out>
 
 	<!-- ============================================================

@@ -10,7 +10,7 @@ const WIDTHS = [240, 320, 480, 720]
 const PHOTO = {
 	'layout.json': 'government.png', 'ovr.json': 'mindfulness.png', 'plc.json': 'gastronomy.png',
 	'legibility.json': 'autumn.jpg', 'scm-strength.json': 'hubble.png', 'scm-reach.json': 'hubble.png',
-	'spl.json': 'finance.png', 'asr.json': 'elephants.png', 'tal.json': 'quantum.png', 'scl.json': 'river.png', 'wid.json': 'river.png',
+	'spl.json': 'finance.png', 'off.json': 'sport-match.png', 'asr.json': 'elephants.png', 'tal.json': 'quantum.png', 'scl.json': 'river.png', 'wid.json': 'river.png',
 	'obp.json': 'hammershus.png', 'rds.json': 'mindfulness.png', 'shp.json': 'mindfulness.png', 'media.json': 'elephants.png',
 	'hover.json': 'gastronomy.png', 'frame.json': 'finance.png', 'theme.json': 'hammershus.png',
 	'furniture.json': 'ergochair.png', 'reveal.json': 'movie_01.png', 'reveal-icon.json': 'movie_02.png',
@@ -81,6 +81,7 @@ export function spec(set, icon) {
 			break
 		case 'scm-strength.json': case 'scm-reach.json': k.variant.push('ovr(bs)'); k.media.push('scm'); pick(k, 'media', id); break
 		case 'spl.json': k.variant.push('row'); pick(k, 'variant', id); break
+		case 'off.json': k.variant.push('col'); k.theme = 'gray-100'; k.text = 'full'; pick(k, 'variant', ...(id === 'off(txt)' ? ['off(lg)', id] : [id])); break
 		case 'asr.json': k.variant.push('col'); k.media = []; pick(k, 'media', id); k.text = 'headline'; break
 		case 'tal.json': k.variant.push('col'); k.media = ['asr(16/9)']; pick(k, 'content', id); k.text = 'full'; break
 		case 'scl.json': k.variant.push('col'); k.media = ['asr(16/9)']; pick(k, 'content', id); k.text = 'full'; break
@@ -163,6 +164,7 @@ const CAROUSEL = {
 	'nav(blw)': ['nav(blw)'],
 	'nav(abv)': ['nav(abv)'],
 	'mrk(hyb)': ['nav(mrk)', 'mrk(hyb)'],
+	'mrk(stp)': ['nav(abv)', 'mrk(stp)', 'mrk(te)'],
 	'mrk(dyn)': ['nav(mrk)', 'mrk(dyn)'],
 	'mrk(lbl)': ['nav(mrk)', 'mrk(lbl)', 'mrk(blw)'],
 	'mrk(tml)': ['nav(mrk)', 'mrk(tml)', 'mrk(blw)'],

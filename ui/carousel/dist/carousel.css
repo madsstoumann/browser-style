@@ -358,9 +358,13 @@
       border-radius: var(--radius-pill, 100px);
       inline-size: var(--ui-carousel-pill-width);
     }
+    :where(ui-card, ui-reveal):where([media*="mrk(pll)"]) :where(ui-media) > :not(ui-ai, ui-beacon, ui-chip, ui-energy, ui-lightbox, ui-play, ui-save, ui-sticker)::scroll-marker:target-current,
+    :where(ui-media, lay-out[overflow]):where([media*="mrk(pll)"]) > :not(ui-ai, ui-beacon, ui-chip, ui-energy, ui-lightbox, ui-play, ui-save, ui-sticker)::scroll-marker:target-current {
+      background: var(--ui-carousel-pill-fill);
+    }
     @media (prefers-reduced-motion: no-preference) {
-      :where(ui-card, ui-reveal):where([media*="mrk(pll)"]) :where(ui-media) > :not(ui-ai, ui-beacon, ui-chip, ui-energy, ui-lightbox, ui-play, ui-save, ui-sticker)::scroll-marker:target-current,
-      :where(ui-media, lay-out[overflow]):where([media*="mrk(pll)"]) > :not(ui-ai, ui-beacon, ui-chip, ui-energy, ui-lightbox, ui-play, ui-save, ui-sticker)::scroll-marker:target-current {
+      :where(ui-card, ui-reveal):where([media*="mrk(pll)"]):where([media~=auto], [media*="auto("]) :where(ui-media) > :not(ui-ai, ui-beacon, ui-chip, ui-energy, ui-lightbox, ui-play, ui-save, ui-sticker)::scroll-marker:target-current,
+      :where(ui-media, lay-out[overflow]):where([media*="mrk(pll)"]):where([media~=auto], [media*="auto("]) > :not(ui-ai, ui-beacon, ui-chip, ui-energy, ui-lightbox, ui-play, ui-save, ui-sticker)::scroll-marker:target-current {
         animation: ui-carousel-pill-fill var(--ui-carousel-autoplay) linear forwards;
         animation-play-state: var(--ui-carousel-play-state, running);
         background: linear-gradient(var(--ui-carousel-pill-fill), var(--ui-carousel-pill-fill)) no-repeat 0 0 / 0% 100% var(--ui-carousel-pill-track);
@@ -371,6 +375,33 @@
       :where(ui-media, lay-out[overflow]):where([media*="mrk(pll)"]) > :not(ui-ai, ui-beacon, ui-chip, ui-energy, ui-lightbox, ui-play, ui-save, ui-sticker)::scroll-marker:target-current {
         background-color: var(--ui-carousel-pill-fill);
       }
+    }
+    :where(ui-card, ui-reveal):where([media*="mrk(stp)"]) :where(ui-media) > :not(ui-ai, ui-beacon, ui-chip, ui-energy, ui-lightbox, ui-play, ui-save, ui-sticker)::scroll-marker,
+    :where(ui-media, lay-out[overflow]):where([media*="mrk(stp)"]) > :not(ui-ai, ui-beacon, ui-chip, ui-energy, ui-lightbox, ui-play, ui-save, ui-sticker)::scroll-marker {
+      block-size: 0;
+      inline-size: 0;
+      visibility: hidden;
+    }
+    :where(ui-card, ui-reveal):where([media*="mrk(stp)"]) :where(ui-media)::scroll-marker-group,
+    :where(ui-media, lay-out[overflow]):where([media*="mrk(stp)"])::scroll-marker-group {
+      gap: 0;
+    }
+    :where(ui-card, ui-reveal):where([media*="mrk(stp)"]) :where(ui-media) > :not(ui-ai, ui-beacon, ui-chip, ui-energy, ui-lightbox, ui-play, ui-save, ui-sticker)::scroll-marker:target-current,
+    :where(ui-media, lay-out[overflow]):where([media*="mrk(stp)"]) > :not(ui-ai, ui-beacon, ui-chip, ui-energy, ui-lightbox, ui-play, ui-save, ui-sticker)::scroll-marker:target-current {
+      --_stp-w: var(--ui-carousel-stp-width, var(--ui-carousel-pill-width));
+      --_stp-g: var(--ui-carousel-stp-gap, 0.25rem);
+      background: linear-gradient(var(--ui-carousel-pill-fill) 0 0) no-repeat var(--_dir-s, left) 0 / calc(sibling-index() * (var(--_stp-w) + var(--_stp-g)) - var(--_stp-g)) 100%, var(--ui-carousel-pill-track);
+      block-size: var(--ui-carousel-pill-height);
+      border-radius: 0;
+      box-shadow: none;
+      cursor: default;
+      inline-size: calc(sibling-count() * var(--_stp-w) + (sibling-count() - 1) * var(--_stp-g));
+      mask:
+        repeating-linear-gradient(
+          to right,
+          #000 0 var(--_stp-w),
+          #0000 0 calc(var(--_stp-w) + var(--_stp-g)));
+      visibility: visible;
     }
     :where(ui-card, ui-reveal):where([media*="mrk(hyb)"]) :where(ui-media) > :not(ui-ai, ui-beacon, ui-chip, ui-energy, ui-lightbox, ui-play, ui-save, ui-sticker)::scroll-marker,
     :where(ui-media, lay-out[overflow]):where([media*="mrk(hyb)"]) > :not(ui-ai, ui-beacon, ui-chip, ui-energy, ui-lightbox, ui-play, ui-save, ui-sticker)::scroll-marker {
@@ -384,9 +415,13 @@
       border-radius: var(--radius-pill, 100px);
       inline-size: var(--ui-carousel-hyb-width, calc(var(--ui-carousel-pill-width) * 1.35));
     }
+    :where(ui-card, ui-reveal):where([media*="mrk(hyb)"]) :where(ui-media) > :not(ui-ai, ui-beacon, ui-chip, ui-energy, ui-lightbox, ui-play, ui-save, ui-sticker)::scroll-marker:target-current,
+    :where(ui-media, lay-out[overflow]):where([media*="mrk(hyb)"]) > :not(ui-ai, ui-beacon, ui-chip, ui-energy, ui-lightbox, ui-play, ui-save, ui-sticker)::scroll-marker:target-current {
+      background: var(--ui-carousel-pill-fill);
+    }
     @media (prefers-reduced-motion: no-preference) {
-      :where(ui-card, ui-reveal):where([media*="mrk(hyb)"]) :where(ui-media) > :not(ui-ai, ui-beacon, ui-chip, ui-energy, ui-lightbox, ui-play, ui-save, ui-sticker)::scroll-marker:target-current,
-      :where(ui-media, lay-out[overflow]):where([media*="mrk(hyb)"]) > :not(ui-ai, ui-beacon, ui-chip, ui-energy, ui-lightbox, ui-play, ui-save, ui-sticker)::scroll-marker:target-current {
+      :where(ui-card, ui-reveal):where([media*="mrk(hyb)"]):where([media~=auto], [media*="auto("]) :where(ui-media) > :not(ui-ai, ui-beacon, ui-chip, ui-energy, ui-lightbox, ui-play, ui-save, ui-sticker)::scroll-marker:target-current,
+      :where(ui-media, lay-out[overflow]):where([media*="mrk(hyb)"]):where([media~=auto], [media*="auto("]) > :not(ui-ai, ui-beacon, ui-chip, ui-energy, ui-lightbox, ui-play, ui-save, ui-sticker)::scroll-marker:target-current {
         animation: ui-carousel-pill-fill var(--ui-carousel-autoplay) linear forwards;
         animation-play-state: var(--ui-carousel-play-state, running);
         background: linear-gradient(var(--ui-carousel-pill-fill), var(--ui-carousel-pill-fill)) no-repeat 0 0 / 0% 100% var(--ui-carousel-pill-track);
@@ -1255,6 +1290,14 @@
     :where(ui-card, ui-reveal):where([media~="nav(fine)"]) :where(ui-media)::scroll-button(*),
     :where(ui-media, lay-out[overflow]):where([media~="nav(fine)"])::scroll-button(*) {
       display: none;
+    }
+    :where(ui-card, ui-reveal):where([media~="nav(fine)"]):where([media*="nav(blw)"][media*="mrk(be)"], [media*="nav(abv)"][media*="mrk(te)"]) :where(ui-media)::scroll-marker-group,
+    :where(ui-media, lay-out[overflow]):where([media~="nav(fine)"]):where([media*="nav(blw)"][media*="mrk(be)"], [media*="nav(abv)"][media*="mrk(te)"])::scroll-marker-group {
+      inset-inline-end: calc(anchor(self-end) + var(--ui-carousel-overlay-gap));
+    }
+    :where(ui-card, ui-reveal):where([media~="nav(fine)"]):where([media*="nav(blw)"][media*="mrk(bs)"], [media*="nav(abv)"][media*="mrk(ts)"]) :where(ui-media)::scroll-marker-group,
+    :where(ui-media, lay-out[overflow]):where([media~="nav(fine)"]):where([media*="nav(blw)"][media*="mrk(bs)"], [media*="nav(abv)"][media*="mrk(ts)"])::scroll-marker-group {
+      inset-inline-start: calc(anchor(self-start) + var(--ui-carousel-overlay-gap));
     }
   }
   @keyframes ui-carousel-dyn-progress {

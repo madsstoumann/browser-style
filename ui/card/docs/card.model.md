@@ -1347,7 +1347,7 @@ is live. One value per token instance — `chip(ts) chip(red-700)`, never `chip(
 | `arw()` | **size** | sm lg xl | — |
 | `arw()` | **pos** | ts tc te cs cc bs bc be | — |
 | `arw()` | **mode** | blw abv out | — |
-| `mrk()` | **variant** | pll hyb bar tmb tml rail non lgt drk sbr lbl dyn | — |
+| `mrk()` | **variant** | pll hyb bar stp tmb tml rail non lgt drk sbr lbl dyn | — |
 | `mrk()` | **size** | sm md lg xl | — |
 | `mrk()` | **pos** | ts tc te cs cc ce bs bc be | — |
 | `mrk()` | **mode** | blw abv | — |
@@ -1380,6 +1380,8 @@ is live. One value per token instance — `chip(ts) chip(red-700)`, never `chip(
 | `spl()` | **ratio** | 1/1 1/2 2/1 1/3 3/1 | — |
 | `vis()` | **value** | media content | — |
 | `ovr()` | **pos** | ts tc te cs cc ce bs bc be | — |
+| `off()` | **size** | sm md lg | — |
+| `off()` | **flag** | txt | — |
 | `flp()` | **pos** | top btm lft rgt | — |
 | `sld()` | **pos** | top btm lft rgt | — |
 | `grw()` | **pos** | ts te bs be | — |

@@ -49,7 +49,7 @@ Then style them, each axis its own token:
 | | `set` plus a cell such as `bs` | Both arrows together, in one cell |
 | | `hid`, `rev` | Hide the arrow at the end; show arrows only on hover |
 | | `out` | Arrows outside the card, on both sides |
-| `mrk()` | `pll` (timer pills) `hyb` `bar` `tmb` (thumbnails) `lbl` (text labels) `tml` (timeline) `rail` `dyn` (shrinking dots) | Marker style |
+| `mrk()` | `pll` (pills) `hyb` `stp` (step bar) `bar` `tmb` (thumbnails) `lbl` (text labels) `tml` (timeline) `rail` `dyn` (shrinking dots) | Marker style |
 | | `sm md lg xl`, a cell such as `bc`, `blw`, `abv` | Marker size and place |
 | `tmb()` | `1/1 4/3 3/4 16/9 3/2 2/3` | Thumbnail ratio for `mrk(tmb)` |
 | `axis(y)` | | A vertical carousel |
@@ -58,6 +58,25 @@ Then style them, each axis its own token:
 
 The labels on the controls describe what they do, "previous" and "next", so they read
 correctly in a right-to-left page too.
+
+### A step bar
+
+For slides that are read in order, such as a quiz, `mrk(stp)` draws one segment per slide
+and fills them up to the current one. Put it in the band above the slides with `nav(abv)`
+and a cell such as `mrk(te)`, and add `nav(fine)` so phones get the bar without arrows.
+
+```html
+<lay-out md="columns(1)" overflow
+  media="nav(abv) nav(fine) mrk(stp) mrk(te) gate">
+  …one card per question…
+</lay-out>
+```
+
+![A three-question sport quiz with a step bar at the top end, two of three segments filled](assets/guide/step-bar.jpg)
+
+The segments show progress; people move with the arrows, by swiping or with the keyboard.
+`gate` keeps the next slide hidden until a question is answered, and the bar still counts
+every question.
 
 ### Autoplay, loop and stagger
 

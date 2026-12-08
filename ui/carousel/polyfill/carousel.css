@@ -151,9 +151,14 @@ ui-media:where([media*="mrk(pll)"]) > ui-carousel-controls [data-dot] {
 	--_hit-b: max(0px, calc((24px - var(--ui-carousel-pill-height)) / 2));
 	--_hit-i: max(0px, calc((24px - var(--ui-carousel-pill-width)) / 2));
 }
+/* no autoplay → no timer: the active pill is simply filled */
+:where(ui-card, ui-reveal):where([media*="mrk(pll)"]) ui-media ui-carousel-controls [data-dot][aria-current],
+ui-media:where([media*="mrk(pll)"]) > ui-carousel-controls [data-dot][aria-current] {
+	background-color: var(--ui-carousel-pill-fill);
+}
 @media (prefers-reduced-motion: no-preference) {
-	:where(ui-card, ui-reveal):where([media*="mrk(pll)"]) ui-media ui-carousel-controls [data-dot][aria-current],
-	ui-media:where([media*="mrk(pll)"]) > ui-carousel-controls [data-dot][aria-current] {
+	:where(ui-card, ui-reveal):where([media*="mrk(pll)"]):where([media~="auto"], [media*="auto("]) ui-media ui-carousel-controls [data-dot][aria-current],
+	ui-media:where([media*="mrk(pll)"]):where([media~="auto"], [media*="auto("]) > ui-carousel-controls [data-dot][aria-current] {
 		animation: ui-carousel-pill-fill var(--ui-carousel-autoplay) linear forwards;
 		animation-play-state: var(--ui-carousel-play-state, running);
 		background: linear-gradient(var(--ui-carousel-pill-fill), var(--ui-carousel-pill-fill)) no-repeat 0 0 / 0% 100% var(--ui-carousel-pill-track);
@@ -187,9 +192,14 @@ ui-media:where([media*="mrk(hyb)"]) > ui-carousel-controls [data-dot]:is([aria-c
 	inline-size: var(--ui-carousel-hyb-width, calc(var(--ui-carousel-pill-width) * 1.35));
 	--_hit-i: max(0px, calc((24px - var(--ui-carousel-hyb-width, calc(var(--ui-carousel-pill-width) * 1.35))) / 2));
 }
+/* no autoplay → no timer: the active pill is simply filled */
+:where(ui-card, ui-reveal):where([media*="mrk(hyb)"]) ui-media ui-carousel-controls [data-dot][aria-current],
+ui-media:where([media*="mrk(hyb)"]) > ui-carousel-controls [data-dot][aria-current] {
+	background-color: var(--ui-carousel-pill-fill);
+}
 @media (prefers-reduced-motion: no-preference) {
-	:where(ui-card, ui-reveal):where([media*="mrk(hyb)"]) ui-media ui-carousel-controls [data-dot][aria-current],
-	ui-media:where([media*="mrk(hyb)"]) > ui-carousel-controls [data-dot][aria-current] {
+	:where(ui-card, ui-reveal):where([media*="mrk(hyb)"]):where([media~="auto"], [media*="auto("]) ui-media ui-carousel-controls [data-dot][aria-current],
+	ui-media:where([media*="mrk(hyb)"]):where([media~="auto"], [media*="auto("]) > ui-carousel-controls [data-dot][aria-current] {
 		animation: ui-carousel-pill-fill var(--ui-carousel-autoplay) linear forwards;
 		animation-play-state: var(--ui-carousel-play-state, running);
 		background: linear-gradient(var(--ui-carousel-pill-fill), var(--ui-carousel-pill-fill)) no-repeat 0 0 / 0% 100% var(--ui-carousel-pill-track);
@@ -202,6 +212,23 @@ ui-media:where([media*="mrk(hyb)"]) > ui-carousel-controls [data-dot]:is([aria-c
 	ui-media:where([media*="mrk(hyb)"]) > ui-carousel-controls [data-dot][aria-current] {
 		background-color: var(--ui-carousel-pill-fill);
 	}
+}
+
+/* mrk(stp) — step markers: only the current dot shows, drawn as every step. Mirrors the native rule; Docs: ui/card/docs/carousel.md § Step markers */
+ui-carousel-controls:where([data-media*="mrk(stp)"]) [data-dot]:not([aria-current]) { display: none; }
+ui-carousel-controls:where([data-media*="mrk(stp)"]) [data-dot][aria-current] {
+	--_hit-b: max(0px, calc((24px - var(--ui-carousel-pill-height)) / 2));
+	--_hit-i: 0px;
+	--_stp-w: var(--ui-carousel-stp-width, var(--ui-carousel-pill-width));
+	--_stp-g: var(--ui-carousel-stp-gap, 0.25rem);
+	background: linear-gradient(var(--ui-carousel-pill-fill) 0 0) no-repeat var(--_dir-s, left) 0 / calc(sibling-index() * (var(--_stp-w) + var(--_stp-g)) - var(--_stp-g)) 100%, var(--ui-carousel-pill-track);
+	background-clip: content-box;
+	background-origin: content-box;
+	block-size: var(--ui-carousel-pill-height);
+	border-radius: 0;
+	inline-size: calc(sibling-count() * var(--_stp-w) + (sibling-count() - 1) * var(--_stp-g));
+	mask: repeating-linear-gradient(to right, #000 0 var(--_stp-w), #0000 0 calc(var(--_stp-w) + var(--_stp-g))) content-box;
+	outline: 0;
 }
 
 /* mrk(tmb) — thumbnails; carousel.js copies each slide's --ui-carousel-thumb-url
