@@ -49,7 +49,7 @@
   },
   "homepage": "https://browser.style/ui/search-bot",
   "peerDependencies": {
-    "@browser.style/base": "^2.0.0-next.0",
+    "@browser.style/base": "^2.0.0-next.1",
     "@browser.style/search": "^1.0.0-next.0"
   },
   "peerDependenciesMeta": {

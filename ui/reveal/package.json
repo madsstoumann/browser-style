@@ -42,9 +42,9 @@
   },
   "homepage": "https://browser.style/ui/reveal",
   "peerDependencies": {
-    "@browser.style/base": "^2.0.0-next.0",
-    "@browser.style/card": "^4.0.0-next.2",
-    "@browser.style/icon": "^4.1.0-next.0"
+    "@browser.style/base": "^2.0.0-next.1",
+    "@browser.style/card": "^4.0.0-next.9",
+    "@browser.style/icon": "^4.1.0-next.1"
   },
   "scripts": {
     "build": "node ../../scripts/css-bundle.js . index.css reveal"
