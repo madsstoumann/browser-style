@@ -28,6 +28,7 @@ export const srcsetMap = {
   "conveyor(br-tl)": "60%",
   "conveyor(bl-tr)": "60%",
   "conveyor(tr-bl)": "60%",
+  "conveyor(flow)": "60%",
   "grid(3a)": "50%,50%,100%",
   "grid(3b)": "100%,50%,50%",
   "grid(3c)": "66.67%,33.33%,33.33%",

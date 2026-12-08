@@ -606,6 +606,7 @@ const INDEX_GROUPS = [
 		['bleed.html', 'Bleed', 'Escaping the page column, full-bleed bands'],
 		['overflow.html', 'Overflow', 'Horizontal scroller — preview, snap, fade, center/frame'],
 		['carousel.html', 'Carousel', 'media= controls: dots, arrows, paging, autoplay'],
+		['tilt.html', 'Tilt', 'overflow="tilt": neighbours turn away in 3D, the centred item faces you'],
 		['gapdeco.html', 'Gap decorations', 'Rules drawn in the grid gaps'],
 	]],
 	['Motion', 'Scroll-driven animation. The engine lives in @browser.style/base; load it alongside layout.css.', [

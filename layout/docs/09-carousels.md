@@ -24,6 +24,7 @@ tablets and four on desktops.
 | `gaps` | Add a gap before the first item and after the last |
 | `fade`, `fade-start`, `fade-end` | Fade the edges as you scroll |
 | `stop` | Stop at every item, one at a time |
+| `tilt` | Stand the items at an angle in 3D; the one in the middle faces you |
 | `none` | Clip instead of scroll |
 | `until(lg)` | Scroll below `lg`, show the `lg` layout from `lg` up (also `md`, `xl`, `xxl`) |
 
@@ -36,6 +37,41 @@ A centred "cinematic" carousel with a peek on each side:
 ![A centred item with the previous and next items peeking in at both sides](assets/carousel-center.png)
 
 *Screenshot: [`overflow.html`](https://v4.browser.style/layout/dist/overflow.html) at 1200px, scrolled to the second slide.*
+
+## A 3D scroller: `tilt`
+
+`tilt` stands the items close together at an angle, like a row of records in a crate. The item
+in the middle faces you, larger and on top. As you scroll, each item turns to face you on its way
+through the middle, then turns away again.
+
+```html
+<lay-out overflow="tilt" media="nav">
+  <img src="cover-1.jpg" alt="…">
+  <img src="cover-2.jpg" alt="…">
+  …
+</lay-out>
+```
+
+![A tilt scroller with arrows and dots: the middle item faces you, the others stand at an angle on both sides](assets/carousel-tilt.jpg)
+
+*Screenshot: [`tilt.html`](https://v4.browser.style/layout/dist/tilt.html), the With controls section.*
+
+Items snap to the middle, and the `media=` controls work as on any scroller. The items take
+their width from `--layout-tilt-size`, not from a `columns()` token. Change the look with
+these custom properties:
+
+| Property | Default | What it sets |
+|---|---|---|
+| `--layout-tilt-size` | `16rem` | Width of each item. Use a length, not a percentage |
+| `--layout-tilt-angle` | `60deg` | How far the items on the sides are turned |
+| `--layout-tilt-pitch` | `0.35` | The distance between neighbours, as a share of the item width |
+| `--layout-tilt-gap` | `0.4` | How far the items on the sides move away from the middle one, as a share of the item width |
+| `--layout-tilt-lift` | `4rem` | How far the middle item comes towards you |
+| `--layout-tilt-perspective` | `60rem` | The depth of the 3D view. Lower is more dramatic |
+| `--layout-tilt-room` | `2rem` | Space above and below for the turned items |
+
+When the visitor asks for reduced motion, `tilt` is a plain row of items that snap to the
+middle. The turn follows the left-to-right direction, so use it on left-to-right pages.
 
 ## Carousel on small screens, grid on large: `until()`
 

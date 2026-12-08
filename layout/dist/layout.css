@@ -360,6 +360,28 @@
 			& > *:not(lay-out):first-child { margin-inline-start: calc(var(--layout-colmg) * var(--layout-space-unit)); }
 			& > *:not(lay-out):last-child { margin-inline-end: calc(var(--layout-colmg) * var(--layout-space-unit)); }
 		}
+		/* === tilt: neighbours turn away in 3D, the centred item faces you (scroll-driven). Docs: core/base.md § overflow === */
+		@supports (animation-timeline: view()) {
+			@media (prefers-reduced-motion: no-preference) {
+				&[overflow~="tilt"] {
+					--_ts: var(--layout-tilt-size, 16rem);
+					--_tp: calc(var(--_ts) * var(--layout-tilt-pitch, 0.35));
+					align-items: center;
+					padding-block: var(--layout-tilt-room, 2rem);
+					& > *:not(lay-out) {
+						animation: layout-tilt linear both;
+						animation-range: cover calc(50% - var(--_tp)) cover calc(50% + var(--_tp));
+						animation-timeline: view(inline);
+						flex: 0 0 var(--_ts);
+						margin-inline: calc((var(--_tp) - var(--_ts)) / 2 - var(--layout-colmg) * var(--layout-space-unit) / 2);
+						scroll-margin-inline: 0;
+						scroll-snap-align: center;
+					}
+					& > *:not(lay-out):first-child { margin-inline-start: calc(50% - var(--_ts) / 2); }
+					& > *:not(lay-out):last-child { margin-inline-end: calc(50% - var(--_ts) / 2); }
+				}
+			}
+		}
 		/* === carousel controls (media= tokens — styles in ui/carousel/carousel.css) ===
 		   controls replace the scrollbar; a visible scrollbar would consume block-end space
 		   and push the anchored dots/arrows off the visual card edge/center */
@@ -661,15 +683,22 @@
 		}
 	}
 
-	/* conveyor: the run plays while the band crosses the screen (cover 25%–75%), three neighbours either side; reduced motion swaps in place. Docs: docs/04-layouts.md § Conveyor */
+	/* conveyor: the band sticks to the top while its items run, one --layout-conveyor-step each; flow scrolls it (cover 25%–75%). Docs: docs/04-layouts.md § Conveyor */
 	:where([xs*="conveyor("], [sm*="conveyor("], [md*="conveyor("], [lg*="conveyor("], [xl*="conveyor("], [xxl*="conveyor("]) { --_cva: none; }
+	:where([xs*="conveyor("], [sm*="conveyor("], [md*="conveyor("], [lg*="conveyor("], [xl*="conveyor("], [xxl*="conveyor("])::before {
+		@supports (animation-timeline: view()) {
+			animation: conveyor-band linear both;
+			animation-timeline: --conveyor-run;
+			animation-range: exit-crossing calc(-1 * var(--layout-conveyor-top, 0px)) exit-crossing calc(100% - var(--_cvb) - var(--layout-conveyor-top, 0px));
+		}
+	}
 	:where([xs*="conveyor("], [sm*="conveyor("], [md*="conveyor("], [lg*="conveyor("], [xl*="conveyor("], [xxl*="conveyor("]) > * {
 		@supports (animation-timeline: view()) {
 			animation: var(--_cva) linear both;
 			animation-timeline: --conveyor-run;
 			animation-range:
-				cover calc(25% + (sibling-index() - 4) / (sibling-count() - 1) * 50%)
-				cover calc(25% + (sibling-index() + 2) / (sibling-count() - 1) * 50%);
+				exit-crossing calc((sibling-index() - 4) * var(--_cvs) - var(--layout-conveyor-top, 0px))
+				exit-crossing calc((sibling-index() + 2) * var(--_cvs) - var(--layout-conveyor-top, 0px));
 			translate: 0 -50%;
 			@media (prefers-reduced-motion: reduce) { --layout-conveyor-scale: 1; --layout-conveyor-x: 0px; --layout-conveyor-y: 0px; }
 		}
@@ -692,12 +721,20 @@
 		to { translate: 0 calc(-1 * var(--_sd, 0px)); }
 	}
 	@keyframes conveyor {
-		0% { opacity: 0; scale: var(--layout-conveyor-scale, 0.4); translate: calc(-1 * var(--_cvx) * var(--layout-conveyor-x, calc(50cqi - 0.2 * var(--layout-conveyor-size, min(60cqi, 20rem)) - 0.5rem))) calc(-50% - var(--_cvy) * var(--layout-conveyor-y, calc(var(--layout-conveyor-height, 40dvh) / 2))); z-index: 0; }
+		0% { opacity: 0; scale: var(--layout-conveyor-scale, 0.4); translate: calc(-1 * var(--_cvx) * var(--layout-conveyor-x, calc(50cqi - 0.2 * var(--layout-conveyor-size, min(60cqi, 20rem)) - 0.5rem))) calc(-50% - 1 * var(--_cvy) * var(--layout-conveyor-y, calc(var(--layout-conveyor-height, 40dvh) / 2)) + clamp(0px, (sibling-index() - 4) * var(--_cvs, 0px), (sibling-count() - 1) * var(--_cvs, 0px))); z-index: 0; }
 		15%, 85% { opacity: 1; }
-		33.33% { scale: var(--layout-conveyor-scale, 0.4); translate: calc(-0.55 * var(--_cvx) * var(--layout-conveyor-x, calc(50cqi - 0.2 * var(--layout-conveyor-size, min(60cqi, 20rem)) - 0.5rem))) calc(-50% - 0.55 * var(--_cvy) * var(--layout-conveyor-y, calc(var(--layout-conveyor-height, 40dvh) / 2))); z-index: 1; }
-		66.67% { scale: var(--layout-conveyor-scale, 0.4); translate: calc(0.55 * var(--_cvx) * var(--layout-conveyor-x, calc(50cqi - 0.2 * var(--layout-conveyor-size, min(60cqi, 20rem)) - 0.5rem))) calc(-50% + 0.55 * var(--_cvy) * var(--layout-conveyor-y, calc(var(--layout-conveyor-height, 40dvh) / 2))); z-index: 1; }
-		50% { opacity: 1; scale: 1; translate: 0 -50%; z-index: 2; }
-		100% { opacity: 0; scale: var(--layout-conveyor-scale, 0.4); translate: calc(var(--_cvx) * var(--layout-conveyor-x, calc(50cqi - 0.2 * var(--layout-conveyor-size, min(60cqi, 20rem)) - 0.5rem))) calc(-50% + var(--_cvy) * var(--layout-conveyor-y, calc(var(--layout-conveyor-height, 40dvh) / 2))); z-index: 0; }
+		16.67% { translate: calc(-0.775 * var(--_cvx) * var(--layout-conveyor-x, calc(50cqi - 0.2 * var(--layout-conveyor-size, min(60cqi, 20rem)) - 0.5rem))) calc(-50% - 0.775 * var(--_cvy) * var(--layout-conveyor-y, calc(var(--layout-conveyor-height, 40dvh) / 2)) + clamp(0px, (sibling-index() - 3) * var(--_cvs, 0px), (sibling-count() - 1) * var(--_cvs, 0px))); }
+		33.33% { scale: var(--layout-conveyor-scale, 0.4); translate: calc(-0.55 * var(--_cvx) * var(--layout-conveyor-x, calc(50cqi - 0.2 * var(--layout-conveyor-size, min(60cqi, 20rem)) - 0.5rem))) calc(-50% - 0.55 * var(--_cvy) * var(--layout-conveyor-y, calc(var(--layout-conveyor-height, 40dvh) / 2)) + clamp(0px, (sibling-index() - 2) * var(--_cvs, 0px), (sibling-count() - 1) * var(--_cvs, 0px))); z-index: 1; }
+		50% { opacity: 1; scale: 1; translate: 0 calc(-50% + clamp(0px, (sibling-index() - 1) * var(--_cvs, 0px), (sibling-count() - 1) * var(--_cvs, 0px))); z-index: 2; }
+		66.67% { scale: var(--layout-conveyor-scale, 0.4); translate: calc(0.55 * var(--_cvx) * var(--layout-conveyor-x, calc(50cqi - 0.2 * var(--layout-conveyor-size, min(60cqi, 20rem)) - 0.5rem))) calc(-50% + 0.55 * var(--_cvy) * var(--layout-conveyor-y, calc(var(--layout-conveyor-height, 40dvh) / 2)) + clamp(0px, (sibling-index()) * var(--_cvs, 0px), (sibling-count() - 1) * var(--_cvs, 0px))); z-index: 1; }
+		83.33% { translate: calc(0.775 * var(--_cvx) * var(--layout-conveyor-x, calc(50cqi - 0.2 * var(--layout-conveyor-size, min(60cqi, 20rem)) - 0.5rem))) calc(-50% + 0.775 * var(--_cvy) * var(--layout-conveyor-y, calc(var(--layout-conveyor-height, 40dvh) / 2)) + clamp(0px, (sibling-index() + 1) * var(--_cvs, 0px), (sibling-count() - 1) * var(--_cvs, 0px))); }
+		100% { opacity: 0; scale: var(--layout-conveyor-scale, 0.4); translate: calc(1 * var(--_cvx) * var(--layout-conveyor-x, calc(50cqi - 0.2 * var(--layout-conveyor-size, min(60cqi, 20rem)) - 0.5rem))) calc(-50% + 1 * var(--_cvy) * var(--layout-conveyor-y, calc(var(--layout-conveyor-height, 40dvh) / 2)) + clamp(0px, (sibling-index() + 2) * var(--_cvs, 0px), (sibling-count() - 1) * var(--_cvs, 0px))); z-index: 0; }
+	}
+	@keyframes conveyor-band { to { translate: 0 calc(100% - var(--_cvb)); } }
+	@keyframes layout-tilt {
+		0% { transform: translateX(calc(var(--_ts) * var(--layout-tilt-gap, 0.4))) perspective(var(--layout-tilt-perspective, 60rem)) rotateY(calc(-1 * var(--layout-tilt-angle, 60deg))); scroll-margin-inline: calc(2 * var(--_ts) * var(--layout-tilt-gap, 0.4)) 0px; z-index: 0; }
+		45%, 55% { transform: translateX(0px) perspective(var(--layout-tilt-perspective, 60rem)) rotateY(0deg) translateZ(var(--layout-tilt-lift, 4rem)); scroll-margin-inline: 0px 0px; z-index: 1; }
+		100% { transform: translateX(calc(-1 * var(--_ts) * var(--layout-tilt-gap, 0.4))) perspective(var(--layout-tilt-perspective, 60rem)) rotateY(var(--layout-tilt-angle, 60deg)); scroll-margin-inline: 0px calc(2 * var(--_ts) * var(--layout-tilt-gap, 0.4)); z-index: 0; }
 	}
 }
 
@@ -759,62 +796,148 @@
 
   lay-out[xs*="conveyor(tl-br)"] {
     --layout-gtc: minmax(0, 1fr);
-    --layout-gtr: calc(var(--layout-conveyor-height, 40dvh) + var(--layout-conveyor-size, min(60cqi, 20rem)));
+    --layout-gtr: var(--_cvb);
     --_cva: conveyor;
+    --_cvb: calc(var(--layout-conveyor-height, 40dvh) + var(--layout-conveyor-size, min(60cqi, 20rem)));
+    --_cvs: var(--layout-conveyor-step, 15dvh);
     --_cvx: 1;
     --_cvy: 1;
+    background: none;
     container-type: inline-size;
+    grid-auto-rows: var(--_cvs);
     overflow: clip;
+    position: relative;
     row-gap: 0;
     view-timeline: --conveyor-run;
   }
 
-  lay-out[xs*="conveyor(tl-br)"] > *,
-  lay-out[xs*="conveyor(br-tl)"] > *,
-  lay-out[xs*="conveyor(bl-tr)"] > *,
-  lay-out[xs*="conveyor(tr-bl)"] > * {
-    --layout-ga: 1 / 1;
+  lay-out[xs*="conveyor(tl-br)"] > * {
+    --layout-ga: 1 / 1 / span sibling-count() / 2;
     align-self: start;
     inline-size: var(--layout-conveyor-size, min(60%, 20rem));
-    inset-block-start: 50%;
+    inset-block-start: calc(var(--_cvb) / 2);
     justify-self: center;
     position: relative;
   }
 
+  lay-out[xs*="conveyor(tl-br)"]::before {
+    background: var(--layout-bg, var(--_theme-bg, #0000));
+    clip-path: inset(0 0 calc(100% - var(--_cvb)) round var(--layout-bdrs, 0));
+    content: "";
+    inset: 0;
+    position: absolute;
+  }
+
   lay-out[xs*="conveyor(br-tl)"] {
     --layout-gtc: minmax(0, 1fr);
-    --layout-gtr: calc(var(--layout-conveyor-height, 40dvh) + var(--layout-conveyor-size, min(60cqi, 20rem)));
+    --layout-gtr: var(--_cvb);
     --_cva: conveyor;
+    --_cvb: calc(var(--layout-conveyor-height, 40dvh) + var(--layout-conveyor-size, min(60cqi, 20rem)));
+    --_cvs: var(--layout-conveyor-step, 15dvh);
     --_cvx: -1;
     --_cvy: -1;
+    background: none;
     container-type: inline-size;
+    grid-auto-rows: var(--_cvs);
     overflow: clip;
+    position: relative;
     row-gap: 0;
     view-timeline: --conveyor-run;
+  }
+
+  lay-out[xs*="conveyor(br-tl)"] > * {
+    --layout-ga: 1 / 1 / span sibling-count() / 2;
+    align-self: start;
+    inline-size: var(--layout-conveyor-size, min(60%, 20rem));
+    inset-block-start: calc(var(--_cvb) / 2);
+    justify-self: center;
+    position: relative;
+  }
+
+  lay-out[xs*="conveyor(br-tl)"]::before {
+    background: var(--layout-bg, var(--_theme-bg, #0000));
+    clip-path: inset(0 0 calc(100% - var(--_cvb)) round var(--layout-bdrs, 0));
+    content: "";
+    inset: 0;
+    position: absolute;
   }
 
   lay-out[xs*="conveyor(bl-tr)"] {
     --layout-gtc: minmax(0, 1fr);
-    --layout-gtr: calc(var(--layout-conveyor-height, 40dvh) + var(--layout-conveyor-size, min(60cqi, 20rem)));
+    --layout-gtr: var(--_cvb);
     --_cva: conveyor;
+    --_cvb: calc(var(--layout-conveyor-height, 40dvh) + var(--layout-conveyor-size, min(60cqi, 20rem)));
+    --_cvs: var(--layout-conveyor-step, 15dvh);
     --_cvx: 1;
     --_cvy: -1;
+    background: none;
     container-type: inline-size;
+    grid-auto-rows: var(--_cvs);
     overflow: clip;
+    position: relative;
     row-gap: 0;
     view-timeline: --conveyor-run;
   }
 
+  lay-out[xs*="conveyor(bl-tr)"] > * {
+    --layout-ga: 1 / 1 / span sibling-count() / 2;
+    align-self: start;
+    inline-size: var(--layout-conveyor-size, min(60%, 20rem));
+    inset-block-start: calc(var(--_cvb) / 2);
+    justify-self: center;
+    position: relative;
+  }
+
+  lay-out[xs*="conveyor(bl-tr)"]::before {
+    background: var(--layout-bg, var(--_theme-bg, #0000));
+    clip-path: inset(0 0 calc(100% - var(--_cvb)) round var(--layout-bdrs, 0));
+    content: "";
+    inset: 0;
+    position: absolute;
+  }
+
   lay-out[xs*="conveyor(tr-bl)"] {
     --layout-gtc: minmax(0, 1fr);
-    --layout-gtr: calc(var(--layout-conveyor-height, 40dvh) + var(--layout-conveyor-size, min(60cqi, 20rem)));
+    --layout-gtr: var(--_cvb);
     --_cva: conveyor;
+    --_cvb: calc(var(--layout-conveyor-height, 40dvh) + var(--layout-conveyor-size, min(60cqi, 20rem)));
+    --_cvs: var(--layout-conveyor-step, 15dvh);
     --_cvx: -1;
     --_cvy: 1;
+    background: none;
     container-type: inline-size;
+    grid-auto-rows: var(--_cvs);
     overflow: clip;
+    position: relative;
     row-gap: 0;
     view-timeline: --conveyor-run;
+  }
+
+  lay-out[xs*="conveyor(tr-bl)"] > * {
+    --layout-ga: 1 / 1 / span sibling-count() / 2;
+    align-self: start;
+    inline-size: var(--layout-conveyor-size, min(60%, 20rem));
+    inset-block-start: calc(var(--_cvb) / 2);
+    justify-self: center;
+    position: relative;
+  }
+
+  lay-out[xs*="conveyor(tr-bl)"]::before {
+    background: var(--layout-bg, var(--_theme-bg, #0000));
+    clip-path: inset(0 0 calc(100% - var(--_cvb)) round var(--layout-bdrs, 0));
+    content: "";
+    inset: 0;
+    position: absolute;
+  }
+
+  lay-out[xs*="conveyor(flow)"] {
+    --layout-gtc: minmax(0, 1fr);
+    --layout-gtr: var(--_cvb);
+    --_cvs: 0px;
+  }
+
+  lay-out[xs*="conveyor(flow)"] > * {
+    animation-range: cover calc(25% + (sibling-index() - 4) / (sibling-count() - 1) * 50%) cover calc(25% + (sibling-index() + 2) / (sibling-count() - 1) * 50%);
   }
 
   lay-out[xs*="stack("] {

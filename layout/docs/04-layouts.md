@@ -253,8 +253,8 @@ Safari 26.2+.
 
 ## Conveyor
 
-`conveyor()` is a band that moves its items one after another along a diagonal while it
-scrolls across the screen. The item in the middle is full size. Up to three
+`conveyor()` is a band that sticks to the top of the screen while its items move one after
+another along a diagonal, then scrolls away. The item in the middle is full size. Up to three
 items on either side are smaller, on their way in and on their way out.
 
 The token names where the items come from and where they go:
@@ -277,19 +277,39 @@ The token names where the items come from and where they go:
 ![The four conveyors halfway through their run: tl-br, br-tl, bl-tr and tr-bl](assets/family-conveyor.jpg)
 
 *Screenshot: [`conveyor.html`](https://v4.browser.style/layout/dist/conveyor.html), each
-conveyor halfway across the screen.*
+conveyor halfway through its run.*
 
-The band is `--layout-conveyor-height` plus one item tall, and the page scrolls on as
-normal. The whole run plays while the band crosses the screen: the first item is in the
-middle as the band comes in at the bottom, the last as it leaves at the top. Each item gets
-an equal share of that, worked out from `sibling-index()` and `sibling-count()`, so any
-number of items works; more items pass faster.
+The band is `--layout-conveyor-height` plus one item tall. When its top reaches the top of
+the screen it stays there, and each further `--layout-conveyor-step` of scrolling moves the
+next item into the middle: the first item is in the middle as the band sticks, the last as
+it lets go. Then the band scrolls away with the page. The steps are worked out from
+`sibling-index()` and `sibling-count()`, so any number of items works; more items keep the
+band on screen longer.
+
+![A conveyor arriving, stuck to the top of the screen halfway through its run, and scrolling away with the last item](assets/family-conveyor-pin.jpg)
+
+*Screenshot: [`conveyor.html`](https://v4.browser.style/layout/dist/conveyor.html), the first
+conveyor as it arrives, while it sticks, and as it leaves.*
+
+Paint the band with `--layout-bg` and round it with `--layout-bdrs`. The layout element is
+taller than the band, because it holds the scroll for the run, so a `background` set on it
+directly would paint that whole height.
+
+Add `conveyor(flow)` to let the band scroll with the page instead. The whole run then plays
+while the band crosses the screen: the first item is in the middle as the band comes in at
+the bottom, the last as it leaves at the top, and more items pass faster.
+
+```html
+<lay-out xs="conveyor(tl-br) conveyor(flow)">
+```
 
 Change the look with these custom properties on the element:
 
 | Property | Default | What it sets |
 |---|---|---|
 | `--layout-conveyor-height` | `40dvh` | How tall the diagonal is. Sets the angle and the band's height in one go: the items travel half of it up and down |
+| `--layout-conveyor-step` | `15dvh` | How far you scroll for each item while the band sticks. Has no effect with `flow` |
+| `--layout-conveyor-top` | `0px` | Where the band sticks, measured from the top of the screen |
 | `--layout-conveyor-size` | `min(60%, 20rem)` | Width of each item |
 | `--layout-conveyor-scale` | `0.4` | Size of the items on either side, relative to the middle one |
 | `--layout-conveyor-x` | `50cqi` less a fifth of the item size | How far the items travel sideways from the middle. The default keeps them inside the layout, which clips anything outside it |
@@ -307,7 +327,7 @@ At the default, items of `20rem`, the band is `40dvh + 20rem`; `22dvh` is nearly
 ![The same conveyor at three heights: 40dvh (the default), 22dvh and 80dvh. The lower the height, the flatter the diagonal](assets/family-conveyor-height.jpg)
 
 *Screenshot: [`conveyor.html`](https://v4.browser.style/layout/dist/conveyor.html), the default,
-Nearly flat and Tall sections, halfway across the screen.*
+Nearly flat and Tall sections, halfway through their run.*
 
 Use `bleed="0"` to let the items travel across the whole width
 of the screen.

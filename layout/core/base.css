@@ -358,6 +358,28 @@
 			& > *:not(lay-out):first-child { margin-inline-start: calc(var(--layout-colmg) * var(--layout-space-unit)); }
 			& > *:not(lay-out):last-child { margin-inline-end: calc(var(--layout-colmg) * var(--layout-space-unit)); }
 		}
+		/* === tilt: neighbours turn away in 3D, the centred item faces you (scroll-driven). Docs: core/base.md § overflow === */
+		@supports (animation-timeline: view()) {
+			@media (prefers-reduced-motion: no-preference) {
+				&[overflow~="tilt"] {
+					--_ts: var(--layout-tilt-size, 16rem);
+					--_tp: calc(var(--_ts) * var(--layout-tilt-pitch, 0.35));
+					align-items: center;
+					padding-block: var(--layout-tilt-room, 2rem);
+					& > *:not(lay-out) {
+						animation: layout-tilt linear both;
+						animation-range: cover calc(50% - var(--_tp)) cover calc(50% + var(--_tp));
+						animation-timeline: view(inline);
+						flex: 0 0 var(--_ts);
+						margin-inline: calc((var(--_tp) - var(--_ts)) / 2 - var(--layout-colmg) * var(--layout-space-unit) / 2);
+						scroll-margin-inline: 0;
+						scroll-snap-align: center;
+					}
+					& > *:not(lay-out):first-child { margin-inline-start: calc(50% - var(--_ts) / 2); }
+					& > *:not(lay-out):last-child { margin-inline-end: calc(50% - var(--_ts) / 2); }
+				}
+			}
+		}
 		/* === carousel controls (media= tokens — styles in ui/carousel/carousel.css) ===
 		   controls replace the scrollbar; a visible scrollbar would consume block-end space
 		   and push the anchored dots/arrows off the visual card edge/center */

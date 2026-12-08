@@ -1,13 +1,13 @@
 {
   "name": "Conveyor Layouts",
   "prefix": "conveyor",
-  "desc": "Items glide one after another along a diagonal while the page scrolls, and the item in the middle is shown full size. Pick the diagonal and the direction: <strong>tl-br</strong>, <strong>br-tl</strong>, <strong>bl-tr</strong> or <strong>tr-bl</strong>.",
+  "desc": "Items glide one after another along a diagonal while the page scrolls, and the item in the middle is shown full size. Pick the diagonal and the direction: <strong>tl-br</strong>, <strong>br-tl</strong>, <strong>bl-tr</strong> or <strong>tr-bl</strong>. The band sticks to the top of the screen while its items run, then scrolls away; add <strong>flow</strong> to let it scroll with the page.",
   "layouts": [
     {
       "id": "tl-br",
       "description": "Items glide along a diagonal from top left to bottom right as the page scrolls, growing as they pass the middle",
       "columns": "minmax(0, 1fr)",
-      "rows": "calc(var(--layout-conveyor-height, 40dvh) + var(--layout-conveyor-size, min(60cqi, 20rem)))",
+      "rows": "var(--_cvb)",
       "items": 8,
       "srcset": "60%",
       "icon": [
@@ -22,10 +22,15 @@
           "selector": "&",
           "properties": {
             "--_cva": "conveyor",
+            "--_cvb": "calc(var(--layout-conveyor-height, 40dvh) + var(--layout-conveyor-size, min(60cqi, 20rem)))",
+            "--_cvs": "var(--layout-conveyor-step, 15dvh)",
             "--_cvx": "1",
             "--_cvy": "1",
+            "background": "none",
             "container-type": "inline-size",
+            "grid-auto-rows": "var(--_cvs)",
             "overflow": "clip",
+            "position": "relative",
             "row-gap": "0",
             "view-timeline": "--conveyor-run"
           }
@@ -33,12 +38,22 @@
         {
           "selector": "*",
           "properties": {
-            "--layout-ga": "1 / 1",
+            "--layout-ga": "1 / 1 / span sibling-count() / 2",
             "align-self": "start",
             "inline-size": "var(--layout-conveyor-size, min(60%, 20rem))",
-            "inset-block-start": "50%",
+            "inset-block-start": "calc(var(--_cvb) / 2)",
             "justify-self": "center",
             "position": "relative"
+          }
+        },
+        {
+          "selector": "&::before",
+          "properties": {
+            "background": "var(--layout-bg, var(--_theme-bg, #0000))",
+            "clip-path": "inset(0 0 calc(100% - var(--_cvb)) round var(--layout-bdrs, 0))",
+            "content": "\"\"",
+            "inset": "0",
+            "position": "absolute"
           }
         }
       ]
@@ -47,7 +62,7 @@
       "id": "br-tl",
       "description": "Items glide along a diagonal from bottom right to top left as the page scrolls, growing as they pass the middle",
       "columns": "minmax(0, 1fr)",
-      "rows": "calc(var(--layout-conveyor-height, 40dvh) + var(--layout-conveyor-size, min(60cqi, 20rem)))",
+      "rows": "var(--_cvb)",
       "items": 8,
       "srcset": "60%",
       "icon": [
@@ -62,10 +77,15 @@
           "selector": "&",
           "properties": {
             "--_cva": "conveyor",
+            "--_cvb": "calc(var(--layout-conveyor-height, 40dvh) + var(--layout-conveyor-size, min(60cqi, 20rem)))",
+            "--_cvs": "var(--layout-conveyor-step, 15dvh)",
             "--_cvx": "-1",
             "--_cvy": "-1",
+            "background": "none",
             "container-type": "inline-size",
+            "grid-auto-rows": "var(--_cvs)",
             "overflow": "clip",
+            "position": "relative",
             "row-gap": "0",
             "view-timeline": "--conveyor-run"
           }
@@ -73,12 +93,22 @@
         {
           "selector": "*",
           "properties": {
-            "--layout-ga": "1 / 1",
+            "--layout-ga": "1 / 1 / span sibling-count() / 2",
             "align-self": "start",
             "inline-size": "var(--layout-conveyor-size, min(60%, 20rem))",
-            "inset-block-start": "50%",
+            "inset-block-start": "calc(var(--_cvb) / 2)",
             "justify-self": "center",
             "position": "relative"
+          }
+        },
+        {
+          "selector": "&::before",
+          "properties": {
+            "background": "var(--layout-bg, var(--_theme-bg, #0000))",
+            "clip-path": "inset(0 0 calc(100% - var(--_cvb)) round var(--layout-bdrs, 0))",
+            "content": "\"\"",
+            "inset": "0",
+            "position": "absolute"
           }
         }
       ]
@@ -87,7 +117,7 @@
       "id": "bl-tr",
       "description": "Items glide along a diagonal from bottom left to top right as the page scrolls, growing as they pass the middle",
       "columns": "minmax(0, 1fr)",
-      "rows": "calc(var(--layout-conveyor-height, 40dvh) + var(--layout-conveyor-size, min(60cqi, 20rem)))",
+      "rows": "var(--_cvb)",
       "items": 8,
       "srcset": "60%",
       "icon": [
@@ -102,10 +132,15 @@
           "selector": "&",
           "properties": {
             "--_cva": "conveyor",
+            "--_cvb": "calc(var(--layout-conveyor-height, 40dvh) + var(--layout-conveyor-size, min(60cqi, 20rem)))",
+            "--_cvs": "var(--layout-conveyor-step, 15dvh)",
             "--_cvx": "1",
             "--_cvy": "-1",
+            "background": "none",
             "container-type": "inline-size",
+            "grid-auto-rows": "var(--_cvs)",
             "overflow": "clip",
+            "position": "relative",
             "row-gap": "0",
             "view-timeline": "--conveyor-run"
           }
@@ -113,12 +148,22 @@
         {
           "selector": "*",
           "properties": {
-            "--layout-ga": "1 / 1",
+            "--layout-ga": "1 / 1 / span sibling-count() / 2",
             "align-self": "start",
             "inline-size": "var(--layout-conveyor-size, min(60%, 20rem))",
-            "inset-block-start": "50%",
+            "inset-block-start": "calc(var(--_cvb) / 2)",
             "justify-self": "center",
             "position": "relative"
+          }
+        },
+        {
+          "selector": "&::before",
+          "properties": {
+            "background": "var(--layout-bg, var(--_theme-bg, #0000))",
+            "clip-path": "inset(0 0 calc(100% - var(--_cvb)) round var(--layout-bdrs, 0))",
+            "content": "\"\"",
+            "inset": "0",
+            "position": "absolute"
           }
         }
       ]
@@ -127,7 +172,7 @@
       "id": "tr-bl",
       "description": "Items glide along a diagonal from top right to bottom left as the page scrolls, growing as they pass the middle",
       "columns": "minmax(0, 1fr)",
-      "rows": "calc(var(--layout-conveyor-height, 40dvh) + var(--layout-conveyor-size, min(60cqi, 20rem)))",
+      "rows": "var(--_cvb)",
       "items": 8,
       "srcset": "60%",
       "icon": [
@@ -142,10 +187,15 @@
           "selector": "&",
           "properties": {
             "--_cva": "conveyor",
+            "--_cvb": "calc(var(--layout-conveyor-height, 40dvh) + var(--layout-conveyor-size, min(60cqi, 20rem)))",
+            "--_cvs": "var(--layout-conveyor-step, 15dvh)",
             "--_cvx": "-1",
             "--_cvy": "1",
+            "background": "none",
             "container-type": "inline-size",
+            "grid-auto-rows": "var(--_cvs)",
             "overflow": "clip",
+            "position": "relative",
             "row-gap": "0",
             "view-timeline": "--conveyor-run"
           }
@@ -153,12 +203,50 @@
         {
           "selector": "*",
           "properties": {
-            "--layout-ga": "1 / 1",
+            "--layout-ga": "1 / 1 / span sibling-count() / 2",
             "align-self": "start",
             "inline-size": "var(--layout-conveyor-size, min(60%, 20rem))",
-            "inset-block-start": "50%",
+            "inset-block-start": "calc(var(--_cvb) / 2)",
             "justify-self": "center",
             "position": "relative"
+          }
+        },
+        {
+          "selector": "&::before",
+          "properties": {
+            "background": "var(--layout-bg, var(--_theme-bg, #0000))",
+            "clip-path": "inset(0 0 calc(100% - var(--_cvb)) round var(--layout-bdrs, 0))",
+            "content": "\"\"",
+            "inset": "0",
+            "position": "absolute"
+          }
+        }
+      ]
+    },
+    {
+      "id": "flow",
+      "description": "Modifier: the band scrolls with the page instead of sticking to the top while its items run. Add it next to a direction",
+      "columns": "minmax(0, 1fr)",
+      "rows": "var(--_cvb)",
+      "items": 8,
+      "srcset": "60%",
+      "icon": [
+        { "w": 100, "h": 56, "x": 0, "y": 22, "class": "light", "label": false },
+        { "w": 14, "h": 14, "x": 8, "y": 28, "class": "mid", "label": false },
+        { "w": 28, "h": 28, "x": 36, "y": 36, "label": false },
+        { "w": 14, "h": 14, "x": 78, "y": 58, "class": "mid", "label": false }
+      ],
+      "rules": [
+        {
+          "selector": "&",
+          "properties": {
+            "--_cvs": "0px"
+          }
+        },
+        {
+          "selector": "*",
+          "properties": {
+            "animation-range": "cover calc(25% + (sibling-index() - 4) / (sibling-count() - 1) * 50%) cover calc(25% + (sibling-index() + 2) / (sibling-count() - 1) * 50%)"
           }
         }
       ]

@@ -18,7 +18,7 @@ layout/
 ├── core/                 # Core CSS files
 │   ├── base.css          # Base styles
 │   ├── group.css         # <lay-out-group> section-header styles
-│   └── animations.css    # Scroll stacks stack(pin|reveal|seq|deck|pan|depth) + conveyor()
+│   └── animations.css    # Scroll stacks stack(pin|reveal|seq|deck|pan|depth) + conveyor() + the overflow="tilt" keyframes
 ├── layouts/              # Layout JSON definitions
 │   ├── columns.json      # Equal column layouts
 │   ├── grid.json         # Advanced grid patterns
@@ -159,17 +159,20 @@ How they are built — two halves, so that a stack switches on at the breakpoint
 - Config: the shipped `layout.config.json` lists `stack` at `xs` only (Mads, 2026-11-29), so every stack applies at all widths and the demos need nothing more; a project adds `"stack"` to a larger breakpoint when a stack should start there. Each extra breakpoint costs about 1.2 KB of `layout.min.css`; at `xs` only the scroll stacks add about 3 KB (0.5 KB gzipped).
 - Tested in Chromium only. Inferred for Safari 26.2+: scroll-driven animations and `sibling-index()` are in the baseline; `calc(sibling-index())` inside `animation-range` and `steps()` is unverified in WebKit.
 
-#### Conveyor — `conveyor(tl-br|br-tl|bl-tr|tr-bl)`
+#### Conveyor — `conveyor(tl-br|br-tl|bl-tr|tr-bl)` + `conveyor(flow)`
 
-Demo: `dist/conveyor.html` (source `src/pages/conveyor.html`). User guide: `docs/04-layouts.md` § Conveyor. Same two-half build as the scroll stacks:
+Demo: `dist/conveyor.html` (source `src/pages/conveyor.html`). User guide: `docs/04-layouts.md` § Conveyor. Same two-half build as the scroll stacks. History (Mads, 2026-12-08): a pinned 100dvh runway scrolled too much → a free-scrolling band → the default became a band that sticks while it runs, and the free band is `conveyor(flow)`.
 
-- **A band, not a pinned runway** (Mads, 2026-12-08: the pinned version scrolled a huge area). **Per breakpoint (`conveyor.json`):** container `--layout-gtc: minmax(0, 1fr)`, `--layout-gtr: calc(var(--layout-conveyor-height, 40dvh) + var(--layout-conveyor-size, min(60cqi, 20rem)))` (one row: the diagonal plus one item), `row-gap: 0`, `overflow: clip` (items stay inside the band), `container-type: inline-size` (the x reach is in `cqi`), `view-timeline: --conveyor-run`, the direction signs `--_cvx`/`--_cvy` (±1, the direction of travel) and the keyframe switch `--_cva: conveyor`. Children: `--layout-ga: 1 / 1`, `position: relative; inset-block-start: 50%; align-self: start; justify-self: center` (centred on the band with the `-50%` translate), `inline-size: var(--layout-conveyor-size, min(60%, 20rem))`.
-- **Once (`core/animations.css`):** `--_cva: none` on every `conveyor(` container, then each child runs `animation: var(--_cva) linear both` on `--conveyor-run` over `cover calc(25% + (i − 4) / (n − 1) × 50%)` to `cover calc(25% + (i + 2) / (n − 1) × 50%)`: the turns are spread over cover 25%–75%, so item 1 is in the middle as the band comes in at the bottom of the screen and the last as it leaves at the top, three steps either side. More items pass faster; the scroll is the band's trip across the screen. `translate: 0 -50%` centres the item; the keyframes carry the same `-50%`.
+- **Per breakpoint (`conveyor.json`):** container `--_cvb: calc(height + size)` (the band), `--_cvs: var(--layout-conveyor-step, 15dvh)`, `--layout-gtr: var(--_cvb)` plus `grid-auto-rows: var(--_cvs)`, `row-gap: 0`, `overflow: clip`, `container-type: inline-size` (x reach in `cqi`), `position: relative`, `background: none`, `view-timeline: --conveyor-run`, the direction signs `--_cvx`/`--_cvy` (±1) and the keyframe switch `--_cva: conveyor`. Children: `--layout-ga: 1 / 1 / span sibling-count() / 2` (the implicit rows make the element `band + (n − 1) × step` tall: the scroll for the run), `position: relative; inset-block-start: calc(var(--_cvb) / 2); align-self: start; justify-self: center`, `inline-size: var(--layout-conveyor-size, min(60%, 20rem))`. `&::before` is the painted band: `position: absolute; inset: 0`, `background: var(--layout-bg, var(--_theme-bg, #0000))`, `clip-path: inset(0 0 calc(100% - var(--_cvb)) round var(--layout-bdrs, 0))`.
+- **No `position: sticky`.** A sticky child unsticks when its own bottom meets the area's, so the release point depends on the item's height, which the CSS does not know. Instead the band and the items are *translated* down by exactly the scrolled distance while pinned (composited): `::before` runs `conveyor-band` (to `translate: 0 calc(100% − band)`, i.e. the runway) over `exit-crossing −top` → `exit-crossing calc(100% − band − top)`; `exit-crossing 0` is the element's top at the scroller's top.
+- **Items (`core/animations.css`):** `animation: var(--_cva) linear both` on `--conveyor-run` over `exit-crossing calc((i − 4) × step − top)` → `exit-crossing calc((i + 2) × step − top)`: item 1 is centred as the band sticks, item n as it lets go. The keyframes add the pin offset `clamp(0px, (i − 4 + k) × step, (n − 1) × step)` at every sixth (k = 0…6); between sixths the offset is linear, so the clamp is exact, which is why translate has keyframes at 16.67% and 83.33% (path factors ±0.775) as well as 0/33.33/50/66.67/100%.
+- **`conveyor(flow)`** (last id in the JSON, so it wins in the same layer): `--_cvs: 0px` (no runway, no pin offset, the band translate is 0) and `animation-range: cover calc(25% + (i − 4) / (n − 1) × 50%) cover calc(25% + (i + 2) / (n − 1) × 50%)` on the children (layout.xs outranks layout.animations). It is a modifier: it needs a direction token beside it.
 - **Keyframes:** 0% start corner (`−sign × x`, `−sign × y`), scale `--layout-conveyor-scale` (0.4), opacity 0; 33.33% / 66.67% the neighbour slots at 0.55 of the reach, scale 0.4; 50% centre, scale 1; 100% end corner. `z-index` is animated (0 → 1 → 2) so the middle item paints on top.
-- **Reduced motion:** the child sets `--layout-conveyor-x/-y: 0px` and `--layout-conveyor-scale: 1`, so the same animation swaps items in place (z-index cut, no movement).
-- **Name clash to avoid:** `--_ca` is circle's registered `<angle>`; the conveyor switch is `--_cva` for that reason (a registered angle turned `animation-name` into `none`).
-- **Physical directions** (no RTL mirroring), like `pan`. **One-way**, like the stacks. Config: `xs` only. Chromium-verified only (the earlier pinned version worked on iPad); `sibling-count()` inside `animation-range` is unverified in WebKit.
-- Knobs: `--layout-conveyor-height` (`40dvh`; the angle and the band height, y defaults to half of it), `--layout-conveyor-size`, `-scale`, `-x` (`calc(50cqi - 0.2 * size - 0.5rem)`, inside the band), `-y` (half the height). Icons: the four `conveyor(…).svg` use the icon renderer's `"shape": "corner"` (a right triangle in the named `ts`/`te`/`bs`/`be` corner) as the direction arrow.
+- **The band arrives nearly empty:** items 1–3 start their ranges 3 steps before the pin, so on the way in the first items fly in only over the last 3 steps. Accepted.
+- **Reduced motion:** the child sets `--layout-conveyor-x/-y: 0px` and `--layout-conveyor-scale: 1`, so the same animation swaps items in place (the pin offset stays, so they stay on the band).
+- **Name clash to avoid:** `--_ca` is circle's registered `<angle>`; the conveyor switch is `--_cva` for that reason.
+- **Physical directions** (no RTL mirroring), like `pan`. **One-way**, like the stacks. Config: `xs` only. Chromium-verified only; `exit-crossing` with `calc()` length offsets, `sibling-count()` in `grid-row` span and in keyframes are unverified in WebKit.
+- Knobs: `--layout-conveyor-height` (`40dvh`; the angle and the band height, y defaults to half of it), `--layout-conveyor-step` (`15dvh`), `--layout-conveyor-top` (`0px`), `--layout-conveyor-size`, `-scale`, `-x` (`calc(50cqi - 0.2 * size - 0.5rem)`), `-y` (half the height). A `background` on the element itself paints the whole runway; use `--layout-bg`. Icons: the four direction icons use `"shape": "corner"` as the arrow; `conveyor(flow).svg` is a band with three squares.
 
 #### Circle
 
@@ -306,7 +309,7 @@ drops its media ratio and fills the row the first card sets (`core/base.md` § i
 
 The `overflow` attribute (full reference: `core/base.md`) turns a layout into a
 horizontal scroller/carousel — its `preview*` / `center` / `frame` / `gaps` / `fade*` /
-`none` / `stop` vocabulary is unchanged in v4. **The carousel controls, however, moved
+`none` / `stop` vocabulary is unchanged in v4. `tilt` (2026-12-08) is the 3D scroller: a scroll-driven `layout-tilt` animation per item on `view(inline)`, which also animates `scroll-margin-inline` because a snap area is the *transformed* box (without it the snap points drifted between items); details in `core/base.md` § overflow, demo `dist/tilt.html`. **The carousel controls, however, moved
 from individual attributes into the `media=` token attribute**: the `nav`, `arrow=`,
 `dot=`, `pages`, `auto=` and carousel `loop` attributes were removed from `<lay-out>`.
 
@@ -939,8 +942,8 @@ Each layout file follows this structure:
 ### Stack (any name)
 `stack(<name>)` — overlapping layers in one grid cell (`stack(layers)` is the documented name). Reserved scroll stacks: `stack(pin)`, `stack(reveal)`, `stack(seq)`, `stack(deck)`, `stack(pan)`, `stack(depth)`.
 
-### Conveyor (4 variants)
-`conveyor(tl-br)`, `conveyor(br-tl)`, `conveyor(bl-tr)`, `conveyor(tr-bl)` — scroll-driven, items glide along a diagonal from the first corner to the second.
+### Conveyor (4 variants + flow)
+`conveyor(tl-br)`, `conveyor(br-tl)`, `conveyor(bl-tr)`, `conveyor(tr-bl)` — scroll-driven, the band sticks while items glide along a diagonal from the first corner to the second. `conveyor(flow)` lets the band scroll with the page.
 
 ### Circle (any name, plus `hub`)
 `circle(<name>)` — items around a circle, item 1 at 12 o'clock (`circle(ring)` is the documented name). `circle(hub)` puts the first child in the centre.
@@ -968,7 +971,7 @@ layout/
 │   ├── autofit.json      # Auto-fit/fill (2 variants)
 │   ├── stack.json        # Overlapping layers (stack(<name>)) + scroll stacks
 │   ├── circle.json       # Items around a circle (circle(ring), circle(hub))
-│   ├── conveyor.json     # Scroll-driven diagonal conveyor (4 variants)
+│   ├── conveyor.json     # Scroll-driven diagonal conveyor (4 variants + flow)
 │   └── lanes.json        # Masonry/lanes (6 variants)
 ├── icons/motion/         # Motion icons: none.json, items.json, layout.json (docs/icons.md)
 ├── src/

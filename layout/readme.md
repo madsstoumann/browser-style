@@ -335,7 +335,7 @@ Demos: [stack](https://v4.browser.style/layout/dist/stack.html) and [Stack: reve
 ```html
 <lay-out xs="conveyor(tl-br)">...</lay-out>
 ```
-A band that moves its children one after another along a diagonal while it scrolls across the screen: the item in the middle is full size, three on either side are smaller. `tl-br`, `br-tl`, `bl-tr` and `tr-bl` name the start and end corners. CSS only (a `view-timeline` on the band and `sibling-index()`). Adjust it with `--layout-conveyor-height` (`40dvh`: the angle and the band's height in one value, lower is flatter), `--layout-conveyor-size`, `--layout-conveyor-scale`, `--layout-conveyor-x` and `--layout-conveyor-y`. Generated at `xs` only in the shipped config. [Conveyor demo](https://v4.browser.style/layout/dist/conveyor.html). Guide: [docs/04-layouts.md § Conveyor](docs/04-layouts.md#conveyor).
+A band that sticks to the top of the screen while its children move one after another along a diagonal, then scrolls away: the item in the middle is full size, three on either side are smaller. Add `conveyor(flow)` to let the band scroll with the page instead, running its items while it crosses the screen. Paint the band with `--layout-bg`. `tl-br`, `br-tl`, `bl-tr` and `tr-bl` name the start and end corners. CSS only (a `view-timeline` on the band and `sibling-index()`). Adjust it with `--layout-conveyor-height` (`40dvh`: the angle and the band's height in one value, lower is flatter), `--layout-conveyor-step` (`15dvh` of scroll per item while it sticks), `--layout-conveyor-top` (`0px`, where it sticks), `--layout-conveyor-size`, `--layout-conveyor-scale`, `--layout-conveyor-x` and `--layout-conveyor-y`. Generated at `xs` only in the shipped config. [Conveyor demo](https://v4.browser.style/layout/dist/conveyor.html). Guide: [docs/04-layouts.md § Conveyor](docs/04-layouts.md#conveyor).
 
 **Circle:**
 ```html
@@ -349,8 +349,9 @@ See [demos](https://v4.browser.style/layout/) for visual examples of all layouts
 ### Carousels — `overflow` + `media=` controls
 
 Add the `overflow` attribute to turn any layout into a horizontal scroller/carousel
-(`preview*`, `center`, `frame`, `gaps`, `fade*`, `none`, `stop` tokens — see
-`core/base.md` for the full reference). Carousel **controls** (arrows, dots, page
+(`preview*`, `center`, `frame`, `gaps`, `fade*`, `none`, `stop` and `tilt` tokens — see
+`core/base.md` for the full reference; `tilt` stands the items at an angle in 3D with the
+centred one facing you, [Tilt demo](https://v4.browser.style/layout/dist/tilt.html)). Carousel **controls** (arrows, dots, page
 markers, autoplay, seamless loop) are configured with tokens in the **`media=`**
 attribute — the same control vocabulary as `<ui-media>` in `@browser.style/card`,
 styled by `ui/carousel/carousel.css` (load `@browser.style/base` alongside `layout.css`):
