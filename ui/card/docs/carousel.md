@@ -277,7 +277,7 @@ Contract and limits (ui-media context):
 | `mrk(hyb)` | **Hybrid** — markers stay circle dots; the active one morphs into a pill (with the same timer as `mrk(pll)` under autoplay) |
 | `mrk(stp)` | **Step markers** — one segment per slide, filled up to the current one (`2 of 5` reads as two filled segments). Progress only; see [Step markers](#step-markers--mrkstp) |
 | `mrk(bar)` | **Thin styled scrollbar** — one continuous hairline track spanning the container; the current slide's stretch renders thicker in the active ink (the thumb, 1/N of the width). Click-to-jump + keyboard-navigable. See [Styled scrollbar](#styled-scrollbar--mrkbar) |
-| `mrk(lgt)` `mrk(drk)` | Ink — light / dark (`bg` + active). Bands don't need either: they ink themselves (see [Automatic band ink](#automatic-band-ink)) |
+| `mrk(lgt)` `mrk(drk)` | Ink — light / dark, for dots and the bar (`bg` + active) and for pills and steps (track + fill). Bands ink themselves from the surface (see [Automatic band ink](#automatic-band-ink)); use these when the slides set another text colour, as a dark-themed card on a light page does |
 | `mrk(sm)` `mrk(md)` `mrk(lg)` `mrk(xl)` | Size (`md` = default) — one scale for dots, pills **and** thumbnails, so `mrk(tmb) mrk(lg)` = large thumbnails. With `mrk(bar)` the scale sets the bar **width** instead: 33% · 50% · 75% (`lg` = default) · 100% |
 | **In a band** — `mrk(bs/bc/be)` (below) · `mrk(ts/tc/te)` (above) | **Position within a band** — the row is locked by `nav(blw)`/`nav(abv)`, so the cell's inline letter aligns the markers: start / center (default) / end. Start/end clear the arrow on that side (or the `arw(set)` pair). |
 | `mrk(bc)` | `axis(y)`: dots centered at the **bottom** (e.g. with a pill timer) |
@@ -388,6 +388,9 @@ Things to know:
 - Furniture in a `<ui-media>` frame (a chip, a save button) counts as a sibling and adds a
   segment. Put furniture on the slides, or use `mrk(stp)` on a `<lay-out overflow>`.
 - In Safari the controls polyfill draws the same bar from its current dot.
+- In a band the bar takes the ink of the slides, as every band control does. Slides on a dark
+  `theme=` in a light page draw it light on light: give the deck `mrk(drk)` (or set
+  `--ui-carousel-controls-ink`).
 
 Demo: [media.carousel.html § Step markers](https://v4.browser.style/ui/card/demo/media.carousel.html#markerstp).
 

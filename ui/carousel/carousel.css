@@ -226,8 +226,8 @@
 		}
 
 		/* dot ink lgt/drk — after the band blocks so explicit ink overrides a band default */
-		&:where([media*="mrk(lgt)"]) { --ui-carousel-marker-bg: rgb(255 255 255 / 0.5);  --ui-carousel-marker-active: #fff; }
-		&:where([media*="mrk(drk)"]) { --ui-carousel-marker-bg: rgb(0 0 0 / 0.25);        --ui-carousel-marker-active: rgb(0 0 0 / 0.7); }
+		&:where([media*="mrk(lgt)"]) { --ui-carousel-marker-bg: rgb(255 255 255 / 0.5);  --ui-carousel-marker-active: #fff;               --ui-carousel-pill-track: rgb(255 255 255 / 0.35); --ui-carousel-pill-fill: #fff; }
+		&:where([media*="mrk(drk)"]) { --ui-carousel-marker-bg: rgb(0 0 0 / 0.25);        --ui-carousel-marker-active: rgb(0 0 0 / 0.7); --ui-carousel-pill-track: rgb(0 0 0 / 0.2);       --ui-carousel-pill-fill: rgb(0 0 0 / 0.7); }
 	}
 
 	@supports (scroll-marker-group: after) {

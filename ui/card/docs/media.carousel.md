@@ -342,8 +342,8 @@ mechanism follows from the markup shape.
   the ink of the surface showing through (`--color-text`, or `--_theme-c` on a themed
   card) is exactly the right contrast reference, and the dots follow `color-scheme`
   and `theme=` with no media query. `mrk(lgt)` / `mrk(drk)` are declared after the band
-  blocks and still force `--ui-carousel-marker-bg` + `--ui-carousel-marker-active` to
-  the light / dark pairs.
+  blocks and still force `--ui-carousel-marker-bg` + `--ui-carousel-marker-active` and
+  `--ui-carousel-pill-track` + `--ui-carousel-pill-fill` to the light / dark pairs.
   **Gotcha:** the UA gives both control pseudos their own colour — a `::scroll-marker` is
   styled like an anchor (`LinkText`, blue), a `::scroll-button()` like a button
   (`ButtonText`). `currentColor` inside either means *that*, not the card ink, so both the
