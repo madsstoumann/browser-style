@@ -4527,6 +4527,62 @@ export default {
 					],
 					"notes": "Explicit text-align: start (the no-token default), ctr, end. Sits UNDER the ovr() slot like plc() — content= inherits freely, so a group-level tal(ctr) must not override a nested overlay card's cell-derived text alignment (the removed ctr/end flags had the same rank)."
 				},
+				"cd": {
+					"axis": "countdown",
+					"element": null,
+					"args": {
+						"place": [
+							"top",
+							"head"
+						],
+						"size": [
+							"md",
+							"lg",
+							"xl",
+							"2xl",
+							"3xl"
+						],
+						"face": [
+							"box",
+							"bare"
+						]
+					},
+					"argAliases": {},
+					"bare": false,
+					"matching": "whole",
+					"writes": [
+						"--ui-content-countdown-order",
+						"--ui-content-head-order",
+						"--ui-content-countdown-tiles-fs",
+						"--ui-content-countdown-digits-fs",
+						"--ui-content-countdown-word-fs",
+						"--ui-content-countdown-bg",
+						"--ui-content-countdown-tiles-gap",
+						"--ui-content-countdown-tile-min",
+						"--ui-content-countdown-tile-pad",
+						"--ui-content-countdown-rule"
+					],
+					"realProperties": false,
+					"cqPrefixes": [],
+					"cqArgs": [],
+					"selfArm": true,
+					"hosts": [
+						"ui-content",
+						"ui-card",
+						"ui-reveal",
+						"lay-out-group",
+						"any-ancestor"
+					],
+					"requiresJs": {},
+					"deprecated": false,
+					"canonical": null,
+					"sources": [
+						"ui/card/content.css:97-107",
+						"ui/card/content.css:303",
+						"ui/card/content.css:802-851"
+					],
+					"notes": "Countdown group: where the countdown part sits, how big it is and how it is drawn. Three DISJOINT arg vocabularies on one stem (place / size / face), so `cd(head) cd(3xl) cd(bare)` composes. place: top = first row of the column; head = right under the eyebrow and headline (they move up with it); no word = where the renderer puts it (after the meta rows). The move is visual only (flex order): the DOM order, and so the reading order, stays. size: md (default) lg xl 2xl 3xl scale the tiles, the digits and the before/after words together; 2xl's and 3xl's digits track the card width (clamp(3em, 10cqi, 4em) and clamp(3em, 11cqi, 8em)), so a phone keeps the four units on one row; 3xl is for a hero. A tight row never squeezes a tile below its digits (grid-auto-columns: minmax(min-content, auto)). face: box (default, tinted tiles) or bare (no plates, thin rules between the units). Alignment needs no token: the countdown follows tal() and the host's ovr() cell, and wid() never caps it."
+				},
 				"pnl": {
 					"axis": "panel",
 					"element": null,

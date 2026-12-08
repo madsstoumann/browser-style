@@ -119,6 +119,7 @@ Argument vocabularies, the custom properties each token writes, and which tokens
 | `plc()` | placement | **pos** ts tc te cs cc ce bs bc be | — | — | --ui-content-place-block --ui-content-place-inline | — | — |
 | `wid()` | measure | **size** sm md lg xl 2xl | — | — | --ui-content-max | — | — |
 | `tal()` | alignment | **value** start ctr end | — | — | --ui-content-text-align | — | — |
+| `cd()` | countdown | **place** top head · **size** md lg xl 2xl 3xl · **face** box bare | — | — | --ui-content-countdown-order --ui-content-head-order --ui-content-countdown-tiles-fs --ui-content-countdown-digits-fs --ui-content-countdown-word-fs --ui-content-countdown-bg --ui-content-countdown-tiles-gap --ui-content-countdown-tile-min --ui-content-countdown-tile-pad --ui-content-countdown-rule | — | — |
 | `pnl()` | panel | **variant** sld | — | — | --ui-content-ov-ink --ui-content-heading-text-shadow --ui-content-eyebrow-text-shadow | — | — |
 | `hdr()` | section-header | **variant** ctr spl | — | — | — | — | — |
 | `scr()` | scroll | **value** x y | — | yes | --ui-scroll-fade-dir --ui-scroll-fade-start --ui-scroll-fade-end | — | — |
@@ -143,6 +144,7 @@ What each one is *for*:
 | `plc()` | 3×3 placement of the content rows inside the column's box — same nine logical cells as the furniture grid, via flex alignment (block letter → `justify-content`, inline letter → `align-items`; NOT absolute positioning). Sits under the `ovr()` slots, above `ctr`/`end` | No |
 | `wid()` | text measure — caps each row's `max-inline-size`: `sm` 35ch · `md` 50ch · `lg` 65ch · `xl` 80ch · `2xl` 100%. No-token default = `--width-prose` (65ch); `scr(x)` rows exempt | No |
 | `tal()` | explicit `text-align` — `start` (default) / `ctr` / `end`. Sits under the `ovr()` slot (like `plc()`): `content=` inherits freely, so a group-level `tal(ctr)` never overrides a nested overlay card's cell-derived alignment | No |
+| `cd()` | the countdown part — place (`top` / `head`), size (`md`–`3xl`) and face (`box` / `bare`). Alignment follows `tal()` and the `ovr()` cell; `wid()` never caps it. See *Countdown* | No |
 | `scr` / `scr(y)` / `scr(x)` | *(bare flag + axis arg)* scrollable content + shared `ui-scroll-fade` edge mask (`ui/base/scroll.css`). Bare `scr` = `scr(y)` = vertical column; `scr(x)` = horizontal row | No |
 | `gate` | *(bare flag)* the same `ui-scroll-fade` gradient held **static** — the text column fades out towards its block-end, no scrolling. The paywalled-preview look; size via `--ui-content-gate-size` (default `100cqb`) | No |
 
@@ -837,7 +839,37 @@ shows until the end and "Ended" after it.
 | `--ui-content-countdown-gap` | between the word and the tiles, and between tiles; `--spacing-xs` |
 | `--ui-content-countdown-bg` / `-radius` | a tile's fill (8 % of the ink) and corners (`--radius-sm`) |
 | `--ui-content-countdown-digits-fs` | the digits, relative to a tile; `2.25em` |
+| `--ui-content-countdown-tiles-fs` / `-word-fs` | the tile row and the words, relative to the part; `1em` (`cd()` sizes) |
+| `--ui-content-countdown-tiles-gap` / `-tile-min` / `-tile-pad` | between tiles, a tile's least width, its padding; `--spacing-xs`, `4.25em`, `0.5em 0.75em` |
+| `--ui-content-countdown-rule` | a line between two tiles; `none` (`cd(bare)` draws one) |
+| `--ui-content-countdown-order` / `--ui-content-head-order` | flex `order` of the part, and of the eyebrow, label and headline; `0` (`cd(top)`, `cd(head)`) |
 | `--ui-content-countdown-ink` / `-word-ink` / `-weight` | the part's ink, the words' ink, the date's weight |
+
+**Place, size and face: `cd()`.** One `content=` token with three disjoint vocabularies, so they
+compose (`cd(head) cd(3xl) cd(bare)`). Demo: `demo/countdown.html`.
+
+| Token | What it does |
+|---|---|
+| no place | where `render.js` puts the part: after the date line (an event), under the price (a product) |
+| `cd(top)` | the first row of the column |
+| `cd(head)` | right under the eyebrow and headline, which move up with it |
+| `cd(md)` | the default size |
+| `cd(lg)` `cd(xl)` | tiles `1.12em` / `1.25em`, digits `2.6em` / `3em`, words `1em` / `1.15em` |
+| `cd(2xl)` | tiles `1.35em`, digits `clamp(3em, 10cqi, 4em)`, words `1.3em` |
+| `cd(3xl)` | tiles `1.45em`, digits `clamp(3em, 11cqi, 8em)`, words `1.45em`: for a hero |
+| `cd(box)` | the default face: tinted tiles |
+| `cd(bare)` | no plates, no gaps, a thin rule between the units |
+
+The move is visual (flex `order`); the DOM order, and so what a screen reader reads, stays. The
+part is not prose: it follows the text's alignment (`tal()`, or the host's `ovr()` cell, through
+`justify-items`), and the `wid()` measure that caps the text rows does not cap it. A row too
+tight for its tiles never squeezes one below its digits (`grid-auto-columns:
+minmax(min-content, auto)`); `2xl` and `3xl` digits shrink with the card (`cqi`), so a phone keeps
+the four units on one row.
+
+Designers make a countdown the focal point only where the deadline is the message: a hero, a
+launch. Everywhere else it stays small and close to the button that acts on it, and a grid of cards
+has one timer, not one per card.
 
 A date with a time and an offset counts to that instant everywhere, and its text names the offset
 ("09:00 UTC+2", `countdownZone`), so a reader in another zone knows it is not their clock. A date

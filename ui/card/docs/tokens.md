@@ -256,7 +256,7 @@ sit on. Notes below each table carry the per-token caveats.
 
 ## `content=`
 
-22 stems · 0 bare flags
+23 stems · 0 bare flags
 
 | token | axis | args | aliases | bare | writes | md:/lg: | hosts | requiresJs | deprecated |
 |---|---|---|---|---|---|---|---|---|---|
@@ -278,6 +278,7 @@ sit on. Notes below each table carry the per-token caveats.
 | `plc()` | placement | **pos** ts tc te cs cc ce bs bc be | — | — | --ui-content-place-block --ui-content-place-inline | — | ui-content ui-card ui-reveal lay-out-group any-ancestor | — | — |
 | `wid()` | measure | **size** sm md lg xl 2xl | — | — | --ui-content-max | — | ui-content ui-card ui-reveal lay-out-group any-ancestor | — | — |
 | `tal()` | alignment | **value** start ctr end | — | — | --ui-content-text-align | — | ui-content ui-card ui-reveal lay-out-group any-ancestor | — | — |
+| `cd()` | countdown | **place** top head · **size** md lg xl 2xl 3xl · **face** box bare | — | — | --ui-content-countdown-order --ui-content-head-order --ui-content-countdown-tiles-fs --ui-content-countdown-digits-fs --ui-content-countdown-word-fs --ui-content-countdown-bg --ui-content-countdown-tiles-gap --ui-content-countdown-tile-min --ui-content-countdown-tile-pad --ui-content-countdown-rule | — | ui-content ui-card ui-reveal lay-out-group any-ancestor | — | — |
 | `pnl()` | panel | **variant** sld | — | — | --ui-content-ov-ink --ui-content-heading-text-shadow --ui-content-eyebrow-text-shadow | — | ui-content ui-card ui-reveal lay-out-group any-ancestor | — | — |
 | `hdr()` | section-header | **variant** ctr spl | — | — | — | — | ui-content lay-out-group | — | — |
 | `scr()` | scroll | **value** x y | — | yes | --ui-scroll-fade-dir --ui-scroll-fade-start --ui-scroll-fade-end | — | ui-content ui-card ui-reveal lay-out-group any-ancestor | — | — |
@@ -342,6 +343,9 @@ There is no scl(2xl): --ui-content-fs-2xl exists as ladder headroom only. It was
 
 **`tal`** *(whole-matched, self arm)* — Explicit text-align: start (the no-token default), ctr, end. Sits UNDER the ovr() slot like plc() — content= inherits freely, so a group-level tal(ctr) must not override a nested overlay card's cell-derived text alignment (the removed ctr/end flags had the same rank).
 <sub>ui/card/content.css:128</sub>
+
+**`cd`** *(whole-matched, self arm)* — Countdown group: where the countdown part sits, how big it is and how it is drawn. Three DISJOINT arg vocabularies on one stem (place / size / face), so `cd(head) cd(3xl) cd(bare)` composes. place: top = first row of the column; head = right under the eyebrow and headline (they move up with it); no word = where the renderer puts it (after the meta rows). The move is visual only (flex order): the DOM order, and so the reading order, stays. size: md (default) lg xl 2xl 3xl scale the tiles, the digits and the before/after words together; 2xl's and 3xl's digits track the card width (clamp(3em, 10cqi, 4em) and clamp(3em, 11cqi, 8em)), so a phone keeps the four units on one row; 3xl is for a hero. A tight row never squeezes a tile below its digits (grid-auto-columns: minmax(min-content, auto)). face: box (default, tinted tiles) or bare (no plates, thin rules between the units). Alignment needs no token: the countdown follows tal() and the host's ovr() cell, and wid() never caps it.
+<sub>ui/card/content.css:97-107 · ui/card/content.css:303 · ui/card/content.css:802-851</sub>
 
 **`pnl`** *(whole-matched, self arm)* — A solid text panel: <ui-content> gets a background (--ui-content-panel-bg, default --color-surface) and its ink (--ui-content-panel-ink, default --color-text), corners from rds(), margin from --ui-content-panel-m (default 0), and drops the overlay legibility shadows. Under a host ovr() the panel shrinks to its rows and sits at the overlay position (align-self/justify-self read --ui-content-ov-justify/-align); without ovr() it stretches like the column. Pair with wid() to cap the rows and pad() for the panel's padding. Two arms (host descendant + ui-content self) because background is a real property on the <ui-content> box. A theme=d <ui-content> plate out-specifies it.
 <sub>ui/card/content.css</sub>

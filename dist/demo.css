@@ -6103,7 +6103,7 @@
     0% {
       opacity: 0;
       scale: var(--layout-conveyor-scale, 0.4);
-      translate: calc(-1 * var(--_cvx) * var(--layout-conveyor-x, min(45dvi, 32rem))) calc(-50% - var(--_cvy) * var(--layout-conveyor-y, 40dvh));
+      translate: calc(-1 * var(--_cvx) * var(--layout-conveyor-x, calc(50cqi - 0.2 * var(--layout-conveyor-size, min(60cqi, 20rem)) - 0.5rem))) calc(-50% - var(--_cvy) * var(--layout-conveyor-y, calc(var(--layout-conveyor-height, 80dvh) / 2)));
       z-index: 0;
     }
     15%, 85% {
@@ -6111,12 +6111,12 @@
     }
     33.33% {
       scale: var(--layout-conveyor-scale, 0.4);
-      translate: calc(-0.55 * var(--_cvx) * var(--layout-conveyor-x, min(45dvi, 32rem))) calc(-50% - 0.55 * var(--_cvy) * var(--layout-conveyor-y, 40dvh));
+      translate: calc(-0.55 * var(--_cvx) * var(--layout-conveyor-x, calc(50cqi - 0.2 * var(--layout-conveyor-size, min(60cqi, 20rem)) - 0.5rem))) calc(-50% - 0.55 * var(--_cvy) * var(--layout-conveyor-y, calc(var(--layout-conveyor-height, 80dvh) / 2)));
       z-index: 1;
     }
     66.67% {
       scale: var(--layout-conveyor-scale, 0.4);
-      translate: calc(0.55 * var(--_cvx) * var(--layout-conveyor-x, min(45dvi, 32rem))) calc(-50% + 0.55 * var(--_cvy) * var(--layout-conveyor-y, 40dvh));
+      translate: calc(0.55 * var(--_cvx) * var(--layout-conveyor-x, calc(50cqi - 0.2 * var(--layout-conveyor-size, min(60cqi, 20rem)) - 0.5rem))) calc(-50% + 0.55 * var(--_cvy) * var(--layout-conveyor-y, calc(var(--layout-conveyor-height, 80dvh) / 2)));
       z-index: 1;
     }
     50% {
@@ -6128,7 +6128,7 @@
     100% {
       opacity: 0;
       scale: var(--layout-conveyor-scale, 0.4);
-      translate: calc(var(--_cvx) * var(--layout-conveyor-x, min(45dvi, 32rem))) calc(-50% + var(--_cvy) * var(--layout-conveyor-y, 40dvh));
+      translate: calc(var(--_cvx) * var(--layout-conveyor-x, calc(50cqi - 0.2 * var(--layout-conveyor-size, min(60cqi, 20rem)) - 0.5rem))) calc(-50% + var(--_cvy) * var(--layout-conveyor-y, calc(var(--layout-conveyor-height, 80dvh) / 2)));
       z-index: 0;
     }
   }
@@ -6185,8 +6185,9 @@
     --_cva: conveyor;
     --_cvx: 1;
     --_cvy: 1;
-    grid-auto-rows: var(--layout-conveyor-step, 40dvh);
-    overflow-x: clip;
+    container-type: inline-size;
+    grid-auto-rows: var(--layout-conveyor-step, calc(var(--layout-conveyor-height, 80dvh) / 2));
+    overflow: clip;
     row-gap: 0;
     view-timeline: --conveyor-run;
   }
@@ -6207,8 +6208,9 @@
     --_cva: conveyor;
     --_cvx: -1;
     --_cvy: -1;
-    grid-auto-rows: var(--layout-conveyor-step, 40dvh);
-    overflow-x: clip;
+    container-type: inline-size;
+    grid-auto-rows: var(--layout-conveyor-step, calc(var(--layout-conveyor-height, 80dvh) / 2));
+    overflow: clip;
     row-gap: 0;
     view-timeline: --conveyor-run;
   }
@@ -6218,8 +6220,9 @@
     --_cva: conveyor;
     --_cvx: 1;
     --_cvy: -1;
-    grid-auto-rows: var(--layout-conveyor-step, 40dvh);
-    overflow-x: clip;
+    container-type: inline-size;
+    grid-auto-rows: var(--layout-conveyor-step, calc(var(--layout-conveyor-height, 80dvh) / 2));
+    overflow: clip;
     row-gap: 0;
     view-timeline: --conveyor-run;
   }
@@ -6229,8 +6232,9 @@
     --_cva: conveyor;
     --_cvx: -1;
     --_cvy: 1;
-    grid-auto-rows: var(--layout-conveyor-step, 40dvh);
-    overflow-x: clip;
+    container-type: inline-size;
+    grid-auto-rows: var(--layout-conveyor-step, calc(var(--layout-conveyor-height, 80dvh) / 2));
+    overflow: clip;
     row-gap: 0;
     view-timeline: --conveyor-run;
   }
@@ -18052,6 +18056,52 @@ ui-media[popover] > ui-carousel-controls:not(:where([data-media~=nav], [data-med
   :where([content~="tal(end)"]) {
     --ui-content-text-align: end;
   }
+  :where([content~="cd(top)"]) {
+    --ui-content-countdown-order: -1;
+  }
+  :where([content~="cd(head)"]) {
+    --ui-content-countdown-order: -1;
+    --ui-content-head-order: -2;
+  }
+  :where([content~="cd(md)"]) {
+    --ui-content-countdown-tiles-fs: initial;
+    --ui-content-countdown-digits-fs: initial;
+    --ui-content-countdown-word-fs: initial;
+  }
+  :where([content~="cd(lg)"]) {
+    --ui-content-countdown-tiles-fs: 1.12em;
+    --ui-content-countdown-digits-fs: 2.6em;
+    --ui-content-countdown-word-fs: 1em;
+  }
+  :where([content~="cd(xl)"]) {
+    --ui-content-countdown-tiles-fs: 1.25em;
+    --ui-content-countdown-digits-fs: 3em;
+    --ui-content-countdown-word-fs: 1.15em;
+  }
+  :where([content~="cd(2xl)"]) {
+    --ui-content-countdown-tiles-fs: 1.35em;
+    --ui-content-countdown-digits-fs: clamp(3em, 10cqi, 4em);
+    --ui-content-countdown-word-fs: 1.3em;
+  }
+  :where([content~="cd(3xl)"]) {
+    --ui-content-countdown-tiles-fs: 1.45em;
+    --ui-content-countdown-digits-fs: clamp(3em, 11cqi, 8em);
+    --ui-content-countdown-word-fs: 1.45em;
+  }
+  :where([content~="cd(box)"]) {
+    --ui-content-countdown-bg: initial;
+    --ui-content-countdown-tiles-gap: initial;
+    --ui-content-countdown-tile-min: initial;
+    --ui-content-countdown-tile-pad: initial;
+    --ui-content-countdown-rule: initial;
+  }
+  :where([content~="cd(bare)"]) {
+    --ui-content-countdown-bg: transparent;
+    --ui-content-countdown-tiles-gap: 0;
+    --ui-content-countdown-tile-min: 0;
+    --ui-content-countdown-tile-pad: 0 0.6em;
+    --ui-content-countdown-rule: 1px solid color-mix(in oklab, currentColor 30%, transparent);
+  }
   :where([content*="rds(non)"]) {
     --ui-content-radius: 0;
   }
@@ -18248,6 +18298,9 @@ ui-media[popover] > ui-carousel-controls:not(:where([data-media~=nav], [data-med
           animation: ui-content-live var(--ui-content-live-duration, 1.6s) var(--ease-in-out) infinite;
         }
       }
+    }
+    & :is([data-part=eyebrow], [data-part=label], [data-part=headline]) {
+      order: var(--ui-content-head-order, 0);
     }
     & :is([data-part=eyebrow], [data-part=label]) + [data-part=headline] {
       margin-block-start: var(--ui-content-eyebrow-rhythm, 0);
@@ -18734,7 +18787,9 @@ ui-media[popover] > ui-carousel-controls:not(:where([data-media~=nav], [data-med
       display: grid;
       font-size: var(--ui-content-countdown-fs, calc(var(--ui-content-fs, var(--ui-content-fs-md)) * 0.78));
       gap: var(--ui-content-countdown-gap, var(--spacing-xs));
-      justify-items: start;
+      justify-items: var(--ui-content-ov-text, var(--ui-content-text-align, start));
+      max-inline-size: none;
+      order: var(--ui-content-countdown-order, 0);
       & > time {
         font-weight: var(--ui-content-countdown-weight, var(--font-weight-medium, 500));
       }
@@ -18743,8 +18798,10 @@ ui-media[popover] > ui-carousel-controls:not(:where([data-media~=nav], [data-med
       }
       & > ol {
         counter-reset: ui-cd-d round(down, var(--_cd) / 86400, 1) ui-cd-h mod(round(down, var(--_cd) / 3600, 1), 24) ui-cd-m mod(round(down, var(--_cd) / 60, 1), 60) ui-cd-s mod(var(--_cd), 60);
+        font-size: var(--ui-content-countdown-tiles-fs, 1em);
         font-variant-numeric: tabular-nums;
-        gap: var(--ui-content-countdown-gap, var(--spacing-xs));
+        gap: var(--ui-content-countdown-tiles-gap, var(--ui-content-countdown-gap, var(--spacing-xs)));
+        grid-auto-columns: minmax(min-content, auto);
         grid-auto-flow: column;
         margin: 0;
         padding: 0;
@@ -18755,9 +18812,12 @@ ui-media[popover] > ui-carousel-controls:not(:where([data-media~=nav], [data-med
           display: grid;
           font-size: 0.8em;
           list-style: none;
-          min-inline-size: 4.25em;
-          padding: 0.5em 0.75em;
+          min-inline-size: var(--ui-content-countdown-tile-min, 4.25em);
+          padding: var(--ui-content-countdown-tile-pad, 0.5em 0.75em);
           text-align: center;
+          & + li {
+            border-inline-start: var(--ui-content-countdown-rule, none);
+          }
           &::before {
             font-size: var(--ui-content-countdown-digits-fs, 2.25em);
             font-weight: var(--font-weight-bold, 700);
@@ -18779,6 +18839,7 @@ ui-media[popover] > ui-carousel-controls:not(:where([data-media~=nav], [data-med
       }
       & > [data-when] {
         color: var(--ui-content-countdown-word-ink, inherit);
+        font-size: var(--ui-content-countdown-word-fs, 1em);
         font-weight: var(--font-weight-bold, 700);
         letter-spacing: var(--ui-content-eyebrow-tracking, var(--tracking-wide, 0.05em));
         text-transform: uppercase;
