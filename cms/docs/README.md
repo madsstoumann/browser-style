@@ -69,5 +69,6 @@ Everything in this guide installs from public registries:
 > **About the screenshots.** They come from a new project made with
 > `dotnet new ucm-umbraco --ai --site-search --apps --dashboard --listings --demo` (starter `0.1.0-next.6`, Umbraco
 > 18.2), with pictures from browser-style's demo images added to ten of its demo cards (four on the holiday rental),
-> and the presets the examples in chapters 9, 10 and 13 make. They were taken in Chromium at 1440px wide. Your site has
-> its own pages, cards and colours, but the screens are the same.
+> the presets the examples in chapters 9, 10 and 13 make, and the Quote block, Vehicle card type and Article page type
+> that chapters 16 and 17 add. They were taken in Chromium at 1440px wide. Your site has its own pages, cards and
+> colours, but the screens are the same.
