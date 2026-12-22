@@ -41,6 +41,8 @@ export function all(data, schema, instance, root = false, pathPrefix = '', form 
 				const path = pathPrefix === 'DISABLE_PATH' ? '' : key;
 				const value = getValueWithFallback(data, key, config);
 
+				/* An object without a render method is drawn as its own fields, as it is outside a group. */
+				if (!method && config.type === 'object') return fieldset({ label, content: all(value ?? {}, config, instance, false, path) });
 				return method ? safeRender(renderMethod, {
 					label,
 					value,

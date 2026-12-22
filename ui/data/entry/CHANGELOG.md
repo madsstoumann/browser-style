@@ -17,6 +17,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Sections hidden by the schema or the form rules leave the list (`syncNavigation()`, run after each rules evaluation).
 - `navigationLabel` in the schema: the nav's accessible name.
 
+### Fixed
+- An object inside a section is drawn as a sub-heading row with its fields continuing the section's rows, instead of a separate box glued to the next row. An object in a `render.group` section is drawn (it was left out).
+- A form definition's lists are drawn as `array-grid` tables, like the original demo's reviews, instead of one box per row; a step's objects come after its plain fields.
+
 ## [1.0.31-next.0] - 2026-12-22
 
 First prerelease from v4, published under the `next` dist-tag. `latest` stays on 1.0.21: this package now loads files by repo paths (the icon sheet, the form-rules engine), so a flat install from `latest` keeps the old one.

@@ -212,6 +212,38 @@
 			padding: 0;
 		}
 
+		/* An object inside a section: its fields continue the section's rows under a sub-heading row. Docs: readme.md § Objects */
+		[part~=fieldset] > fieldset[part~=fieldset]:not([part~=array-grid] > *) {
+			display: contents;
+			& > legend {
+				background: var(--_bgc);
+				border: solid var(--_bdc);
+				border-width: 0 var(--_bdw) var(--_bdw);
+				font-weight: 600;
+				padding: var(--_pb) var(--_pi);
+			}
+			&:first-child > legend, legend + & > legend {
+				border-block-start-width: var(--_bdw);
+				border-start-start-radius: var(--_bdrs);
+				border-start-end-radius: var(--_bdrs);
+			}
+			& > [part~=row]:first-of-type {
+				border-block-start-width: 0;
+				border-start-start-radius: 0;
+				border-start-end-radius: 0;
+				& > * { border-start-start-radius: 0; border-start-end-radius: 0; }
+			}
+			&:not(:last-child) > [part~=row]:last-of-type {
+				border-end-start-radius: 0;
+				border-end-end-radius: 0;
+				& > * { border-end-start-radius: 0; border-end-end-radius: 0; }
+			}
+		}
+		[part~=fieldset]:has(> fieldset[part~=fieldset]:not([part~=array-grid] > *)) > [part~=row] {
+			&:last-of-type:not(:last-child) { border-end-start-radius: 0; border-end-end-radius: 0; & > * { border-end-start-radius: 0; border-end-end-radius: 0; } }
+			fieldset + & { border-start-start-radius: 0; border-start-end-radius: 0; & > * { border-start-start-radius: 0; border-start-end-radius: 0; } }
+		}
+
 		/* TODO part form and part content */
 
 		[part~=form],
