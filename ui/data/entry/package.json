@@ -1,6 +1,6 @@
 {
   "name": "@browser.style/data-entry",
-  "version": "1.0.31",
+  "version": "1.0.31-next.0",
   "description": "Dynamic data entry form component with JSON schema validation and internationalization support",
   "type": "module",
   "module": "index.js",
@@ -21,7 +21,8 @@
   },
   "publishConfig": {
     "access": "public",
-    "registry": "https://registry.npmjs.org/"
+    "registry": "https://registry.npmjs.org/",
+    "tag": "next"
   },
   "keywords": [
     "browser.style",

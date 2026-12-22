@@ -1,6 +1,6 @@
 {
   "name": "@browser.style/form-widget-suggest",
-  "version": "0.1.0",
+  "version": "0.1.0-next.0",
   "description": "Type-ahead widget for @browser.style/form-flow: search suggestions from a service with <auto-suggest>.",
   "type": "module",
   "module": "widgets.js",
@@ -17,11 +17,12 @@
   "peerDependencies": {
     "@browser.style/form-flow": "^0.1.0-next.0",
     "@browser.style/form-rules": "^0.1.0-next.0",
-    "@browser.style/auto-suggest": "^1.1.0"
+    "@browser.style/auto-suggest": "^1.1.0-next.0"
   },
   "publishConfig": {
     "access": "public",
-    "registry": "https://registry.npmjs.org/"
+    "registry": "https://registry.npmjs.org/",
+    "tag": "next"
   },
   "keywords": [
     "browser.style",
