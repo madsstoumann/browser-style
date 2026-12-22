@@ -5,6 +5,11 @@ All notable changes to the AutoSuggest component will be documented in this file
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0-next.0] - 2026-12-22
+
+### Changed
+- Published under the `next` dist-tag with the v4 packages; `latest` stays on 1.0.16. `@browser.style/form-widget-suggest` and `cms/editors/taxonomy` depend on `^1.1.0-next.0`
+
 ## [1.1.0] - 2025-11-05
 
 ### Added

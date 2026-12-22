@@ -26,6 +26,7 @@ fetch effect → POST (or this.fetcher) → merge() → #rules updated → updat
 - Layout modes (`this.present`, from `structure.present` or the `mode` attribute): in `page` and `reveal`, `#current` is the furthest section reached, not the one on screen. `#applySteps` moves it forward while `#complete()` holds (valid controls and at least one answer), calling `tracking.step(…, mode)` directly, the one place besides `#goTo` that does. `#goTo` never moves it backwards there; it only scrolls. Hiding is by `fieldset.hidden`; `#validStep` still validates hidden-but-on-path sections, so Send opens an invalid one further down.
 - Result panels render once in `#render` (`#renderPanel`); their fields are normal fields, so `#applyFields` / `#applyTexts` handle them. `#applySteps` only toggles each panel's `hidden` from `state.panels`.
 - `index.css` ends with `[hidden] { display: none !important }`; keep it last and important: the step list's ui-step stylesheet is outside the layer.
+- A widget adapter may have `state(control, { field, rows, issues })`: `#applyFields` calls it after every evaluation with the field's row states and row issues. The grid widget uses it for row rules (hidden, disabled or locked cells stop being editable; an error marks its cell).
 - Abandon listens on `document` / `window` from `connectedCallback`; it fires once per hide and is re-armed when the page is visible again.
 
 ## Sessions (session.js)
