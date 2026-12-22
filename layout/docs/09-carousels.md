@@ -151,7 +151,8 @@ Controls are set with the `media` attribute, using the same tokens as image caro
 | `nav(blw)` / `nav(abv)` | Put the controls in their own band below or above the scroller |
 | `nav(fine)` | Show the arrows only for a mouse or trackpad (see below) |
 | `arw(…)` | Arrow style, size and position, such as `arw(bare)`, `arw(lg)` or `arw(bc)` |
-| `mrk(…)` | Dot style, such as pills `mrk(pll)` or thumbnails `mrk(tmb)` |
+| `mrk(…)` | Dot style, such as pills `mrk(pll)`, thumbnails `mrk(tmb)` or step bars `mrk(stp)` for slides read in order |
+| `mrk(lgt)` / `mrk(drk)` | Light or dark dots, pills and step bars, for slides that set their own text colour |
 | `pages` | One dot per page of items instead of one per item |
 | `auto` / `auto(4s)` | Autoplay |
 | `loop` | Loop endlessly |

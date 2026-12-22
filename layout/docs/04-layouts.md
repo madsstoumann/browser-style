@@ -337,6 +337,9 @@ When the visitor asks for reduced motion, the items don't move: each one takes t
 turn, full size, and the next one replaces it. A conveyor stays a
 conveyor at larger breakpoints, and it needs Chrome or Safari 26.2+. The directions are
 physical, so `tl-br` also runs from top left to bottom right on a right-to-left page.
+In Safari the items stick in place with `position: sticky`, so an item that is taller than it
+is wide leaves the middle a little early, by the difference. Square items run the same in
+every browser.
 
 ## Circle
 
