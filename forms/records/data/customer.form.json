@@ -3,7 +3,7 @@
 	"title": "Customer",
 	"record": true,
 	"structure": {
-		"present": { "mode": "page" },
+		"present": { "mode": "page", "nav": true },
 		"layout": [
 			{ "type": "step", "id": "customer", "name": "Customer", "fields": ["id", "type", "first_name", "last_name", "company_name", "cvr"] },
 			{ "type": "step", "id": "contact", "name": "Contact", "fields": ["email", "phone"] },

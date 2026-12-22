@@ -157,7 +157,7 @@ mountComponents(form.innerHTML, this) [components.js:44-63]
   ↓
 bindCustomButtons() [index.js:414-426]
 bindCustomEvents() [index.js:438-448]
-handleNavigation() [index.js:635-679]
+handleNavigation() — fills the scroll-spy section list, then syncNavigation()
   ↓
 setupAutoSave() if data-auto-save attribute [index.js:808-811]
   ↓
@@ -906,7 +906,7 @@ dataEntry.instance.extendDynamicFunction('percentage', (value) => {
 3. Handle arrays (7 different strategies)
 4. Resolve template strings in labels/values
 5. Apply conditional rendering via attributes
-6. Build navigation for root-level items
+6. Draw an empty scroll-spy nav (`schema.navigation`); `handleNavigation()` in index.js fills it from the sections, `syncNavigation()` hides the items of hidden sections
 7. Generate form buttons from schema.form
 
 ### all() - Main Entry Point [render.js:19-203]
@@ -2005,7 +2005,7 @@ handleDataSubmission(action, method, enctype) {
 | `[part~=select]` | Select elements |
 | `[part~=textarea]` | Textarea elements |
 | `[part~=nav]` | Navigation container |
-| `[part~=main-nav]` | Main navigation (sticky) |
+| `[part~=main-nav]` | Section list (scroll-spy bar, `data-scroll-spy`) |
 | `[part~=main]` | Main content area |
 | `[part~=footer]` | Footer area |
 | `[part~=fieldset]` | Fieldset container |
@@ -2052,16 +2052,7 @@ div[popover] {
 }
 ```
 
-**Scroll shadow animation** (lines 262-268):
-```css
-@supports (animation-timeline: scroll()) {
-  [part~=main-nav] {
-    animation: scroll-shadow linear both;
-    animation-timeline: scroll();
-    animation-range: 0ex 5ex;
-  }
-}
-```
+**Section list**: `[part~=main-nav]` is a `@browser.style/scroll-spy` bar (imported by index.css); the active item follows the section in view in CSS. Sections get `scroll-margin-block-start` so a click lands below the sticky bar.
 
 ## Public API Reference
 

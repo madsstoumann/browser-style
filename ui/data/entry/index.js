@@ -681,56 +681,39 @@ class DataEntry extends HTMLElement {
 	}
 
 	/**
-	 * Handles navigation by adding click event listeners to links matching the specified selector.
-	 * When a link is clicked, it prevents the default action, scrolls smoothly to the target element,
-	 * and toggles the active class on the clicked link. Accounts for sticky parent element height.
-	 *
-	 * @param {string} [selector='a[part="link"]'] - The CSS selector for the links to handle navigation.
-	 * @param {string} [activeClass='active'] - The class to add to the clicked link to indicate it is active.
+	 * Fills the section list (schema.navigation) as a scroll-spy nav (@browser.style/scroll-spy): each top-level section
+	 * gets data-spy="n" in reading order, and so does its list item, so the active state follows the scroll with no
+	 * observer. A click scrolls to the section without changing the URL. Up to 24 sections.
 	 */
-	handleNavigation(selector = 'a[part="link"]', visibleClass = 'visible', activeClass = 'active') {
-		const links = Array.from(this.form.querySelectorAll(selector));
-		if (!links.length) return;
-	
-		const parentHeight = links[0].parentElement?.offsetHeight || 0;
-		let lastActiveLink = null;
-	
-		const io = new IntersectionObserver(entries => {
-			// First, handle visibility for changed entries
-			entries.forEach(entry => {
-				const id = entry.target.id;
-				const link = links.find(link => link.getAttribute('href') === `#${id}`);
-				if (link) {
-					link.classList.toggle(visibleClass, entry.isIntersecting);
-				}
+	handleNavigation() {
+		const nav = this.form.querySelector('nav[data-scroll-spy]');
+		if (!nav) return;
+		const list = nav.querySelector(':scope > ol') ?? nav.appendChild(document.createElement('ol'));
+		const sections = [...this.form.querySelectorAll('[part~="main"] [id^="section_"]')]
+			.filter(section => !section.parentElement.closest('[id^="section_"]'))
+			.slice(0, 24);
+		list.replaceChildren(...sections.map((section, index) => {
+			section.dataset.spy = index + 1;
+			const item = document.createElement('li');
+			item.dataset.spy = index + 1;
+			const link = document.createElement('a');
+			link.href = `#${section.id}`;
+			link.textContent = section.querySelector(':scope > legend')?.textContent.trim() || section.id.replace(/^section_/, '');
+			link.addEventListener('click', event => {
+				event.preventDefault();
+				section.scrollIntoView({ behavior: 'smooth' });
 			});
-	
-			// Then, find all visible links and set active state on last one
-			const visibleLinks = links.filter(link => link.classList.contains(visibleClass));
-			
-			if (visibleLinks.length > 0) {
-				if (lastActiveLink) {
-					lastActiveLink.classList.remove(activeClass);
-				}
-				lastActiveLink = visibleLinks[visibleLinks.length - 1];
-				lastActiveLink.classList.add(activeClass);
-			}
-		}, {
-			rootMargin: `-${parentHeight}px 0px 0px 0px`,
-			threshold: [0]
-		});
-	
-		// Set up observers and click handlers
-		links.forEach(link => {
-			const targetId = link.getAttribute('href')?.substring(1);
-			const target = targetId && document.getElementById(targetId);
-			if (target) {
-				io.observe(target);
-				link.addEventListener('click', event => {
-					event.preventDefault();
-					target.scrollIntoView({ behavior: 'smooth' });
-				});
-			}
+			item.append(link);
+			return item;
+		}));
+		this.syncNavigation();
+	}
+
+	/** Hides the list item of a section that is hidden (by the schema or by form rules). */
+	syncNavigation() {
+		this.form.querySelectorAll('nav[data-scroll-spy] li[data-spy]').forEach(item => {
+			const section = this.form.querySelector(`[id^="section_"][data-spy="${item.dataset.spy}"]`);
+			item.hidden = !section || section.closest('[hidden]') !== null;
 		});
 	}
 

@@ -1,6 +1,6 @@
 {
   "name": "@browser.style/data-entry",
-  "version": "1.0.31-next.0",
+  "version": "1.0.32-next.0",
   "description": "Dynamic data entry form component with JSON schema validation and internationalization support",
   "type": "module",
   "module": "index.js",
@@ -46,6 +46,7 @@
   "customElements": "custom-elements.json",
   "peerDependencies": {
     "@browser.style/base": "^2.0.0-next.1",
-    "@browser.style/icon": "^4.1.0-next.1"
+    "@browser.style/icon": "^4.1.0-next.1",
+    "@browser.style/scroll-spy": "^1.0.0-next.1"
   }
 }

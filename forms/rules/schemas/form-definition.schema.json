@@ -40,7 +40,8 @@
 							"properties": {
 								"mode": { "enum": ["steps", "page", "reveal"], "default": "steps", "description": "steps: one step at a time with Back and Next; page: every step on the path at once, as sections; reveal: one page where the next section appears when the one before is complete" },
 								"advance": { "enum": ["manual", "auto"], "default": "manual", "description": "auto: move on as soon as a step is complete and its last answer was a choice" },
-								"submit": { "type": "boolean", "default": true, "description": "false: a calculator; no Send button, results update as the person answers" }
+								"submit": { "type": "boolean", "default": true, "description": "false: a calculator; no Send button, results update as the person answers" },
+								"nav": { "type": "boolean", "default": false, "description": "true: a list of the sections that follows the scroll (data-entry draws it with scroll-spy); sections the rules hide leave the list" }
 							}
 						}
 					}

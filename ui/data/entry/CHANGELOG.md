@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.32-next.0] - 2026-12-22
+
+### Changed
+- The section list (`schema.navigation`) is a scroll-spy (`@browser.style/scroll-spy`): `<nav data-scroll-spy><ol><li data-spy>`, with `data-spy` on each top-level section, so the active item follows the scroll in CSS. The IntersectionObserver and its `.visible`/`.active` classes are gone; groups (`render.group`) get an item too. `index.css` imports the scroll-spy sheet.
+
+### Added
+- A form definition asks for the list with `structure.present.nav: true`.
+- Sections hidden by the schema or the form rules leave the list (`syncNavigation()`, run after each rules evaluation).
+- `navigationLabel` in the schema: the nav's accessible name.
+
 ## [1.0.31-next.0] - 2026-12-22
 
 First prerelease from v4, published under the `next` dist-tag. `latest` stays on 1.0.21: this package now loads files by repo paths (the icon sheet, the form-rules engine), so a flat install from `latest` keeps the old one.

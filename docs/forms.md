@@ -1118,7 +1118,7 @@ The same two documents can drive a record editor (an admin screen that loads a r
 | **Lookups** | `"options": { "lookup": "orderTypes" }` on a select takes its choices from `input.lookups.orderTypes`, the host's lookup tables |
 | **Dates and now** | Date operators accept ISO date-times (`2026-12-22T09:00:00Z`) and read their date. `now` is an input root, set by the host: the engine never reads a clock |
 
-`<data-entry>` takes the rule set as `rules="…"` and either its own `schema="…"` (converted by `schemaToForm`) or a form definition as `form="…"` (converted to a schema by `formToSchema`). After each change it runs `evaluate()` and draws the result: hidden sections and rows, locked fields made inert, required marks, narrowed choices, calculated and set values, and rule messages as the controls' validity messages. Command buttons come from the rule set. Readme: [`ui/data/entry/readme.md`](../ui/data/entry/readme.md#form-rules).
+`<data-entry>` takes the rule set as `rules="…"` and either its own `schema="…"` (converted by `schemaToForm`) or a form definition as `form="…"` (converted to a schema by `formToSchema`). After each change it runs `evaluate()` and draws the result: hidden sections and rows, locked fields made inert, required marks, narrowed choices, calculated and set values, and rule messages as the controls' validity messages. Command buttons come from the rule set. With `structure.present.nav: true` it draws a list of the sections as a scroll-spy bar that follows the scroll; a section the rules hide leaves the list. Readme: [`ui/data/entry/readme.md`](../ui/data/entry/readme.md#form-rules).
 
 The grid widget (`forms/widgets/grid`) draws row rules too: a hidden, disabled or locked cell is not editable and an error marks its cell.
 
