@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<head>
+	<title>Forms: demos</title>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<meta name="color-scheme" content="light dark">
+	<meta name="description" content="The demos of the browser.style forms system: forms step by step, the visual editor, embedding, widget packages and back-office record editors, all from JSON form definitions and rule sets.">
+	<link rel="stylesheet" href="/ui/base/index.css">
+	<style>
+		body { margin-inline: auto; max-inline-size: 72rem; padding: 2ch; }
+		.demos { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); list-style: none; margin: 0; padding: 0; }
+		.demos li { border: 1px solid var(--color-border); border-radius: var(--radius-md, .5rem); align-content: start; display: grid; gap: .25rem; padding: 1rem; position: relative; }
+		.demos li:has(a:focus-visible) { outline: 2px solid currentColor; outline-offset: 2px; }
+		.demos a { font-weight: 700; }
+		.demos a::after { content: ""; inset: 0; position: absolute; }
+		.demos a:focus-visible { outline: none; }
+		.demos p { margin: 0; }
+		section { margin-block-end: 2.5rem; }
+	</style>
+</head>
+<body>
+	<header>
+		<h1>Forms</h1>
+		<p>One format for every form: a <b>form definition</b> says what is asked, a <b>rule set</b> says what follows from the answers, both JSON. One engine evaluates them, in the browser and on a server, and the components below draw them: as a form someone fills in step by step, or as a record editor in an admin app. The guide is <a href="https://github.com/madsstoumann/browser-style/blob/v4/docs/forms.md">docs/forms.md</a>.</p>
+	</header>
+	<main>
+		<section aria-labelledby="flow">
+			<h2 id="flow">Forms people fill in</h2>
+			<ul class="demos">
+				<li><a href="flow/">Insurance quote</a><p>The basic form: steps, rules that show, hide and require, and a summary.</p></li>
+				<li><a href="flow/order.html">Order with calculations</a><p>A repeating group, calculated totals, a slider, lists from a service and type-ahead.</p></li>
+				<li><a href="flow/loan.html">Loan application</a><p>Variables, a score, cross-field rules, custom checks and backend calls.</p></li>
+				<li><a href="flow/contact.html">Contact form</a><p>The core field types: text blocks, a hidden value, a file upload and consent.</p></li>
+				<li><a href="flow/drug-ticket.html">Fine calculator</a><p>Texts that follow the answers: choice notes, text blocks with cases, named conditions.</p></li>
+				<li><a href="flow/bmi.html">BMI calculator</a><p>A calculator form: two sliders, a calculated value and a result text. Nothing is sent.</p></li>
+				<li><a href="flow/session.html">Saving and resuming</a><p>Drafts in the tab, on the device and on a server, resume links and a submitted state.</p></li>
+				<li><a href="widgets/">Widget packages</a><p>Rich text, search suggestions and a spreadsheet grid with row rules, loaded only when a form uses them.</p></li>
+			</ul>
+		</section>
+
+		<section aria-labelledby="records">
+			<h2 id="records">Records and back offices</h2>
+			<ul class="demos">
+				<li><a href="records/">Back office</a><p>Search forms, result grids and record editors for orders and customers, with notifications, confirm dialogs, a loader and print templates.</p></li>
+				<li><a href="records/invoice.html">Invoice with a rule set</a><p>An existing data-entry schema, unchanged, given totals, locks and checks by a rule set.</p></li>
+				<li><a href="records/form-definition.html">A form definition as a record editor</a><p>The documents a form uses, drawn by data-entry, with commands for New and Copy.</p></li>
+			</ul>
+		</section>
+
+		<section aria-labelledby="tools">
+			<h2 id="tools">Building and embedding</h2>
+			<ul class="demos">
+				<li><a href="editor/">Form editor</a><p>Design a form and its rules visually. The output is the two JSON files.</p></li>
+				<li><a href="embed/">Embedding</a><p>A published form on any site by its id, in Shadow DOM or light DOM, themed with custom properties.</p></li>
+			</ul>
+		</section>
+	</main>
+</body>
+</html>
