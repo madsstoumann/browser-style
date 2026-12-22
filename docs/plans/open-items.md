@@ -125,9 +125,9 @@ does not track. Run it before every
 `npm run publish-next`; `npm.md` § Prereleases has the workflow. Packages outside the `next` set
 (the unconverted ones with a `package.json`) are still unchecked. `ui/footer` and `ui/step` are in the
 set unconverted: class-based sheets, packaged because the cms and `<form-embed>` load them. And
-`<form-embed>` finds `../step/ui-step.css` and `../../form-types/<x>/functions.js` by their place in
-this repo, which `node_modules` does not reproduce (`@browser.style/form-types-dk`), so an npm
-consumer copies the tree back into that layout (the cms does, by each package's `repository.directory`).
+`<form-embed>` finds `../../ui/step/ui-step.css` and `../../types/<x>/functions.js` by their place in
+this repo (`forms/embed/`), which `node_modules` does not reproduce (`@browser.style/form-types-dk`), so an npm
+consumer copies the tree back into that layout (ucm-forms does, by each package's `repository.directory`).
 
 ## 4. Design call — per-element axis maps for `pll` / `non`
 

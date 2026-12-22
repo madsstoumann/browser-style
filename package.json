@@ -5,12 +5,13 @@
   "workspaces": [
     "ui/*",
     "layout",
+    "forms/*",
     "ui/weather/*",
     "ui/gui/*",
     "ui/data/*",
     "ui/charts/*",
-    "ui/form-types/*",
-    "ui/form-widgets/*",
+    "forms/types/*",
+    "forms/widgets/*",
     "ui/design-tokens/*",
     "cms/baseline",
     "cms/editors/*"

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<head>
+	<title>Form Editor</title>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<meta name="color-scheme" content="light dark">
+	<meta name="description" content="Design a multi-step form and its rules visually. The output is two JSON files: the form definition and the rule set.">
+	<link rel="stylesheet" href="/ui/base/index.css">
+	<link rel="stylesheet" href="../../ui/step/ui-step.css">
+	<link rel="stylesheet" href="../flow/index.css">
+	<link rel="stylesheet" href="index.css">
+	<style>body { margin: 0; max-inline-size: none; padding-inline: 2ch; }</style>
+</head>
+<body>
+	<form-editor></form-editor>
+	<script type="module">
+		/* ?example=loan opens the advanced example, ?example=contact the field types example, ?example=order rows and calculations; each example keeps its own draft. */
+		const examples = {
+			insurance: { form: '../rules/examples/insurance.form.json', rules: '../rules/examples/insurance.rules.json', samples: '{ "offers": "../rules/examples/offers.patch.json" }' },
+			loan: { form: '../rules/examples/loan.form.json', rules: '../rules/examples/loan.rules.json' },
+			contact: { form: '../rules/examples/contact.form.json', rules: '../rules/examples/contact.rules.json' },
+			'drug-ticket': { form: '../rules/examples/drug-ticket.form.json', rules: '../rules/examples/drug-ticket.rules.json' },
+			bmi: { form: '../rules/examples/bmi.form.json', rules: '../rules/examples/bmi.rules.json' },
+			order: { form: '../rules/examples/order.form.json', rules: '../rules/examples/order.rules.json', samples: '{ "cities": "../rules/examples/api/cities.json", "streets": "../rules/examples/api/streets.json" }' }
+		};
+		const example = examples[new URLSearchParams(location.search).get('example')] ?? examples.insurance;
+		const editor = document.querySelector('form-editor');
+		/* The installed field type packages (core is always there): country and format packages bring checks, widget packages controls. */
+		editor.setAttribute('types', ['dk', 'banking', 'eu', 'postcodes', 'formats'].map(name => `../types/${name}/types.json`).concat(['rich-text', 'suggest', 'grid'].map(name => `../widgets/${name}/types.json`)).join(' '));
+		/* Snippets: groups of fields (with their rules) offered in the same picker. */
+		editor.setAttribute('snippets', 'snippets/address.json snippets/contact.json snippets/consent.json');
+		Object.entries(example).forEach(([name, value]) => editor.setAttribute(name, value));
+		await import('./index.js');
+	</script>
+</body>
+</html>

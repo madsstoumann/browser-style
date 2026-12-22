@@ -21,7 +21,7 @@ if (!publish && !args.includes('--check')) {
 	process.exit(1);
 }
 
-/* every workspace of the root package.json (`ui/*`, `layout`, `ui/form-types/*`, …), as update-peer-deps.js reads them */
+/* every workspace of the root package.json (`ui/*`, `layout`, `forms/types/*`, …), as update-peer-deps.js reads them */
 const dirs = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')).workspaces
 	.flatMap((pattern) => !pattern.endsWith('/*') ? [pattern]
 		: existsSync(join(root, pattern.slice(0, -2))) ? readdirSync(join(root, pattern.slice(0, -2))).map((d) => `${pattern.slice(0, -2)}/${d}`) : [])
