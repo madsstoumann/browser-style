@@ -1,6 +1,6 @@
 # Schema-driven forms — a guide
 
-> **Guide, not reference.** This walks through the whole forms system: what each package does, the JSON documents, the rule vocabulary, extending it with your own functions, sessions, tracking, embedding, and what is not built yet. The package readmes ([form-rules](../ui/form-rules/readme.md), [form-flow](../ui/form-flow/readme.md), [form-editor](../ui/form-editor/readme.md), [form-embed](../ui/form-embed/readme.md)) hold the API tables; the JSON Schemas in `ui/form-rules/schemas/` are the source of truth for the formats.
+> **Guide, not reference.** This walks through the whole forms system: what each package does, the JSON documents, the rule vocabulary, extending it with your own functions, sessions, tracking, embedding, and what is not built yet. The package readmes ([form-rules](../forms/rules/readme.md), [form-flow](../forms/flow/readme.md), [form-editor](../forms/editor/readme.md), [form-embed](../forms/embed/readme.md)) hold the API tables; the JSON Schemas in `forms/rules/schemas/` are the source of truth for the formats.
 
 The short version:
 
@@ -16,28 +16,28 @@ The short version:
 
 | Package | Element | Role |
 |---|---|---|
-| [`@browser.style/form-rules`](../ui/form-rules/) | none | The engine: `evaluate`, `validate`, `merge`, `handleEvent`, session helpers, schemas, conformance fixtures |
-| [`@browser.style/form-flow`](../ui/form-flow/) | `<form-flow>` | Renders a form step by step, runs the engine on every input, carries out its effects (fetch, emit, track), saves and resumes sessions |
-| [`@browser.style/form-editor`](../ui/form-editor/) | `<form-editor>` | Visual editor for developers and content editors; its output is the form JSON and the rule JSON |
-| [`@browser.style/form-embed`](../ui/form-embed/) | `<form-embed>` | Puts a published form on a client site with one script tag, in Shadow DOM or light DOM |
-| [`@browser.style/form-types-dk`](../ui/form-types/dk/), [`-banking`](../ui/form-types/banking/), [`-formats`](../ui/form-types/formats/), [`-postcodes`](../ui/form-types/postcodes/), [`-eu`](../ui/form-types/eu/) | none | Optional field type packages: Danish CPR and CVR, IBAN, ISBN and barcodes, postcodes for 15 countries, EU VAT numbers; each with its checks. See [Field types](#field-types-and-packages) |
-| [`@browser.style/form-widget-*`](../ui/form-widgets/) | none | Optional controls: rich text, type-ahead with `<auto-suggest>`, a spreadsheet grid with `<data-grid>`. Loaded only when a field uses them. See [Widget packages](#widget-packages) |
+| [`@browser.style/form-rules`](../forms/rules/) | none | The engine: `evaluate`, `validate`, `merge`, `handleEvent`, session helpers, schemas, conformance fixtures |
+| [`@browser.style/form-flow`](../forms/flow/) | `<form-flow>` | Renders a form step by step, runs the engine on every input, carries out its effects (fetch, emit, track), saves and resumes sessions |
+| [`@browser.style/form-editor`](../forms/editor/) | `<form-editor>` | Visual editor for developers and content editors; its output is the form JSON and the rule JSON |
+| [`@browser.style/form-embed`](../forms/embed/) | `<form-embed>` | Puts a published form on a client site with one script tag, in Shadow DOM or light DOM |
+| [`@browser.style/form-types-dk`](../forms/types/dk/), [`-banking`](../forms/types/banking/), [`-formats`](../forms/types/formats/), [`-postcodes`](../forms/types/postcodes/), [`-eu`](../forms/types/eu/) | none | Optional field type packages: Danish CPR and CVR, IBAN, ISBN and barcodes, postcodes for 15 countries, EU VAT numbers; each with its checks. See [Field types](#field-types-and-packages) |
+| [`@browser.style/form-widget-*`](../forms/widgets/) | none | Optional controls: rich text, type-ahead with `<auto-suggest>`, a spreadsheet grid with `<data-grid>`. Loaded only when a field uses them. See [Widget packages](#widget-packages) |
 
 Demos:
 
 | Page | Shows |
 |---|---|
-| [/ui/form-flow/](https://v4.browser.style/ui/form-flow/) | The insurance example: options narrowed by age and zip, a service patch, a goto |
-| [/ui/form-flow/loan.html](https://v4.browser.style/ui/form-flow/loan.html) | The advanced loan example: variables and a score, CPR checks, an eligibility service, inserted steps, tracking |
-| [/ui/form-flow/session.html](https://v4.browser.style/ui/form-flow/session.html) | Save and continue later, resume links, the done state |
-| [/ui/form-flow/contact.html](https://v4.browser.style/ui/form-flow/contact.html) | The core field types: text blocks, a hidden value, a file upload, consent |
-| [/ui/form-flow/drug-ticket.html](https://v4.browser.style/ui/form-flow/drug-ticket.html) | Texts that follow the answers: choice notes, a text block with cases, fields shown when a named condition holds |
-| [/ui/form-flow/drug-ticket.html](https://v4.browser.style/ui/form-flow/drug-ticket.html) | A calculator on one page with a result panel beside it, texts that follow the answers, and a switch between the three layouts |
-| [/ui/form-flow/bmi.html](https://v4.browser.style/ui/form-flow/bmi.html) | The BMI calculator: two sliders with units, a calculated value with a power written as a product, and a category text picked by named conditions |
-| [/ui/form-flow/order.html](https://v4.browser.style/ui/form-flow/order.html) | Order lines as rows, calculated totals, a slider, a city list from a service that depends on the country, street type-ahead, date and text rules, placeholders |
-| [/ui/form-widgets/](https://v4.browser.style/ui/form-widgets/) | The three widget packages: rich text, `<auto-suggest>`, `<data-grid>` |
-| [/ui/form-editor/](https://v4.browser.style/ui/form-editor/) | The editor; `?example=loan` opens the loan example, `?example=contact` the field types example, `?example=order` the order example, `?example=drug-ticket` the texts example, `?example=bmi` the BMI calculator |
-| [/ui/form-embed/](https://v4.browser.style/ui/form-embed/) | A "client site" embedding forms in shadow and light mode |
+| [/forms/flow/](https://v4.browser.style/forms/flow/) | The insurance example: options narrowed by age and zip, a service patch, a goto |
+| [/forms/flow/loan.html](https://v4.browser.style/forms/flow/loan.html) | The advanced loan example: variables and a score, CPR checks, an eligibility service, inserted steps, tracking |
+| [/forms/flow/session.html](https://v4.browser.style/forms/flow/session.html) | Save and continue later, resume links, the done state |
+| [/forms/flow/contact.html](https://v4.browser.style/forms/flow/contact.html) | The core field types: text blocks, a hidden value, a file upload, consent |
+| [/forms/flow/drug-ticket.html](https://v4.browser.style/forms/flow/drug-ticket.html) | Texts that follow the answers: choice notes, a text block with cases, fields shown when a named condition holds |
+| [/forms/flow/drug-ticket.html](https://v4.browser.style/forms/flow/drug-ticket.html) | A calculator on one page with a result panel beside it, texts that follow the answers, and a switch between the three layouts |
+| [/forms/flow/bmi.html](https://v4.browser.style/forms/flow/bmi.html) | The BMI calculator: two sliders with units, a calculated value with a power written as a product, and a category text picked by named conditions |
+| [/forms/flow/order.html](https://v4.browser.style/forms/flow/order.html) | Order lines as rows, calculated totals, a slider, a city list from a service that depends on the country, street type-ahead, date and text rules, placeholders |
+| [/forms/widgets/](https://v4.browser.style/forms/widgets/) | The three widget packages: rich text, `<auto-suggest>`, `<data-grid>` |
+| [/forms/editor/](https://v4.browser.style/forms/editor/) | The editor; `?example=loan` opens the loan example, `?example=contact` the field types example, `?example=order` the order example, `?example=drug-ticket` the texts example, `?example=bmi` the BMI calculator |
+| [/forms/embed/](https://v4.browser.style/forms/embed/) | A "client site" embedding forms in shadow and light mode |
 
 How they fit together:
 
@@ -59,11 +59,11 @@ How they fit together:
 ```html
 <link rel="stylesheet" href="/ui/base/index.css">
 <link rel="stylesheet" href="/ui/step/ui-step.css">
-<link rel="stylesheet" href="/ui/form-flow/index.css">
+<link rel="stylesheet" href="/forms/flow/index.css">
 
 <form-flow form="insurance.form.json" rules="insurance.rules.json" explain></form-flow>
 
-<script type="module" src="/ui/form-flow/index.js"></script>
+<script type="module" src="/forms/flow/index.js"></script>
 <script type="module">
   const flow = document.querySelector('form-flow');
   flow.addEventListener('ff:submit', event => console.log(event.detail.values));
@@ -93,7 +93,7 @@ state.values;          // what would be submitted
 | Patch | `form-patch.schema.json` | A service reply or an event's data, never stored | `examples/offers.patch.json`, `examples/api/*.json` |
 | Session | `form-session.schema.json` | User data in a draft store, with an expiry; **not** CMS content | Created by `createSession()` |
 
-The form and the rule set may each be a UCF wrapper (`{ id, model, meta, fields }`) or the plain object that would sit in `fields`. Paths below are relative to `ui/form-rules/`.
+The form and the rule set may each be a UCF wrapper (`{ id, model, meta, fields }`) or the plain object that would sit in `fields`. Paths below are relative to `forms/rules/`.
 
 ### Form definition
 
@@ -336,7 +336,7 @@ One person's progress through one form version. The engine creates and reads it;
 | `today` | An ISO date. The engine never reads a clock |
 | `functions` | The host's functions, `{ name: fn }` |
 
-and returns `steps`, `path`, `jumps`, `vars`, `fields`, `values`, `matched`, `effects`, `issues` and `explain` (see the [form-rules readme](../ui/form-rules/readme.md) for the table).
+and returns `steps`, `path`, `jumps`, `vars`, `fields`, `values`, `matched`, `effects`, `issues` and `explain` (see the [form-rules readme](../forms/rules/readme.md) for the table).
 
 Four rules of thumb explain almost every result:
 
@@ -428,7 +428,7 @@ A **calculated value** is a field the person sees but never types: a total, a pr
 
 ## Texts that follow the answers
 
-Many forms explain the answer just given: what a level means, which sanctions apply, a warning for one choice. Writing each variant as its own text block plus a rule that hides it works, but nothing in the field says when it shows, and a translator copies logic. Three things are written on the form instead, from simplest to most general. The [drug-ticket example](https://v4.browser.style/ui/form-flow/drug-ticket.html) uses all three and its rule set has no visibility rules.
+Many forms explain the answer just given: what a level means, which sanctions apply, a warning for one choice. Writing each variant as its own text block plus a rule that hides it works, but nothing in the field says when it shows, and a translator copies logic. Three things are written on the form instead, from simplest to most general. The [drug-ticket example](https://v4.browser.style/forms/flow/drug-ticket.html) uses all three and its rule set has no visibility rules.
 
 **A note on a choice.** Text shown under the field while that choice is chosen:
 
@@ -521,7 +521,7 @@ A section is **complete** when its controls are valid and, if it asks anything, 
 
 **Sessions and tracking.** On one page the current step is the furthest section the person has reached, so a saved draft resumes there, and `step.view` (with `via: "page"` or `"reveal"`) is reported as each section is reached: funnels still work.
 
-`<form-flow mode="…">` overrides the mode for a preview or a demo. In the editor, the form panel has **How it is shown** (layout, *Move on when a choice is made*, *Nothing is sent (a calculator)*), and **+ Result panel** in the outline adds a panel. The [drug-ticket example](https://v4.browser.style/ui/form-flow/drug-ticket.html) is one step and one panel, in page mode with `submit: false`, with a switch to see it in the other modes.
+`<form-flow mode="…">` overrides the mode for a preview or a demo. In the editor, the form panel has **How it is shown** (layout, *Move on when a choice is made*, *Nothing is sent (a calculator)*), and **+ Result panel** in the outline adds a panel. The [drug-ticket example](https://v4.browser.style/forms/flow/drug-ticket.html) is one step and one panel, in page mode with `submit: false`, with a switch to see it in the other modes.
 
 ---
 
@@ -604,7 +604,7 @@ A snippet is a group of fields with the rules that belong to them, saved as one 
 
 Inserting one copies its fields into the chosen step and its rules, variables and services into the rule set. An id that is already taken gets a number (`email2`), and every rule, placeholder and service that names it is renamed with it, so a form can hold two addresses. A snippet is a copy: changing the snippet file later does not change forms that used it.
 
-Snippets are data like type packages: `ui/form-editor/snippets/` has `address`, `contact` and `consent`, and the editor's `snippets` attribute lists the files to offer. `insertSnippet(form, rules, snippet, stepId)`, `extractSnippet(form, rules, fieldIds, { title })` and `snippetProblems(snippet)` are in `ui/form-editor/modules/snippets.js`.
+Snippets are data like type packages: `forms/editor/snippets/` has `address`, `contact` and `consent`, and the editor's `snippets` attribute lists the files to offer. `insertSnippet(form, rules, snippet, stepId)`, `extractSnippet(form, rules, fieldIds, { title })` and `snippetProblems(snippet)` are in `forms/editor/modules/snippets.js`.
 
 **Your own snippets.** A step's **Save fields as snippet…** picks some of its fields and saves them, with the rules that use only those fields and the variables and services those rules need. A rule that also uses another field is left out, and the editor says which ones. Saved snippets are kept in this browser and listed under *Your snippets* in every form's picker. **Download** gives the JSON file, which can go into a `snippets` folder for everyone to use.
 
@@ -741,11 +741,11 @@ Rules for writing one:
 
 - **Pure.** Same input, same output. No `fetch`, no `Date.now()`, no randomness: pass dates in through `today`. A function that needs a backend belongs in a service instead.
 - **Total.** Accept `null`, empty strings and wrong types without throwing; return `null` for "no answer".
-- **Named, not imported by URL.** The JSON holds only the name. For embedded forms the names come from a reviewed registry (`ui/form-embed/functions/registry.json`), never from a URL in the form.
+- **Named, not imported by URL.** The JSON holds only the name. For embedded forms the names come from a reviewed registry (`forms/embed/functions/registry.json`), never from a URL in the form.
 - **Warnings for doubt.** Return `level: "warning"` when the value is probably wrong but may be right (some CPR numbers issued since 2007 fail modulus 11).
 - **Every runtime needs them.** If forms are evaluated on a server later, the same functions must exist there under the same names.
 
-Functions usually come with a [field type package](#field-types-and-packages): `ui/form-types/dk/functions.js` has the CPR and CVR checks and `cprDate`, `ui/form-types/banking/functions.js` IBAN and Luhn.
+Functions usually come with a [field type package](#field-types-and-packages): `forms/types/dk/functions.js` has the CPR and CVR checks and `cprDate`, `forms/types/banking/functions.js` IBAN and Luhn.
 
 ---
 
@@ -753,7 +753,7 @@ Functions usually come with a [field type package](#field-types-and-packages): `
 
 A **field type** is what an editor offers when someone adds a field: "Email", "Consent", "CPR number". It is data, not code: a title, a group, a short glyph, search keywords, and a **template**, the property a new field starts from. The engine never sees types; it only reads the properties they produce, so installing a package changes what the editor offers, not how forms are evaluated.
 
-Types come in packages, one JSON file each (schema `ui/form-rules/schemas/form-types.schema.json`):
+Types come in packages, one JSON file each (schema `forms/rules/schemas/form-types.schema.json`):
 
 ```json
 {
@@ -772,12 +772,12 @@ Types come in packages, one JSON file each (schema `ui/form-rules/schemas/form-t
 
 | Package | Where | Types |
 |---|---|---|
-| Core | `ui/form-rules/types/core.json` | Text, Long text, Number, Whole number, Slider, Date, Time, Dropdown, Radio buttons, Checkboxes, Repeating group, List from a service, Type-ahead, Yes / no, Email, Phone, Web address, Consent, Text block, Hidden value, Calculated value, File upload |
-| Denmark | `ui/form-types/dk/` (`@browser.style/form-types-dk`) | CPR number (`dk/cpr`), CVR number (`dk/cvr`); checks `dk-cpr`, `dk-cvr`, operator `cprDate` |
-| Banking | `ui/form-types/banking/` (`@browser.style/form-types-banking`) | IBAN (`banking/iban`); checks `iban`, `luhn` |
-| Formats | `ui/form-types/formats/` (`@browser.style/form-types-formats`) | ISBN, barcode (EAN / GTIN), IP address, UUID, colour; checks `isbn`, `gtin`, `ipv4` |
-| Postcodes | `ui/form-types/postcodes/` (`@browser.style/form-types-postcodes`) | A postcode type per country (`postcodes/dk`, `postcodes/uk`, … 15 countries); checks `postcodeDk`, `postcodeUk`, … with an example in the message |
-| EU | `ui/form-types/eu/` (`@browser.style/form-types-eu`) | EU VAT number (`eu/vat`); check `euVat`, the format of each member state |
+| Core | `forms/rules/types/core.json` | Text, Long text, Number, Whole number, Slider, Date, Time, Dropdown, Radio buttons, Checkboxes, Repeating group, List from a service, Type-ahead, Yes / no, Email, Phone, Web address, Consent, Text block, Hidden value, Calculated value, File upload |
+| Denmark | `forms/types/dk/` (`@browser.style/form-types-dk`) | CPR number (`dk/cpr`), CVR number (`dk/cvr`); checks `dk-cpr`, `dk-cvr`, operator `cprDate` |
+| Banking | `forms/types/banking/` (`@browser.style/form-types-banking`) | IBAN (`banking/iban`); checks `iban`, `luhn` |
+| Formats | `forms/types/formats/` (`@browser.style/form-types-formats`) | ISBN, barcode (EAN / GTIN), IP address, UUID, colour; checks `isbn`, `gtin`, `ipv4` |
+| Postcodes | `forms/types/postcodes/` (`@browser.style/form-types-postcodes`) | A postcode type per country (`postcodes/dk`, `postcodes/uk`, … 15 countries); checks `postcodeDk`, `postcodeUk`, … with an example in the message |
+| EU | `forms/types/eu/` (`@browser.style/form-types-eu`) | EU VAT number (`eu/vat`); check `euVat`, the format of each member state |
 
 A Swedish personnummer, a UK National Insurance number or a company's customer number is a new package of the same shape; nothing in core or the editor changes. Kinds outside core start with the package name (`se/personnummer`), so two packages never collide.
 
@@ -817,13 +817,13 @@ browser.style has richer controls than the native ones: `<rich-text>`, `<auto-su
 
 | Package | Where | `ui.widget` | For |
 |---|---|---|---|
-| Rich text | `ui/form-widgets/rich-text/` (`@browser.style/form-widget-rich-text`) | `rich-text` | A `string` holding HTML: bold, italic, lists, links |
-| Suggest | `ui/form-widgets/suggest/` (`@browser.style/form-widget-suggest`) | `auto-suggest` | A `string` with `options.source`: type-ahead with keyboard navigation |
-| Grid | `ui/form-widgets/grid/` (`@browser.style/form-widget-grid`) | `data-grid` | A `list`: the rows as a spreadsheet |
+| Rich text | `forms/widgets/rich-text/` (`@browser.style/form-widget-rich-text`) | `rich-text` | A `string` holding HTML: bold, italic, lists, links |
+| Suggest | `forms/widgets/suggest/` (`@browser.style/form-widget-suggest`) | `auto-suggest` | A `string` with `options.source`: type-ahead with keyboard navigation |
+| Grid | `forms/widgets/grid/` (`@browser.style/form-widget-grid`) | `data-grid` | A `list`: the rows as a spreadsheet |
 
 ```html
 <form-flow form="order.form.json" rules="order.rules.json"
-  packages="/ui/form-widgets/grid/types.json /ui/form-widgets/suggest/types.json"></form-flow>
+  packages="/forms/widgets/grid/types.json /forms/widgets/suggest/types.json"></form-flow>
 ```
 
 - The `widgets` module holds only small adapters. An adapter imports its component, and its stylesheet, the first time a field on the page uses it, so a form without such a field downloads nothing more.
@@ -847,7 +847,7 @@ The control dispatches `input` (or `change`) when its value changes, and `<form-
 
 ## Language packs
 
-`<form-flow locale="/ui/form-flow/locales/da.json">` sets the texts the form itself writes: buttons, row controls, the required marker, the default messages. Packs ship for `en`, `da`, `de`, `sv`, `nb`, `fr` and `es`; another language is one JSON file of the same shape.
+`<form-flow locale="/forms/flow/locales/da.json">` sets the texts the form itself writes: buttons, row controls, the required marker, the default messages. Packs ship for `en`, `da`, `de`, `sv`, `nb`, `fr` and `es`; another language is one JSON file of the same shape.
 
 ```json
 { "locale": "da",
@@ -908,16 +908,16 @@ Set `flow.fetcher = async (effect, service) => patch` to route requests through 
 
 Events of other types are ignored, as are duplicates (same `id`) and out-of-order events (lower `sequence` from the same `source`).
 
-`<form-flow>` dispatches, all bubbling from the element: `ff:change`, `ff:step`, `ff:emit`, `ff:submit`, `ff:error`, `ff:track`, and with sessions `ff:resumed`, `ff:resume-failed`, `ff:saved`, `ff:link`, `ff:discarded`, `ff:done`. Detail shapes are in the [form-flow readme](../ui/form-flow/readme.md).
+`<form-flow>` dispatches, all bubbling from the element: `ff:change`, `ff:step`, `ff:emit`, `ff:submit`, `ff:error`, `ff:track`, and with sessions `ff:resumed`, `ff:resume-failed`, `ff:saved`, `ff:link`, `ff:discarded`, `ff:done`. Detail shapes are in the [form-flow readme](../forms/flow/readme.md).
 
 ---
 
 ## Saving and resuming
 
-`ui/form-flow/session.js` saves a partly filled form and makes a sent form final. The pure parts (`createSession`, `snapshot`, `keep`, `resume`, `complete`, `discard`, `expire`) are in form-rules, so a backend can use the same logic.
+`forms/flow/session.js` saves a partly filled form and makes a sent form final. The pure parts (`createSession`, `snapshot`, `keep`, `resume`, `complete`, `discard`, `expire`) are in form-rules, so a backend can use the same logic.
 
 ```js
-import FlowSession, { MockServer } from '/ui/form-flow/session.js';
+import FlowSession, { MockServer } from '/forms/flow/session.js';
 
 const session = new FlowSession(flow, {
   owner: { kind: 'anonymous' },
@@ -970,7 +970,7 @@ Other privacy decisions built into the system:
 form-flow describes the funnel as `ff:track` events and hands each to `flow.tracker`. Nothing is tracked until the host sets a tracker.
 
 ```js
-import { beacon, dataLayer, combine } from '/ui/form-flow/trackers/index.js';
+import { beacon, dataLayer, combine } from '/forms/flow/trackers/index.js';
 
 const tracker = combine(beacon('/api/form-events', { consent: false }), dataLayer());
 flow.tracker = tracker;
@@ -978,7 +978,7 @@ consentBanner.onAccept = () => tracker.grant();   // sends what was buffered
 consentBanner.onReject = () => tracker.revoke();  // drops it
 ```
 
-Events: `form.view`, `form.start`, `step.view`, `step.leave`, `step.blocked`, `field.error`, `field.revisit`, `rule.enter` / `rule.leave`, `service.request` / `service.reply` / `service.error`, `form.submit`, `form.result` (a calculator, once its answers rest), `form.abandon`, `form.resume`. All share one flat envelope `{ type, form, rules, version, session, seq, at, step, index, path, data }`. The full table is in the [form-flow readme](../ui/form-flow/readme.md#tracking).
+Events: `form.view`, `form.start`, `step.view`, `step.leave`, `step.blocked`, `field.error`, `field.revisit`, `rule.enter` / `rule.leave`, `service.request` / `service.reply` / `service.error`, `form.submit`, `form.result` (a calculator, once its answers rest), `form.abandon`, `form.resume`. All share one flat envelope `{ type, form, rules, version, session, seq, at, step, index, path, data }`. The full table is in the [form-flow readme](../forms/flow/readme.md#tracking).
 
 The settings an author controls:
 
@@ -995,7 +995,7 @@ The tracking `session` is random per run: not a user id, not stored, and not the
 
 ## The editor
 
-`<form-editor>` edits both documents at once: an outline of steps and fields, a field panel drawn from the field's type (its `settings`), a searchable type picker listing the installed packages (`types` attribute; core is always there), rules shown as sentences with a When/Then/Otherwise builder, variables, services with sample replies, and a live `<form-flow explain>` preview. **Advanced** reveals ids, priorities, patterns, the listen list and raw JSON; it is off by default so content editors work with pickers only. Export is blocked while `validate()` reports problems. See the [form-editor readme](../ui/form-editor/readme.md).
+`<form-editor>` edits both documents at once: an outline of steps and fields, a field panel drawn from the field's type (its `settings`), a searchable type picker listing the installed packages (`types` attribute; core is always there), rules shown as sentences with a When/Then/Otherwise builder, variables, services with sample replies, and a live `<form-flow explain>` preview. **Advanced** reveals ids, priorities, patterns, the listen list and raw JSON; it is off by default so content editors work with pickers only. Export is blocked while `validate()` reports problems. See the [form-editor readme](../forms/editor/readme.md).
 
 ---
 
@@ -1004,7 +1004,7 @@ The tracking `session` is random per run: not a user id, not stored, and not the
 `<form-embed>` puts a published form on any site with one script tag. The client page needs nothing else, not even `ui/base`.
 
 ```html
-<script type="module" src="https://v4.browser.style/ui/form-embed/index.js"></script>
+<script type="module" src="https://v4.browser.style/forms/embed/index.js"></script>
 <form-embed form-id="loan" version="1" mode="shadow"></form-embed>
 ```
 
@@ -1015,7 +1015,7 @@ The tracking `session` is random per run: not a user id, not stored, and not the
   "form": { … }, "rules": { … } }
 ```
 
-`node ui/form-embed/publish.js loan 1 loan.form.json loan.rules.json` builds it, records the host functions the JSON uses, and fails on names the registry does not have. It stands in for the editor or CMS publish step. Service URLs in the bundle resolve against the bundle's URL, not the client page.
+`node forms/embed/publish.js loan 1 loan.form.json loan.rules.json` builds it, records the host functions the JSON uses, and fails on names the registry does not have. It stands in for the editor or CMS publish step. Service URLs in the bundle resolve against the bundle's URL, not the client page.
 
 **Modes**
 
@@ -1037,11 +1037,11 @@ form-embed {
 }
 ```
 
-**Functions.** The bundle lists function names; they resolve through `ui/form-embed/functions/registry.json` (name → module). A missing name fails the load, so a check can never pass silently, and forms never carry script URLs. A client may add its own synchronous functions with `embed.functions = { … }`; they win on a name clash.
+**Functions.** The bundle lists function names; they resolve through `forms/embed/functions/registry.json` (name → module). A missing name fails the load, so a check can never pass silently, and forms never carry script URLs. A client may add its own synchronous functions with `embed.functions = { … }`; they win on a name clash.
 
 **Events and API.** The `ff:*` events cross the shadow root unchanged, and `ff:ready` (`{ id, version }`) is added. `<form-embed>` exposes `functions`, `context`, `facts`, `receive(event)`, `goTo(step)`, `state`, `values`, `bundle`, `flow` and `ready`.
 
-**Client checklist.** CSP: `script-src` and `connect-src` for the form host, plus each service host in `connect-src`, and `img-src` for field icons; no `style-src` exception is needed because the styles are constructed stylesheets. Every service the form calls must send CORS headers for the client's origin. Details: [form-embed readme](../ui/form-embed/readme.md).
+**Client checklist.** CSP: `script-src` and `connect-src` for the form host, plus each service host in `connect-src`, and `img-src` for field icons; no `style-src` exception is needed because the styles are constructed stylesheets. Every service the form calls must send CORS headers for the client's origin. Details: [form-embed readme](../forms/embed/readme.md).
 
 ---
 
@@ -1122,4 +1122,4 @@ These are designed but deliberately deferred. Nothing above depends on them.
 
 ## Porting the engine
 
-`ui/form-rules/fixtures/*.json` are conformance cases: a form, a rule set and an input, with the expected state. Any other runtime proves itself by passing all of them, and a change in behaviour needs a new fixture. Run the tests with `npm test` in `ui/form-rules`, `ui/form-flow` and `ui/form-editor`.
+`forms/rules/fixtures/*.json` are conformance cases: a form, a rule set and an input, with the expected state. Any other runtime proves itself by passing all of them, and a change in behaviour needs a new fixture. Run the tests with `npm test` in `forms/rules`, `forms/flow` and `forms/editor`.

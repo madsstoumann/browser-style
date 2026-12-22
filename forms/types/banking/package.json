@@ -1,0 +1,42 @@
+{
+  "name": "@browser.style/form-types-banking",
+  "version": "0.1.0-next.0",
+  "description": "Banking field types for @browser.style/form-rules: IBAN, with IBAN and Luhn checks.",
+  "type": "module",
+  "module": "functions.js",
+  "exports": {
+    ".": "./functions.js",
+    "./types.json": "./types.json"
+  },
+  "files": [
+    "functions.js",
+    "types.json",
+    "readme.md"
+  ],
+  "peerDependencies": {
+    "@browser.style/form-rules": "^0.1.0-next.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/",
+    "tag": "next"
+  },
+  "keywords": [
+    "browser.style",
+    "form",
+    "form-rules",
+    "field-types",
+    "banking"
+  ],
+  "author": "Mads Stoumann",
+  "license": "ISC",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/madsstoumann/browser-style.git",
+    "directory": "forms/types/banking"
+  },
+  "bugs": {
+    "url": "https://github.com/madsstoumann/browser-style/issues"
+  },
+  "homepage": "https://browser.style/forms/types/banking"
+}

@@ -25,6 +25,8 @@ browser-style/
 │   ├── map/              @browser.style/map — <ui-map>, clustered keyless-raster maps
 │   └── [component]/      Leaf packages (chip, sticker, avatar, accordion, …)
 ├── layout/               @browser.style/layout — <lay-out>, builder-generated grid CSS
+├── forms/                The forms system (@browser.style/form-*): rules, flow, editor, embed,
+│                         types/*, widgets/* — docs/forms.md
 ├── apps/                 Standalone apps, games & tools (not npm packages)
 │   ├── games/  science/  media/  music/  utilities/
 ├── cms/
@@ -56,6 +58,7 @@ browser-style/
 | Design tokens & base | `ui/base/` | `DESIGN.md` (token reference) |
 | Card / content system | `ui/card/` | `ui/card/AGENTS.md` (the master map) |
 | Layout system | `layout/` | `layout/AGENTS.md` |
+| Forms system | `forms/` | `docs/forms.md`, `forms/readme.md` |
 | Carousel controls | `ui/carousel/` | `ui/carousel/readme.md`, `polyfill/readme.md` |
 | Reveal (second host) | `ui/reveal/` | `ui/reveal/readme.md` |
 | Content models | `cms/baseline/` | `cms/baseline/CLAUDE.md`, `pages/UCM.md`, `pages/UCF.md` |
@@ -163,7 +166,7 @@ cd ui/icon && npm run build:icons                             # icon webfont; ne
 cd layout && npm run build:all                                # CSS + maps + demos + icons
 ```
 
-**Workspaces:** `ui/*`, `layout`, `ui/weather/*`, `ui/gui/*`, `ui/data/*`, `ui/charts/*`,
+**Workspaces:** `ui/*`, `layout`, `forms/*`, `forms/types/*`, `forms/widgets/*`, `ui/weather/*`, `ui/gui/*`, `ui/data/*`, `ui/charts/*`,
 `ui/design-tokens/*`, `cms/baseline`, `cms/editors/*`.
 
 ## Component categories (`ui/`)
