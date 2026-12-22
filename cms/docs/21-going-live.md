@@ -118,16 +118,17 @@ python3 scripts/catch-up.py
 
 The code (server, views, editors) simply updates. The files the starter brought update too, **unless the project
 changed them**: a changed file is kept, and `ucm-starter status` lists it with the package's new copy beside it to
-compare. In this guide's project, after the Quote block and the Vehicle type:
+compare. In this guide's project, after the Quote block, the Vehicle type and the footer's contact lines:
 
 ```
-ucm-starter status: 599 files from umbraco-starter 0.1.0-next.14, umbraco-starter-ai 0.1.0-next.14, …
-  kept 7 the project changed (the package's copy is beside it in node_modules)
-    models/homepage.schema.json  (theirs: node_modules/@unified-content-model/umbraco-starter/kit/models/homepage.schema.json)
+ucm-starter status: 600 files from umbraco-starter 0.1.0-next.14, umbraco-starter-ai 0.1.0-next.14, …
+  kept 9 the project changed (the package's copy is beside it in node_modules)
+    content/preset/site.browser-style.json  (theirs: node_modules/@unified-content-model/umbraco-starter/kit/content/preset/site.browser-style.json)
+    models/homepage.schema.json  (theirs: …/kit/models/homepage.schema.json)
     models/layout.schema.json    (theirs: …/kit/models/layout.schema.json)
     models/page.schema.json      (theirs: …/kit/models/page.schema.json)
     …
-  592 as the packages have them
+  591 as the packages have them
 ```
 
 Merge the starter's change into a kept file by hand, then sync. Commit `.ucm-starter.json`, the record of which file
