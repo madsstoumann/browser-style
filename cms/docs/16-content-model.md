@@ -96,7 +96,7 @@ The smallest real model in the starter is the row of an accordion, `models/accor
 | `media` | A picture, video or file (`options.accept`) | Media Picker |
 | `reference` | Another item (`options.referenceType`, `options.where`, `options.multiple`) | Content Picker, or Multinode Treepicker for several |
 | `element` | A Library element | Element Picker |
-| `blocks` | A list of blocks of the types in `options.allowedTypes` | Block List (or Block Grid, [chapter 17](17-card-types-and-page-types.md)) |
+| `blocks` | A list of blocks of the types in `options.allowedTypes` | Block List, or Block Grid when the Umbraco line gives it a `grid` (below) |
 | `link` | A link: a page, a media item or an address | Multi URL Picker |
 | `object`, `array` | Structured data with a `shape`, or a list of scalars | Textarea holding JSON |
 | `geopoint` | A latitude and longitude | Textstring |
@@ -169,7 +169,7 @@ row, goes in the field's (or the model's) `platforms.<cms>` line. A line never a
 | `editor` | The property editor that draws the field (a starter editor such as `Card.TokenSelect`) |
 | `blocks` | Per block type: its row's `label` (Umbraco Flavored Markdown: `{=headline}` prints a field), and its colours |
 | `startNode`, `ignoreUserStartNodes` | Where a picker opens (`"Presets/On this page"`), and whether it ignores the user's start node |
-| `documentTypes` | A second Umbraco type made from this model. `page`'s makes Page: BlockGrid, the same page on a Block Grid |
+| `documentTypes` | Per Umbraco type the model is kept as, what that type changes. Under the model's own id it changes the model's type: `page`'s puts Components on a 12-column Block Grid (`"fields": { "components": { "grid": { "columns": 12 } } }`), where a layout holds its items in its own area. Under another name it makes a second type |
 | `alias` | Umbraco's alias for the field, when it must differ from its key |
 
 ## Check, read and sync
@@ -201,8 +201,8 @@ for i in 1 2 3; do NODE_TLS_REJECT_UNAUTHORIZED=0 npx ucm sync; done
 - **From the project's folder.** UCM looks for the starter's editor list (`widget-registry.json`) in the folder it
   runs in. Run it from anywhere else and every custom editor is replaced by one that does not exist, with no error.
 - `NODE_TLS_REJECT_UNAUTHORIZED=0` is for the development site's own certificate. Never use it against another host.
-- A data type whose editor the model changed (an element picker that became a block list) cannot be changed by a sync:
-  `catch-up.py --delete-stale` deletes it and syncs again.
+- A data type whose editor the model changed (an element picker that became a block list, a block list that became a
+  block grid) cannot be changed by a sync: `catch-up.py --delete-stale` deletes it and syncs again.
 
 ## A worked example: a Quote block
 
@@ -265,7 +265,8 @@ view renders as an HTML comment saying so, so nothing breaks before the view exi
 ```
 
 **4. Check and sync:** the commands above. `validate-models.py` stops a localized model whose fields do not each say
-`localized`. No restart is needed for a new view.
+`localized`. Then restart (`python3 scripts/restart-site.py`): the site compiles its views when it builds, so a new or
+changed view shows after a restart.
 
 **5. Use it.** Quote is now in every Add content list. An editor fills it in, and the page shows it once published:
 

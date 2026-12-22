@@ -8,11 +8,14 @@ if you ask for it, a card of every type to try them on.
 
 | Tool | Version | For |
 |---|---|---|
-| .NET SDK | 10 | Umbraco and `dotnet new` |
+| .NET SDK | 10, with runtime 10.0.16 or newer | Umbraco and `dotnet new` |
 | Node.js | 22 | the `ucm` command, the starter's files, the layout CSS build |
 | Python | 3 | the project's scripts: start, sync, push, pull |
 
-Nothing else: the site runs on SQLite, keeps its media on disk, and installs itself on the first start.
+Nothing else: the site runs on SQLite, keeps its media on disk, and installs itself on the first start. The runtime
+matters: .NET 10 before 10.0.16 has a security hole that lets anyone slow the site to a halt with a crafted request
+(advisory GHSA-jhxf-6qff-p2jg). `dotnet --list-runtimes` says which you
+have; the starter's packages pin the fixed library, the runtime is the machine's.
 
 ## Make the project
 
@@ -21,7 +24,7 @@ pick the newest version listed on
 [nuget.org](https://www.nuget.org/packages/UnifiedContentModel.Umbraco.Starter.Templates).
 
 ```sh
-dotnet new install UnifiedContentModel.Umbraco.Starter.Templates::0.1.0-next.6
+dotnet new install UnifiedContentModel.Umbraco.Starter.Templates::0.1.0-next.14
 dotnet new ucm-umbraco -n MySite --ai --site-search --apps --dashboard --listings --demo
 cd MySite
 ```
@@ -31,7 +34,7 @@ cd MySite
 | *(none)* | The base: the card system, every preset kind and its editor, pages and layouts, menus, languages, several sites, notes, review stages, scheduling and releases |
 | `--ai` | The AI module: the writing assistant, Studio, pictures that describe themselves, translation as drafts, the AI features per user group. It needs an OpenAI key to do anything |
 | `--site-search` | The Search module: search by meaning, the search boxes and Ask. It brings the AI module with it |
-| `--apps` | The Apps module: the App block, the basket and WebMCP |
+| `--apps` | The Apps module: the App block, the basket, WebMCP, and an Example app to copy ([chapter 20](20-modules-and-the-editors-experience.md#adding-an-app)) |
 | `--dashboard` | The Dashboard module: a Welcome dashboard per user group. It brings the AI module with it |
 | `--listings` | The Listings module: the Cards from pages block, the Listing page with its filters and groups, and a page's Topics |
 | `--demo` | Demo content: a Library card of every card type the project offers, and a Demo page showing them |
@@ -44,7 +47,7 @@ save that step.
 
 | Path | What | Whose |
 |---|---|---|
-| `umbraco/` | The site: `MySite.csproj`, `Program.cs`, the settings, `Views/`, `wwwroot/` | Yours from the start, with its own user secrets and backoffice cookie |
+| `umbraco/` | The site: `MySite.csproj`, `Program.cs`, the settings, `Views/` (empty until you draw a part your own way, [chapter 19](19-rendering.md#changing-a-view)), `wwwroot/` | Yours from the start, with its own user secrets and backoffice cookie |
 | `package.json`, `README.md`, `AGENTS.md`, `.env.example` | The project's front door | Yours |
 | `models/` | The content model: one JSON file per content type ([chapter 16](16-content-model.md)) | Yours, from the starter |
 | `content/` | The content as files: presets, folders, Home, pages ([chapter 18](18-content-as-files.md)) | Yours, from the starter |
@@ -91,13 +94,14 @@ python3 scripts/catch-up.py
 5. **Push.** Pushes `content/`: the presets, the folders, Home and the pages.
 6. **Words and hosts.** Pushes the dictionary's words and each site's host names (`content/domains.json`).
 7. **Modules.** Runs each module's own step: the AI module pushes the brand knowledge, Search rebuilds its index.
-8. **Check.** Asks for every page in every language and expects a 200.
+8. **Check.** Asks for every page of every page type, the project's own too, in every language, and expects a 200
+   (a page picked under Home › Status pages, its own code).
 
 | Flag | Does |
 |---|---|
 | `--dry-run` | Prints the plan and runs nothing |
 | `--check` | Only step 8 |
-| `--delete-stale` | Also deletes a Data Type whose editor the model changed (an Element Picker that became a Block List), which sync cannot change by itself |
+| `--delete-stale` | Also deletes a Data Type whose editor the model changed (an Element Picker that became a Block List, a Block List that became a Block Grid), which sync cannot change by itself |
 | `--running` | The site runs already, in an IDE: never stop or start it |
 
 The first run takes several minutes, most of them Umbraco's first start. Then:
@@ -117,8 +121,9 @@ python3 scripts/restart-site.py --stop   # stop it
 python3 scripts/catch-up.py              # after a pull: models, content, words, everything that moved
 ```
 
-Restart after a change to C# or settings; a `.cshtml` change needs none. Run **one sync or push at a time**, and close
-the backoffice while one runs: SQLite has one writer, and a signed-in tab is a second one.
+Restart after a change to C#, the settings or a view (`.cshtml`): the site compiles its views when it builds.
+`project.css` and content need none. Run **one sync or push at a time**, and close the backoffice while one runs: SQLite
+has one writer, and a signed-in tab is a second one.
 
 > **An AI agent in the project.** `AGENTS.md`, `.claude/rules/` and `.claude/skills/` are written for an AI coding
 > agent such as Claude Code: the rules of the project area by area, and the procedures (add a model, add a card type,

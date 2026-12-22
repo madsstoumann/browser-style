@@ -74,7 +74,7 @@ A whole page of cards with filters: in the tree, **Create** → **Listing page**
 | **Filters** | The rows of choices a visitor picks from: **Type**, **Topic**, **Section**, **Year**. Each offers only choices that leave cards |
 | **Groups** | **One list**, or a section per **Topic**, **Type** or **Section** |
 | **Group names**, **Group headings** | Each group is headed by its name until you write your own: **Fill Group headings** adds a row per group, ready to change |
-| **After the list** | Components below the cards |
+| **After the list** | Components below the cards, as on a page: a layout holds its items under it |
 
 Every choice a visitor makes has its own address (`/explore/?topic=food`), so you can link to a filtered list. When the
 page already holds every card a choice shows, the cards shuffle into place at once.
@@ -87,8 +87,11 @@ An **App** block runs a small interactive piece on the page:
 |---|---|---|
 | **Recipe app** | The card's ingredients become a checklist with servings and units, its steps the method, and a step with a duration gets a timer | A recipe card from the Library |
 | **Basket** | The visitor's basket, delivery details and pay. The page holding it is the site's basket | No card |
+| **Example app** | How long a trip takes: an app for a developer to copy, in a project made with the Apps module | No card |
+| Your project's own | Whatever a developer built ([chapter 20](20-modules-and-the-editors-experience.md#adding-an-app)) | As the app says |
 
-**Show the card as** picks the card preset for the picture and title at the top of the app. One of each app per page.
+Pick the app in the block's dropdown; the line under it says what it does. **Show the card as** picks the card preset
+for the picture and title at the top of an app that reads a card. One of each app per page.
 
 ## AI helpers
 
@@ -115,7 +118,7 @@ The **Studio** section writes a whole page with you, in three steps:
    **Both, Library first**, and the facts, length, complexity and tone.
 2. **Plan**: Studio proposes a title, a summary and the sections, each with a card type and a layout. Change any of
    it, remove a section, or **Add a card**.
-3. **Page**: Studio writes a **draft** Page: BlockGrid. Open it, check it, and publish it yourself.
+3. **Page**: Studio writes a **draft** Page. Open it, check it, and publish it yourself.
 
 ![Studio's brief](assets/modules-studio.webp)
 

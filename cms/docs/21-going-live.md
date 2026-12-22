@@ -97,6 +97,10 @@ One push to a server at a time, as on a machine.
 - Home › **Files**: `robots.txt` allowing what should be found, and the sitemap.
 - Home › **Status pages**: a page for 404 and 500 at least.
 - `EntraId__DenyLocalLogin` on production, and the install settings removed after the first boot.
+- The server's .NET runtime is 10.0.16 or newer ([chapter 15](15-getting-started.md#what-you-need)). An App Service's
+  runtime is the platform's: its console's `dotnet --list-runtimes` says which it has.
+- An old site's addresses in `content/redirects.json` ([chapter 18](18-content-as-files.md#importing-another-site)),
+  deployed with the rest of `content/`.
 
 ## Keeping up with the starter
 
@@ -117,7 +121,7 @@ changed them**: a changed file is kept, and `ucm-starter status` lists it with t
 compare. In this guide's project, after the Quote block and the Vehicle type:
 
 ```
-ucm-starter status: 599 files from umbraco-starter 0.1.0-next.6, umbraco-starter-ai 0.1.0-next.6, …
+ucm-starter status: 599 files from umbraco-starter 0.1.0-next.14, umbraco-starter-ai 0.1.0-next.14, …
   kept 7 the project changed (the package's copy is beside it in node_modules)
     models/homepage.schema.json  (theirs: node_modules/@unified-content-model/umbraco-starter/kit/models/homepage.schema.json)
     models/layout.schema.json    (theirs: …/kit/models/layout.schema.json)
@@ -129,6 +133,29 @@ ucm-starter status: 599 files from umbraco-starter 0.1.0-next.6, umbraco-starter
 Merge the starter's change into a kept file by hand, then sync. Commit `.ucm-starter.json`, the record of which file
 came from which version. The fewer starter files a project changes, the less there is to merge: a new model, a new
 card type file and a new view are the project's own and never in that list.
+
+A view copied from the package ([chapter 19](19-rendering.md#changing-a-view)) is not in that list either, since views
+come in the NuGet package, not as files: compare each copy with the new package's after a bump
+(`~/.nuget/packages/unifiedcontentmodel.umbraco.starter/<v>/Views/`), and restart.
+
+### When a field changes its editor
+
+Now and then a newer starter keeps a field in another editor. In 0.1.0-next.13 a page's components, Home's and what
+stands after a Listing page's cards moved from a Block List to a **Block Grid**, so that a layout holds its items in
+its own area and a card drags between layouts; the type Page: BlockGrid went. The models are the project's, so a
+project takes such a change when it changes its own files, and the package draws either until then:
+
+1. Change the models as the starter's did. For this one: in `models/page.schema.json` the Umbraco line's
+   `"page-grid"` entry becomes `"page"`, with only its `fields`; `models/homepage.schema.json` gets the same line for
+   `components`; each page type of the project's own names its sections that take a layout
+   ([chapter 17](17-card-types-and-page-types.md#a-worked-example-article)); a page file's
+   `"documentType": "page-grid"` goes. A kept file's package copy, from `ucm-starter status`, shows the line.
+2. Pull into `content/` whatever was made only in the backoffice. The next step empties the changed fields, and the push
+   fills them from the files.
+3. `python3 scripts/catch-up.py` stops and names the Data Types whose editor changed. Then
+   `python3 scripts/catch-up.py --delete-stale` makes them anew and pushes the content.
+
+The files keep their shape: a layout keeps its `items`, and the push puts them in its area.
 
 ## Other CMSs
 

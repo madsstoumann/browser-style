@@ -31,8 +31,9 @@ With no theme anywhere, a site wears browser-style's own look.
 | **Motion** | **Durations** (Fast to Slower), **Easing** curves, and the delay between items that come in **One by one** |
 | **Preview** | A sample page in **Light**, **Dark** or **Side by side** |
 
-Each row shows browser-style's value in light blue until you change it; **Reset** takes a change back. A colour row
-shows its contrast against the surface it sits on: aim for 4.5 or more for text.
+Each row shows browser-style's value in light blue until you change it; **Reset** takes a change back. Under each
+row's name, in gray, is the CSS custom property it sets (`--color-accent`), the name a developer uses in
+`project.css` or a view. A colour row shows its contrast against the surface it sits on: aim for 4.5 or more for text.
 
 ### The starter's theme is locked
 

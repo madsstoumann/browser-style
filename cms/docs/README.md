@@ -22,7 +22,7 @@ time; after that, each one stands on its own.
 6. [Working together, scheduling and releases](06-working-together.md): notes, review stages, dates on pages and
    blocks, releases, and features per group.
 7. [Languages, menus and more than one site](07-languages-menus-and-sites.md): translating, the dictionary, menus,
-   *On this page*, Home's settings, several sites.
+   the footer's address and social links, *On this page*, Home's settings, several sites.
 8. [Search, lists of pages, apps and AI](08-modules.md): what the modules add for an editor.
 
 ## Presets: making the look in Umbraco
@@ -45,11 +45,12 @@ time; after that, each one stands on its own.
     `ucm sync`.
 17. [Card types and page types](17-card-types-and-page-types.md): one card with typed details, and pages with fixed
     sections.
-18. [Content as files](18-content-as-files.md): UCF, pushing and pulling content and presets, and moving content
-    between models.
-19. [Rendering](19-rendering.md): Razor in the markup the card renderer emits, sites, caching, the layout CSS build.
-20. [Modules and the editor's experience](20-modules-and-the-editors-experience.md): the five modules, features per
-    group, notes, the **?** guides and translations.
+18. [Content as files](18-content-as-files.md): UCF, pushing and pulling content and presets, importing another site,
+    and moving content between models.
+19. [Rendering](19-rendering.md): Razor in the markup the card renderer emits, a project's own stylesheet, slots and
+    views, sites, caching, the layout CSS build.
+20. [Modules and the editor's experience](20-modules-and-the-editors-experience.md): the five modules, adding an app,
+    features per group, notes, the **?** guides and translations.
 21. [Going live and keeping up](21-going-live.md): Azure, environments, and updating the packages.
 
 ## The packages
@@ -67,7 +68,7 @@ Everything in this guide installs from public registries:
 | `@browser.style/card`, `@browser.style/layout`, `@browser.style/base` … | npm | The look |
 
 > **About the screenshots.** They come from a new project made with
-> `dotnet new ucm-umbraco --ai --site-search --apps --dashboard --listings --demo` (starter `0.1.0-next.6`, Umbraco
+> `dotnet new ucm-umbraco --ai --site-search --apps --dashboard --listings --demo` (starter `0.1.0-next.14`, Umbraco
 > 18.2), with pictures from browser-style's demo images added to ten of its demo cards (four on the holiday rental),
 > the presets the examples in chapters 9, 10 and 13 make, and the Quote block, Vehicle card type and Article page type
 > that chapters 16 and 17 add. They were taken in Chromium at 1440px wide. Your site has its own pages, cards and

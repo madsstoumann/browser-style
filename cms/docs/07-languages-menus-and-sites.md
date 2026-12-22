@@ -49,6 +49,24 @@ pick other menus on its own Navigation tab: empty uses the site's, and the **Non
 
 ![Home's Navigation tab: header menu, footer menu, hide in navigation](assets/sites-home-navigation.webp)
 
+### The footer
+
+The footer menu's items are its columns: each item's **Label** heads a column, and the items under it are its links.
+Under the columns is one more row:
+
+- **The address block**, at the start: the site's **Legal name**, its **Address** a line at a time, its **Contact
+  email** and its **Contact phone**, from the **Contact** tab of the site preset ([below](#more-than-one-site)), or
+  from Home's Site tab where Home sets them. An empty line in Address starts a second paragraph, shown after the email
+  and the phone: that is where a company number goes. The email and the phone are links. With no Address and no phone,
+  the footer shows a one-line © with the legal name and the email instead.
+- **The follow row**, at the end: a footer menu item whose links all go to profiles on social sites (Facebook,
+  Instagram, LinkedIn, X, YouTube, TikTok, Threads, Bluesky, Pinterest, GitHub, Vimeo, Snapchat) is drawn as its label
+  and a round mark for each site, in the site's colour, instead of a column. A link's **Label** is what a screen reader
+  says; empty, the site's name. Add a link to any other address and the item is an ordinary column again.
+
+![The end of a site's footer: the address block on the left with the company name, two address lines, the email and phone, and a company number under them; "Follow us" and four round social marks on the right.](assets/sites-footer-end.webp)
+*The footer's end row: the Contact tab's lines, and a footer menu item of four profile links.*
+
 ## On this page
 
 A long page can list its sections in a corner and show the reader where they are. On the page's **Navigation** tab,
@@ -70,7 +88,7 @@ A site's root page, **Home**, has more tabs than a page, mostly set up once:
 
 | Tab | What it holds |
 |---|---|
-| **Site** | The site's name, its public address (URL), default locale, description, the **Site preset** it shares with other sites, and the organisation's legal name, email, phone and address |
+| **Site** | The site's name, its public address (URL), default locale, description, the **Site preset** it shares with other sites, and the organisation's legal name, email, phone and address where this site differs from its site preset (the footer's address block) |
 | **Theme** | The theme preset (colours, fonts, corners) and the default table preset |
 | **Icons** | The logo, the favicons and the app icons |
 | **Status pages** | Which page visitors see on an error, such as "page not found" |

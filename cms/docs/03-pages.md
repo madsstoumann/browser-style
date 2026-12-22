@@ -7,20 +7,18 @@ and never choose a font; you pick components, fill them in, and the presets they
 
 1. In the tree, hover over the page the new one should sit under and click **+** (or **…** → **Create**).
 2. Pick the kind of page.
-3. Give it a name at the top. Its address is made from the name; the **Slug** field changes it.
-4. Fill in the **Title**, add components, then **Save**, **Save and preview** or **Save and publish**.
+3. Give it a name at the top and a **Title**. Its address is made from the name, unless you write a **Slug** on the
+   Content tab: then the Slug is its address (`weeknight` gives `/weeknight/` under its parent's address), from the
+   next time the page is published.
+4. Add components, then **Save**, **Save and preview** or **Save and publish**.
 
-![Create an item under Home: Page, Page: BlockGrid and Listing page](assets/pages-create.webp)
+![Create an item under Home: Page and Listing page](assets/pages-create.webp)
 
 | Kind | What it is |
 |---|---|
-| **Page** | Components in a list, one under the other |
-| **Page: BlockGrid** | Components on a grid: each layout shows its items inside it, side by side, and you can drag a card from one layout into another and see real previews |
+| **Page** | Components one under the other. A layout shows the items it holds inside it, side by side, you can drag a card from one layout into another, and the editor can draw real previews |
 | **Listing page** | A page of cards that fills itself, with filters (with the Listings module, see [Lists of pages](08-modules.md#lists-of-pages)) |
 | A kind your project made | A page whose sections are already there to fill in (see [Pages with fixed sections](#pages-with-fixed-sections)) |
-
-Use **Page: BlockGrid** for anything with layouts side by side. A plain **Page** suits an article: text, a picture, a
-quote, one under the other.
 
 A page has four tabs:
 
@@ -31,14 +29,14 @@ A page has four tabs:
 | **Navigation** | Which menus the page shows, whether it is listed in menus, and an *On this page* list |
 | **Headers** | Technical settings for browsers, left to whoever runs the site |
 
-![A Page: BlockGrid with two sections of shared cards](assets/pages-editor.webp)
+![A page with two sections of shared cards](assets/pages-editor.webp)
 
 *The page "Weeknight dinners": two layouts, each holding shared cards from the Library.*
 
 ## Components
 
-Click **Add content** to add a component. Inside a layout, the **Add content** under its items adds to that layout;
-the last one on the page adds a component of its own.
+Click **Add content** to add a component. What a layout holds sits under it on the page, indented, and every layout
+ends in an **Add content** of its own, which adds inside it; the last **Add content**, at the bottom, adds to the page.
 
 ![Add content: the components a page offers](assets/pages-add-content.webp)
 
@@ -52,7 +50,7 @@ the last one on the page adds a component of its own.
 | **Accordion or tabs** | Rows that open and close, or a set of tabs |
 | **Cards from pages** | Cards made from this site's pages, kept up to date by themselves (Listings module) |
 | **Search** | A search box for the site's pages (Search module) |
-| **App** | A small interactive piece, such as a recipe with a timer, or the basket (Apps module) |
+| **App** | A small interactive piece, such as a recipe with a timer, the basket, or one your project made (Apps module) |
 
 Drag a row to move it, or drag a card from one layout into another. Hover over a row for its **Edit**, **Copy to
 clipboard** and **Delete** buttons. **Paste from clipboard**, beside the last Add content, puts a copied row back,
@@ -66,7 +64,7 @@ Open a **Layout** block to see its tabs:
 |---|---|---|
 | **Layout** | **Preset** | How its items are arranged at each screen width: three columns, a bento grid, a carousel. The picker shows each layout's glyph and how many items it makes room for |
 | | **Motion** | How the items move as they scroll into view: **None**, **Fade in**, **Rise**, **From the left**, **From the right**, or **More**. Empty moves as the preset says |
-| | **Components** | What the layout holds |
+| | **Label** | For editors only: a word in front of the preset's name on the layout's row ("Latest news — Three columns"). Nothing on the page shows it |
 | **Header** | **Eyebrow**, **Headline**, **Summary**, **Link** | A heading for the layout. A layout with a headline becomes a **section** of the page, with its own heading |
 | **Schedule** | **Publish at**, **Unpublish at** | When this layout shows on the page (see [Scheduling](06-working-together.md#scheduling)) |
 
@@ -82,7 +80,7 @@ drawing of the layout at every width. That panel is the preset's own editor, cov
 
 ## Show previews
 
-On a Page: BlockGrid, the **…** beside **Components** has **Show previews**. It draws every card and layout as visitors
+On a page, and on Home, the **…** beside **Components** has **Show previews**. It draws every card and layout as visitors
 will see it, right in the editor; **Show rows** takes you back to the plain rows. It is your own choice, per page, and
 never changes the content.
 

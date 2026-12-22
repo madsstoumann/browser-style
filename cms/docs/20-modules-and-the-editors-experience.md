@@ -65,6 +65,72 @@ delete what it made in Umbraco: its types, its blocks on pages and its content s
 A project's own additions need none of this: its models, views and words are its own files
 ([chapters 16](16-content-model.md) and [17](17-card-types-and-page-types.md)).
 
+## Adding an app
+
+An **app** is an interactive component with its own script and state: a calculator, a finder, a form that answers. An
+editor places one with the Apps module's **App** block and picks it in a dropdown ([chapter 8](08-modules.md#apps)). A
+developer adds one by writing **one view**: the dropdown is the list of views in one folder, so there is no model to
+change and nothing to sync.
+
+| File, in the project | What it is | Needed |
+|---|---|---|
+| `umbraco/Views/Partials/Apps/<id>.cshtml` | The app: its markup, and on its first line its name in the dropdown | yes |
+| `umbraco/wwwroot/css/apps/<id>.css` | Its stylesheet, linked only on the pages that hold the app | no |
+| `umbraco/wwwroot/js/apps/<id>.js` | Its script, loaded by the view | no |
+| any `.cs` file in `umbraco/` | A controller or service of its own, for what the server works out | no |
+
+`<id>` is the file's name, and the block stores it: a renamed file is another app, and the pages that held the old one
+draw nothing until an editor picks the new one.
+
+1. A project made with `--apps` has an **Example app** in those three places (`example-app`): copy its files under the
+   new name.
+2. Name it on the view's first line:
+
+   ```cshtml
+   @attribute [App("Trip planner", "Finds the next bus", Stylesheet = "/css/apps/trip-planner.css")]
+   @model IBlockReference<IPublishedElement, IPublishedElement>
+
+   <section class="trip-planner">
+     …
+   </section>
+   <script type="module" src="/js/apps/trip-planner.js" asp-append-version="true"></script>
+   ```
+
+3. **Restart** (`python3 scripts/restart-site.py`): it compiles the view, and the app is in the dropdown.
+4. Place it: a page › Components › **App**, pick it, publish.
+
+| In `[App(…)]` | Means | Left out |
+|---|---|---|
+| first value | The name in the dropdown and on the block's row | The file's name: `trip-planner` reads "Trip planner" |
+| second value | What it does, under the dropdown and on the row | Nothing shown |
+| `Stylesheet = "/css/apps/….css"` | Linked in the head of a page that holds the app | No stylesheet |
+| `Card = true` | It reads a Library card the editor picks, as the Recipe app does | It takes no card |
+| `CardType = "recipe"` | Offered only while the project offers that card type | Always offered |
+
+A file whose name starts with `_` is no app: it is a part several apps share (`<partial name="Apps/_part" />`). An app
+that takes a card also needs its id in the two `visibleWhen` lists of `modules/apps/models/app.schema.json` (`card` and
+`preset`), so the editor sees those rows for it, and a `catch-up.py`.
+
+- **A page is cached, the same for every visitor.** What depends on the visitor, the time or an answer belongs in the
+  script, or in a controller the script asks. A change to the view or C# needs a restart; a change to the CSS or the
+  script needs none, but open the page with a new query (`?1`, `?2`) to see it before the cache turns over.
+- **No script inside the view.** The Content-Security-Policy runs files from the site only: an inline `<script>` or an
+  `onclick` is blocked. Another host's script or API goes in the policy's `script-src` or `connect-src` on
+  Home › **Headers**.
+- **One of each app per page.** Its script may use fixed ids.
+- **Keep its CSS under its own class**, with the theme's custom properties (`var(--color-surface-alt)`,
+  `var(--spacing-md)`): the theme's editor shows each property's name under its row
+  ([chapter 13](13-theme-and-site-presets.md)).
+- **Words in more than one language** are dictionary words: `@Labels.T("ui.trip.title")` ([Words the site prints](#words-the-site-prints)).
+
+| What you see | Why |
+|---|---|
+| It is not in the dropdown | No restart yet, the name starts with `_`, it is in a folder below `Apps/`, or its `CardType` is not offered |
+| The old look after a change to its CSS or script | The page is cached: a new query, or publish |
+| The build stops on CS0246, `App` or `IBlockReference` not found | `umbraco/Views/Partials/Apps/_ViewImports.cshtml` is missing: a project made before 0.1.0-next.13 creates it with `@using BrowserStyle.Cms.Rendering` and `@using Umbraco.Cms.Core.Models.Blocks` |
+| The page holds an HTML comment, "a page holds one of each app" | The app is on the page twice |
+| The script does nothing, and the console names the Content-Security-Policy | An inline script, or another host's |
+
 ## Who has which feature
 
 Some features are switched per **user group**: Notes, Review stages, Who else is here, Schedule and Releases from UCM,
