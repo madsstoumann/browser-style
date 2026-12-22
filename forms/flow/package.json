@@ -1,6 +1,6 @@
 {
   "name": "@browser.style/form-flow",
-  "version": "0.1.0-next.1",
+  "version": "0.1.0-next.2",
   "description": "A multi-step form web component driven by a JSON form definition and a @browser.style/form-rules rule set. Native fields, styled by @browser.style/base.",
   "type": "module",
   "module": "index.js",
