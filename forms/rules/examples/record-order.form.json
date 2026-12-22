@@ -1,0 +1,39 @@
+{
+	"id": "record-order",
+	"title": "Order",
+	"record": true,
+	"structure": {
+		"present": { "mode": "page" },
+		"layout": [
+			{ "type": "step", "id": "order", "name": "Order", "fields": ["id", "order_type_id", "customer", "created_at"] },
+			{ "type": "step", "id": "products", "name": "Products", "fields": ["products"] },
+			{ "type": "step", "id": "discounts", "name": "Discounts", "fields": ["discount"] },
+			{ "type": "step", "id": "financial", "name": "Financial summary", "fields": ["shipping_costs", "subtotal", "vat", "total"] },
+			{ "type": "step", "id": "status", "name": "Status", "fields": ["statuses"] }
+		]
+	},
+	"properties": {
+		"id": { "type": "integer", "title": "Id" },
+		"order_type_id": { "type": "select", "title": "Type", "required": true, "options": { "lookup": "order_type" } },
+		"customer": { "type": "object", "title": "Customer", "properties": {
+			"customer_id": { "type": "integer", "title": "Customer id", "required": true },
+			"customer_name": { "type": "string", "title": "Name" }
+		} },
+		"created_at": { "type": "string", "title": "Created", "ui": { "widget": "datetime-local" } },
+		"products": { "type": "list", "title": "Products", "items": { "properties": {
+			"product_id": { "type": "integer", "title": "Product" },
+			"name": { "type": "string", "title": "Name" },
+			"price": { "type": "number", "title": "Price" },
+			"quantity": { "type": "integer", "title": "Quantity" }
+		} } },
+		"discount": { "type": "number", "title": "Discount" },
+		"shipping_costs": { "type": "number", "title": "Shipping" },
+		"subtotal": { "type": "number", "title": "Subtotal", "from": "vars.subtotal", "ui": { "widget": "output" } },
+		"vat": { "type": "number", "title": "VAT", "from": "vars.vat", "ui": { "widget": "output" } },
+		"total": { "type": "number", "title": "Total", "from": "vars.total", "ui": { "widget": "output" } },
+		"statuses": { "type": "list", "title": "Statuses", "items": { "properties": {
+			"status_id": { "type": "select", "title": "Status", "options": { "choices": [{ "value": 1, "label": "Created" }, { "value": 2, "label": "Paid" }, { "value": 3, "label": "Invoiced" }] } },
+			"status_time": { "type": "string", "title": "Time" }
+		} } }
+	}
+}

@@ -1,0 +1,25 @@
+{
+	"id": "invoice-rules",
+	"form": "data-entry",
+	"version": 1,
+	"variables": {
+		"vatRate": { "type": "number", "compute": { "var": ["context.vatRate", 0.25] } },
+		"subtotal": { "type": "number", "compute": { "round": [{ "sum": { "map": [{ "var": "values.products" }, { "*": [{ "var": ["price", 0] }, { "var": ["quantity", 1] }] }] } }, 2] } },
+		"vat": { "type": "number", "compute": { "round": [{ "*": [{ "var": "vars.subtotal" }, { "var": "vars.vatRate" }] }, 2] } },
+		"total": { "type": "number", "compute": { "round": [{ "+": [{ "-": [{ "+": [{ "var": "vars.subtotal" }, { "var": "vars.vat" }] }, { "var": ["values.discount", 0] }] }, { "var": ["values.shipping_costs", 0] }] }, 2] } },
+		"isInvoiced": { "type": "boolean", "title": "Order is invoiced", "compute": { "some": [{ "var": "values.statuses" }, { "===": [{ "var": "status_name" }, "invoiced"] }] } }
+	},
+	"rules": [
+		{ "id": "totals", "title": "Subtotal, VAT and total follow the order lines", "when": true, "then": [
+			{ "setValue": { "field": "subtotal", "compute": { "var": "vars.subtotal" } } },
+			{ "setValue": { "field": "vat", "compute": { "var": "vars.vat" } } },
+			{ "setValue": { "field": "total", "compute": { "var": "vars.total" } } }
+		] },
+		{ "id": "invoiced-locks", "title": "An invoiced order cannot change", "when": { "===": [{ "var": "vars.isInvoiced" }, true] }, "then": [{ "lock": ["products", "insert", "financial-summary"] }] },
+		{ "id": "vendor-order", "title": "Vendor orders insert no subscriptions and give no discounts", "when": { "===": [{ "var": "context.orderType" }, "vendor"] }, "then": [{ "skip": "insert" }, { "hide": "discount" }] },
+		{ "id": "quantity", "title": "At least one of each line", "forEach": "products", "when": { "<": [{ "var": "row.quantity" }, 1] }, "then": [{ "invalid": { "field": "products.quantity", "code": "quantity", "message": "At least 1" } }] }
+	],
+	"commands": {
+		"copy": { "title": "Copy order", "clear": ["id", "statuses"], "set": { "created_at": { "var": "now" }, "last_modified_at": { "var": "now" } } }
+	}
+}

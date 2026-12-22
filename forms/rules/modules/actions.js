@@ -14,11 +14,16 @@ export const FLAG_ACTIONS = {
 	enable: ['enabled', true],
 	disable: ['enabled', false],
 	require: ['required', true],
-	optional: ['required', false]
+	optional: ['required', false],
+	lock: ['locked', true],
+	unlock: ['locked', false]
 };
 
+/* lock and unlock may also name a step or panel: every field on it. */
+export const SECTION_FLAGS = new Set(['lock', 'unlock']);
+
 /* When two rules of equal priority disagree on a flag, this value wins. */
-export const RESTRICTIVE = { visible: false, enabled: false, required: true };
+export const RESTRICTIVE = { visible: false, enabled: false, required: true, locked: true };
 
 export const STEP_ACTIONS = { skip: false, include: true };
 
@@ -32,7 +37,7 @@ export const ROW_ACTIONS = new Set([...Object.keys(FLAG_ACTIONS), 'setValue', 'c
 export const rowTarget = (list, target) => (typeof target === 'string' && target.startsWith(`${list}.`) ? target.slice(list.length + 1) : null);
 
 /* What a patch rule may do to a field or step that belongs to the base form: only narrow it. */
-export const NARROWING = new Set(['hide', 'disable', 'require', 'options', 'skip', 'goto', 'invalid', 'emit', 'fetch']);
+export const NARROWING = new Set(['hide', 'disable', 'lock', 'require', 'options', 'skip', 'goto', 'invalid', 'emit', 'fetch']);
 
 export function actionName(action) {
 	if (!action || typeof action !== 'object' || Array.isArray(action)) return null;

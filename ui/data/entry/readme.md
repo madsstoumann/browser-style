@@ -62,7 +62,9 @@ import '@browser.style/data-entry';
 
 ## Events
 
+- `de:command`: A rule-set command ran (`{ name, values, changed, matched }`)
 - `de:custom`: Custom button clicked
+- `de:rules`: Rules evaluated (`{ state }`)
 - `de:entry`: Form data processed
 - `de:notify`: Notification triggered
 - `de:resetfields`: Fields reset
@@ -85,6 +87,22 @@ const form = document.querySelector('form');
 const entry = form.elements.entry;
 console.log(entry.value); // Current form data
 ```
+
+## Form rules
+
+`<data-entry>` can be driven by the forms system's rule set ([`forms/rules`](../../../forms/rules/), guide [Records and data entry](../../../docs/forms.md#records-and-data-entry)):
+
+```html
+<data-entry schema="schema.json" data="record.json" rules="record.rules.json"></data-entry>
+<data-entry form="order.form.json" data="record.json" lookup="lookup.json" rules="order.rules.json"></data-entry>
+```
+
+- `rules`: URL of a rule set. With `schema`, the schema is converted to a form definition (`schemaToForm` in `modules/rules.js`): the root and each array or `render.group` become steps, controls keep their names.
+- `form`: URL of a form definition, drawn without a data-entry schema (`formToSchema`): the first step is the root, later steps are sections, lists are grids.
+- `context` and `functions` (properties): passed to the engine as `context` and custom functions.
+- `engine` (attribute): URL of the form-rules `index.js`, when it is not at `/forms/rules/`.
+
+After each change the rules are evaluated and drawn: hidden fields, sections and rows, locked fields made inert (`data-locked`), required marks, narrowed choices, calculated and set values, and rule messages as validity messages. Each command in the rule set gets a button (`data-command`); it runs the command, re-renders and fires `de:command`. Every evaluation fires `de:rules` with the engine's state. `setRules(rules, { form, schema })` connects (or, with `null`, disconnects) a rule set on a running element, for an app that swaps records on one `<data-entry>`; call `renderAll()` after it. An optional select from a form definition gets an empty choice (`render.emptyOption`, its label from `ui.placeholder`). Demos: [`forms/records/`](../../../forms/records/) (a back office with search forms, result grids and record editors), `forms/records/invoice.html`, `forms/records/form-definition.html`.
 
 ## Custom Validation
 

@@ -625,7 +625,8 @@ An action is an object with one key. The list is closed: `validate()` refuses an
 | `show`, `hide` | `{ "hide": ["email", "phone"] }` | Field visibility |
 | `enable`, `disable` | `{ "disable": "plan" }` | Disabled fields are shown but not submitted |
 | `require`, `optional` | `{ "require": "email" }` | |
-| `setValue` | `{ "setValue": { "field": "plan", "value": "basic" } }` | Sets the submitted value |
+| `setValue` | `{ "setValue": { "field": "plan", "value": "basic" } }`, `{ … "compute": { "*": [{ "var": "values.qty" }, 2] } }` | Sets the submitted value: a fixed `value`, or `compute`, an expression over the answers (it may not read the field it sets) |
+| `lock`, `unlock` | `{ "lock": ["products", "financial"] }` | A locked field is shown and saved but cannot be changed. A step or panel id locks every field on it |
 | `clear` | `{ "clear": "addOns" }` | Submits it as empty |
 | `options` | `{ "options": { "field": "plan", "only": ["plus"] } }`, `{ … "exclude": ["basic"] }` | Narrows the choices; an answer outside them gets an `option-unavailable` issue |
 | `skip`, `include` | `{ "include": "health" }` | Takes a step out of, or into, the path |
@@ -1101,6 +1102,25 @@ Identity fits the existing design without engine changes. It is an adapter featu
 4. **Privacy.** A national id number (the Danish CPR) is `special`. Store only what the form asks for, encrypted like other special fields. MitID gives a person id by default; matching it to a CPR number is a separate lookup at the broker.
 
 Proving who someone is and signing a document are separate services in most schemes; a form usually needs only the first. Identity overlaps with [personal invitations](#not-built-yet), since both decide who is answering, and the two are designed together.
+
+---
+
+## Records and data entry
+
+The same two documents can drive a record editor (an admin screen that loads a row, edits it and saves it back), drawn by [`<data-entry>`](../ui/data/entry/) instead of `<form-flow>`. Example: `forms/rules/examples/record-order.form.json` and its rule set; demos in [`forms/records/`](../forms/records/): `index.html`, a back office (search forms, result grids, record editors, notifications, confirm dialogs, a loader and print templates, over a pretend API), `invoice.html` (an existing data-entry schema plus a rule set) and `form-definition.html` (a form definition, no data-entry schema).
+
+| | What it does |
+|---|---|
+| **Record mode** | `"record": true` on the form. A hidden, disabled or skipped field is still saved with the value it had, because a record keeps its columns. Rows marked `"_remove": true` are kept in the output (so the host can delete them) and left out of rules, sums and checks |
+| **Object fields** | `"type": "object"` with `properties` of plain item types: a customer, an address. Rules read `values.customer.name` |
+| **Steps as sections** | In `<data-entry>` every step is a section on one page; `lock` on a step id locks the whole section |
+| **Commands** | `commands` in the rule set: named, pure transforms of the values, run by a button. `start` (`current` or `empty`), then `keep`, `clear` and `set` (expressions), then `cases` with `when`. `runCommand(form, rules, "copy", input)` returns `{ values, changed, matched }`. Example: `copy` clears the id and the statuses and sets `created_at` to `now` |
+| **Lookups** | `"options": { "lookup": "orderTypes" }` on a select takes its choices from `input.lookups.orderTypes`, the host's lookup tables |
+| **Dates and now** | Date operators accept ISO date-times (`2026-12-22T09:00:00Z`) and read their date. `now` is an input root, set by the host: the engine never reads a clock |
+
+`<data-entry>` takes the rule set as `rules="…"` and either its own `schema="…"` (converted by `schemaToForm`) or a form definition as `form="…"` (converted to a schema by `formToSchema`). After each change it runs `evaluate()` and draws the result: hidden sections and rows, locked fields made inert, required marks, narrowed choices, calculated and set values, and rule messages as the controls' validity messages. Command buttons come from the rule set. Readme: [`ui/data/entry/readme.md`](../ui/data/entry/readme.md#form-rules).
+
+The grid widget (`forms/widgets/grid`) draws row rules too: a hidden, disabled or locked cell is not editable and an error marks its cell.
 
 ---
 

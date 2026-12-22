@@ -734,6 +734,7 @@ export default class FormFlow extends HTMLElement {
 					this.#values[id] = state.values[id];
 					this.#writeValue(id, state.values[id]);
 				}
+				this.#widgets[element.dataset.widget]?.state?.(control, { field, rows: state.rows?.[id] ?? [], issues: state.issues.filter(issue => issue.field === id && issue.row !== undefined) });
 				continue;
 			}
 			const controls = [...element.querySelectorAll('input, select, textarea')];

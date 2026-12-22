@@ -25,6 +25,17 @@
 - **Event-driven updates**: Custom events for all data changes enable parent component integration
 - **Lazy component loading**: External components (auto-suggest, barcode-scanner) loaded on-demand
 
+## Form rules (modules/rules.js)
+
+Optional, loaded only when the `rules` or `form` attribute (or property) is set. The engine is `forms/rules/index.js`, imported by URL (the `engine` attribute overrides it), so data-entry has no package dependency on it.
+
+- `schemaToForm(schema, id)` reads a data-entry schema as a form definition: root, each array and each `render.group` is a step; `sections` maps step id to the `#section_<key>` fieldset. Link methods are skipped; an array with no item fields is not a list.
+- `formToSchema(definition, ruleSet)` goes the other way for the `form` attribute; commands become buttons beside Save.
+- `EntryRules.apply()` runs `evaluate()` on `instance.data` (record mode, so hidden values stay) and draws the state. It is called at the end of `renderAll` and at the start of `processData`. `flag()` marks every attribute it sets with `data-rules-<attr>` and only removes attributes it set itself, so the schema's own `required`/`hidden` survive.
+- Written values (calculated, `setValue`) are compared with what the control shows, not with the data, because the formatter can leave the two apart.
+- Removed rows (`_remove`) are skipped when row state is mapped to `[part~=row]` elements.
+- `index.css` makes `[hidden]` beat the `display` of rows and sections, and greys locked or inert controls.
+
 ## Architecture Overview
 
 ### Component Lifecycle

@@ -1,0 +1,26 @@
+/* The records demo page. Docs: readme.md */
+@layer bs-component {
+	:where(data-entry, data-grid)[hidden] { display: none; }
+	:where(body) { margin-inline: auto; max-inline-size: 72rem; padding: 2ch; }
+	:where(body > header) {
+		align-items: baseline; display: flex; flex-wrap: wrap; gap: 0 2ch;
+		& p { flex-basis: 100%; margin: 0; }
+		& h1 { margin: 0; }
+		& nav { display: flex; gap: 1ch; }
+		& nav a { border-radius: var(--radius-md, .5rem); padding: .25em .75em; text-decoration: none; }
+		& nav a[aria-current] { background: var(--color-surface-alt, Canvas); font-weight: 700; outline: 1px solid var(--color-border); }
+	}
+	:where(.about) { margin-block: 1em; & ul { padding-inline-start: 2ch; } }
+	:where(.view-head) {
+		align-items: center; display: flex; flex-wrap: wrap; gap: 1ch 2ch;
+		& #back { flex-basis: 100%; }
+		& h2 { margin: 0; }
+		& #view-tools { margin-inline-start: auto; }
+	}
+	:where(#results) tbody tr { cursor: pointer; }
+	:where(#results) [data-status] { border-radius: 1em; font-size: smaller; padding: .1em .6em; }
+	:where(#results) [data-status=invoiced] { background: var(--color-blue-100); color: var(--color-blue-100-text); }
+	:where(#results) [data-status=shipped] { background: var(--color-green-100); color: var(--color-green-100-text); }
+	:where(#results) [data-status=paid] { background: var(--color-yellow-100); color: var(--color-yellow-100-text); }
+	:where(#results) [data-status=blocked] { background: var(--color-red-100); color: var(--color-red-100-text); }
+}

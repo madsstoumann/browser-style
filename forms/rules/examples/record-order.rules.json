@@ -1,0 +1,21 @@
+{
+	"id": "record-order-rules",
+	"form": "record-order",
+	"version": 1,
+	"variables": {
+		"vatShare": { "type": "number", "compute": { "var": ["context.vatShare", 0.2] } },
+		"subtotal": { "type": "number", "compute": { "round": [{ "sum": { "map": [{ "var": "values.products" }, { "*": [{ "var": ["price", 0] }, { "var": ["quantity", 1] }] }] } }, 2] } },
+		"vat": { "type": "number", "compute": { "round": [{ "*": [{ "var": "vars.subtotal" }, { "var": "vars.vatShare" }] }, 2] } },
+		"total": { "type": "number", "compute": { "round": [{ "+": [{ "-": [{ "var": "vars.subtotal" }, { "var": ["values.discount", 0] }] }, { "var": ["values.shipping_costs", 0] }] }, 2] } },
+		"isInvoiced": { "type": "boolean", "title": "Order is invoiced", "compute": { "some": [{ "var": "values.statuses" }, { "===": [{ "var": "status_id" }, 3] }] } }
+	},
+	"rules": [
+		{ "id": "invoiced-locks", "title": "An invoiced order cannot change", "when": { "===": [{ "var": "vars.isInvoiced" }, true] }, "then": [{ "lock": ["products", "discounts", "financial"] }] },
+		{ "id": "vendor-order", "title": "Vendor orders have no discounts", "when": { "===": [{ "var": "context.orderType" }, "vendor"] }, "then": [{ "skip": "discounts" }] },
+		{ "id": "quantity", "title": "At least one of each line", "forEach": "products", "when": { "<": [{ "var": "row.quantity" }, 1] }, "then": [{ "invalid": { "field": "products.quantity", "code": "quantity", "message": "At least 1" } }] }
+	],
+	"commands": {
+		"new": { "title": "New", "start": "empty", "keep": ["order_type_id"], "set": { "created_at": { "var": "now" } } },
+		"copy": { "title": "Copy", "clear": ["id", "statuses"], "set": { "created_at": { "var": "now" } } }
+	}
+}

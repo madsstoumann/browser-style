@@ -83,6 +83,38 @@ export const widgets = {
 				.filter(row => Object.keys(row).length);
 			return rows.length ? rows : undefined;
 		},
+		/* Row rules (forEach) per filled row: a hidden or disabled cell stops being editable, an issue marks the cell. */
+		state(wrapper, { rows = [], issues = [] } = {}) {
+			const grid = wrapper?.querySelector('data-grid');
+			if (!grid?.state?.tbody) return;
+			const draw = () => {
+				const fields = (grid.state.thead ?? []).filter(column => !column.hidden).map(column => column.field);
+				const filled = [...grid.querySelectorAll('tbody tr')].filter(tr => [...tr.cells].slice(1).some(td => td.textContent.trim()));
+				grid.querySelectorAll('tbody td').forEach(td => {
+					if (!td.dataset.rules) return;
+					td.removeAttribute('data-rules');
+					td.removeAttribute('data-cell-hidden');
+					td.removeAttribute('aria-invalid');
+					td.removeAttribute('title');
+					td.setAttribute('contenteditable', '');
+				});
+				filled.forEach((tr, at) => fields.forEach((key, index) => {
+					const cell = rows[at]?.[key];
+					const issue = issues.find(entry => entry.row === at && entry.item === key && entry.level !== 'warning');
+					const td = tr.cells[index];
+					if (!td || (!cell && !issue)) return;
+					td.dataset.rules = '';
+					if (cell && !cell.visible) td.setAttribute('data-cell-hidden', '');
+					if (cell && (!cell.visible || cell.enabled === false || cell.locked)) td.removeAttribute('contenteditable');
+					if (issue) {
+						td.setAttribute('aria-invalid', 'true');
+						if (issue.message) td.title = issue.message;
+					}
+				}));
+			};
+			draw();
+			requestAnimationFrame(draw);
+		},
 		write(wrapper, value, property) {
 			const grid = wrapper?.querySelector('data-grid');
 			if (grid) ready(grid).then(() => fill(grid, property, Array.isArray(value) ? value : []));

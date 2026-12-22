@@ -69,7 +69,7 @@ Conditions are a strict subset of [JSON Logic](https://jsonlogic.com): no `==` /
 
 Beyond comparison and arithmetic there are text operators (`startsWith`, `endsWith`, `lower`, `upper`, `trim`, `length`, `substr`, `in`, `cat`), dates (`yearsBetween`, `daysBetween`, `datePart`), and list operators that run once per item (`map`, `filter`, `reduce`, `some`, `all`, `none`, `sum`). The full table is in the [forms guide](../../docs/forms.md#operators).
 
-Actions: `show`, `hide`, `enable`, `disable`, `require`, `optional`, `setValue`, `clear`, `options` (`only` / `exclude`), `skip`, `include`, `goto`, `set` / `add` (variables), `invalid`, `fetch`, `emit`.
+Actions: `show`, `hide`, `enable`, `disable`, `require`, `optional`, `lock`, `unlock`, `setValue` (a `value` or a `compute` expression), `clear`, `options` (`only` / `exclude`), `skip`, `include`, `goto`, `set` / `add` (variables), `invalid`, `fetch`, `emit`.
 
 - **`goto`** jumps forward: `{ "goto": "review" }`. Leaving the step it jumps from, the steps in between are passed over, like `skip`, so their values are not submitted. It jumps from the step of the last field the rule reads, or from `{ "goto": { "step": "review", "from": "where" } }`. Only forward jumps are valid; Back follows the path. When several gotos leave the same step, the higher priority wins, then the nearest target. A target that is hidden is ignored with a `goto-target` issue.
 - **`fetch`** names what the reply may add: `"into": "<slot>"` for fields, `"after": "<step>"` for whole steps (the patch's `steps`). A service with `"method": "GET"` gets the values as query parameters, so a static JSON file works as a test API (`examples/api/health.json`).
@@ -108,6 +108,10 @@ A rule set may declare `variables`, which conditions read as `vars.<name>`:
 A **computed** variable is an expression over the values (and earlier variables). Any other variable starts at `initial`; matching rules `set` it (priority wins) and then `add` to it. Every evaluation starts again from `initial`, so the same answers always give the same score: nothing counts twice. `validate()` refuses a rule that feeds its own input (reads `vars.score` and adds to it), undeclared names and writes to computed variables. `explain["vars.score"]` lists the rules that changed it. Example: `examples/loan.rules.json`.
 
 Variables are never submitted: a server re-check computes them again from the answers.
+
+## Records
+
+`"record": true` on a form makes it a record editor's form: hidden, disabled and skipped fields are still saved, and rows marked `"_remove": true` are kept in the output but left out of rules, sums and checks. Forms can also have `object` fields, choices from `options.lookup` (the host's `input.lookups`), and an input root `now`; date operators accept ISO date-times. `commands` in the rule set are button transforms run by `runCommand(form, rules, name, input)`. Example: `examples/record-order.*`, fixture `25-record-mode.json`. Guide: [Records and data entry](../../docs/forms.md#records-and-data-entry).
 
 ## Server context
 

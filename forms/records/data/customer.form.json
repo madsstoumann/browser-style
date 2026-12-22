@@ -1,0 +1,31 @@
+{
+	"id": "records-customer",
+	"title": "Customer",
+	"record": true,
+	"structure": {
+		"present": { "mode": "page" },
+		"layout": [
+			{ "type": "step", "id": "customer", "name": "Customer", "fields": ["id", "type", "first_name", "last_name", "company_name", "cvr"] },
+			{ "type": "step", "id": "contact", "name": "Contact", "fields": ["email", "phone"] },
+			{ "type": "step", "id": "address", "name": "Address", "fields": ["street_address", "postal_code", "city", "country_code"] },
+			{ "type": "step", "id": "account", "name": "Account", "fields": ["blocked", "notes", "created_at"] }
+		]
+	},
+	"properties": {
+		"id": { "type": "integer", "title": "Id" },
+		"type": { "type": "select", "title": "Type", "required": true, "options": { "lookup": "customer_type" } },
+		"first_name": { "type": "string", "title": "First name", "required": true },
+		"last_name": { "type": "string", "title": "Last name", "required": true },
+		"company_name": { "type": "string", "title": "Company" },
+		"cvr": { "type": "string", "title": "CVR number", "validation": { "pattern": "^[0-9]{8}$" } },
+		"email": { "type": "string", "title": "Email", "ui": { "widget": "email" } },
+		"phone": { "type": "string", "title": "Phone", "ui": { "widget": "tel" } },
+		"street_address": { "type": "string", "title": "Street" },
+		"postal_code": { "type": "string", "title": "Postal code", "validation": { "pattern": "^[0-9]{4}$" } },
+		"city": { "type": "string", "title": "City" },
+		"country_code": { "type": "select", "title": "Country", "options": { "lookup": "countries" } },
+		"blocked": { "type": "boolean", "title": "Blocked" },
+		"notes": { "type": "string", "title": "Notes" },
+		"created_at": { "type": "string", "title": "Created", "ui": { "widget": "datetime-local" } }
+	}
+}

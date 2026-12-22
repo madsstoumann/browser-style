@@ -1,0 +1,1396 @@
+[
+	{
+		"id": 5001,
+		"order_type_id": 4,
+		"channel_id": 1,
+		"customer_id": 1013,
+		"invoice_address_id": 1013,
+		"shipping_address_id": 1013,
+		"discount": 0,
+		"shipping_costs": 0,
+		"subtotal": 766.5,
+		"vat": 191.63,
+		"total": 958.13,
+		"created_at": "2026-12-13T10:30:00",
+		"last_modified_at": "2026-12-13T10:30:00",
+		"customer": {
+			"id": 1013,
+			"email": "nanna.vestergaard@example.com",
+			"first_name": "Nanna",
+			"last_name": "Vestergaard",
+			"company_name": "",
+			"phone": ""
+		},
+		"addresses": [
+			{
+				"address_id": 1013,
+				"street_address": "Vesterbrogade 105",
+				"city": "København V",
+				"postal_code": "1620",
+				"country_code": "DK"
+			}
+		],
+		"statuses": [
+			{
+				"order_id": 5001,
+				"status_name": "created",
+				"status_time": "2026-12-13T10:00:00",
+				"comment": ""
+			}
+		],
+		"products": [
+			{
+				"product_id": 40101,
+				"price": 39.5,
+				"quantity": 2,
+				"name": "Moonlit Harbour #1"
+			},
+			{
+				"product_id": 51200,
+				"price": 249,
+				"quantity": 1,
+				"name": "The Glass Orchard (hardcover)"
+			},
+			{
+				"product_id": 40102,
+				"price": 39.5,
+				"quantity": 1,
+				"name": "Moonlit Harbour #2"
+			},
+			{
+				"product_id": 73001,
+				"price": 399,
+				"quantity": 1,
+				"name": "Tidebound: the board game"
+			}
+		],
+		"discounts": []
+	},
+	{
+		"id": 5002,
+		"order_type_id": 1,
+		"channel_id": 1,
+		"customer_id": 1005,
+		"invoice_address_id": 1005,
+		"shipping_address_id": 1005,
+		"discount": 0,
+		"shipping_costs": 0,
+		"subtotal": 39.5,
+		"vat": 9.88,
+		"total": 49.38,
+		"created_at": "2026-09-18T14:39:00",
+		"last_modified_at": "2026-09-18T14:39:00",
+		"customer": {
+			"id": 1005,
+			"email": "sofie.dahl@example.com",
+			"first_name": "Sofie",
+			"last_name": "Dahl",
+			"company_name": "",
+			"phone": "+45 33 84 83 91"
+		},
+		"addresses": [
+			{
+				"address_id": 1005,
+				"street_address": "Algade 48",
+				"city": "Odense C",
+				"postal_code": "5000",
+				"country_code": "DK"
+			}
+		],
+		"statuses": [
+			{
+				"order_id": 5002,
+				"status_name": "created",
+				"status_time": "2026-09-18T10:00:00",
+				"comment": ""
+			},
+			{
+				"order_id": 5002,
+				"status_name": "paid",
+				"status_time": "2026-09-18T11:00:00",
+				"comment": ""
+			},
+			{
+				"order_id": 5002,
+				"status_name": "shipped",
+				"status_time": "2026-09-18T12:00:00",
+				"comment": ""
+			},
+			{
+				"order_id": 5002,
+				"status_name": "invoiced",
+				"status_time": "2026-09-18T13:00:00",
+				"comment": ""
+			}
+		],
+		"products": [
+			{
+				"product_id": 40102,
+				"price": 39.5,
+				"quantity": 1,
+				"name": "Moonlit Harbour #2"
+			}
+		],
+		"discounts": []
+	},
+	{
+		"id": 5003,
+		"order_type_id": 4,
+		"channel_id": 1,
+		"customer_id": 1012,
+		"invoice_address_id": 1012,
+		"shipping_address_id": 1012,
+		"discount": 0,
+		"shipping_costs": 39,
+		"subtotal": 699,
+		"vat": 174.75,
+		"total": 912.75,
+		"created_at": "2026-09-16T10:54:00",
+		"last_modified_at": "2026-09-16T10:54:00",
+		"customer": {
+			"id": 1012,
+			"email": "oliver.skov@example.com",
+			"first_name": "Oliver",
+			"last_name": "Skov",
+			"company_name": "Kvist Bogcafé",
+			"phone": "+45 56 26 41 60"
+		},
+		"addresses": [
+			{
+				"address_id": 1012,
+				"street_address": "Skolevej 118",
+				"city": "Solrød Strand",
+				"postal_code": "2680",
+				"country_code": "DK"
+			}
+		],
+		"statuses": [
+			{
+				"order_id": 5003,
+				"status_name": "created",
+				"status_time": "2026-09-16T10:00:00",
+				"comment": ""
+			},
+			{
+				"order_id": 5003,
+				"status_name": "paid",
+				"status_time": "2026-09-16T11:00:00",
+				"comment": ""
+			},
+			{
+				"order_id": 5003,
+				"status_name": "shipped",
+				"status_time": "2026-09-16T12:00:00",
+				"comment": ""
+			}
+		],
+		"products": [
+			{
+				"product_id": 73001,
+				"price": 399,
+				"quantity": 1,
+				"name": "Tidebound: the board game"
+			},
+			{
+				"product_id": 80500,
+				"price": 59,
+				"quantity": 1,
+				"name": "Sketchbook A5, dotted"
+			},
+			{
+				"product_id": 73002,
+				"price": 199,
+				"quantity": 1,
+				"name": "Tidebound: Deep Waters expansion"
+			},
+			{
+				"product_id": 40103,
+				"price": 42,
+				"quantity": 1,
+				"name": "Moonlit Harbour #3"
+			}
+		],
+		"discounts": []
+	},
+	{
+		"id": 5004,
+		"order_type_id": 4,
+		"channel_id": 1,
+		"customer_id": 1001,
+		"invoice_address_id": 1001,
+		"shipping_address_id": 1001,
+		"discount": 0,
+		"shipping_costs": 49,
+		"subtotal": 199,
+		"vat": 49.75,
+		"total": 297.75,
+		"created_at": "2026-11-07T11:44:00",
+		"last_modified_at": "2026-11-07T11:44:00",
+		"customer": {
+			"id": 1001,
+			"email": "lise.kjaer@example.com",
+			"first_name": "Lise",
+			"last_name": "Kjær",
+			"company_name": "",
+			"phone": "+45 70 93 16 19"
+		},
+		"addresses": [
+			{
+				"address_id": 1001,
+				"street_address": "Møllevej 13",
+				"city": "Odense C",
+				"postal_code": "5000",
+				"country_code": "DK"
+			}
+		],
+		"statuses": [
+			{
+				"order_id": 5004,
+				"status_name": "created",
+				"status_time": "2026-11-07T10:00:00",
+				"comment": ""
+			}
+		],
+		"products": [
+			{
+				"product_id": 73002,
+				"price": 199,
+				"quantity": 1,
+				"name": "Tidebound: Deep Waters expansion"
+			}
+		],
+		"discounts": []
+	},
+	{
+		"id": 5005,
+		"order_type_id": 1,
+		"channel_id": 1,
+		"customer_id": 1012,
+		"invoice_address_id": 1012,
+		"shipping_address_id": 1012,
+		"discount": 0,
+		"shipping_costs": 39,
+		"subtotal": 756,
+		"vat": 189,
+		"total": 984,
+		"created_at": "2026-11-06T12:34:00",
+		"last_modified_at": "2026-11-06T12:34:00",
+		"customer": {
+			"id": 1012,
+			"email": "oliver.skov@example.com",
+			"first_name": "Oliver",
+			"last_name": "Skov",
+			"company_name": "Kvist Bogcafé",
+			"phone": "+45 56 26 41 60"
+		},
+		"addresses": [
+			{
+				"address_id": 1012,
+				"street_address": "Skolevej 118",
+				"city": "Solrød Strand",
+				"postal_code": "2680",
+				"country_code": "DK"
+			}
+		],
+		"statuses": [
+			{
+				"order_id": 5005,
+				"status_name": "created",
+				"status_time": "2026-11-06T10:00:00",
+				"comment": ""
+			},
+			{
+				"order_id": 5005,
+				"status_name": "paid",
+				"status_time": "2026-11-06T11:00:00",
+				"comment": ""
+			},
+			{
+				"order_id": 5005,
+				"status_name": "shipped",
+				"status_time": "2026-11-06T12:00:00",
+				"comment": ""
+			},
+			{
+				"order_id": 5005,
+				"status_name": "invoiced",
+				"status_time": "2026-11-06T13:00:00",
+				"comment": ""
+			}
+		],
+		"products": [
+			{
+				"product_id": 51200,
+				"price": 249,
+				"quantity": 2,
+				"name": "The Glass Orchard (hardcover)"
+			},
+			{
+				"product_id": 80500,
+				"price": 59,
+				"quantity": 1,
+				"name": "Sketchbook A5, dotted"
+			},
+			{
+				"product_id": 73002,
+				"price": 199,
+				"quantity": 1,
+				"name": "Tidebound: Deep Waters expansion"
+			}
+		],
+		"discounts": []
+	},
+	{
+		"id": 5006,
+		"order_type_id": 1,
+		"channel_id": 1,
+		"customer_id": 1009,
+		"invoice_address_id": 1009,
+		"shipping_address_id": 1009,
+		"discount": 0,
+		"shipping_costs": 39,
+		"subtotal": 927,
+		"vat": 231.75,
+		"total": 1197.75,
+		"created_at": "2026-11-16T12:44:00",
+		"last_modified_at": "2026-11-16T12:44:00",
+		"customer": {
+			"id": 1009,
+			"email": "freja.skov@example.com",
+			"first_name": "Freja",
+			"last_name": "Skov",
+			"company_name": "",
+			"phone": "+45 25 95 19 81"
+		},
+		"addresses": [
+			{
+				"address_id": 1009,
+				"street_address": "Engvej 102",
+				"city": "Esbjerg",
+				"postal_code": "6700",
+				"country_code": "DK"
+			}
+		],
+		"statuses": [
+			{
+				"order_id": 5006,
+				"status_name": "created",
+				"status_time": "2026-11-16T10:00:00",
+				"comment": ""
+			},
+			{
+				"order_id": 5006,
+				"status_name": "paid",
+				"status_time": "2026-11-16T11:00:00",
+				"comment": ""
+			}
+		],
+		"products": [
+			{
+				"product_id": 73001,
+				"price": 399,
+				"quantity": 1,
+				"name": "Tidebound: the board game"
+			},
+			{
+				"product_id": 62010,
+				"price": 329,
+				"quantity": 1,
+				"name": "Copper Fox figure, 18 cm"
+			},
+			{
+				"product_id": 73002,
+				"price": 199,
+				"quantity": 1,
+				"name": "Tidebound: Deep Waters expansion"
+			}
+		],
+		"discounts": []
+	},
+	{
+		"id": 5007,
+		"order_type_id": 1,
+		"channel_id": 1,
+		"customer_id": 1007,
+		"invoice_address_id": 1007,
+		"shipping_address_id": 1007,
+		"discount": 0,
+		"shipping_costs": 49,
+		"subtotal": 386.5,
+		"vat": 96.63,
+		"total": 532.13,
+		"created_at": "2026-09-16T16:58:00",
+		"last_modified_at": "2026-09-16T16:58:00",
+		"customer": {
+			"id": 1007,
+			"email": "ida.bech@example.com",
+			"first_name": "Ida",
+			"last_name": "Bech",
+			"company_name": "",
+			"phone": "+45 51 20 83 48"
+		},
+		"addresses": [
+			{
+				"address_id": 1007,
+				"street_address": "Møllevej 64",
+				"city": "Odense C",
+				"postal_code": "5000",
+				"country_code": "DK"
+			}
+		],
+		"statuses": [
+			{
+				"order_id": 5007,
+				"status_name": "created",
+				"status_time": "2026-09-16T10:00:00",
+				"comment": ""
+			},
+			{
+				"order_id": 5007,
+				"status_name": "paid",
+				"status_time": "2026-09-16T11:00:00",
+				"comment": ""
+			},
+			{
+				"order_id": 5007,
+				"status_name": "shipped",
+				"status_time": "2026-09-16T12:00:00",
+				"comment": ""
+			},
+			{
+				"order_id": 5007,
+				"status_name": "invoiced",
+				"status_time": "2026-09-16T13:00:00",
+				"comment": ""
+			}
+		],
+		"products": [
+			{
+				"product_id": 40102,
+				"price": 39.5,
+				"quantity": 1,
+				"name": "Moonlit Harbour #2"
+			},
+			{
+				"product_id": 80500,
+				"price": 59,
+				"quantity": 2,
+				"name": "Sketchbook A5, dotted"
+			},
+			{
+				"product_id": 62011,
+				"price": 229,
+				"quantity": 1,
+				"name": "Night Heron figure, 12 cm"
+			}
+		],
+		"discounts": []
+	},
+	{
+		"id": 5008,
+		"order_type_id": 4,
+		"channel_id": 1,
+		"customer_id": 1013,
+		"invoice_address_id": 1013,
+		"shipping_address_id": 1013,
+		"discount": 0,
+		"shipping_costs": 49,
+		"subtotal": 101,
+		"vat": 25.25,
+		"total": 175.25,
+		"created_at": "2026-12-15T10:46:00",
+		"last_modified_at": "2026-12-15T10:46:00",
+		"customer": {
+			"id": 1013,
+			"email": "nanna.vestergaard@example.com",
+			"first_name": "Nanna",
+			"last_name": "Vestergaard",
+			"company_name": "",
+			"phone": ""
+		},
+		"addresses": [
+			{
+				"address_id": 1013,
+				"street_address": "Vesterbrogade 105",
+				"city": "København V",
+				"postal_code": "1620",
+				"country_code": "DK"
+			}
+		],
+		"statuses": [
+			{
+				"order_id": 5008,
+				"status_name": "created",
+				"status_time": "2026-12-15T10:00:00",
+				"comment": ""
+			},
+			{
+				"order_id": 5008,
+				"status_name": "paid",
+				"status_time": "2026-12-15T11:00:00",
+				"comment": ""
+			},
+			{
+				"order_id": 5008,
+				"status_name": "shipped",
+				"status_time": "2026-12-15T12:00:00",
+				"comment": ""
+			},
+			{
+				"order_id": 5008,
+				"status_name": "invoiced",
+				"status_time": "2026-12-15T13:00:00",
+				"comment": ""
+			}
+		],
+		"products": [
+			{
+				"product_id": 40103,
+				"price": 42,
+				"quantity": 1,
+				"name": "Moonlit Harbour #3"
+			},
+			{
+				"product_id": 80500,
+				"price": 59,
+				"quantity": 1,
+				"name": "Sketchbook A5, dotted"
+			}
+		],
+		"discounts": []
+	},
+	{
+		"id": 5009,
+		"order_type_id": 2,
+		"channel_id": 1,
+		"customer_id": 1016,
+		"invoice_address_id": 1016,
+		"shipping_address_id": 1016,
+		"discount": 0,
+		"shipping_costs": 39,
+		"subtotal": 216.5,
+		"vat": 54.13,
+		"total": 309.63,
+		"created_at": "2026-11-22T11:35:00",
+		"last_modified_at": "2026-11-22T11:35:00",
+		"customer": {
+			"id": 1016,
+			"email": "victor.nygaard@example.com",
+			"first_name": "Victor",
+			"last_name": "Nygaard",
+			"company_name": "",
+			"phone": "+45 36 98 75 89"
+		},
+		"addresses": [
+			{
+				"address_id": 1016,
+				"street_address": "Strandvejen 59",
+				"city": "Roskilde",
+				"postal_code": "4000",
+				"country_code": "DK"
+			}
+		],
+		"statuses": [
+			{
+				"order_id": 5009,
+				"status_name": "created",
+				"status_time": "2026-11-22T10:00:00",
+				"comment": ""
+			},
+			{
+				"order_id": 5009,
+				"status_name": "paid",
+				"status_time": "2026-11-22T11:00:00",
+				"comment": ""
+			}
+		],
+		"products": [
+			{
+				"product_id": 40101,
+				"price": 39.5,
+				"quantity": 1,
+				"name": "Moonlit Harbour #1"
+			},
+			{
+				"product_id": 80500,
+				"price": 59,
+				"quantity": 3,
+				"name": "Sketchbook A5, dotted"
+			}
+		],
+		"discounts": []
+	},
+	{
+		"id": 5010,
+		"order_type_id": 5,
+		"channel_id": 1,
+		"customer_id": 1007,
+		"invoice_address_id": 1007,
+		"shipping_address_id": 1007,
+		"discount": 0,
+		"shipping_costs": 0,
+		"subtotal": 1046,
+		"vat": 261.5,
+		"total": 1307.5,
+		"created_at": "2026-11-01T12:18:00",
+		"last_modified_at": "2026-11-01T12:18:00",
+		"customer": {
+			"id": 1007,
+			"email": "ida.bech@example.com",
+			"first_name": "Ida",
+			"last_name": "Bech",
+			"company_name": "",
+			"phone": "+45 51 20 83 48"
+		},
+		"addresses": [
+			{
+				"address_id": 1007,
+				"street_address": "Møllevej 64",
+				"city": "Odense C",
+				"postal_code": "5000",
+				"country_code": "DK"
+			}
+		],
+		"statuses": [
+			{
+				"order_id": 5010,
+				"status_name": "created",
+				"status_time": "2026-11-01T10:00:00",
+				"comment": ""
+			},
+			{
+				"order_id": 5010,
+				"status_name": "paid",
+				"status_time": "2026-11-01T11:00:00",
+				"comment": ""
+			},
+			{
+				"order_id": 5010,
+				"status_name": "shipped",
+				"status_time": "2026-11-01T12:00:00",
+				"comment": ""
+			},
+			{
+				"order_id": 5010,
+				"status_name": "invoiced",
+				"status_time": "2026-11-01T13:00:00",
+				"comment": ""
+			}
+		],
+		"products": [
+			{
+				"product_id": 80500,
+				"price": 59,
+				"quantity": 1,
+				"name": "Sketchbook A5, dotted"
+			},
+			{
+				"product_id": 62010,
+				"price": 329,
+				"quantity": 3,
+				"name": "Copper Fox figure, 18 cm"
+			}
+		],
+		"discounts": []
+	},
+	{
+		"id": 5011,
+		"order_type_id": 2,
+		"channel_id": 1,
+		"customer_id": 1012,
+		"invoice_address_id": 1012,
+		"shipping_address_id": 1012,
+		"discount": 0,
+		"shipping_costs": 49,
+		"subtotal": 317,
+		"vat": 79.25,
+		"total": 445.25,
+		"created_at": "2026-12-15T17:08:00",
+		"last_modified_at": "2026-12-15T17:08:00",
+		"customer": {
+			"id": 1012,
+			"email": "oliver.skov@example.com",
+			"first_name": "Oliver",
+			"last_name": "Skov",
+			"company_name": "Kvist Bogcafé",
+			"phone": "+45 56 26 41 60"
+		},
+		"addresses": [
+			{
+				"address_id": 1012,
+				"street_address": "Skolevej 118",
+				"city": "Solrød Strand",
+				"postal_code": "2680",
+				"country_code": "DK"
+			}
+		],
+		"statuses": [
+			{
+				"order_id": 5011,
+				"status_name": "created",
+				"status_time": "2026-12-15T10:00:00",
+				"comment": ""
+			},
+			{
+				"order_id": 5011,
+				"status_name": "paid",
+				"status_time": "2026-12-15T11:00:00",
+				"comment": ""
+			}
+		],
+		"products": [
+			{
+				"product_id": 73002,
+				"price": 199,
+				"quantity": 1,
+				"name": "Tidebound: Deep Waters expansion"
+			},
+			{
+				"product_id": 80500,
+				"price": 59,
+				"quantity": 2,
+				"name": "Sketchbook A5, dotted"
+			}
+		],
+		"discounts": []
+	},
+	{
+		"id": 5012,
+		"order_type_id": 2,
+		"channel_id": 1,
+		"customer_id": 1005,
+		"invoice_address_id": 1005,
+		"shipping_address_id": 1005,
+		"discount": 25,
+		"shipping_costs": 49,
+		"subtotal": 199,
+		"vat": 49.75,
+		"total": 272.75,
+		"created_at": "2026-10-06T16:39:00",
+		"last_modified_at": "2026-10-06T16:39:00",
+		"customer": {
+			"id": 1005,
+			"email": "sofie.dahl@example.com",
+			"first_name": "Sofie",
+			"last_name": "Dahl",
+			"company_name": "",
+			"phone": "+45 33 84 83 91"
+		},
+		"addresses": [
+			{
+				"address_id": 1005,
+				"street_address": "Algade 48",
+				"city": "Odense C",
+				"postal_code": "5000",
+				"country_code": "DK"
+			}
+		],
+		"statuses": [
+			{
+				"order_id": 5012,
+				"status_name": "created",
+				"status_time": "2026-10-06T10:00:00",
+				"comment": ""
+			},
+			{
+				"order_id": 5012,
+				"status_name": "paid",
+				"status_time": "2026-10-06T11:00:00",
+				"comment": ""
+			},
+			{
+				"order_id": 5012,
+				"status_name": "shipped",
+				"status_time": "2026-10-06T12:00:00",
+				"comment": ""
+			}
+		],
+		"products": [
+			{
+				"product_id": 73002,
+				"price": 199,
+				"quantity": 1,
+				"name": "Tidebound: Deep Waters expansion"
+			}
+		],
+		"discounts": []
+	},
+	{
+		"id": 5013,
+		"order_type_id": 5,
+		"channel_id": 1,
+		"customer_id": 1004,
+		"invoice_address_id": 1004,
+		"shipping_address_id": 1004,
+		"discount": 0,
+		"shipping_costs": 0,
+		"subtotal": 557,
+		"vat": 139.25,
+		"total": 696.25,
+		"created_at": "2026-09-18T12:12:00",
+		"last_modified_at": "2026-09-18T12:12:00",
+		"customer": {
+			"id": 1004,
+			"email": "jonas.nygaard@example.com",
+			"first_name": "Jonas",
+			"last_name": "Nygaard",
+			"company_name": "Panel & Pen ApS",
+			"phone": "+45 48 15 81 27"
+		},
+		"addresses": [
+			{
+				"address_id": 1004,
+				"street_address": "Torvet 54",
+				"city": "Esbjerg",
+				"postal_code": "6700",
+				"country_code": "DK"
+			}
+		],
+		"statuses": [
+			{
+				"order_id": 5013,
+				"status_name": "created",
+				"status_time": "2026-09-18T10:00:00",
+				"comment": ""
+			},
+			{
+				"order_id": 5013,
+				"status_name": "paid",
+				"status_time": "2026-09-18T11:00:00",
+				"comment": ""
+			},
+			{
+				"order_id": 5013,
+				"status_name": "shipped",
+				"status_time": "2026-09-18T12:00:00",
+				"comment": ""
+			},
+			{
+				"order_id": 5013,
+				"status_name": "invoiced",
+				"status_time": "2026-09-18T13:00:00",
+				"comment": ""
+			}
+		],
+		"products": [
+			{
+				"product_id": 40101,
+				"price": 39.5,
+				"quantity": 3,
+				"name": "Moonlit Harbour #1"
+			},
+			{
+				"product_id": 40102,
+				"price": 39.5,
+				"quantity": 1,
+				"name": "Moonlit Harbour #2"
+			},
+			{
+				"product_id": 73001,
+				"price": 399,
+				"quantity": 1,
+				"name": "Tidebound: the board game"
+			}
+		],
+		"discounts": []
+	},
+	{
+		"id": 5014,
+		"order_type_id": 1,
+		"channel_id": 1,
+		"customer_id": 1009,
+		"invoice_address_id": 1009,
+		"shipping_address_id": 1009,
+		"discount": 0,
+		"shipping_costs": 39,
+		"subtotal": 1096,
+		"vat": 274,
+		"total": 1409,
+		"created_at": "2026-12-15T17:15:00",
+		"last_modified_at": "2026-12-15T17:15:00",
+		"customer": {
+			"id": 1009,
+			"email": "freja.skov@example.com",
+			"first_name": "Freja",
+			"last_name": "Skov",
+			"company_name": "",
+			"phone": "+45 25 95 19 81"
+		},
+		"addresses": [
+			{
+				"address_id": 1009,
+				"street_address": "Engvej 102",
+				"city": "Esbjerg",
+				"postal_code": "6700",
+				"country_code": "DK"
+			}
+		],
+		"statuses": [
+			{
+				"order_id": 5014,
+				"status_name": "created",
+				"status_time": "2026-12-15T10:00:00",
+				"comment": ""
+			},
+			{
+				"order_id": 5014,
+				"status_name": "paid",
+				"status_time": "2026-12-15T11:00:00",
+				"comment": ""
+			},
+			{
+				"order_id": 5014,
+				"status_name": "shipped",
+				"status_time": "2026-12-15T12:00:00",
+				"comment": ""
+			},
+			{
+				"order_id": 5014,
+				"status_name": "invoiced",
+				"status_time": "2026-12-15T13:00:00",
+				"comment": ""
+			}
+		],
+		"products": [
+			{
+				"product_id": 73002,
+				"price": 199,
+				"quantity": 1,
+				"name": "Tidebound: Deep Waters expansion"
+			},
+			{
+				"product_id": 51200,
+				"price": 249,
+				"quantity": 2,
+				"name": "The Glass Orchard (hardcover)"
+			},
+			{
+				"product_id": 73001,
+				"price": 399,
+				"quantity": 1,
+				"name": "Tidebound: the board game"
+			}
+		],
+		"discounts": []
+	},
+	{
+		"id": 5015,
+		"order_type_id": 4,
+		"channel_id": 1,
+		"customer_id": 1008,
+		"invoice_address_id": 1008,
+		"shipping_address_id": 1008,
+		"discount": 0,
+		"shipping_costs": 0,
+		"subtotal": 410.5,
+		"vat": 102.63,
+		"total": 513.13,
+		"created_at": "2026-09-14T12:42:00",
+		"last_modified_at": "2026-09-14T12:42:00",
+		"customer": {
+			"id": 1008,
+			"email": "mikkel.nygaard@example.com",
+			"first_name": "Mikkel",
+			"last_name": "Nygaard",
+			"company_name": "Nordlys Tegneserier",
+			"phone": ""
+		},
+		"addresses": [
+			{
+				"address_id": 1008,
+				"street_address": "Møllevej 54",
+				"city": "Aarhus C",
+				"postal_code": "8000",
+				"country_code": "DK"
+			}
+		],
+		"statuses": [
+			{
+				"order_id": 5015,
+				"status_name": "created",
+				"status_time": "2026-09-14T10:00:00",
+				"comment": ""
+			},
+			{
+				"order_id": 5015,
+				"status_name": "paid",
+				"status_time": "2026-09-14T11:00:00",
+				"comment": ""
+			},
+			{
+				"order_id": 5015,
+				"status_name": "shipped",
+				"status_time": "2026-09-14T12:00:00",
+				"comment": ""
+			},
+			{
+				"order_id": 5015,
+				"status_name": "invoiced",
+				"status_time": "2026-09-14T13:00:00",
+				"comment": ""
+			}
+		],
+		"products": [
+			{
+				"product_id": 40102,
+				"price": 39.5,
+				"quantity": 1,
+				"name": "Moonlit Harbour #2"
+			},
+			{
+				"product_id": 40103,
+				"price": 42,
+				"quantity": 1,
+				"name": "Moonlit Harbour #3"
+			},
+			{
+				"product_id": 62010,
+				"price": 329,
+				"quantity": 1,
+				"name": "Copper Fox figure, 18 cm"
+			}
+		],
+		"discounts": []
+	},
+	{
+		"id": 5016,
+		"order_type_id": 4,
+		"channel_id": 1,
+		"customer_id": 1016,
+		"invoice_address_id": 1016,
+		"shipping_address_id": 1016,
+		"discount": 0,
+		"shipping_costs": 0,
+		"subtotal": 1006,
+		"vat": 251.5,
+		"total": 1257.5,
+		"created_at": "2026-10-06T11:45:00",
+		"last_modified_at": "2026-10-06T11:45:00",
+		"customer": {
+			"id": 1016,
+			"email": "victor.nygaard@example.com",
+			"first_name": "Victor",
+			"last_name": "Nygaard",
+			"company_name": "",
+			"phone": "+45 36 98 75 89"
+		},
+		"addresses": [
+			{
+				"address_id": 1016,
+				"street_address": "Strandvejen 59",
+				"city": "Roskilde",
+				"postal_code": "4000",
+				"country_code": "DK"
+			}
+		],
+		"statuses": [
+			{
+				"order_id": 5016,
+				"status_name": "created",
+				"status_time": "2026-10-06T10:00:00",
+				"comment": ""
+			},
+			{
+				"order_id": 5016,
+				"status_name": "paid",
+				"status_time": "2026-10-06T11:00:00",
+				"comment": ""
+			},
+			{
+				"order_id": 5016,
+				"status_name": "shipped",
+				"status_time": "2026-10-06T12:00:00",
+				"comment": ""
+			}
+		],
+		"products": [
+			{
+				"product_id": 73002,
+				"price": 199,
+				"quantity": 1,
+				"name": "Tidebound: Deep Waters expansion"
+			},
+			{
+				"product_id": 62011,
+				"price": 229,
+				"quantity": 1,
+				"name": "Night Heron figure, 12 cm"
+			},
+			{
+				"product_id": 62010,
+				"price": 329,
+				"quantity": 1,
+				"name": "Copper Fox figure, 18 cm"
+			},
+			{
+				"product_id": 51200,
+				"price": 249,
+				"quantity": 1,
+				"name": "The Glass Orchard (hardcover)"
+			}
+		],
+		"discounts": []
+	},
+	{
+		"id": 5017,
+		"order_type_id": 2,
+		"channel_id": 1,
+		"customer_id": 1015,
+		"invoice_address_id": 1015,
+		"shipping_address_id": 1015,
+		"discount": 0,
+		"shipping_costs": 39,
+		"subtotal": 297.5,
+		"vat": 74.38,
+		"total": 410.88,
+		"created_at": "2026-09-15T15:21:00",
+		"last_modified_at": "2026-09-15T15:21:00",
+		"customer": {
+			"id": 1015,
+			"email": "astrid.bech@example.com",
+			"first_name": "Astrid",
+			"last_name": "Bech",
+			"company_name": "Byens Spil I/S",
+			"phone": "+45 95 33 43 46"
+		},
+		"addresses": [
+			{
+				"address_id": 1015,
+				"street_address": "Strandvejen 19",
+				"city": "Solrød Strand",
+				"postal_code": "2680",
+				"country_code": "DK"
+			}
+		],
+		"statuses": [
+			{
+				"order_id": 5017,
+				"status_name": "created",
+				"status_time": "2026-09-15T10:00:00",
+				"comment": ""
+			},
+			{
+				"order_id": 5017,
+				"status_name": "paid",
+				"status_time": "2026-09-15T11:00:00",
+				"comment": ""
+			},
+			{
+				"order_id": 5017,
+				"status_name": "shipped",
+				"status_time": "2026-09-15T12:00:00",
+				"comment": ""
+			}
+		],
+		"products": [
+			{
+				"product_id": 73002,
+				"price": 199,
+				"quantity": 1,
+				"name": "Tidebound: Deep Waters expansion"
+			},
+			{
+				"product_id": 40102,
+				"price": 39.5,
+				"quantity": 1,
+				"name": "Moonlit Harbour #2"
+			},
+			{
+				"product_id": 80500,
+				"price": 59,
+				"quantity": 1,
+				"name": "Sketchbook A5, dotted"
+			}
+		],
+		"discounts": []
+	},
+	{
+		"id": 5018,
+		"order_type_id": 4,
+		"channel_id": 1,
+		"customer_id": 1006,
+		"invoice_address_id": 1006,
+		"shipping_address_id": 1006,
+		"discount": 0,
+		"shipping_costs": 49,
+		"subtotal": 670,
+		"vat": 167.5,
+		"total": 886.5,
+		"created_at": "2026-10-09T15:54:00",
+		"last_modified_at": "2026-10-09T15:54:00",
+		"customer": {
+			"id": 1006,
+			"email": "rasmus.kristensen@example.com",
+			"first_name": "Rasmus",
+			"last_name": "Kristensen",
+			"company_name": "",
+			"phone": "+45 83 97 78 64"
+		},
+		"addresses": [
+			{
+				"address_id": 1006,
+				"street_address": "Havnegade 60",
+				"city": "Aalborg",
+				"postal_code": "9000",
+				"country_code": "DK"
+			}
+		],
+		"statuses": [
+			{
+				"order_id": 5018,
+				"status_name": "created",
+				"status_time": "2026-10-09T10:00:00",
+				"comment": ""
+			}
+		],
+		"products": [
+			{
+				"product_id": 62011,
+				"price": 229,
+				"quantity": 1,
+				"name": "Night Heron figure, 12 cm"
+			},
+			{
+				"product_id": 40103,
+				"price": 42,
+				"quantity": 1,
+				"name": "Moonlit Harbour #3"
+			},
+			{
+				"product_id": 73001,
+				"price": 399,
+				"quantity": 1,
+				"name": "Tidebound: the board game"
+			}
+		],
+		"discounts": []
+	},
+	{
+		"id": 5019,
+		"order_type_id": 1,
+		"channel_id": 1,
+		"customer_id": 1003,
+		"invoice_address_id": 1003,
+		"shipping_address_id": 1003,
+		"discount": 25,
+		"shipping_costs": 39,
+		"subtotal": 406.5,
+		"vat": 101.63,
+		"total": 522.13,
+		"created_at": "2026-09-09T10:51:00",
+		"last_modified_at": "2026-09-09T10:51:00",
+		"customer": {
+			"id": 1003,
+			"email": "mette.nygaard@example.com",
+			"first_name": "Mette",
+			"last_name": "Nygaard",
+			"company_name": "",
+			"phone": ""
+		},
+		"addresses": [
+			{
+				"address_id": 1003,
+				"street_address": "Algade 81",
+				"city": "Aarhus C",
+				"postal_code": "8000",
+				"country_code": "DK"
+			}
+		],
+		"statuses": [
+			{
+				"order_id": 5019,
+				"status_name": "created",
+				"status_time": "2026-09-09T10:00:00",
+				"comment": ""
+			}
+		],
+		"products": [
+			{
+				"product_id": 40102,
+				"price": 39.5,
+				"quantity": 1,
+				"name": "Moonlit Harbour #2"
+			},
+			{
+				"product_id": 51200,
+				"price": 249,
+				"quantity": 1,
+				"name": "The Glass Orchard (hardcover)"
+			},
+			{
+				"product_id": 80500,
+				"price": 59,
+				"quantity": 2,
+				"name": "Sketchbook A5, dotted"
+			}
+		],
+		"discounts": []
+	},
+	{
+		"id": 5020,
+		"order_type_id": 4,
+		"channel_id": 1,
+		"customer_id": 1005,
+		"invoice_address_id": 1005,
+		"shipping_address_id": 1005,
+		"discount": 25,
+		"shipping_costs": 39,
+		"subtotal": 828.5,
+		"vat": 207.13,
+		"total": 1049.63,
+		"created_at": "2026-10-02T10:10:00",
+		"last_modified_at": "2026-10-02T10:10:00",
+		"customer": {
+			"id": 1005,
+			"email": "sofie.dahl@example.com",
+			"first_name": "Sofie",
+			"last_name": "Dahl",
+			"company_name": "",
+			"phone": "+45 33 84 83 91"
+		},
+		"addresses": [
+			{
+				"address_id": 1005,
+				"street_address": "Algade 48",
+				"city": "Odense C",
+				"postal_code": "5000",
+				"country_code": "DK"
+			}
+		],
+		"statuses": [
+			{
+				"order_id": 5020,
+				"status_name": "created",
+				"status_time": "2026-10-02T10:00:00",
+				"comment": ""
+			},
+			{
+				"order_id": 5020,
+				"status_name": "paid",
+				"status_time": "2026-10-02T11:00:00",
+				"comment": ""
+			}
+		],
+		"products": [
+			{
+				"product_id": 40101,
+				"price": 39.5,
+				"quantity": 1,
+				"name": "Moonlit Harbour #1"
+			},
+			{
+				"product_id": 40103,
+				"price": 42,
+				"quantity": 1,
+				"name": "Moonlit Harbour #3"
+			},
+			{
+				"product_id": 51200,
+				"price": 249,
+				"quantity": 3,
+				"name": "The Glass Orchard (hardcover)"
+			}
+		],
+		"discounts": []
+	}
+]

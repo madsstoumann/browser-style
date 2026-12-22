@@ -3,13 +3,14 @@
  * "today" is always passed in (input.today), never read from a clock, so evaluation stays pure.
  */
 
-/* An ISO date (YYYY-MM-DD) that exists, or null. */
+/* An ISO date (YYYY-MM-DD) that exists, or null. A date-time (2026-12-22T10:30, with seconds, fraction
+   and offset or not) counts as its date part. */
 export function isoDate(value) {
-	const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(value ?? ''));
+	const match = /^(\d{4})-(\d{2})-(\d{2})(?:T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:\d{2})?)?$/.exec(String(value ?? ''));
 	if (!match) return null;
 	const [, y, m, d] = match.map(Number);
 	const date = new Date(Date.UTC(y, m - 1, d));
-	return date.getUTCFullYear() === y && date.getUTCMonth() === m - 1 && date.getUTCDate() === d ? match[0] : null;
+	return date.getUTCFullYear() === y && date.getUTCMonth() === m - 1 && date.getUTCDate() === d ? match[0].slice(0, 10) : null;
 }
 
 /* Whole years from `from` to `to` (both ISO dates), or null. */

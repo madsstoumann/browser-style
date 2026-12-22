@@ -1,0 +1,8 @@
+{
+	"id": "records-search-orders-rules",
+	"form": "records-search-orders",
+	"version": 1,
+	"rules": [
+		{ "id": "period", "title": "The period runs forward", "when": { "and": [{ "var": "values.from" }, { "var": "values.to" }, { "<": [{ "daysBetween": [{ "var": "values.from" }, { "var": "values.to" }] }, 0] }] }, "then": [{ "invalid": { "field": "to", "code": "period", "message": "To is before From" } }] }
+	]
+}

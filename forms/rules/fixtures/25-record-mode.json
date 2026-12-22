@@ -1,0 +1,143 @@
+{
+	"description": "Record mode: removed rows kept but not summed, a skipped step still saved, lock on steps, an object field cleaned, choices from a lookup",
+	"form": "../examples/record-order.form.json",
+	"rules": "../examples/record-order.rules.json",
+	"input": {
+		"values": {
+			"id": 7,
+			"order_type_id": 1,
+			"customer": {
+				"customer_id": 4,
+				"customer_name": "Ada",
+				"extra": "dropped"
+			},
+			"created_at": "2026-12-01T10:00",
+			"discount": 10,
+			"shipping_costs": 39,
+			"products": [
+				{
+					"product_id": 1,
+					"price": 100,
+					"quantity": 2
+				},
+				{
+					"product_id": 2,
+					"price": 50,
+					"quantity": 0
+				},
+				{
+					"product_id": 3,
+					"price": 999,
+					"quantity": 1,
+					"_remove": true
+				}
+			],
+			"statuses": [
+				{
+					"status_id": 1
+				},
+				{
+					"status_id": 3
+				}
+			]
+		},
+		"context": {
+			"orderType": "vendor"
+		},
+		"lookups": {
+			"order_type": [
+				{
+					"value": 1,
+					"label": "Shop"
+				},
+				{
+					"value": 2,
+					"label": "Web"
+				}
+			]
+		},
+		"now": "2026-12-22T09:00"
+	},
+	"expect": {
+		"values": {
+			"id": 7,
+			"order_type_id": 1,
+			"customer": {
+				"customer_id": 4,
+				"customer_name": "Ada"
+			},
+			"created_at": "2026-12-01T10:00",
+			"products": [
+				{
+					"product_id": 1,
+					"price": 100,
+					"quantity": 2
+				},
+				{
+					"product_id": 2,
+					"price": 50,
+					"quantity": 0
+				},
+				{
+					"product_id": 3,
+					"price": 999,
+					"quantity": 1,
+					"_remove": true
+				}
+			],
+			"shipping_costs": 39,
+			"subtotal": 200,
+			"vat": 40,
+			"total": 239,
+			"statuses": [
+				{
+					"status_id": 1
+				},
+				{
+					"status_id": 3
+				}
+			],
+			"discount": 10
+		},
+		"matched": [
+			"invoiced-locks",
+			"vendor-order",
+			"quantity"
+		],
+		"issues": [
+			{
+				"field": "products",
+				"row": 1,
+				"item": "quantity",
+				"code": "quantity",
+				"message": "At least 1",
+				"rule": "quantity"
+			}
+		],
+		"path": [
+			"order",
+			"products",
+			"financial",
+			"status"
+		],
+		"fields": {
+			"products": {
+				"locked": true,
+				"visible": true
+			},
+			"discount": {
+				"visible": false,
+				"locked": true
+			},
+			"customer": {
+				"locked": false
+			},
+			"order_type_id": {
+				"options": [
+					1,
+					2
+				]
+			}
+		}
+	}
+}

@@ -1,0 +1,74 @@
+{
+	"order_type": [
+		{
+			"label": "Standard",
+			"value": 1
+		},
+		{
+			"label": "Reservation",
+			"value": 2
+		},
+		{
+			"label": "Subscription",
+			"value": 3
+		},
+		{
+			"label": "Web",
+			"value": 4
+		},
+		{
+			"label": "Pick up in store",
+			"value": 5
+		}
+	],
+	"customer_type": [
+		{
+			"label": "Private",
+			"value": "private"
+		},
+		{
+			"label": "Business",
+			"value": "business"
+		}
+	],
+	"countries": [
+		{
+			"value": "DK",
+			"label": "Denmark"
+		},
+		{
+			"value": "SE",
+			"label": "Sweden"
+		},
+		{
+			"value": "NO",
+			"label": "Norway"
+		},
+		{
+			"value": "DE",
+			"label": "Germany"
+		},
+		{
+			"value": "FI",
+			"label": "Finland"
+		}
+	],
+	"order_status": [
+		{
+			"label": "Created",
+			"value": "created"
+		},
+		{
+			"label": "Paid",
+			"value": "paid"
+		},
+		{
+			"label": "Shipped",
+			"value": "shipped"
+		},
+		{
+			"label": "Invoiced",
+			"value": "invoiced"
+		}
+	]
+}

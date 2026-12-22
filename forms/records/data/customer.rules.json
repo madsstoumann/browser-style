@@ -1,0 +1,18 @@
+{
+	"id": "records-customer-rules",
+	"form": "records-customer",
+	"version": 1,
+	"variables": {
+		"business": { "type": "boolean", "title": "A business customer", "compute": { "===": [{ "var": "values.type" }, "business"] } },
+		"noContact": { "type": "boolean", "title": "No email and no phone", "compute": { "and": [{ "!": { "var": "values.email" } }, { "!": { "var": "values.phone" } }] } }
+	},
+	"rules": [
+		{ "id": "business", "title": "A business has a company name and a CVR number", "when": { "===": [{ "var": "vars.business" }, true] }, "then": [{ "require": ["company_name", "cvr"] }], "else": [{ "hide": ["company_name", "cvr"] }] },
+		{ "id": "contact", "title": "Email or phone", "when": { "===": [{ "var": "vars.noContact" }, true] }, "then": [{ "invalid": { "field": "email", "code": "contact", "message": "Give an email or a phone number" } }] },
+		{ "id": "blocked", "title": "A blocked customer keeps their details", "when": { "===": [{ "var": "values.blocked" }, true] }, "then": [{ "lock": ["customer", "contact", "address"] }, { "require": "notes" }] },
+		{ "id": "locked-id", "title": "The id is the database's", "when": true, "then": [{ "lock": ["id", "created_at"] }] }
+	],
+	"commands": {
+		"new": { "title": "New customer", "start": "empty", "set": { "type": "private", "country_code": "DK", "created_at": { "var": "now" } } }
+	}
+}

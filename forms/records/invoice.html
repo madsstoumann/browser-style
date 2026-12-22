@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<head>
+	<title>Forms: records — an invoice schema with a rule set</title>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<meta name="color-scheme" content="light dark">
+	<meta name="description" content="A data-entry order editor whose totals, locks and checks come from a JSON rule set of the forms system, not from JavaScript.">
+	<link rel="stylesheet" href="/ui/base/index.css">
+	<link rel="stylesheet" href="../../ui/data/entry/index.css">
+</head>
+<body>
+	<main>
+		<h1>Data entry with form rules</h1>
+		<p>The invoice schema of the <a href="../../ui/data/entry/demo/invoice.html">data-entry demo</a>, unchanged, plus <a href="data/invoice.rules.json">invoice.rules.json</a>: the totals, the lock on an invoiced order, the vendor order and the quantity check are rules, and <b>Copy order</b> is a command. No JavaScript of the page's own does any of it.</p>
+		<fieldset id="demo-controls">
+			<legend>Try it</legend>
+			<label><input type="checkbox" id="vendor"> Vendor order</label>
+			<label><input type="checkbox" id="invoiced"> Add an "invoiced" status</label>
+		</fieldset>
+
+		<data-entry
+			data="../../ui/data/entry/data/invoice.json"
+			i18n="../../ui/data/entry/data/translations.json"
+			lookup="../../ui/data/entry/data/global.json"
+			schema="../../ui/data/entry/data/schema_invoice.json"
+			rules="data/invoice.rules.json"
+			lang="en"
+			novalidate>
+		</data-entry>
+		<output id="last" aria-live="polite"></output>
+	</main>
+
+	<script type="importmap">
+		{
+			"imports": {
+				"@browser.style/auto-suggest": "/ui/auto-suggest/index.js",
+				"@browser.style/barcode-scanner": "/apps/utilities/barcode-scanner/index.js",
+				"@browser.style/data-mapper": "/ui/data/mapper/index.js",
+				"@browser.style/rich-text": "/ui/rich-text/index.js",
+				"@browser.style/snack-bar": "/ui/snack-bar/index.js"
+			}
+		}
+	</script>
+	<script type="module" src="../../ui/data/entry/index.js"></script>
+	<script type="module">
+		const entry = document.querySelector('data-entry');
+		const last = document.getElementById('last');
+		document.getElementById('vendor').addEventListener('change', event => {
+			entry.context = { ...entry.context, orderType: event.target.checked ? 'vendor' : 'shop' };
+			entry.processData();
+		});
+		document.getElementById('invoiced').addEventListener('change', event => {
+			const statuses = (entry.data.statuses ?? []).filter(status => status.status_name !== 'invoiced');
+			if (event.target.checked) statuses.push({ order_id: entry.data.id, status_name: 'invoiced', status_time: '2026-12-22T09:00:00', comment: 'Demo' });
+			entry.data.statuses = statuses;
+			entry.renderAll();
+		});
+		entry.addEventListener('de:rules', event => {
+			const { vars, matched } = event.detail.state;
+			last.textContent = `Rules matched: ${matched.join(', ') || 'none'} · total ${vars.total}`;
+		});
+		entry.addEventListener('de:command', event => {
+			last.textContent = `Command ${event.detail.name} changed ${event.detail.changed.join(', ')}`;
+		});
+	</script>
+</body>
+</html>

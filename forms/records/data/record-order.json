@@ -1,0 +1,13 @@
+{
+	"id": 7,
+	"order_type_id": 1,
+	"customer": { "customer_id": 4, "customer_name": "Sample customer" },
+	"created_at": "2026-12-01T10:00",
+	"discount": 10,
+	"shipping_costs": 39,
+	"products": [
+		{ "product_id": 1, "name": "Comic #1", "price": 100, "quantity": 2 },
+		{ "product_id": 2, "name": "Figure", "price": 50, "quantity": 1 }
+	],
+	"statuses": [{ "status_id": 1, "status_time": "2026-12-01T10:00" }]
+}

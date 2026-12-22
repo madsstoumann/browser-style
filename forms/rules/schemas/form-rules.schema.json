@@ -78,8 +78,32 @@
 					}
 				},
 				"listen": { "type": "array", "items": { "$ref": "#/definitions/listener" } },
-				"rules": { "type": "array", "items": { "$ref": "#/definitions/rule" } }
+				"rules": { "type": "array", "items": { "$ref": "#/definitions/rule" } },
+				"commands": {
+					"type": "object",
+					"description": "What a button does to the answers (runCommand): New, Copy, … by name",
+					"propertyNames": { "$ref": "#/definitions/id" },
+					"additionalProperties": { "$ref": "#/definitions/command" }
+				}
 			}
+		},
+		"commandPart": {
+			"type": "object",
+			"properties": {
+				"keep": { "$ref": "#/definitions/ids", "description": "Fields copied from the answers before the command" },
+				"clear": { "$ref": "#/definitions/ids", "description": "Fields emptied (a list becomes [])" },
+				"set": { "type": "object", "description": "Field → expression, read over the answers before the command, vars, context, today and now", "additionalProperties": { "$ref": "#/definitions/logic" } }
+			}
+		},
+		"command": {
+			"allOf": [{ "$ref": "#/definitions/commandPart" }],
+			"properties": {
+				"title": { "type": "string" },
+				"start": { "enum": ["current", "empty"], "default": "current", "description": "Begin from the answers as they are, or from nothing" },
+				"keep": {}, "clear": {}, "set": {},
+				"cases": { "type": "array", "items": { "allOf": [{ "$ref": "#/definitions/commandPart" }], "properties": { "when": { "$ref": "#/definitions/logic" }, "keep": {}, "clear": {}, "set": {} }, "additionalProperties": false } }
+			},
+			"additionalProperties": false
 		},
 		"listener": {
 			"type": "object",
@@ -127,13 +151,16 @@
 				"disable": { "$ref": "#/definitions/ids" },
 				"require": { "$ref": "#/definitions/ids" },
 				"optional": { "$ref": "#/definitions/ids" },
+				"lock": { "$ref": "#/definitions/ids", "description": "Shown and kept, but not editable; a step or panel id locks every field on it" },
+				"unlock": { "$ref": "#/definitions/ids" },
 				"clear": { "$ref": "#/definitions/ids" },
 				"skip": { "$ref": "#/definitions/ids" },
 				"include": { "$ref": "#/definitions/ids" },
 				"setValue": {
 					"type": "object",
-					"required": ["field", "value"],
-					"properties": { "field": { "type": "string" }, "value": {} },
+					"required": ["field"],
+					"oneOf": [{ "required": ["value"] }, { "required": ["compute"] }],
+					"properties": { "field": { "type": "string" }, "value": {}, "compute": { "$ref": "#/definitions/logic", "description": "An expression whose result is the value; it may not read the field it sets" } },
 					"additionalProperties": false
 				},
 				"options": {

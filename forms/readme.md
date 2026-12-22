@@ -11,6 +11,7 @@ is [docs/forms.md](../docs/forms.md); each package's readme has its API.
 | [editor/](editor/) | `@browser.style/form-editor` | `<form-editor>`: the visual editor for the form and rule JSON |
 | [embed/](embed/) | `@browser.style/form-embed` | `<form-embed>`: a published form on a client site with one script tag |
 | [types/](types/) | `@browser.style/form-types-*` | Optional field type packages: `dk`, `banking`, `eu`, `formats`, `postcodes` |
+| [records/](records/) | (demos) | Record editors and search screens with `<data-entry>` and `<data-grid>`: a back office built on form definitions and rule sets |
 | [widgets/](widgets/) | `@browser.style/form-widget-*` | Optional controls: `rich-text`, `suggest`, `grid` |
 
 The folders moved here from `ui/form-*` on 2026-12-22; the package names did not change. The packages reach `ui/` for what they share with
