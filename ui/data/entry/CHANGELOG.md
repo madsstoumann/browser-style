@@ -7,17 +7,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.31-next.0] - 2026-12-22
+
+First prerelease from v4, published under the `next` dist-tag. `latest` stays on 1.0.21: this package now loads files by repo paths (the icon sheet, the form-rules engine), so a flat install from `latest` keeps the old one.
+
+### Added
+- **Form rules** (`modules/rules.js`): `<data-entry>` reads a rule set of the forms system (`forms/rules`) with the `rules` attribute or property, over its own schema or over a form definition (`form` attribute, `formDefinition` property). After each change it evaluates the rules and draws the result: hidden fields, sections and rows, locked fields (`inert`, `data-locked`), required marks, narrowed choices, calculated and set values, and rule messages as validity messages (2026-12-22) - [dae3fbe](https://github.com/madsstoumann/browser-style/commit/dae3fbe2787a8674f9eccaf7d7e5165c0276ae24)
+- `schemaToForm()` and `formToSchema()` convert between a data-entry schema and a form definition (2026-12-22)
+- Commands from the rule set become buttons (`data-command`); `runCommand(name)` runs one, re-renders and fires `de:command` (2026-12-22)
+- `de:rules` fires after every evaluation, with the engine's state (2026-12-22)
+- `context`, `functions` and the `engine` attribute (the URL of form-rules) are passed to the engine (2026-12-22)
+- `setRules(rules, { form, schema })` connects or disconnects a rule set on a running element, for an app that swaps records on one `<data-entry>` (2026-12-22)
+- `render.emptyOption` on a select: an empty choice that does not force the selection the way `selectedOption` does (2026-12-22)
+- `index.css`: `[hidden]` beats the `display` of rows and sections, and locked or inert controls read as read-only (2026-12-22)
+- Demos of the rules moved to `forms/records/` (2026-12-22)
+- Initial `claude.md` documentation file with 1,197 lines (2025-12-30) - [50d3c72](https://github.com/madsstoumann/browser-style/commit/50d3c720db21a5a8f061778940d6aba6f32b984f)
+- Comprehensive documentation for `BarcodeScanner` and `DataMapper` components (2025-12-30)
+
 ### Changed
 - Major documentation update in `claude.md` with comprehensive improvements (+1,706/-713 lines) (2025-12-30) - [6945b10](https://github.com/madsstoumann/browser-style/commit/6945b105b0b7aef53ccc3a597c9d9b800bf732f9)
 - Updated all documentation to replace deprecated `UiToast` component with `SnackBar` (2025-12-30)
 - Expanded rendering methods documentation with complete list of all 16 methods (2025-12-30)
 - Added complete dynamic functions reference table with all 17 built-in functions (2025-12-30)
 
-### Added
-- Initial `claude.md` documentation file with 1,197 lines (2025-12-30) - [50d3c72](https://github.com/madsstoumann/browser-style/commit/50d3c720db21a5a8f061778940d6aba6f32b984f)
-- Comprehensive documentation for `BarcodeScanner` and `DataMapper` components (2025-12-30)
-
 ### Fixed
+- The icon sheet import in `index.css` pointed at `ui/data/icon` after the move to `ui/data/` (2026-12-22)
 - Package version synchronized to 1.0.31 to match index.js (2025-12-30)
 
 ## [1.0.20] - 2025-08-03

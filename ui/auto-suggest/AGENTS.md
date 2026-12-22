@@ -4,7 +4,7 @@
 
 `<auto-suggest>` is a customizable web component providing search input with auto-suggest functionality. It supports multiple search modes including API-based search, local filtering, keyword-based search, and fuzzy matching with typo tolerance.
 
-**Version:** 1.1.0
+**Version:** 1.1.0-next.0 (published under the `next` dist-tag)
 
 **Component Type:** Form-associated custom element extending FormElement
 

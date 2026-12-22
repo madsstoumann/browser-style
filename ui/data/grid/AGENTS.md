@@ -4,7 +4,7 @@
 
 `<data-grid>` is a JavaScript web component that wraps HTML `<table>` elements with sorting, filtering, pagination, selection, editing, and printing capabilities. Unlike purely CSS-driven components, data-grid manages complex state synchronization between attributes, internal state, DOM, and external data sources.
 
-**Version:** 1.0.35 (index.js:12)
+**Version:** 1.0.36-next.0 (package.json; index.js:12 says 1.0.36), published under the `next` dist-tag
 
 **Component Type:** Autonomous custom element extending HTMLElement
 
@@ -1046,7 +1046,7 @@ const popoverID = `${crypto.randomUUID()}`;
 
 ### print.js - Print Preview Integration
 
-**Primary responsibility:** Interface with `<print-preview>` component for printing.
+**Primary responsibility:** Interface with `<print-preview>` component for printing. The component is imported on the first print only (`PRINT_PREVIEW`, a URL to `apps/utilities/print-preview/index.js` by repo path), so a grid that never prints never downloads it.
 
 #### setupPrint(context) [lines 4-69]
 

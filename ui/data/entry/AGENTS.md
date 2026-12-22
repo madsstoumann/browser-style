@@ -4,7 +4,7 @@
 
 `<data-entry>` is a JavaScript web component that generates dynamic forms from JSON Schema with support for nested objects, arrays, validation, auto-save, and external component integration. Unlike static form generators, data-entry handles bidirectional data flow between form inputs and JavaScript objects with real-time synchronization.
 
-**Version:** 1.0.31 (index.js:11)
+**Version:** 1.0.31-next.0 (package.json; index.js:11 says 1.0.31), published under the `next` dist-tag
 
 **Component Type:** Autonomous custom element extending HTMLElement
 
@@ -1798,6 +1798,8 @@ function generateRenderMethod(key, value, type) {
 | `de:array-control` | Array item changed | `{ action, checked, data, name, node }` |
 | `de:record-created` | New record created via API | `{ record }` |
 | `de:record-upserted` | Record upserted via API | `{ record }` |
+| `de:rules` | Rules evaluated (form rules connected) | `{ state }` |
+| `de:command` | A rule-set command ran | `{ name, values, changed, matched }` |
 | `de:record-deleted` | Record deleted via API | `{ record }` |
 
 ### Event Listeners Setup (index.js:159-194)
@@ -2104,6 +2106,8 @@ div[popover] {
 | `handleDataSubmission` | `(action?, method?, enctype?)` | Submit form data |
 | `notify` | `(code, message?, type?)` | Show notification by code |
 | `debugLog` | `(...args)` | Conditional debug logging |
+| `setRules` | `(rules, { form?, schema? })` | Connect a rule set (and form definition); `null` disconnects. Call `renderAll()` after |
+| `runCommand` | `(name)` | Run a rule-set command on the data, re-render, fire `de:command` |
 
 ## Gotchas & Edge Cases Summary
 
@@ -2176,6 +2180,7 @@ data-entry/
     ├── validate.js       110 lines   JSON Schema validation
     ├── dynamic.js         99 lines   Dynamic functions
     ├── factory.js         69 lines   Instance factory
+    ├── rules.js                      Form rules: schemaToForm, formToSchema, EntryRules, connectRules
     └── custom.js           3 lines   Custom method placeholder
 ```
 
@@ -2198,4 +2203,6 @@ data-entry/
 - [@browser.style/data-mapper](../data-mapper/) - Data import mapping
 - [@browser.style/rich-text](../rich-text/) - WYSIWYG editor
 - [@browser.style/snack-bar](../snack-bar/) - Toast notifications
-- [@browser.style/ui-icon](../icon/) - Icon component
+- [@browser.style/ui-icon](../../icon/) - Icon component
+- [@browser.style/form-rules](../../../forms/rules/) - The rule engine behind `rules` / `form` (loaded only when they are set)
+- [Records demos](../../../forms/records/) - Search forms, result grids and record editors on form definitions and rule sets

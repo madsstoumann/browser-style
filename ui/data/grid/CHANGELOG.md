@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.36-next.0] - 2026-12-22
+
+First prerelease from v4, published under the `next` dist-tag. `latest` stays on 1.0.16: this package loads files by repo paths (`../../icon/index.css`, the lazy `apps/utilities/print-preview` import), so a flat install from `latest` keeps the old one.
+
+### Changed
+- `<print-preview>` is imported on the first print only, from `apps/utilities/print-preview/` (2026-10-28) - [7668206](https://github.com/madsstoumann/browser-style/commit/76682066a7e74192310dc4ffa21d0431e16903e8)
+- Used by the forms system: `@browser.style/form-widget-grid` draws a repeating group as an editable grid, and the records demos (`forms/records/`) show search results in it (2026-12-22)
+
+### Fixed
+- The static print-preview import pointed at a path that no longer existed after the move to `ui/data/` (2026-10-28)
+- The icon sheet path in `index.css` after the move to `ui/data/` (2026-10-28)
+
 ### Documentation
 - **Added comprehensive MkDocs documentation system** (2025-12-31)
   - Created `mkdocs.yml` with complete navigation structure
