@@ -720,9 +720,9 @@
 			@media (prefers-reduced-motion: reduce) { --layout-conveyor-scale: 1; --layout-conveyor-x: 0px; --layout-conveyor-y: 0px; }
 			@supports (-webkit-hyphens: none) {
 				--_cvq: none;
-				inset-block-start: calc(var(--layout-conveyor-top, 0px) + var(--_cvb) / 2) !important;
-				margin-block: calc(var(--_cvb) / 2) calc(var(--_cvb) / 2 - var(--layout-conveyor-size, min(60%, 20rem))) !important;
-				position: sticky !important;
+				--_cvp: sticky;
+				--_cvt: calc(var(--layout-conveyor-top, 0px) + var(--_cvb) / 2);
+				margin-block: calc(var(--_cvb) / 2) calc(var(--_cvb) / 2 - var(--layout-conveyor-size, min(60%, 20rem)));
 			}
 		}
 	}
@@ -868,9 +868,9 @@
     --layout-ga: 1 / 1 / span sibling-count() / 2;
     align-self: start;
     inline-size: var(--layout-conveyor-size, min(60%, 20rem));
-    inset-block-start: calc(var(--_cvb) / 2);
+    inset-block-start: var(--_cvt, calc(var(--_cvb) / 2));
     justify-self: center;
-    position: relative;
+    position: var(--_cvp, relative);
   }
 
   lay-out[xs*="conveyor(tl-br)"]::before {
@@ -906,9 +906,9 @@
     --layout-ga: 1 / 1 / span sibling-count() / 2;
     align-self: start;
     inline-size: var(--layout-conveyor-size, min(60%, 20rem));
-    inset-block-start: calc(var(--_cvb) / 2);
+    inset-block-start: var(--_cvt, calc(var(--_cvb) / 2));
     justify-self: center;
-    position: relative;
+    position: var(--_cvp, relative);
   }
 
   lay-out[xs*="conveyor(br-tl)"]::before {
@@ -944,9 +944,9 @@
     --layout-ga: 1 / 1 / span sibling-count() / 2;
     align-self: start;
     inline-size: var(--layout-conveyor-size, min(60%, 20rem));
-    inset-block-start: calc(var(--_cvb) / 2);
+    inset-block-start: var(--_cvt, calc(var(--_cvb) / 2));
     justify-self: center;
-    position: relative;
+    position: var(--_cvp, relative);
   }
 
   lay-out[xs*="conveyor(bl-tr)"]::before {
@@ -982,9 +982,9 @@
     --layout-ga: 1 / 1 / span sibling-count() / 2;
     align-self: start;
     inline-size: var(--layout-conveyor-size, min(60%, 20rem));
-    inset-block-start: calc(var(--_cvb) / 2);
+    inset-block-start: var(--_cvt, calc(var(--_cvb) / 2));
     justify-self: center;
-    position: relative;
+    position: var(--_cvp, relative);
   }
 
   lay-out[xs*="conveyor(tr-bl)"]::before {
