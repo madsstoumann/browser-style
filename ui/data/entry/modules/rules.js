@@ -103,7 +103,7 @@ const methodOf = property => {
 function propertyOf(property) {
 	if (!property || property.type === 'content' || property.type === 'file') return null;
 	if (property.type === 'list') {
-		return { type: 'array', title: property.title, render: { method: 'array-grid' },
+		return { type: 'array', title: property.title, render: { method: 'array-grid', attributes: [{ part: 'array-grid' }] },
 			items: { type: 'object', properties: Object.fromEntries(Object.entries(property.items?.properties ?? {}).map(([key, item]) => [key, propertyOf(item)]).filter(([, item]) => item)) } };
 	}
 	if (property.type === 'object') {
@@ -148,7 +148,9 @@ export function formToSchema(definition, ruleSet = {}) {
 			properties[group] = { title: step.name ?? step.id };
 		}
 		sections[step.id] = group ?? 'root';
-		(step.fields ?? []).forEach(id => {
+		/* An object's fields are drawn under a sub-heading in the section, so it goes after the plain fields. */
+		const fields = step.fields ?? [];
+		[...fields.filter(id => form.properties?.[id]?.type !== 'object'), ...fields.filter(id => form.properties?.[id]?.type === 'object')].forEach(id => {
 			const property = propertyOf(form.properties?.[id]);
 			if (!property) return;
 			if (group && property.type !== 'array') property.render = { ...(property.render ?? {}), group };

@@ -92,6 +92,10 @@ console.log(entry.value); // Current form data
 
 With `"navigation": "main-nav"` in the schema (or `"nav": true` in a form definition's `structure.present`), `<data-entry>` draws a list of its sections as a [scroll-spy](../../scroll-spy/) bar: `<nav data-scroll-spy part="main-nav">` with one `<li data-spy="n">` per top-level section, and the same `data-spy="n"` on the section. The highlighted item follows the scroll in CSS, with no observer; a click scrolls to the section. `navigationLabel` in the schema names the nav for screen readers (default "Sections"). The sheet comes with `index.css`. A section that is hidden, by the schema or by the form rules, leaves the list (`syncNavigation()`). Up to 24 sections, and one scroll-spy per page.
 
+## Objects
+
+An `object` property without a render method is drawn as its own fields inside the section, under a sub-heading row with its title, so the rows read as one table. This works in the root section and in a `render.group` section. `formToSchema` puts a step's objects after its plain fields, and draws a form definition's lists as `array-grid` tables (one line per row, headings from the first).
+
 ## Form rules
 
 `<data-entry>` can be driven by the forms system's rule set ([`forms/rules`](../../../forms/rules/), guide [Records and data entry](../../../docs/forms.md#records-and-data-entry)):
