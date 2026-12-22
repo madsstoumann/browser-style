@@ -2,7 +2,7 @@
 
 The schema-driven forms system: a form and its rule set are JSON documents, one engine evaluates
 them in the browser and on a server, and the packages below render, edit and embed them. The guide
-is [docs/forms.md](../docs/forms.md); each package's readme has its API.
+is [docs/forms.md](../docs/forms.md); each package's readme has its API. [index.html](index.html) links every demo.
 
 | Folder | Package | What it is |
 |---|---|---|
