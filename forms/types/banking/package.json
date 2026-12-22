@@ -1,6 +1,6 @@
 {
   "name": "@browser.style/form-types-banking",
-  "version": "0.1.0-next.0",
+  "version": "0.1.0-next.1",
   "description": "Banking field types for @browser.style/form-rules: IBAN, with IBAN and Luhn checks.",
   "type": "module",
   "module": "functions.js",
