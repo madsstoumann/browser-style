@@ -1107,7 +1107,7 @@ Proving who someone is and signing a document are separate services in most sche
 
 ## Records and data entry
 
-The same two documents can drive a record editor (an admin screen that loads a row, edits it and saves it back), drawn by [`<data-entry>`](../ui/data/entry/) instead of `<form-flow>`. Example: `forms/rules/examples/record-order.form.json` and its rule set; demos `ui/data/entry/demo/rules.html` (an existing data-entry schema plus a rule set) and `ui/data/entry/demo/form-definition.html` (a form definition, no data-entry schema).
+The same two documents can drive a record editor (an admin screen that loads a row, edits it and saves it back), drawn by [`<data-entry>`](../ui/data/entry/) instead of `<form-flow>`. Example: `forms/rules/examples/record-order.form.json` and its rule set; demos in [`forms/records/`](../forms/records/): `index.html`, a back office (search forms, result grids, record editors, notifications, confirm dialogs, a loader and print templates, over a pretend API), `invoice.html` (an existing data-entry schema plus a rule set) and `form-definition.html` (a form definition, no data-entry schema).
 
 | | What it does |
 |---|---|

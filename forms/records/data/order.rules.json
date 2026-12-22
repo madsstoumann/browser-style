@@ -1,0 +1,28 @@
+{
+	"id": "records-order-rules",
+	"form": "records-order",
+	"version": 1,
+	"variables": {
+		"vatRate": { "type": "number", "compute": { "var": ["context.vatRate", 0.25] } },
+		"subtotal": { "type": "number", "compute": { "round": [{ "sum": { "map": [{ "var": "values.products" }, { "*": [{ "var": ["price", 0] }, { "var": ["quantity", 1] }] }] } }, 2] } },
+		"vat": { "type": "number", "compute": { "round": [{ "*": [{ "var": "vars.subtotal" }, { "var": "vars.vatRate" }] }, 2] } },
+		"pickUp": { "type": "boolean", "title": "Picked up in the store", "compute": { "===": [{ "var": "values.order_type_id" }, 5] } },
+		"shipping": { "type": "number", "compute": { "if": [{ "var": "vars.pickUp" }, 0, { "var": ["values.shipping_costs", 0] }] } },
+		"total": { "type": "number", "compute": { "round": [{ "+": [{ "-": [{ "+": [{ "var": "vars.subtotal" }, { "var": "vars.vat" }] }, { "var": ["values.discount", 0] }] }, { "var": "vars.shipping" }] }, 2] } },
+		"isInvoiced": { "type": "boolean", "title": "Order is invoiced", "compute": { "some": [{ "var": "values.statuses" }, { "===": [{ "var": "status_name" }, "invoiced"] }] } }
+	},
+	"rules": [
+		{ "id": "totals", "title": "Subtotal, VAT and total follow the order lines", "when": true, "then": [
+			{ "setValue": { "field": "subtotal", "compute": { "var": "vars.subtotal" } } },
+			{ "setValue": { "field": "vat", "compute": { "var": "vars.vat" } } },
+			{ "setValue": { "field": "total", "compute": { "var": "vars.total" } } }
+		] },
+		{ "id": "pick-up", "title": "An order picked up in the store has no shipping", "when": { "===": [{ "var": "vars.pickUp" }, true] }, "then": [{ "hide": ["shipping_costs", "shipping_address_id"] }, { "setValue": { "field": "shipping_costs", "value": 0 } }] },
+		{ "id": "invoiced-locks", "title": "An invoiced order cannot change", "when": { "===": [{ "var": "vars.isInvoiced" }, true] }, "then": [{ "lock": ["order_type_id", "products", "financial-summary"] }] },
+		{ "id": "discount-cap", "title": "A discount cannot exceed the subtotal", "when": { ">": [{ "var": ["values.discount", 0] }, { "var": "vars.subtotal" }] }, "then": [{ "invalid": { "field": "discount", "code": "discount-cap", "message": "The discount is larger than the subtotal" } }] },
+		{ "id": "quantity", "title": "At least one of each line", "forEach": "products", "when": { "<": [{ "var": "row.quantity" }, 1] }, "then": [{ "invalid": { "field": "products.quantity", "code": "quantity", "message": "At least 1" } }] }
+	],
+	"commands": {
+		"copy": { "title": "Copy order", "clear": ["id", "statuses"], "set": { "created_at": { "var": "now" }, "last_modified_at": { "var": "now" } } }
+	}
+}

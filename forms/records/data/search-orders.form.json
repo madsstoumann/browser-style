@@ -1,0 +1,63 @@
+{
+	"id": "records-search-orders",
+	"title": "Find orders",
+	"structure": {
+		"present": {
+			"mode": "page"
+		},
+		"layout": [
+			{
+				"type": "step",
+				"id": "search",
+				"name": "Find orders",
+				"fields": [
+					"q",
+					"order_type_id",
+					"status",
+					"from",
+					"to"
+				]
+			}
+		]
+	},
+	"properties": {
+		"q": {
+			"type": "string",
+			"title": "Customer or order id"
+		},
+		"order_type_id": {
+			"type": "select",
+			"title": "Order type",
+			"options": {
+				"lookup": "order_type"
+			},
+			"ui": {
+				"placeholder": "Any"
+			}
+		},
+		"status": {
+			"type": "select",
+			"title": "Latest status",
+			"options": {
+				"lookup": "order_status"
+			},
+			"ui": {
+				"placeholder": "Any"
+			}
+		},
+		"from": {
+			"type": "string",
+			"title": "From",
+			"ui": {
+				"widget": "date"
+			}
+		},
+		"to": {
+			"type": "string",
+			"title": "To",
+			"ui": {
+				"widget": "date"
+			}
+		}
+	}
+}

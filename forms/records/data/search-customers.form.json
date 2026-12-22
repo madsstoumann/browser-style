@@ -1,0 +1,51 @@
+{
+	"id": "records-search-customers",
+	"title": "Find customers",
+	"structure": {
+		"present": {
+			"mode": "page"
+		},
+		"layout": [
+			{
+				"type": "step",
+				"id": "search",
+				"name": "Find customers",
+				"fields": [
+					"name",
+					"email",
+					"city",
+					"type",
+					"blocked"
+				]
+			}
+		]
+	},
+	"properties": {
+		"name": {
+			"type": "string",
+			"title": "Name or company"
+		},
+		"email": {
+			"type": "string",
+			"title": "Email"
+		},
+		"city": {
+			"type": "string",
+			"title": "City or postal code"
+		},
+		"type": {
+			"type": "select",
+			"title": "Type",
+			"options": {
+				"lookup": "customer_type"
+			},
+			"ui": {
+				"placeholder": "Any"
+			}
+		},
+		"blocked": {
+			"type": "boolean",
+			"title": "Only blocked customers"
+		}
+	}
+}

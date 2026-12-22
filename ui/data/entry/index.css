@@ -1,4 +1,4 @@
-@import url('../icon/index.css');
+@import url('../../icon/index.css');
 @layer bs-component {
 	:where(data-entry) {
 		--_bdc: var(--ButtonBorder);

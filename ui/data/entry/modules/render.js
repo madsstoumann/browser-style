@@ -649,6 +649,8 @@ export const select = (params) => {
 	) {
 		finalOptions = [selectedOption, ...options];
 	}
+	/* render.emptyOption: a choice that leaves an optional select empty, without forcing it like selectedOption. */
+	if (typeof config?.render?.emptyOption === 'string') finalOptions = [{ value: '', label: config.render.emptyOption }, ...finalOptions];
 
 	// Process options
 	finalOptions = finalOptions.map((option) => {

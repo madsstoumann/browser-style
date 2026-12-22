@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<head>
+	<title>Forms: records — search, results and editors</title>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<meta name="color-scheme" content="light dark">
+	<meta name="description" content="A back-office demo: search forms, result grids and record editors from JSON form definitions and rule sets, with notifications, confirm dialogs, a loader and print templates.">
+	<link rel="stylesheet" href="/ui/base/index.css">
+	<link rel="stylesheet" href="../../ui/table/index.css">
+	<link rel="stylesheet" href="../../ui/data/grid/index.css">
+	<link rel="stylesheet" href="../../ui/data/entry/index.css">
+	<link rel="stylesheet" href="records.css">
+</head>
+<body>
+	<header>
+		<p><a href="../readme.md">Forms</a> › Records</p>
+		<h1>Back office</h1>
+		<nav aria-label="Tables">
+			<a href="?view=orders" data-view="orders">Orders</a>
+			<a href="?view=customers" data-view="customers">Customers</a>
+		</nav>
+	</header>
+	<main>
+		<details class="about">
+			<summary>About this demo</summary>
+			<p>What an admin app built on the forms system looks like. Each table has a <b>search form</b> (a <a href="data/search-orders.form.json">form definition</a> and its <a href="data/search-orders.rules.json">rule set</a>, drawn by <code>&lt;data-entry&gt;</code>), a <b>result grid</b> (<code>&lt;data-grid&gt;</code>: sort, filter, print), and a <b>record editor</b> one click away.</p>
+			<ul>
+				<li>An <b>order</b> keeps a data-entry <a href="data/order.schema.json">schema</a>; its <a href="data/order.rules.json">rule set</a> computes the totals, hides shipping for "Pick up in store", locks an invoiced order, caps the discount and checks each line. <b>Copy order</b> is a command.</li>
+				<li>A <b>customer</b> has no data-entry schema: its <a href="data/customer.form.json">form definition</a> is drawn as one. A business needs a company and a CVR number, a blocked customer is locked, and there must be an email or a phone.</li>
+				<li>Around them: <code>&lt;snack-bar&gt;</code> for notifications, <code>&lt;msg-box&gt;</code> to confirm a delete, <code>&lt;async-loader&gt;</code> while the API answers, <code>&lt;print-preview&gt;</code> for the invoice and the grid.</li>
+			</ul>
+			<p>The API is <a href="mock-api.js">pretend</a>: it answers from <a href="data/orders.json">orders.json</a> and <a href="data/customers.json">customers.json</a> and keeps your changes for this tab. <button type="button" id="reset-data">Reset the data</button></p>
+		</details>
+
+		<div class="view-head">
+			<a id="back" href="?view=orders" hidden>← Back to the results</a>
+			<h2 id="view-title">Orders</h2>
+			<div id="view-tools"></div>
+		</div>
+
+		<data-entry id="search" lookup="data/lookups.json" lang="en" hidden></data-entry>
+		<data-grid id="results" density="medium" itemsperpage="25" searchable printable hidden></data-grid>
+		<data-entry id="record" lookup="data/lookups.json" lang="en" hidden></data-entry>
+	</main>
+
+	<async-loader timeout="5000"></async-loader>
+	<msg-box dismiss></msg-box>
+	<snack-bar position="bottom right"></snack-bar>
+	<print-preview></print-preview>
+
+	<script type="importmap">
+		{
+			"imports": {
+				"@browser.style/auto-suggest": "/ui/auto-suggest/index.js",
+				"@browser.style/data-mapper": "/ui/data/mapper/index.js",
+				"@browser.style/rich-text": "/ui/rich-text/index.js",
+				"@browser.style/snack-bar": "/ui/snack-bar/index.js"
+			}
+		}
+	</script>
+	<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -143,6 +143,29 @@ class DataEntry extends HTMLElement {
 		this._rules = value;
 	}
 
+	/**
+	 * Connects a rule set, and optionally a form definition, to the running element: an app that swaps records on one
+	 * <data-entry> calls it with each record's documents, then renderAll(). null disconnects the rules.
+	 * @param {object|null} rules - A rule set of the forms system
+	 * @param {{ form?: object, schema?: object }} [options] - A form definition; a schema (default: the current one)
+	 */
+	async setRules(rules, { form = null, schema = form ? null : this.instance?.schema } = {}) {
+		this._rules = rules;
+		this._formDefinition = form;
+		if (!rules && !form) {
+			this.formRules = null;
+			return;
+		}
+		try {
+			const connected = await connectRules(this, { rules: rules ?? {}, form, schema });
+			this.formRules = connected.rules;
+			this.schema = connected.schema;
+			if (!this.instance.data) this.data = {};
+		} catch (error) {
+			this.notify(1001, `Error connecting rules: ${error.message}`);
+		}
+	}
+
 	get formDefinition() {
 		return this._formDefinition;
 	}
@@ -220,16 +243,7 @@ class DataEntry extends HTMLElement {
 
 		await this.loadResources();
 
-		if (this._rules || this._formDefinition) {
-			try {
-				const connected = await connectRules(this, { rules: this._rules ?? {}, form: this._formDefinition, schema: this.instance.schema });
-				this.formRules = connected.rules;
-				this.schema = connected.schema;
-				if (!this.instance.data) this.data = {};
-			} catch (error) {
-				this.notify(1001, `Error connecting rules: ${error.message}`);
-			}
-		}
+		if (this._rules || this._formDefinition) await this.setRules(this._rules, { form: this._formDefinition });
 
 		if (this.instance.schema?.translations) {
 			this.i18n = deepMerge(this.i18n || {}, this.instance.schema.translations);

@@ -122,7 +122,11 @@ function propertyOf(property) {
 	if (property.ui?.step !== undefined) attributes.push({ step: property.ui.step });
 	if (property.from?.startsWith('vars.')) attributes.push({ readonly: 'readonly' });
 	const render = { method: methodOf(property), attributes };
-	if (property.type === 'select') render.options = property.options?.lookup ?? (property.options?.choices ?? []).map(({ value, label }) => ({ value, label }));
+	if (property.type === 'select') {
+		render.options = property.options?.lookup ?? (property.options?.choices ?? []).map(({ value, label }) => ({ value, label }));
+		/* An optional choice can be left empty. */
+		if (!property.required) render.emptyOption = property.ui?.placeholder ?? '';
+	}
 	return { type, title: property.title, render };
 }
 

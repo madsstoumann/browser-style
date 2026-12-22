@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en-US" dir="ltr">
 <head>
-	<title>Data Entry: a form definition</title>
+	<title>Forms: records — a form definition as a record editor</title>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 	<meta name="color-scheme" content="light dark">
 	<meta name="description" content="data-entry drawing a form definition and rule set of the forms system as a record editor.">
 	<link rel="stylesheet" href="/ui/base/index.css">
-	<link rel="stylesheet" href="../index.css">
+	<link rel="stylesheet" href="../../ui/data/entry/index.css">
 </head>
 <body>
 	<main>
@@ -16,8 +16,8 @@
 		<data-entry
 			form="/forms/rules/examples/record-order.form.json"
 			rules="/forms/rules/examples/record-order.rules.json"
-			data="../data/record-order.json"
-			lookup="../data/record-order.lookup.json"
+			data="data/record-order.json"
+			lookup="data/record-order.lookup.json"
 			lang="en"
 			novalidate>
 		</data-entry>
@@ -25,6 +25,6 @@
 	<script type="importmap">
 		{ "imports": { "@browser.style/snack-bar": "/ui/snack-bar/index.js" } }
 	</script>
-	<script type="module" src="../index.js"></script>
+	<script type="module" src="../../ui/data/entry/index.js"></script>
 </body>
 </html>
