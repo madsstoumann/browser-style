@@ -13,7 +13,6 @@ is [docs/forms.md](../docs/forms.md); each package's readme has its API.
 | [types/](types/) | `@browser.style/form-types-*` | Optional field type packages: `dk`, `banking`, `eu`, `formats`, `postcodes` |
 | [widgets/](widgets/) | `@browser.style/form-widget-*` | Optional controls: `rich-text`, `suggest`, `grid` |
 
-The folders moved here from `ui/form-*` on 2026-12-22; the package names did not change, and
-`/_redirects` sends the old `/ui/form-*` URLs here. The packages reach `ui/` for what they share with
+The folders moved here from `ui/form-*` on 2026-12-22; the package names did not change. The packages reach `ui/` for what they share with
 the rest of the library (`ui/base`, `ui/step`, `ui/data/grid`, `ui/table`, `ui/rich-text`,
 `ui/auto-suggest`).
