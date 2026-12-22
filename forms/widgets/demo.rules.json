@@ -8,6 +8,9 @@
 		"version": 1,
 		"services": { "streets": { "url": "/forms/rules/examples/api/streets.json", "method": "GET" } },
 		"variables": { "total": { "type": "number", "compute": { "sum": { "map": [{ "var": "values.expenses" }, { "var": ["amount", 0] }] } } } },
-		"rules": []
+		"rules": [
+			{ "id": "receipt", "title": "Large amounts need a receipt", "forEach": "expenses", "when": { ">": [{ "var": "row.amount" }, 500] }, "then": [{ "invalid": { "field": "expenses.amount", "code": "receipt", "message": "Over 500 needs a receipt: split it or ask finance" } }] },
+			{ "id": "gift", "title": "A gift has no amount", "forEach": "expenses", "when": { "===": [{ "var": "row.item" }, "Gift"] }, "then": [{ "disable": "expenses.amount" }] }
+		]
 	}
 }

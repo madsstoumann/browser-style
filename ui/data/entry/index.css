@@ -554,6 +554,10 @@
 		[part~=media] label:focus-within { outline-offset: -2px; }
 		/* details:not([open]):focus-within + details */
 	}
+
+	/* Rules: hidden beats a part's display; locked reads as read-only. Docs: readme.md § Rules */
+	:where(data-entry) :is([part~=row], fieldset, details, nav)[hidden] { display: none; }
+	:where(data-entry) :is([data-locked], [inert]) :is(input, select, textarea, output) { background-color: var(--_bgc); cursor: not-allowed; }
 }
 
 

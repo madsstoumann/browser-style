@@ -2,6 +2,7 @@ import { createDataEntryInstance } from './modules/factory.js';
 import { convertValue, deepMerge, isEmpty, getObjectByPath, itemExists, setObjectByPath } from './modules/utility.js';
 import { validateData as defaultValidateData } from './modules/validate.js';
 import { mountComponents } from './modules/components.js';
+import { connectRules } from './modules/rules.js';
 
 /**
  * DataEntry is a custom HTML element that provides a comprehensive data entry form with various functionalities, based on a provided JSON schema and data.
@@ -45,6 +46,11 @@ class DataEntry extends HTMLElement {
 		this._i18n = {};
 		this._constants = {};
 		this._customValidateData = null;
+		this._rules = null;
+		this._formDefinition = null;
+		this.context = {};
+		this.functions = {};
+		this.formRules = null;
 
 		// Create form
 		this.form = document.createElement('form');
@@ -128,6 +134,23 @@ class DataEntry extends HTMLElement {
 		}
 	}
 
+	/* The forms system's rule set (and optionally a form definition to draw): set before the element connects. */
+	get rules() {
+		return this._rules;
+	}
+
+	set rules(value) {
+		this._rules = value;
+	}
+
+	get formDefinition() {
+		return this._formDefinition;
+	}
+
+	set formDefinition(value) {
+		this._formDefinition = value;
+	}
+
 	// Validation method getter/setter
 	get validateMethod() {
 		return this._customValidateData;
@@ -181,7 +204,9 @@ class DataEntry extends HTMLElement {
 		this.form.addEventListener('submit', (event) => { 
 			event.preventDefault();
 			const submitter = event.submitter;
-			if (submitter?.dataset.handler) {
+			if (submitter?.dataset.command && this.formRules) {
+				this.runCommand(submitter.dataset.command);
+			} else if (submitter?.dataset.handler) {
 				this.dispatchEvent(new CustomEvent('de:custom', {
 					detail: {
 						instance: this.instance,
@@ -195,6 +220,17 @@ class DataEntry extends HTMLElement {
 
 		await this.loadResources();
 
+		if (this._rules || this._formDefinition) {
+			try {
+				const connected = await connectRules(this, { rules: this._rules ?? {}, form: this._formDefinition, schema: this.instance.schema });
+				this.formRules = connected.rules;
+				this.schema = connected.schema;
+				if (!this.instance.data) this.data = {};
+			} catch (error) {
+				this.notify(1001, `Error connecting rules: ${error.message}`);
+			}
+		}
+
 		if (this.instance.schema?.translations) {
 			this.i18n = deepMerge(this.i18n || {}, this.instance.schema.translations);
 		}
@@ -205,7 +241,7 @@ class DataEntry extends HTMLElement {
 			this.messages = deepMerge(this.messages || [], this.instance.schema.messages, 'code');
 		}
 
-		if (isEmpty(this.instance.data) || isEmpty(this.instance.schema)) {
+		if ((isEmpty(this.instance.data) && !this.formRules) || isEmpty(this.instance.schema)) {
 			this.debugLog('Data or schema is empty. Skipping render.');
 			return;
 		}
@@ -421,6 +457,12 @@ class DataEntry extends HTMLElement {
 						submitter: event.currentTarget
 					}
 				}));
+			});
+		});
+		this.form.querySelectorAll('button[data-command]:not([type="submit"])').forEach(button => {
+			button.addEventListener('click', (event) => {
+				event.preventDefault();
+				this.runCommand(event.currentTarget.dataset.command);
 			});
 		});
 	}
@@ -696,13 +738,17 @@ class DataEntry extends HTMLElement {
 	 * @returns {Promise<void>} A promise that resolves when all resources are loaded.
 	 */
 	async loadResources() {
-		const [data, schema, lookup, i18n, messages] = await Promise.all([
+		const [data, schema, lookup, i18n, messages, rules, form] = await Promise.all([
 			this.fetchResource('data'),
 			this.fetchResource('schema'),
 			this.fetchResource('lookup'),
 			this.fetchResource('i18n'),
-			this.fetchResource('messages')
+			this.fetchResource('messages'),
+			this.fetchResource('rules'),
+			this.fetchResource('form')
 		]);
+		if (rules) this._rules = rules;
+		if (form) this._formDefinition = form;
 
 		this.data = data;
 		this.schema = schema;
@@ -771,6 +817,7 @@ class DataEntry extends HTMLElement {
 	 * @fires CustomEvent#dataEntry - Dispatched with the processed data.
 	 */
 	processData(node) {
+		this.formRules?.apply();
 		const enctype = this.form.getAttribute('enctype') || 'multipart/form-data';
 		const data = enctype.includes('json') ? this.instance.data : this.prepareFormData();
 		this.debugLog('Processing data:', this.instance.data);
@@ -793,7 +840,7 @@ class DataEntry extends HTMLElement {
 	 * @returns {Promise<void>} A promise that resolves when all components are rendered and additional setup is complete.
 	 */
 	async renderAll() {
-		if (isEmpty(this.instance.data) || isEmpty(this.instance.schema)) {
+		if ((isEmpty(this.instance.data) && !this.formRules) || isEmpty(this.instance.schema)) {
 			this.notify(1001, 'Data or schema is empty. Cannot proceed.');
 			return;
 		}
@@ -804,11 +851,25 @@ class DataEntry extends HTMLElement {
 		this.bindCustomButtons();
 		this.bindCustomEvents(this.form, this);
 		this.handleNavigation();
+		this.formRules?.apply();
 
 		const autoSaveInterval = parseInt(this.form.dataset.autoSave, 10);
 		if (!isNaN(autoSaveInterval) && autoSaveInterval > 0) {
 			this.setupAutoSave(autoSaveInterval);
 		}
+	}
+
+	/**
+	 * Runs a command of the rule set (a button's `command`): the data takes the command's values, the form is drawn again.
+	 * @param {string} name - The command's name in the rule set's `commands`.
+	 * @fires CustomEvent#de:command - With { name, values, changed, matched }.
+	 */
+	runCommand(name) {
+		if (!this.formRules) return null;
+		const result = this.formRules.command(name);
+		this.renderAll();
+		this.dispatchEvent(new CustomEvent('de:command', { bubbles: true, composed: true, detail: { name, ...result } }));
+		return result;
 	}
 
 	/**

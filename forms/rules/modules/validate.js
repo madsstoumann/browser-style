@@ -7,7 +7,8 @@
  */
 
 import { operatorsOf, readsOf, OPERATORS } from './logic.js';
-import { actionName, actionTargets, ACTIONS, gotoFrom, gotoOf, ROW_ACTIONS, rowTarget, VARIABLE_ACTIONS } from './actions.js';
+import { actionName, actionTargets, ACTIONS, gotoFrom, gotoOf, ROW_ACTIONS, rowTarget, SECTION_FLAGS, VARIABLE_ACTIONS } from './actions.js';
+import { COMMAND_STARTS, commandParts } from './commands.js';
 import { normalizeForm, normalizeRuleSet, PANEL_PLACES, PRESENT_MODES, unwrap } from './form.js';
 import { calculatedFrom } from './evaluate.js';
 import { CONTEXT_SOURCES } from './context.js';
@@ -15,7 +16,7 @@ import { placeholdersOf } from './text.js';
 import { conditionOf, implicitRules } from './show.js';
 import { visibleWhenProblems } from './visible-when.js';
 
-const INPUT_ROOTS = ['values', 'context', 'facts', 'step', 'today', 'vars', 'services'];
+const INPUT_ROOTS = ['values', 'context', 'facts', 'step', 'today', 'now', 'vars', 'services'];
 /* Only these change what a condition can read, since hidden values read as absent. */
 const VISIBILITY = new Set(['show', 'hide', 'skip', 'include']);
 /* Row actions that take a cell out of what rules read. */
@@ -32,7 +33,7 @@ function checksOf(logic, found = []) {
 	return found;
 }
 
-const PROPERTY_TYPES = ['string', 'number', 'integer', 'boolean', 'select', 'content', 'file', 'list'];
+const PROPERTY_TYPES = ['string', 'number', 'integer', 'boolean', 'select', 'content', 'file', 'list', 'object'];
 const ITEM_TYPES = ['string', 'number', 'integer', 'boolean', 'select'];
 const PREFILL_ROOTS = ['context', 'facts', 'vars'];
 
@@ -47,6 +48,13 @@ export function validate(formDefinition, ruleSetDocument, { functions = {}, type
 	const ruleSet = normalizeRuleSet(ruleSetDocument);
 	const ruleSetVariables = ruleSet.variables ?? {};
 	const calculatedFields = new Map();
+	/* The field a read names: the whole path (patch fields hold a dot), else an object field and one of its keys. */
+	const readField = rest => {
+		const whole = rest.join('.');
+		if (form.fields.has(whole)) return whole;
+		const property = form.fields.get(rest[0])?.property;
+		return property?.type === 'object' && rest.length === 2 && Object.hasOwn(property.properties ?? {}, rest[1]) ? rest[0] : whole;
+	};
 
 	/* The form */
 	if (!form.steps.length) fail('form-steps', 'The form has no steps (structure.layout entries of type "step")', 'structure.layout');
@@ -118,6 +126,19 @@ export function validate(formDefinition, ruleSetDocument, { functions = {}, type
 			if (typeof source !== 'string' || !normalizeRuleSet(ruleSetDocument).services[source]) fail('service', `Field "${id}" takes its choices from unknown service "${source}"`, `${at}.options.source`);
 			if (property.type !== 'select' && property.type !== 'string') fail('options', `Field "${id}" takes its choices from a service, so it must be a choice field (select) or text with suggestions (string)`, `${at}.type`);
 			if (property.options.choices) warn('options', `Field "${id}" has both choices and a source; the source is ignored`, `${at}.options`);
+		}
+		if (property?.options?.lookup !== undefined) {
+			if (typeof property.options.lookup !== 'string' || !property.options.lookup) fail('lookup', `Field "${id}" names its lookup list as text (options.lookup)`, `${at}.options.lookup`);
+			if (property.options.source !== undefined) fail('lookup', `Field "${id}" has both a lookup and a source; use one`, `${at}.options`);
+			if (property.type !== 'select') fail('lookup', `Field "${id}" takes its choices from a lookup, so it must be a choice field (select)`, `${at}.type`);
+		}
+		if (property?.type === 'object') {
+			const keys = property.properties;
+			if (!keys || typeof keys !== 'object' || !Object.keys(keys).length) fail('object', `Object field "${id}" needs its own fields (properties)`, `${at}.properties`);
+			else for (const [key, item] of Object.entries(keys)) {
+				if (!/^[A-Za-z][\w]*$/.test(key)) fail('object', `Field "${key}" in "${id}" must be a plain identifier`, `${at}.properties.${key}`);
+				if (!ITEM_TYPES.includes(item?.type)) fail('object', `Field "${key}" in "${id}" has the type "${item?.type}"; use one of ${ITEM_TYPES.join(', ')}`, `${at}.properties.${key}.type`);
+			}
 		}
 		if (property?.type === 'list') {
 			const items = property.items?.properties;
@@ -294,8 +315,8 @@ export function validate(formDefinition, ruleSetDocument, { functions = {}, type
 				return;
 			}
 			if (root === 'values') {
-				const field = rest.join('.');
-				if (!form.fields.has(field)) fail('field', `Condition reads unknown field "${field}"`, whenAt);
+				const field = readField(rest);
+				if (!form.fields.has(field)) fail('field', `Condition reads unknown field "${rest.join('.')}"`, whenAt);
 				fieldReads.add(field);
 			}
 			if (root === 'vars') {
@@ -328,12 +349,33 @@ export function validate(formDefinition, ruleSetDocument, { functions = {}, type
 					else if (fieldReads.has(list) && CELL_HIDING.has(name)) fail('cycle', `Rule "${rule.id}" reads values.${list} and also hides or disables its row fields`, at);
 				});
 				if (name === 'invalid' && typeof value?.message !== 'string') fail('invalid', 'invalid needs a message', at);
+				if (name === 'setValue' && value && Object.hasOwn(value, 'compute')) operatorsOf(value.compute).forEach(op => {
+					if (!OPERATORS.includes(op) && typeof functions[op] !== 'function') fail('operator', `Unknown operator "${op}"`, `${at}.setValue.compute`);
+				});
 				return;
 			}
 			fields.forEach(id => {
-				if (!form.fields.has(id)) fail('field', `Action targets unknown field "${id}"`, at);
+				const section = SECTION_FLAGS.has(name) && !form.fields.has(id) && (stepIds.has(id) || panelIds.has(id));
+				if (!form.fields.has(id) && !section) fail('field', `Action targets unknown field "${id}"`, at);
 				else if (VISIBILITY.has(name)) ruleWrites.add(id);
 			});
+			if (name === 'setValue' && value && Object.hasOwn(value, 'compute')) {
+				const computeAt = `${at}.setValue.compute`;
+				operatorsOf(value.compute).forEach(op => {
+					if (op === '==' || op === '!=') fail('operator', `"${op}" coerces types; use "${op}="`, computeAt);
+					else if (!OPERATORS.includes(op) && typeof functions[op] !== 'function') fail('operator', `Unknown operator "${op}"`, computeAt);
+				});
+				readsOf(value.compute).forEach(variable => {
+					const [root, ...rest] = variable.split('.');
+					if (!INPUT_ROOTS.includes(root)) fail('variable', `"${variable}" must start with ${INPUT_ROOTS.join(', ')}`, computeAt);
+					else if (root === 'values') {
+						const field = rest.join('.');
+						if (field === value.field) fail('cycle', `setValue on "${field}" computes it from itself`, computeAt);
+						else if (!form.fields.has(field) && !form.fields.has(rest[0])) fail('field', `setValue reads unknown field "${field}"`, computeAt);
+						fieldReads.add(form.fields.has(field) ? field : rest[0]);
+					}
+				});
+			}
 			steps.forEach(id => {
 				if (panelIds.has(id)) form.panels.find(panel => panel.id === id).fields.forEach(field => ruleWrites.add(field));
 				else if (!stepIds.has(id)) fail('step', `Action targets unknown step "${id}"`, at);
@@ -387,6 +429,33 @@ export function validate(formDefinition, ruleSetDocument, { functions = {}, type
 		writes.set(rule.id, ruleWrites);
 	});
 
+	/* Commands: what a button does to the answers. They run on a click, never inside evaluation, so they take part in no loop. */
+	if (rawForm.record !== undefined && typeof rawForm.record !== 'boolean') fail('record', '"record" must be true or false', 'record');
+	Object.entries(ruleSet.commands ?? {}).forEach(([name, command]) => {
+		const at = `commands.${name}`;
+		if (!/^[a-z0-9][a-z0-9-]*$/.test(name)) fail('command', `Command "${name}" must be lowercase letters, digits and hyphens`, at);
+		if (!command || typeof command !== 'object') return fail('command', `Command "${name}" must be an object`, at);
+		if (command.start !== undefined && !COMMAND_STARTS.includes(command.start)) fail('command', `"start" must be ${COMMAND_STARTS.join(' or ')}`, `${at}.start`);
+		commandParts(command).forEach((part, index) => {
+			const partAt = index ? `${at}.cases[${index - 1}]` : at;
+			const logic = [part.when ?? true, ...Object.values(part.set ?? {})];
+			[].concat(part.keep ?? [], part.clear ?? [], Object.keys(part.set ?? {})).forEach(id => {
+				if (!form.fields.has(id)) fail('field', `Command "${name}" names unknown field "${id}"`, partAt);
+				else if (calculatedFields.has(id) && Object.hasOwn(part.set ?? {}, id)) fail('calculated', `Command "${name}" cannot set "${id}": it is calculated`, partAt);
+			});
+			logic.forEach(item => {
+				operatorsOf(item).forEach(op => {
+					if (!OPERATORS.includes(op) && typeof functions[op] !== 'function') fail('operator', `Unknown operator "${op}"`, partAt);
+				});
+				readsOf(item).forEach(variable => {
+					const [root, ...rest] = variable.split('.');
+					if (!INPUT_ROOTS.includes(root)) fail('variable', `"${variable}" must start with ${INPUT_ROOTS.join(', ')}`, partAt);
+					else if (root === 'values' && !form.fields.has(rest.join('.')) && !form.fields.has(rest[0])) fail('field', `Command "${name}" reads unknown field "${rest.join('.')}"`, partAt);
+				});
+			});
+		});
+	});
+
 	/* A text case reads like a condition, but changes nothing, so it can take part in no loop. */
 	caseConditions.forEach(({ when, at }) => {
 		operatorsOf(when).forEach(op => {
@@ -396,7 +465,7 @@ export function validate(formDefinition, ruleSetDocument, { functions = {}, type
 		readsOf(when).forEach(variable => {
 			const [root, ...rest] = variable.split('.');
 			if (!INPUT_ROOTS.includes(root)) fail('variable', `"${variable}" must start with ${INPUT_ROOTS.join(', ')}`, at);
-			else if (root === 'values' && !form.fields.has(rest.join('.'))) fail('field', `Condition reads unknown field "${rest.join('.')}"`, at);
+			else if (root === 'values' && !form.fields.has(readField(rest))) fail('field', `Condition reads unknown field "${rest.join('.')}"`, at);
 			else if (root === 'vars' && !Object.hasOwn(variables, rest[0])) fail('variable', `"${variable}" is not a declared named condition or variable`, at);
 		});
 	});

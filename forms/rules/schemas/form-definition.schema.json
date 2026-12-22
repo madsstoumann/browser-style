@@ -26,6 +26,7 @@
 				"title": { "type": "string" },
 				"version": { "type": "integer", "minimum": 1, "description": "Raised on every publish; saved drafts record it and are checked against it on resume" },
 				"resetDrafts": { "type": "integer", "minimum": 0, "description": "Raise to make saved drafts start over (when old answers no longer make sense)" },
+				"record": { "type": "boolean", "description": "A record editor (data-entry): every field is saved, also one that is hidden, disabled or on a skipped step, and rows marked _remove stay in their list. Off (a form): only what is shown and enabled is submitted" },
 				"type": { "const": "object" },
 				"required": { "type": "array", "items": { "type": "string" } },
 				"structure": {
@@ -89,7 +90,23 @@
 			"type": "object",
 			"required": ["type"],
 			"properties": {
-				"type": { "enum": ["string", "number", "integer", "boolean", "select", "content", "file", "list"], "description": "content: a text block with no value (never submitted); file: uploads, whose value is [{ name, size, type }] and which are never saved in a draft; list: a repeating group, whose value is an array of rows (objects of items.properties)" },
+				"type": { "enum": ["string", "number", "integer", "boolean", "select", "content", "file", "list", "object"], "description": "content: a text block with no value (never submitted); file: uploads, whose value is [{ name, size, type }] and which are never saved in a draft; list: a repeating group, whose value is an array of rows (objects of items.properties); object: one value made of named fields (properties), read in rules as values.<field>.<key>" },
+				"properties": {
+					"type": "object",
+					"description": "Object fields (type object) only: its own fields, each of a plain type",
+					"additionalProperties": {
+						"type": "object",
+						"required": ["type"],
+						"properties": {
+							"type": { "enum": ["string", "number", "integer", "boolean", "select"] },
+							"title": { "type": "string" },
+							"required": { "type": "boolean" },
+							"validation": { "type": "object" },
+							"options": { "type": "object" },
+							"ui": { "type": "object" }
+						}
+					}
+				},
 				"kind": { "type": "string", "description": "The field type from an installed type package (types/core.json, dk/cpr, …) the field was made from; tells an editor which settings to show. Optional: typeOf() infers it from type and ui.widget" },
 				"content": { "type": "string", "description": "Text block only: the text, plain; a blank line starts a new paragraph" },
 				"visibleWhen": { "$ref": "#/definitions/visibleWhen", "description": "Hidden while this does not hold; on a row field of a repeating group it reads the row" },
@@ -167,6 +184,7 @@
 					"properties": {
 						"multiple": { "type": "boolean" },
 						"source": { "type": "string", "description": "A service in the rule set: on a choice field (select) it returns the list as [{ value, label }]; on a text field it suggests as the person types (q)" },
+						"lookup": { "type": "string", "description": "A list the host already holds (input.lookups[name], [{ value, label }]), for a choice field (select); never with source" },
 						"minLength": { "type": "integer", "minimum": 0, "description": "Text with a source: letters typed before suggestions are asked for (2)" },
 						"choices": {
 							"type": "array",

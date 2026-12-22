@@ -7,8 +7,8 @@
  */
 
 import { apply, FUNCTIONS, getPath, runCheck, truthy } from './logic.js';
-import { actionName, actionTargets, FLAG_ACTIONS, gotoFrom, gotoOf, RESTRICTIVE, rowTarget, STEP_ACTIONS } from './actions.js';
-import { normalizeForm, normalizeRuleSet, withPatchFields } from './form.js';
+import { actionName, actionTargets, FLAG_ACTIONS, gotoFrom, gotoOf, RESTRICTIVE, rowTarget, SECTION_FLAGS, STEP_ACTIONS } from './actions.js';
+import { lookupOf, normalizeForm, normalizeRuleSet, withPatchFields } from './form.js';
 import { implicitRules, matchingCases, noteOf } from './show.js';
 
 const MAX_PASSES = 16;
@@ -36,10 +36,16 @@ function decide(contributions, restrictive) {
 export const sourceOf = property => (typeof property?.options?.source === 'string' ? property.options.source : null);
 const isSuggest = property => property?.type !== 'select';
 /* The list a host fetched for a sourced field (input.choices[id]): [{ value, label }] or plain values. */
+/* A row marked for removal (data-entry's "_remove": true) stays in a record's rows but out of every rule, sum and check. */
+export const REMOVED = '_remove';
+const isRemoved = row => row?.[REMOVED] === true;
 const suppliedChoices = list => (Array.isArray(list) ? list.map(choice => (choice && typeof choice === 'object' ? choice.value : choice)) : null);
 
 function resolve(form, results, input) {
-	const { previousMatched, hasPrevious, data, choices = {} } = input;
+	const { previousMatched, hasPrevious, data, choices = {}, lookups = {} } = input;
+	/* lock and unlock on a step or panel id reach every field on it. */
+	const sections = [...form.steps, ...(form.panels ?? [])];
+	const flagTargets = (name, ids) => (SECTION_FLAGS.has(name) ? ids.flatMap(id => (form.fields.has(id) ? [id] : sections.find(step => step.id === id)?.fields ?? [id])) : ids);
 	const fieldFlags = new Map();
 	const stepFlags = new Map();
 	const optionRules = new Map();
@@ -86,13 +92,13 @@ function resolve(form, results, input) {
 
 				if (name in FLAG_ACTIONS) {
 					const [flag, flagValue] = FLAG_ACTIONS[name];
-					actionTargets(action).fields.forEach(field => push(fieldFlags, `${field}|${flag}`, { value: flagValue, priority, rule: list.source }));
+					flagTargets(name, actionTargets(action).fields).forEach(field => push(fieldFlags, `${field}|${flag}`, { value: flagValue, priority, rule: list.source }));
 				} else if (name in STEP_ACTIONS) {
 					actionTargets(action).steps.forEach(step => push(stepFlags, step, { value: STEP_ACTIONS[name], priority, rule: list.source }));
 				} else if (name === 'options') {
 					push(optionRules, value.field, { only: value.only, exclude: value.exclude, rule: list.source });
 				} else if (name === 'setValue') {
-					push(assigned, value.field, { value: value.value ?? null, priority, rule: list.source });
+					push(assigned, value.field, { value: assignedValue(value, data), priority, rule: list.source });
 				} else if (name === 'clear') {
 					actionTargets(action).fields.forEach(field => push(assigned, field, { value: null, priority, rule: list.source }));
 				} else if (name === 'goto') {
@@ -163,9 +169,10 @@ function resolve(form, results, input) {
 
 	const fields = {};
 	for (const [id, field] of form.fields) {
-		const supplied = sourceOf(field.property) ? suppliedChoices(choices[id]) : null;
-		const state = { step: field.step, source: field.source, visible: !field.hidden, enabled: true, required: field.required, options: field.choices ? [...field.choices] : supplied };
-		for (const flag of ['visible', 'enabled', 'required']) {
+		const lookup = lookupOf(field.property);
+		const supplied = sourceOf(field.property) ? suppliedChoices(choices[id]) : lookup ? suppliedChoices(lookups[lookup]) : null;
+		const state = { step: field.step, source: field.source, visible: !field.hidden, enabled: true, required: field.required, locked: false, options: field.choices ? [...field.choices] : supplied };
+		for (const flag of ['visible', 'enabled', 'required', 'locked']) {
 			const key = `${id}|${flag}`;
 			if (!fieldFlags.has(key)) continue;
 			const decision = decide(fieldFlags.get(key), RESTRICTIVE[flag]);
@@ -191,7 +198,10 @@ function resolve(form, results, input) {
 
 /* A row rule ("forEach": "lines") runs once per row of a repeating group, reading the row as row.* and its
    position as index. Its actions target the row's own fields as "lines.note". Cell keys: "lines|0|note". */
-const ROW_FLAGS = ['visible', 'enabled', 'required'];
+const ROW_FLAGS = ['visible', 'enabled', 'required', 'locked'];
+
+/* setValue writes a fixed value, or with "compute" the result of an expression over what the rule reads. */
+const assignedValue = (value, data) => (value && Object.hasOwn(value, 'compute') ? apply(value.compute, data) ?? null : value?.value ?? null);
 
 function resolveRows(form, rowRules, data) {
 	const flags = new Map();
@@ -206,6 +216,7 @@ function resolveRows(form, rowRules, data) {
 		const list = rule.forEach;
 		const rows = data.values[list];
 		if (!Array.isArray(rows)) continue;
+		const rowData = (row, index) => ({ ...data, row, index });
 		const priority = rule.priority ?? 0;
 		rows.forEach((row, index) => {
 			const hit = truthy(apply(rule.when ?? true, { ...data, row, index }));
@@ -221,7 +232,7 @@ function resolveRows(form, rowRules, data) {
 						.forEach(item => push(flags, `${cell(item)}|${flag}`, { value: flagValue, priority, rule: source }));
 				} else if (name === 'setValue' || name === 'clear') {
 					actionTargets(action).fields.map(target => rowTarget(list, target)).filter(Boolean)
-						.forEach(item => push(assigned, cell(item), { value: name === 'clear' ? null : value.value ?? null, priority, rule: source }));
+						.forEach(item => push(assigned, cell(item), { value: name === 'clear' ? null : assignedValue(value, rowData(row, index)), priority, rule: source }));
 				} else if (name === 'invalid') {
 					const item = rowTarget(list, value.field);
 					if (item) push(invalid, cell(item), { code: value.code ?? 'invalid', message: value.message ?? null, level: value.level, rule: source });
@@ -237,7 +248,7 @@ function resolveRows(form, rowRules, data) {
 		const items = form.fields.get(list)?.property?.items?.properties ?? {};
 		const count = Array.isArray(data.values[list]) ? data.values[list].length : 0;
 		rows[list] = Array.from({ length: count }, (_, index) => Object.fromEntries(Object.entries(items).map(([item, property]) => {
-			const state = { visible: property?.ui?.hidden !== true, enabled: true, required: property?.required === true };
+			const state = { visible: property?.ui?.hidden !== true, enabled: true, required: property?.required === true, locked: false };
 			for (const flag of ROW_FLAGS) {
 				const key = `${list}|${index}|${item}|${flag}`;
 				if (!flags.has(key)) continue;
@@ -336,6 +347,7 @@ export function hasValueType(property, value) {
 		case 'select': return multiple ? Array.isArray(value) && value.every(isChoice) : isChoice(value);
 		case 'file': return Array.isArray(value) && value.every(file => file && typeof file === 'object' && !Array.isArray(file) && typeof file.name === 'string');
 		case 'list': return Array.isArray(value) && value.every(row => row !== null && typeof row === 'object' && !Array.isArray(row));
+		case 'object': return value !== null && typeof value === 'object' && !Array.isArray(value);
 		default: {
 			const plain = item => isChoice(item) || typeof item === 'boolean';
 			return multiple ? Array.isArray(value) && value.every(plain) : plain(value);
@@ -390,7 +402,13 @@ function listRows(id, property, rows, input, cellOf = () => null) {
 	const items = property?.items?.properties ?? {};
 	const issues = [];
 	const kept = [];
+	/* Every row in its place, those marked for removal included, as a record saves them. */
+	const all = [];
 	for (const row of rows) {
+		if (isRemoved(row)) {
+			all.push({ ...objectValue(items, row), [REMOVED]: true });
+			continue;
+		}
 		const clean = {};
 		const rowIssues = [];
 		const at = { row: kept.length };
@@ -420,9 +438,44 @@ function listRows(id, property, rows, input, cellOf = () => null) {
 		}
 		if (!Object.keys(clean).length && Object.keys(items).every(key => isEmpty(row[key]))) continue;
 		kept.push(clean);
+		all.push(clean);
 		issues.push(...rowIssues);
 	}
-	return { rows: kept, issues };
+	return { rows: kept, all, issues };
+}
+
+/* A group of fields kept as one value (type "object", or a row): only its declared keys, each of its type. */
+function objectValue(items, value) {
+	const clean = {};
+	for (const [key, item] of Object.entries(items ?? {})) {
+		const entry = value?.[key];
+		if (!isEmpty(entry) && ITEM_TYPES.includes(item?.type) && hasValueType(item, entry)) clean[key] = entry;
+	}
+	return clean;
+}
+
+/* An object field's issues: each key held to its own type and constraints, with the key as `item`. */
+function objectIssues(id, property, value, input) {
+	const issues = [];
+	for (const [key, item] of Object.entries(property?.properties ?? {})) {
+		const entry = value?.[key];
+		const where = { field: id, item: key };
+		if (isEmpty(entry)) {
+			if (item?.required) issues.push({ ...where, code: 'required' });
+			continue;
+		}
+		if (!ITEM_TYPES.includes(item?.type) || !hasValueType(item, entry)) issues.push({ ...where, code: 'type' });
+		else issues.push(...constraintIssues(id, item, entry, input).map(issue => ({ ...issue, item: key })));
+	}
+	return issues;
+}
+
+/* What a record keeps of a field the person cannot see or change now: its own value, cleaned, without issues. */
+function storedValue(property, value, input) {
+	if (isEmpty(value) || hasNoValue(property)) return undefined;
+	if (property?.type === 'list') return Array.isArray(value) ? listRows(null, property, value, input).all : undefined;
+	if (property?.type === 'object') return hasValueType(property, value) ? objectValue(property.properties, value) : undefined;
+	return hasValueType(property, value) ? value : undefined;
 }
 
 /* Prefills: a field with no answer yet (no key in values) reads `from` (context.* or facts.*), then its `default`. */
@@ -460,6 +513,7 @@ export function evaluate(formDefinition, ruleSetDocument, input = {}) {
 	const readable = { ...values };
 	for (const [id, field] of baseForm.fields) {
 		if (field.property?.type === 'list' && Array.isArray(values[id])) readable[id] = listRows(id, field.property, values[id], input).rows;
+		if (field.property?.type === 'object' && hasValueType(field.property, values[id])) readable[id] = objectValue(field.property.properties, values[id]);
 	}
 	const hasPrevious = Array.isArray(input.previous?.matched);
 	const previousMatched = new Set(input.previous?.matched ?? []);
@@ -494,6 +548,7 @@ export function evaluate(formDefinition, ruleSetDocument, input = {}) {
 			facts: input.facts ?? {},
 			step: input.step ?? null,
 			today: input.today ?? null,
+			now: input.now ?? null,
 			services: Object.fromEntries(patches.filter(patch => patch.data !== undefined).map(patch => [patch.service, patch.data])),
 			[FUNCTIONS]: input.functions ?? {}
 		};
@@ -507,7 +562,7 @@ export function evaluate(formDefinition, ruleSetDocument, input = {}) {
 		const hits = new Set([...results.filter(result => result.matched).map(result => result.rule.id), ...rowState.matched]);
 		matched = allRules.filter(rule => hits.has(rule.id)).map(rule => rule.id);
 
-		state = resolve(form, results, { previousMatched, hasPrevious, data, choices: input.choices });
+		state = resolve(form, results, { previousMatched, hasPrevious, data, choices: input.choices, lookups: input.lookups });
 		const nextAccumulated = accumulate(declared, state);
 		const matchedSet = new Set(matched);
 		const nextPatches = ruleSet.patches.filter(patch => patch.owner == null || matchedSet.has(patch.owner));
@@ -557,7 +612,12 @@ export function evaluate(formDefinition, ruleSetDocument, input = {}) {
 			} : undefined;
 			const list = listRows(id, property, value, input, cellOf);
 			issues.push(...list.issues);
-			value = list.rows;
+			value = baseForm.record ? list.all : list.rows;
+		}
+		if (property?.type === 'object' && !isEmpty(value) && hasValueType(property, value)) {
+			issues.push(...objectIssues(id, property, value, input));
+			value = objectValue(property.properties, value);
+			if (!Object.keys(value).length) value = undefined;
 		}
 		if (!isEmpty(value) && field.options) {
 			const chosen = Array.isArray(value) ? value : [value];
@@ -568,12 +628,21 @@ export function evaluate(formDefinition, ruleSetDocument, input = {}) {
 		}
 		/* A required yes/no or consent must be ticked, as the browser's own required checkbox. */
 		if (field.required && (isEmpty(value) || (property?.type === 'boolean' && value !== true))) issues.push({ field: id, code: 'required' });
-		if (!isEmpty(value)) issues.push(...constraintIssues(id, property, value, input));
+		if (!isEmpty(value) && property?.type !== 'object') issues.push(...constraintIssues(id, property, value, input));
 		for (const entry of state.invalid.get(id) ?? []) {
 			issues.push({ field: id, code: entry.code, message: entry.message, ...(entry.level ? { level: entry.level } : {}), rule: entry.rule });
 		}
 		if (state.invalid.has(id)) state.explain[`${id}.invalid`] = state.invalid.get(id).map(entry => entry.rule);
 		if (value !== undefined) submit[id] = value;
+	}
+
+	/* A record saves every field: what the person cannot see or change now keeps its own value. */
+	if (baseForm.record) {
+		for (const [id, field] of form.fields) {
+			if (Object.hasOwn(submit, id)) continue;
+			const value = calculatedFrom(field.property) ? calculatedValue(field.property, vars) ?? undefined : storedValue(field.property, values[id], input);
+			if (value !== undefined) submit[id] = value;
+		}
 	}
 
 	/* Text blocks with cases: which cases match. Chosen choices with a note: the note. Only for visible fields. */
@@ -616,6 +685,7 @@ export function evaluate(formDefinition, ruleSetDocument, input = {}) {
 		path: state.steps.filter(step => step.visible).map(step => step.id),
 		panels: state.panels,
 		present: baseForm.present,
+		record: baseForm.record,
 		jumps: state.jumps,
 		vars,
 		fields: state.fields,

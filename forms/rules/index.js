@@ -4,7 +4,8 @@
  * The same module runs in the browser and in Node.
  */
 
-export { evaluate, accepts, calculatedFrom, hasNoValue, hasValueType } from './modules/evaluate.js';
+export { evaluate, accepts, calculatedFrom, hasNoValue, hasValueType, REMOVED } from './modules/evaluate.js';
+export { runCommand, commandParts, COMMAND_STARTS } from './modules/commands.js';
 export { fillText, placeholdersOf, textData, PLACEHOLDER_ROOTS } from './modules/text.js';
 export { conditionOf, implicitRules, matchingCases, noteOf } from './modules/show.js';
 export { validate } from './modules/validate.js';
@@ -12,8 +13,8 @@ export { visibleWhenLogic, visibleWhenProblems, problemsOf as visibleWhenShapePr
 export { merge, expirePatches, patchFieldKind, MAX_PATCH_DEPTH, PATCH_PRIORITY_CEILING, PATCH_FIELD_KINDS } from './modules/merge.js';
 export { handleEvent } from './modules/events.js';
 export { apply, getPath, OPERATORS } from './modules/logic.js';
-export { ACTIONS, ROW_ACTIONS, rowTarget } from './modules/actions.js';
-export { normalizeForm, normalizeRuleSet, presentOf, unwrap, PANEL_PLACES, PRESENT_MODES } from './modules/form.js';
+export { ACTIONS, ROW_ACTIONS, SECTION_FLAGS, rowTarget } from './modules/actions.js';
+export { lookupOf, normalizeForm, normalizeRuleSet, presentOf, unwrap, PANEL_PLACES, PRESENT_MODES } from './modules/form.js';
 export { defineTypes, loadTypes, loadPackages, typeOf, fieldFromType, changeType, searchTypes, groupTypes } from './modules/types.js';
 export { trustedContext, serverContextKeys, CONTEXT_SOURCES } from './modules/context.js';
 export { consentRecords } from './modules/consent.js';

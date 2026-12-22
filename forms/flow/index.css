@@ -92,6 +92,9 @@
 			& label[data-cell-hidden] { display: none; }
 			& td small[part=warning] { display: block; }
 		}
+		/* Grid widget cells under row rules. Docs: widgets/grid/readme.md */
+		& [data-widget] data-grid td[data-cell-hidden] { color: transparent; }
+		& [data-widget] data-grid td[aria-invalid=true] { outline: 2px solid var(--color-error, CanvasText); outline-offset: -2px; }
 		& [data-slot] {
 			display: grid;
 			gap: var(--fieldset-gap, .5rem);

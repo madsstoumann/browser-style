@@ -10,6 +10,9 @@ export function unwrap(doc) {
 	return doc ?? {};
 }
 
+/* A choice list the host already holds (input.lookups[name]), named by options.lookup. */
+export const lookupOf = property => (typeof property?.options?.lookup === 'string' ? property.options.lookup : null);
+
 const choiceValues = property => {
 	const choices = property?.options?.choices;
 	return Array.isArray(choices) ? choices.map(choice => (choice && typeof choice === 'object' ? choice.value : choice)) : null;
@@ -86,7 +89,7 @@ export function normalizeForm(definition) {
 		panel.fields.forEach(fieldId => addField(fieldId, id, true));
 	});
 
-	return { id: form.id, title: form.title, steps, panels, fields, slots, properties, present: presentOf(form) };
+	return { id: form.id, title: form.title, steps, panels, fields, slots, properties, present: presentOf(form), record: form.record === true };
 }
 
 export function normalizeRuleSet(ruleSet) {
