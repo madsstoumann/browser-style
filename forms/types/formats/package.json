@@ -1,6 +1,6 @@
 {
   "name": "@browser.style/form-types-formats",
-  "version": "0.1.0-next.0",
+  "version": "0.1.0-next.1",
   "description": "Format field types for @browser.style/form-rules: ISBN, GTIN/EAN, IPv4, UUID and colour, with their checks.",
   "type": "module",
   "module": "functions.js",
