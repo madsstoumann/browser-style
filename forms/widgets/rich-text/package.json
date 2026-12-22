@@ -1,6 +1,6 @@
 {
   "name": "@browser.style/form-widget-rich-text",
-  "version": "0.1.0",
+  "version": "0.1.0-next.0",
   "description": "Rich-text widget for @browser.style/form-flow: formatted text with <rich-text>, cleaned to an allowlist of tags.",
   "type": "module",
   "module": "widgets.js",
@@ -20,7 +20,8 @@
   },
   "publishConfig": {
     "access": "public",
-    "registry": "https://registry.npmjs.org/"
+    "registry": "https://registry.npmjs.org/",
+    "tag": "next"
   },
   "keywords": [
     "browser.style",
