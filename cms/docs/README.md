@@ -68,8 +68,9 @@ Everything in this guide installs from public registries:
 | `@browser.style/card`, `@browser.style/layout`, `@browser.style/base` … | npm | The look |
 
 > **About the screenshots.** They come from a new project made with
-> `dotnet new ucm-umbraco --ai --site-search --apps --dashboard --listings --demo` (starter `0.1.0-next.14`, Umbraco
-> 18.2), with pictures from browser-style's demo images added to ten of its demo cards (four on the holiday rental),
-> the presets the examples in chapters 9, 10 and 13 make, and the Quote block, Vehicle card type and Article page type
-> that chapters 16 and 17 add. They were taken in Chromium at 1440px wide. Your site has its own pages, cards and
-> colours, but the screens are the same.
+> `dotnet new ucm-umbraco --ai --site-search --apps --dashboard --listings --demo` (Umbraco 18.2), with pictures from
+> browser-style's demo images added to ten of its demo cards (four on the holiday rental), the presets the examples in
+> chapters 9, 10 and 13 make, the Quote block, Vehicle card type and Article page type that chapters 16 and 17 add, and
+> a footer menu with the site preset's contact lines (chapter 7). Most were taken on starter `0.1.0-next.6`; the ones
+> of what changed since (pages, the footer, the theme's rows, the Quote and Article examples) on `0.1.0-next.14`. All
+> are Chromium at 1440px wide. Your site has its own pages, cards and colours, but the screens are the same.

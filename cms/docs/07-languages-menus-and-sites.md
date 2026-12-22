@@ -64,8 +64,8 @@ Under the columns is one more row:
   and a round mark for each site, in the site's colour, instead of a column. A link's **Label** is what a screen reader
   says; empty, the site's name. Add a link to any other address and the item is an ordinary column again.
 
-![The end of a site's footer: the address block on the left with the company name, two address lines, the email and phone, and a company number under them; "Follow us" and four round social marks on the right.](assets/sites-footer-end.webp)
-*The footer's end row: the Contact tab's lines, and a footer menu item of four profile links.*
+![A site's footer: two columns, Cook and About; under them the address block on the left, with the company name, two address lines, the email, the phone and a company number; on the right "Follow us" and four round social marks.](assets/sites-footer-end.webp)
+*A footer menu of three items: two columns, and "Follow us" with four profile links, drawn as marks. The address block is the site preset's Contact tab.*
 
 ## On this page
 
