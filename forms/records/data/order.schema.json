@@ -4,6 +4,7 @@
 	"type": "object",
 	"headline": "",
 	"title": "Order",
+	"navigation": "main-nav",
 	"properties": {
 		"id": {
 			"type": "number",

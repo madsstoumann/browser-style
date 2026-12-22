@@ -62,7 +62,6 @@ export function all(data, schema, instance, root = false, pathPrefix = '', form 
 	const standardContent = [];
 	const title = schema.title ? resolveTemplateString(schema.title, data, instance) : '';
 
-	let navContent = '';
 	let schemaIndex = 0;
 
 	Object.entries(schema.properties).forEach(([key, config]) => {
@@ -87,9 +86,6 @@ export function all(data, schema, instance, root = false, pathPrefix = '', form 
 				})
 			});
 		} else if (config.type === 'array') {
-			if (renderNav) {
-				navContent += `<a href="#section_${path}" part="link">${label}</a>`;
-			}
 			const content = method
 				? safeRender(renderMethod, { label, value, attributes, options, config, instance, path, type: config.type })
 				: data[key].map((item, index) => all(item, config.items, instance, false, `${path}[${index}]`)).join('');
@@ -166,7 +162,8 @@ const rootFieldset = root && sortedStandard.length
 const innerContent = `${rootFieldset}${sortedArrays.join('')}${sortedGroups.join('')}`;
 
 	if (form || root) {
-		const navElement = renderNav ? `<nav part="${renderNav}">${title ? `<a href="#section_root" part="link">${title}</a>` : ''}${navContent}</nav>` : '';
+		/* The section list is a scroll-spy nav; handleNavigation() fills it from the sections in reading order. */
+		const navElement = renderNav ? `<nav part="${renderNav}" data-scroll-spy aria-label="${schema.navigationLabel ?? 'Sections'}"><ol></ol></nav>` : '';
 		const headlineElement = headline ? `<strong part="title">${headline}</strong>` : '';
 		let footerContent = `<snack-bar></snack-bar>`;
 

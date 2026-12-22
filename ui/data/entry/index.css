@@ -1,4 +1,5 @@
 @import url('../../icon/index.css');
+@import url('../../scroll-spy/ui-scroll-spy.css');
 @layer bs-component {
 	:where(data-entry) {
 		--_bdc: var(--ButtonBorder);
@@ -222,31 +223,9 @@
 			}
 		}
 
-		[part~=main-nav] {
-			background-color: Canvas;
-			display: flex;
-			flex-wrap: wrap;
-			gap: .75ch;
-			padding-block: .75ch;
-			position: sticky;
-			top: 0;
-			z-index: 10;
-			a {
-				background: var(--_bgc);
-				border-radius: var(--_bdrs);
-				color: inherit;
-				font-size: small;
-				padding: .5ch 1ch;
-				text-decoration: none;
-				&.visible { 
-					/* --_bgc: hotpink; */
-					&.active {
-						--_bgc: var(--AccentColor);
-						color: var(--AccentColorText);
-					}
-				}
-			}
-		}
+		/* The section list is a scroll-spy bar. Docs: readme.md § Section list */
+		[part~=main-nav] { background-color: Canvas; z-index: 10; }
+		[id^=section_] { scroll-margin-block-start: 4rem; }
 		[part~=main] {
 			display: grid;
 			row-gap: var(--_rg);
@@ -257,14 +236,6 @@
 			font-size: 150%;
 			font-weight: 700;
 			line-height: 1.3;
-		}
-
-		@supports (animation-timeline: scroll()) {
-			[part~=main-nav] {
-				animation: scroll-shadow linear both;
-				animation-timeline: scroll();
-				animation-range: 0ex 5ex;
-			}
 		}
 
 		@media (min-width: 600px) {

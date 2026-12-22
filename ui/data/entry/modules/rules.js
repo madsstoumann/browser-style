@@ -158,7 +158,7 @@ export function formToSchema(definition, ruleSet = {}) {
 	});
 	const buttons = Object.entries(rules?.commands ?? {}).map(([name, command]) => ({ label: command.title ?? name, command: name }));
 	return {
-		schema: { type: 'object', title: steps[0]?.name ?? form?.title, headline: form?.title, properties, form: { buttons: [...buttons, { type: 'submit', label: 'Save' }] } },
+		schema: { type: 'object', title: steps[0]?.name ?? form?.title, headline: form?.title, ...(form?.structure?.present?.nav ? { navigation: 'main-nav' } : {}), properties, form: { buttons: [...buttons, { type: 'submit', label: 'Save' }] } },
 		sections
 	};
 }
@@ -291,6 +291,7 @@ export class EntryRules {
 			control.setCustomValidity(issue.message ?? issue.code);
 			this.marked.add(control);
 		}
+		entry.syncNavigation?.();
 		entry.dispatchEvent(new CustomEvent('de:rules', { bubbles: true, composed: true, detail: { state } }));
 		return state;
 	}
