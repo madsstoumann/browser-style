@@ -1,6 +1,6 @@
 {
   "name": "@browser.style/form-types-postcodes",
-  "version": "0.1.0-next.0",
+  "version": "0.1.0-next.1",
   "description": "Postcode field types for @browser.style/form-rules, one per country, with their checks.",
   "type": "module",
   "module": "functions.js",

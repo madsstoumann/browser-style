@@ -1,6 +1,6 @@
 {
   "name": "@browser.style/form-types-dk",
-  "version": "0.1.0-next.0",
+  "version": "0.1.0-next.1",
   "description": "Danish field types for @browser.style/form-rules: CPR and CVR numbers with their checks.",
   "type": "module",
   "module": "functions.js",

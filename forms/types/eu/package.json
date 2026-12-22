@@ -1,6 +1,6 @@
 {
   "name": "@browser.style/form-types-eu",
-  "version": "0.1.0-next.0",
+  "version": "0.1.0-next.1",
   "description": "EU field types for @browser.style/form-rules: VAT numbers, with a format check per member state.",
   "type": "module",
   "module": "functions.js",
