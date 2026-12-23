@@ -19,7 +19,7 @@ input {
 	grid-area: 1 / 1;
 	margin: 0;
 }
-input:focus-visible { outline: none; }
+[type=range]:focus-visible { outline: none; }
 label {
 	display: grid;
 	grid-template-columns: 1fr;
@@ -79,13 +79,28 @@ li[title],
 	width: var(--number-snapper-major-tick-w, 2px);
 }
 ol { all: unset; }
-output {
+output, [type=number] {
 	color: var(--number-snapper-output-c, light-dark(#222, #EEE));
 	font-size: var(--number-snapper-output-fs, 2rem);
 	font-variant-numeric: tabular-nums;
 	font-weight: var(--number-snapper-output-fw, 600);
 	text-box: cap text;
 }
+[type=number] {
+	appearance: textfield;
+	border: 0;
+	field-sizing: content;
+	font-family: inherit;
+	grid-area: auto;
+	justify-self: center;
+	min-width: 1ch;
+	outline: 0 var(--number-snapper-outline-style, solid) var(--number-snapper-outline-c, #CCC);
+	outline-offset: var(--number-snapper-outline-off, 4px);
+	padding: 0;
+	text-align: center;
+}
+[type=number]:focus-visible { outline-width: 1px; }
+[type=number]::-webkit-inner-spin-button { appearance: none; }
 [data-scroll] {
 	cursor: ew-resize;
 	display: block;
@@ -116,6 +131,7 @@ output {
 :host([data-snap=none]) [data-scroll-snap] {
 	scroll-snap-type: none;
 }
+:host(:not([snap])) li,
 :host([snap=none]) li,
 :host([snap=value]) li:not([title]),
 :host([interval="2"][snap=major]) li:not(:nth-of-type(2n+1)),
@@ -134,7 +150,8 @@ output {
 `);
 
 class NumberSnapper extends HTMLElement {
-	#A; #E; #boundOnEnd; #boundOnMove; #isResizing = false; #root; #scrollRange;
+	static formAssociated = true;
+	#A; #E; #boundOnEnd; #boundOnMove; #internals = this.attachInternals(); #isResizing = false; #root; #scrollRange; #value;
 
 	constructor() {
 		super();
@@ -148,6 +165,7 @@ class NumberSnapper extends HTMLElement {
 		this.#A = {
 			currency: this.getAttribute('currency') || 'USD',
 			decimals: this.hasAttribute('decimals') ? parseInt(this.getAttribute('decimals'), 10) : 0,
+			editable: this.hasAttribute('editable'),
 			format: this.getAttribute('format') || 'integer',
 			label: this.getAttribute('label') || '',
 			lang: this.getAttribute('lang') || 'en-US',
@@ -160,14 +178,18 @@ class NumberSnapper extends HTMLElement {
 			value: this.hasAttribute('value') ? parseFloat(this.getAttribute('value')) : 0
 		};
 		this.#A.range = this.#A.max - this.#A.min;
+		const start = this.#value ?? this.#A.value;
+		this.#value = undefined;
 		this.#root.innerHTML = `
 		<fieldset>
-			<legend>${this.#A.label}</legend>
-			<output name="out"></output>
+			<legend part="label">${this.#A.label}</legend>
+			${ this.#A.editable
+				? `<input type="number" name="out" part="output" inputmode="${ Number.isInteger(this.#A.step) ? 'numeric' : 'decimal' }" aria-label="${this.#A.label}" min="${this.#A.min}" max="${this.#A.max}" step="${this.#A.step}">`
+				: '<output name="out" part="output"></output>' }
 			<label aria-label="${this.#A.label}">
-				<input type="range" name="in" min="${this.#A.min}" max="${this.#A.max}" step="${this.#A.step}" value="${this.#A.value}">
+				<input type="range" name="in" min="${this.#A.min}" max="${this.#A.max}" step="${this.#A.step}" value="${start}">
 				<span data-scroll tabindex="-1">
-					<span data-scroll-bg>
+					<span data-scroll-bg aria-hidden="true">
 						<i></i>
 						<ol data-scroll-snap part="scroll-snap">${ Array.from({ length: this.#A.ticks + 1 }).map((_, i) => {
 							const tickValue = Math.round(this.#A.min + (i * this.#A.range / this.#A.ticks));
@@ -191,12 +213,26 @@ class NumberSnapper extends HTMLElement {
 		new ResizeObserver(() => {
 			this.#isResizing = true;
 			this.#scrollRange = this.#E.scroll.scrollWidth - this.#E.scroll.clientWidth;
+			this.#place();
 			setTimeout(() => { this.#isResizing = false }, 200);
 		}).observe(this.#E.scroll);
 
 		this.#E.scroll.addEventListener('pointerdown', this.#onStart.bind(this));
-		this.#root.addEventListener('input', () => this.#update());
+		this.#root.addEventListener('input', ({ target }) => target === this.#E.out ? this.#onType() : this.#update());
+		if (this.#A.editable) this.#E.out.addEventListener('change', () => this.#onType(true));
 		this.#E.scroll.addEventListener('scroll', () => this.#update(true));
+		this.#update();
+	}
+
+	formResetCallback() { this.value = this.#A.value; }
+
+	get form() { return this.#internals.form; }
+	get name() { return this.getAttribute('name') ?? ''; }
+	set name(name) { this.setAttribute('name', name); }
+	get value() { return this.#value ?? parseFloat(this.getAttribute('value') ?? 0); }
+	set value(value) {
+		if (!this.#E) { this.#value = Number(value); return; }
+		this.#E.in.value = value;
 		this.#update();
 	}
 
@@ -216,22 +252,33 @@ class NumberSnapper extends HTMLElement {
 		if (this.#isResizing && fromScroll) return;
 		const val = fromScroll
 			? this.#A.min + ((this.#E.scroll.scrollLeft / this.#scrollRange) * this.#A.range)
-			: parseInt(this.#E.in.value, 10);
+			: parseFloat(this.#E.in.value);
 
-		const value = Math.round(val / this.#A.step) * this.#A.step;
+		const value = +(Math.round(val / this.#A.step) * this.#A.step).toFixed(10);
+		if (value === this.#value) return;
+		this.#value = value;
+		this.#internals.setFormValue(String(value));
+
 		const formattedValue = this.#format(value);
-		this.#E.out.value = formattedValue;
+		this.#E.out.value = this.#A.editable ? value : formattedValue;
 		this.#E.in.ariaValueText = formattedValue;
-
-		if (fromScroll) {
-			this.#E.in.value = value;
-		} else {
-			this.#E.scroll.scrollLeft = ((value - this.#A.min) / this.#A.range) * this.#scrollRange;
-		}
+		this.#E.in.value = value;
+		if (!fromScroll) this.#place();
 
 		this.dispatchEvent(new CustomEvent('change', {
 			detail: { value, formattedValue }, bubbles: true, composed: true
 		}));
+	}
+
+	#place() {
+		this.#E.scroll.scrollLeft = ((this.#value - this.#A.min) / this.#A.range) * this.#scrollRange;
+	}
+
+	// A number on its way (1 of 120) waits; Enter or leaving the field holds it to min, max and step
+	#onType(done = false) {
+		const { out } = this.#E;
+		if (out.value !== '' && (done || out.validity.valid)) this.value = out.value;
+		if (done) out.value = this.#value;
 	}
 
 	#onMove(e) {
