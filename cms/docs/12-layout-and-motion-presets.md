@@ -49,6 +49,11 @@ A few layouts are different:
   lets the band scroll away instead (`conveyor(flow)`).
 - **Tilt** puts the items in one row that scrolls sideways, each turning to face you as it passes the middle. It is
   set under Every width, and holds at every width ([a 3D scroller](../../layout/docs/09-carousels.md#a-3d-scroller-tilt)).
+- A **Circle** (Ring, Hub, Hub burst) is as tall as it is wide, and its items grow with it. Left alone it fills the
+  page column, so picking one sets **Width** on the Band tab to **48rem** when neither Width nor **Max width** caps it
+  yet. Change it there: a narrower circle has smaller items, and five cards in 30rem have no room for their text. The
+  note under the circle's pictures, and the one under Width on the Band tab, say what caps it. **Edge to edge** ignores
+  Width, so give a circle **In the column** or **Band**.
 
 ## Band
 

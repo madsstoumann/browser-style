@@ -120,7 +120,8 @@ view wins over `look`. It gets the card, and its details as JSON:
 ```
 
 Use the card system's own parts (`data-part="specs"`, the [text area's parts](../../ui/card/docs/05-content.md#parts-not-tags)) and the
-card looks right in every preset with no CSS of its own. A view needs no restart.
+card looks right in every preset with no CSS of its own. Restart after writing or changing it: the site compiles its
+views when it builds.
 
 ### Lists on a type
 
@@ -198,11 +199,23 @@ section is a `blocks` field.
 | `fixed` | Per block type, values the page type sets: the editor neither sees nor changes them. Here the layout's preset: Read next is always three columns, and has no preset field |
 | `narrow` | Per block type, a change to that block's fields for this section only: here the layout's items take only shared cards, three at most. It can change a field's `title`, `description`, `options` or `validation` |
 
+A page's Components are a Block Grid, so a layout holds its items in its own area and a card drags from one layout into
+another ([chapter 3](03-pages.md)). A page type does not inherit that from `page`'s Umbraco line: a section that takes a
+layout says it itself, under the model's own id. Had Article a free section `more` that took layouts, it would end with:
+
+```json
+"platforms": { "umbraco": { "documentTypes": { "article": {
+  "fields": { "more": { "grid": { "columns": 12 } } } } } } }
+```
+
+A section with `fixed` or `narrow`, such as Read next, stays a Block List: Umbraco keeps its blocks as a type of their
+own, which has no grid form. Article's Introduction and Story take no layout, so it needs no grid line at all.
+
 Validate and sync three times ([chapter 16](16-content-model.md)), and the type is there. Umbraco gets a document
 type for the page type (**Article**), and an element type for each section that fixes or narrows a block
 (**Article: Read next**). A page type is offered wherever a page is, so it appears in the Create menu at once:
 
-![Create an item under Home, now offering Page, Page: BlockGrid, Article and Listing page.](assets/types-article-create.webp)
+![Create an item under Home, now offering Page, Article and Listing page.](assets/types-article-create.webp)
 *The new page type in the Create menu, with its description.*
 
 ![A new Article's Content tab: Title, Slug, then the three sections Introduction, Story and Read next, each with its own Add button.](assets/types-article-editor.webp)
@@ -222,6 +235,6 @@ a Cards from pages section, fixed and narrowed, and its own fields for filters a
 | The same sections, in the same order, on every page of its kind | Each page is laid out on its own |
 | Some choices are the project's, not the editor's (the related cards' layout) | The editor chooses everything |
 
-The starter lets editors create Page, Page: BlockGrid and Listing page. A project's page types join them.
+The starter lets editors create Page and Listing page. A project's page types join them.
 
 Next: [Content as files →](18-content-as-files.md)

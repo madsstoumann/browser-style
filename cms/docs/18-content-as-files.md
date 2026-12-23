@@ -19,6 +19,7 @@ developer design presets on their own machine and send them to a server.
 | `dictionary.json` | The languages and the words the site prints ([chapter 7](07-languages-menus-and-sites.md)) | `push-dictionary.py` |
 | `domains.json` | Each site's host names and language | `push-domains.py` (and the site, as it starts) |
 | `presets-retired.json` | Presets and pages that go: binned after the push, their addresses redirected | `push-content.py` |
+| `redirects.json` | An old site's addresses and where each goes now ([below](#importing-another-site)) | read by the site, every ten seconds |
 | `demo.json` | Asks for the demo: a Library card of each offered type and a Demo page | `build-demo.py`, from `catch-up.py` |
 | `manifest.json` | Which node each file became on **this machine**. Never commit it | written by every push |
 | `presets-pushed.json` | What each preset was when last pushed, to tell a backoffice edit from a file edit | written by every push |
@@ -34,8 +35,7 @@ A page, `content/page/weeknight-dinners.json`, shortened:
   "meta": {
     "locale": "en",
     "status": "published",
-    "parent": "homepage/home",
-    "umbraco": { "documentType": "page-grid" }
+    "parent": "homepage/home"
   },
   "name": "Weeknight dinners",
   "fields": {
@@ -62,10 +62,10 @@ A page, `content/page/weeknight-dinners.json`, shortened:
 | `id`, `model` | The file's own name, and the model it is an item of. Together they are its address in other files: `page/weeknight-dinners` |
 | `meta.parent` | Where it sits in the tree, by that address, never by an id |
 | `meta.status`, `meta.locale` | Published or draft, and its language. A translation is a second file beside it: `weeknight-dinners.da.json` |
-| `meta.umbraco.documentType` | The Umbraco type when a model has more than one: a Page: BlockGrid is a `page` file |
+| `meta.umbraco.documentType` | The Umbraco type, when a model is kept as more than one and the file is not the model's own. A page needs none |
 | `meta.publishDate`, `meta.unpublishDate` | Its dates ([chapter 6](06-working-together.md)), on the item or on any block |
 | `{ "$ref": "preset/layout.columns-3" }` | A pick of another item, by its address |
-| `{ "$block": "layout", "fields": { … } }` | A block in a blocks field, with its own fields |
+| `{ "$block": "layout", "fields": { … } }` | A block in a blocks field, with its own fields. A layout keeps its cards in `items`, though Umbraco holds them in the layout's area on the page's Block Grid: the push puts them there, a pull takes them back |
 | `{ "$asset": "media/<file>" }` | A media item, by its file |
 
 The format is described in full, with every marker, in [UCF](../baseline/pages/UCF.md).
@@ -151,6 +151,31 @@ the file is the one to keep.
 
 A preset that goes is listed in `content/presets-retired.json`: the push bins it once nothing uses it, and a page
 listed there with a `redirects` entry sends its old addresses on.
+
+## Importing another site
+
+A site that replaces another brings its pages, its documents, the links between them and its old addresses. A
+developer's own importer writes them as files, and the push and the site do the rest.
+
+| What | Where it goes | What happens |
+|---|---|---|
+| Documents (PDF, Word, Excel, PowerPoint, OpenDocument, zip, text, CSV, RTF) | `umbraco/wwwroot/assets/files/<folder>/<file>`, its Media folder named in `corpus/media/folders.json` as for a picture | Each becomes a Media **File**, as an upload in Umbraco would. A content file picks it as `{ "$asset": "media/<file>" }` |
+| A link in rich text to a page | `<a data-ref="page/<id>" href="/old/address/">` | The push points it at the page, as Umbraco's link picker does, so it follows the page wherever it moves |
+| A link in rich text to a document | `<a data-asset="media/<file>" href="/old/file.pdf">` | The same, to the media item |
+| The old site's addresses | `content/redirects.json`: `{ "redirects": { "/old/address/": "/new/address/#part" } }` | Each answers a **301** to its new address |
+| Its own addresses | A page's **Slug** (`"slug": "weeknight"`) | The page answers at it instead of at its name |
+
+- **A link to a page made later in the push** keeps its old address in the first pass and is pointed at the page in the
+  second. One that still has no page after that is named in the push's last warning: the files point at a page they do
+  not hold. The content file itself keeps `data-ref` and the old `href`; only what the push sends is rewritten.
+- **A redirect** is matched in any case, with or without the last slash, and keeps the request's query unless the
+  target has its own. The target is a path or an `https` address; one that leads to itself, an empty one and anything
+  under `/umbraco` are refused. The site rereads the file every ten seconds, so a push or a deploy needs no restart.
+  It is for addresses the old site had: a page moved in Umbraco gets Umbraco's own redirect (Content › Redirect URL
+  Management).
+- **A Slug** of one segment (letters of any alphabet, digits, `-`, `_`, `.`) is the address as written, in lower case;
+  anything else is cleaned as Umbraco cleans a name. Empty, the page's name makes its address. A changed Slug takes
+  effect when the page is published again.
 
 ## Moving content between models
 
