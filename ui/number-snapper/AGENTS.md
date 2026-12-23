@@ -30,8 +30,9 @@
 <number-snapper>                          ← Host element (container query context)
   #shadow-root
     └── <fieldset>
-          ├── <legend>${label}</legend>   ← Label text
-          ├── <output name="out">         ← Formatted display value
+          ├── <legend part="label">       ← Label text
+          ├── <output name="out" part="output"> ← Formatted display value
+          │     (editable: <input type="number" name="out" part="output">, the plain number)
           ├── <label>
           │     ├── <input type="range">  ← Hidden native input (accessibility)
           │     ├── <span data-scroll>    ← Scrollable container (pointer events)
@@ -128,13 +129,13 @@ Dispatch 'change' CustomEvent
 ### Critical Formula
 
 ```javascript
-// Scroll position to value (index.js:217-218)
+// Scroll position to value
 const val = min + ((scrollLeft / scrollRange) * range);
 
-// Value to scroll position (index.js:229)
+// Value to scroll position
 scrollLeft = ((value - min) / range) * scrollRange;
 
-// Scroll range calculation (index.js:190)
+// Scroll range calculation
 scrollRange = scroll.scrollWidth - scroll.clientWidth;
 ```
 
@@ -169,7 +170,8 @@ li {
 **Snap mode overrides:**
 
 ```css
-/* No snapping */
+/* No snapping: the default */
+:host(:not([snap])) li,
 :host([snap=none]) li {
   scroll-snap-align: none;
 }
@@ -188,7 +190,7 @@ li {
 ### Pointer Drag Handling
 
 ```javascript
-// Start drag (index.js:248-257)
+// Start drag
 #onStart(e) {
   e.stopPropagation();
   this.#E.scroll.dataset.pointer = e.clientX;      // Store start position
@@ -198,13 +200,13 @@ li {
   // Add move/up listeners to document
 }
 
-// During drag (index.js:237-239)
+// During drag
 #onMove(e) {
   // Calculate new scroll position based on pointer delta
   scrollLeft = startScroll - (e.clientX - startPointer);
 }
 
-// End drag (index.js:241-246)
+// End drag
 #onEnd() {
   this.#E.scroll.classList.remove('grabbing');
   // Remove document listeners
@@ -216,7 +218,7 @@ li {
 ### Intl.NumberFormat Integration
 
 ```javascript
-// Format method (index.js:203-212)
+// Format method
 #format(num) {
   if (this.#A.format === 'integer') return num;
 
@@ -258,7 +260,7 @@ li {
 ### Tick Rendering
 
 ```javascript
-// From connectedCallback (index.js:172-175)
+// From connectedCallback
 Array.from({ length: ticks + 1 }).map((_, i) => {
   const tickValue = Math.round(min + (i * range / ticks));
   return `<li value="${tickValue}"></li>`;
@@ -326,7 +328,7 @@ fieldset { --number-snapper-w: var(--number-snapper-w, 200cqi); }
 ### ResizeObserver Integration
 
 ```javascript
-// From connectedCallback (index.js:191-195)
+// From connectedCallback
 new ResizeObserver(() => {
   this.#isResizing = true;
   this.#scrollRange = scroll.scrollWidth - scroll.clientWidth;
@@ -369,17 +371,19 @@ ticks.forEach(li => {
 |-----------|------|---------|-------------|
 | `currency` | String | `"USD"` | Currency code (ISO 4217) |
 | `decimals` | Number | `0` | Decimal places in output |
+| `editable` | Boolean | — | The number is a typed field |
 | `format` | String | `"integer"` | Format type: integer, currency, unit, percent |
 | `interval` | Number | — | Major tick interval: 2, 3, 4, 5, or 10 |
 | `label` | String | `""` | Legend/label text |
 | `lang` | String | `"en-US"` | Locale for formatting |
 | `max` | Number | `100` | Maximum value |
 | `min` | Number | `0` | Minimum value |
+| `name` | String | — | The field's name in its form |
 | `snap` | String | `"none"` | Snap mode: none, all, major, value |
 | `step` | Number | `1` | Value increment |
 | `ticks` | Number | `10` | Number of tick intervals |
 | `unit` | String | `null` | Unit for formatting (e.g., "celsius") |
-| `value` | Number | `0` | Initial value |
+| `value` | Number | `0` | Start value (the `value` property is the value of the moment) |
 
 ## CSS Custom Properties Reference
 
@@ -451,6 +455,8 @@ ticks.forEach(li => {
 
 | Part | Description |
 |------|-------------|
+| `label` | The `<legend>` |
+| `output` | The number: `<output>`, or `<input type="number">` when `editable` |
 | `scroll-snap` | The `<ol>` containing tick marks |
 
 ## Events
@@ -472,6 +478,7 @@ ticks.forEach(li => {
 - `aria-valuetext` updated with formatted value for screen readers
 - Focus indicator on label when input focused
 - Proper `<legend>` for form field labeling
+- The ticks are `aria-hidden`: the range input says the value
 
 ## Common Configurations
 
@@ -557,4 +564,8 @@ timeline.data = { 1945: 'WWII Ends', 1969: 'Moon Landing' };
 
 6. **Major tick CSS specificity**: The `interval` attribute must be on the host element for CSS selectors to work. Setting `interval` dynamically requires the attribute, not just a property.
 
-7. **Data property timing**: Use `customElements.whenDefined()` before accessing the `data` property or shadow DOM elements.
+7. **One value, four places**: `#value`, the range input, the output and the form's value are written together in `#update()`, which returns early when the value is the one it has. A scroll that a set value causes is that case, so it fires nothing.
+
+8. **A typed number waits**: `#onType()` takes a number only when it is valid (`1` on the way to `120` with `min="100"` is not); Enter or leaving the field holds it to `min`, `max` and `step`.
+
+9. **Data property timing**: Use `customElements.whenDefined()` before accessing the `data` property or shadow DOM elements.

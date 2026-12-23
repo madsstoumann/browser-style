@@ -70,29 +70,48 @@ Or via script tag:
 </number-snapper>
 ```
 
+### In a Form
+
+With a `name`, the component is a field of its form: `FormData` and `form.elements` hold it, a reset restores its
+start value, and `value` can be read and set.
+
+```html
+<form>
+  <number-snapper name="speed" label="Your speed" max="200" value="80" ticks="40" editable></number-snapper>
+</form>
+```
+
+```javascript
+const { speed } = document.forms[0].elements;
+speed.value = 130;                                  // moves the ticks and fires `change`
+new FormData(document.forms[0]).get('speed');       // "130"
+```
+
 ## Attributes
 
 | Attribute | Type | Default | Description |
 |-----------|------|---------|-------------|
 | `currency` | String | `"USD"` | Currency code for formatting (e.g., "USD", "EUR", "GBP"). Used when `format="currency"`. |
 | `decimals` | Number | `0` | Number of decimal places to display in the formatted output. |
+| `editable` | Boolean | - | The number can be typed as well as scrolled. It is shown plain, without its currency or unit. |
 | `format` | String | `"integer"` | Number format type: `"integer"`, `"currency"`, `"unit"`, or `"percent"`. |
 | `interval` | Number | - | Controls which ticks are styled as major ticks. Valid values: `2`, `3`, `4`, `5`, `10`. For example, `interval="5"` makes every 5th tick a major tick. |
 | `label` | String | `""` | Label text displayed above the component. |
 | `lang` | String | `"en-US"` | Language/locale for number formatting (e.g., "en-US", "de-DE", "fr-FR"). |
 | `max` | Number | `100` | Maximum value of the range. |
 | `min` | Number | `0` | Minimum value of the range. |
+| `name` | String | - | The field's name in its form. |
 | `snap` | String | `"none"` | Snap behavior: `"none"` (no snapping), `"all"` (snap to all ticks), `"major"` (snap to major ticks only), `"value"` (snap to ticks with titles). |
 | `step` | Number | `1` | Step increment for values. |
 | `ticks` | Number | `10` | Total number of tick marks to display. |
 | `unit` | String | `null` | Unit for formatting (e.g., "celsius", "meter", "gigabyte"). Used when `format="unit"`. |
-| `value` | Number | `0` | Initial/current value. |
+| `value` | Number | `0` | Start value. The value of the moment is the `value` property. |
 
 ## Events
 
 ### `change`
 
-Dispatched when the value changes. The event detail contains:
+Dispatched when the value changes, and once when the component starts. The event detail contains:
 
 ```javascript
 {
@@ -199,6 +218,14 @@ Optional slot for displaying additional information below the component.
 | `--number-snapper-mask` | `linear-gradient(to right, #0000, #000 15%, #000 85%, #0000)` | Mask gradient for fading edges of the scroll area. |
 
 ## Shadow Parts
+
+### `label` and `output`
+
+The label and the number, for what the custom properties do not reach: a font of its own on either, or uppercase letters.
+
+```css
+number-snapper::part(label) { font-family: var(--font-body); text-transform: uppercase; }
+```
 
 ### `scroll-snap`
 
