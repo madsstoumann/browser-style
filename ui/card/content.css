@@ -164,7 +164,7 @@
 		   grouping the radios need. UA chrome off. Docs: docs/content.md § Options
 		   .ui-button-group opts OUT — its own `all: unset` is :where()-wrapped (specificity
 		   0) and this rule would re-plate it. Docs: docs/content.md § Variant picker */
-		& > fieldset:where(:not(.ui-button-group)) {
+		& > fieldset:where(:not(.ui-button-group)), & > [data-part="quiz"] > fieldset {
 			/* boxed like ui/accordion's `bordered rounded` — the two Quiz cards sit together */
 			border: var(--ui-content-fieldset-border-width, var(--input-border-width, var(--border-width))) solid var(--ui-content-fieldset-border-color, var(--color-border));
 			border-radius: var(--ui-content-fieldset-radius, 1ch);

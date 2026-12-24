@@ -45,9 +45,9 @@ never had.
 | [`cms/baseline/models/card.schema.json`](../../../cms/baseline/models/card.schema.json) | **Content model** (UCM). Structured envelope + `schemaType` select (59 values) + `preset` reference + one `details` object per type |
 | [`cms/baseline/models/card-preset.schema.json`](../../../cms/baseline/models/card-preset.schema.json) | **Preset model** (UCM). The attributes on the host element itself |
 | [`data/card.presets.json`](../data/card.presets.json) | Preset instances — **40** named looks |
-| [`data/*.json`](../data) | 86 UCF card instances (at least one per schemaType — the product and quiz families run several — plus the two presentation-only blocks `media-block` and `prose-block`, and cards that exist to be referenced, such as the `faq-*` items) + [`index.json`](../data/index.json) manifest |
+| [`data/*.json`](../data) | 88 UCF card instances (at least one per schemaType — the product and quiz families run several — plus the two presentation-only blocks `media-block` and `prose-block`, and cards that exist to be referenced, such as the `faq-*` items) + [`index.json`](../data/index.json) manifest |
 | [`render.js`](../render.js) | Rendering engine: UCF + presets → DOM with microdata |
-| [`render.html`](../demo/render.html) | Live demo — the 80 cards of `data/index.json` rendered from data |
+| [`render.html`](../demo/render.html) | Live demo — the 82 cards of `data/index.json` rendered from data |
 | [`schema.html`](../demo/schema.html) | Hand-authored reference markup for every type (the spec render.js follows) |
 | [`content.css`](../content.css) | `<ui-content>` parts — all parts styled (incl. the 8 once-proposed structured parts) |
 
@@ -988,7 +988,7 @@ navigation; `prefers-reduced-motion` keeps default timing.
 | Page | Shows |
 |------|-------|
 | [`schema.html`](../demo/schema.html) | Hand-authored reference — 74 cards, 62 distinct root itemtypes, with microdata ([counting rule](schema.md)) |
-| [`render.html`](../demo/render.html) | The 80 cards of [`data/index.json`](../data/index.json) rendered by `render.js` from UCF data + presets |
+| [`render.html`](../demo/render.html) | The 82 cards of [`data/index.json`](../data/index.json) rendered by `render.js` from UCF data + presets |
 | [`carousel.render.html`](../demo/carousel.render.html) · [`video.render.html`](../demo/video.render.html) | The original demo pages recreated data-driven: presets from [`data/card.presets.demo.json`](../data/card.presets.demo.json) (139 presets extracted from the originals) + UCF instances in [`data/demo/`](../data/demo). Each page lists its not-expressible demos in a bottom note. The `media` and `reveal` twins were dropped — [`media.html`](../demo/media.html) and [`../reveal/index.html`](../../reveal/index.html) are the better pages |
 | [`article.render.html`](../demo/article.render.html) + [`articles/`](../demo/articles/) | The article pattern above, live and **fully static** (pre-rendered by `articles/build.js`): teaser cards with stretched-link headlines → cross-document view transition morphs the whole card into the per-article page and back (`card-{id}` + nested `hero-{id}` names via `data-view` + CSS `attr()`), body-instead-of-summary via the `prose` preset, plain `<a>` navigation, zero runtime JS |
 | [`products/`](../demo/products/) | The same pattern for commerce, pre-rendered by `products/build.js`: `schema.html`'s ProductGroup collage links to one page per colourway, each a `mrk(rail)` thumbnail carousel + lightbox with the rounded size picker (`variants.control: "buttons"`); the plain Product card links to `aurasound-pro.html`, the same shell on the `product-page-solo` preset (one photo, no rail). The transition behaviour is **pure name matching** — a page carries only its own colourway's `data-view` names, so collage→page pairs (morph) while page→page does not (fade). Deliberately no page-scoped view-transition CSS: the incoming document drives a cross-document transition, so a blanket fade rule would kill the morph too |

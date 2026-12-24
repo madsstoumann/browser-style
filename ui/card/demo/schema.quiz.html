@@ -11,7 +11,7 @@
 	<meta name="referrer" content="no-referrer">
 	<meta name="format-detection" content="telephone=no">
 	<link rel="preconnect" href="https://v4.browser.style">
-	<link rel="stylesheet" href="/dist/demo.f50f5e07.min.css">
+	<link rel="stylesheet" href="/dist/demo.c461ed44.min.css">
 	<link rel="stylesheet" href="/dist/icon-font.c6950688.min.css">
 	<style>
 		/* AA muted ink — 85% survives the byline>dateline double-application. Docs: docs/schema.md */
@@ -41,6 +41,142 @@
 
 	<main data-layout-root data-page-gap="2">
 
+	<h2>Every kind of question, with a score</h2>
+	<p>Six questions from <code>data/earth-quiz.json</code> with the <code>quiz-steps</code> preset, and no JavaScript: pictures, dots, two sliders, several right answers and plain options. <code>details.score</code> puts the questions in a <code>&lt;form&gt;</code> and adds the last slide, where a CSS counter shows the score and <strong>Try again</strong> is the form's reset button.</p>
+	<p>A slider's value is read in CSS from where its thumb is, by a <code>view-timeline</code> on the thumb. The next question opens once this one is answered. Field list: <a href="https://github.com/madsstoumann/browser-style/blob/v4/ui/card/docs/schema.md#quiz--quiz-three-cards-one-type-different-eligibility">schema.md § Quiz</a>.</p>
+
+	<!-- earth-quiz: rendered from data/earth-quiz.json -->
+	<section id="earth-quiz" itemscope itemtype="https://schema.org/Quiz" lang="en">
+		<meta itemprop="name" content="Planet Earth quiz"><meta itemprop="description" content="Six questions, each answered in its own way. Your score comes at the end."><meta itemprop="learningResourceType" content="Practice problem"><meta itemprop="inLanguage" content="en">
+		<div itemprop="about" itemscope itemtype="https://schema.org/Thing" hidden><meta itemprop="name" content="Geography"></div><div itemprop="educationalAlignment" itemscope itemtype="https://schema.org/AlignmentObject" hidden><meta itemprop="alignmentType" content="educationalSubject"><meta itemprop="targetName" content="Geography"></div>
+		<form data-part="quiz" autocomplete="off"><lay-out md="columns(1)" overflow media="nav(abv) nav(fine) mrk(stp) mrk(te) arw(drk) gate" style="--ui-carousel-controls-ink: light-dark(var(--color-blue-800), var(--color-blue-200))">
+		<ui-card variant="col md:row-r off(md) rds(non)" theme="blue-950 dark" data-quiz="one">
+			<cq-box>
+				<ui-media media="asr(4/3) obp(cc)"><img src="/assets/images/hammershus.png" alt="A castle ruin on a cliff above the sea, in sunlight" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=240,height=180/assets/images/hammershus.png 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=320,height=240/assets/images/hammershus.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=480,height=360/assets/images/hammershus.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=720,height=540/assets/images/hammershus.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=1200,height=900/assets/images/hammershus.png 1200w" sizes="auto, (min-width: 540px) min(50vw, 640px), 100vw" loading="eager" fetchpriority="high" decoding="async" itemprop="image"></ui-media>
+				<ui-content content="plc(cs)">
+					<small data-part="eyebrow">Question 1 of 6</small>
+					<h3 data-part="headline">Planet Earth quiz</h3>
+					<fieldset itemprop="hasPart" itemscope itemtype="https://schema.org/Question">
+					<legend itemprop="text">When are the days longest?</legend><meta itemprop="eduQuestionType" content="Multiple choice">
+					<ul data-part="options" data-variant="pictures" aria-live="polite"><li itemprop="suggestedAnswer" itemscope itemtype="https://schema.org/Answer"><meta itemprop="position" content="1">
+						<label><img src="/assets/images/spring.jpg" alt="" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=240,height=180/assets/images/spring.jpg 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=320,height=240/assets/images/spring.jpg 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=480,height=360/assets/images/spring.jpg 480w" sizes="auto, 240px" loading="lazy" decoding="async"><input type="radio" class="--check" name="quiz-planet-earth-quiz-q1" required> <span itemprop="text">Spring</span></label> <ui-chip data-verdict="wrong" theme="red-200">Wrong</ui-chip>
+					</li><li itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><meta itemprop="position" content="2">
+						<label><img src="/assets/images/summer.jpg" alt="" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=240,height=180/assets/images/summer.jpg 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=320,height=240/assets/images/summer.jpg 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=480,height=360/assets/images/summer.jpg 480w" sizes="auto, 240px" loading="lazy" decoding="async"><input type="radio" class="--check" name="quiz-planet-earth-quiz-q1" data-right> <span itemprop="text">Summer</span></label> <ui-chip data-verdict="correct" theme="green-100">Correct</ui-chip>
+					<span itemprop="answerExplanation" itemscope itemtype="https://schema.org/Comment" hidden><meta itemprop="text" content="In summer, when your half of the Earth leans towards the sun."></span></li><li itemprop="suggestedAnswer" itemscope itemtype="https://schema.org/Answer"><meta itemprop="position" content="3">
+						<label><img src="/assets/images/autumn.jpg" alt="" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=240,height=180/assets/images/autumn.jpg 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=320,height=240/assets/images/autumn.jpg 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=480,height=360/assets/images/autumn.jpg 480w" sizes="auto, 240px" loading="lazy" decoding="async"><input type="radio" class="--check" name="quiz-planet-earth-quiz-q1"> <span itemprop="text">Autumn</span></label> <ui-chip data-verdict="wrong" theme="red-200">Wrong</ui-chip>
+					</li><li itemprop="suggestedAnswer" itemscope itemtype="https://schema.org/Answer"><meta itemprop="position" content="4">
+						<label><img src="/assets/images/winter.jpg" alt="" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=240,height=180/assets/images/winter.jpg 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=320,height=240/assets/images/winter.jpg 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=480,height=360/assets/images/winter.jpg 480w" sizes="auto, 240px" loading="lazy" decoding="async"><input type="radio" class="--check" name="quiz-planet-earth-quiz-q1"> <span itemprop="text">Winter</span></label> <ui-chip data-verdict="wrong" theme="red-200">Wrong</ui-chip>
+					</li></ul><div data-part="quiz-result" aria-live="polite"><p>In <b>summer</b>, when your half of the Earth leans towards the sun.</p></div>
+				</fieldset>
+				</ui-content>
+			</cq-box>
+		</ui-card>
+		<ui-card variant="col md:row-r off(md) rds(non)" theme="blue-950 dark" style="--ui-quiz-min: 0; --ui-quiz-max: 100; --ui-quiz-step: 1; --ui-quiz-right: 71; --ui-quiz-near: 5" data-quiz="number">
+			<cq-box>
+				<ui-media media="asr(4/3) obp(cc)"><img src="/assets/images/artwork-north-shore.png" alt="A painting of a green coast and the sea at sunset" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=240,height=180/assets/images/artwork-north-shore.png 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=320,height=240/assets/images/artwork-north-shore.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=480,height=360/assets/images/artwork-north-shore.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=720,height=540/assets/images/artwork-north-shore.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=1200,height=900/assets/images/artwork-north-shore.png 1200w" sizes="auto, (min-width: 540px) min(50vw, 640px), 100vw" loading="lazy" decoding="async" itemprop="image"></ui-media>
+				<ui-content content="plc(cs)">
+					<small data-part="eyebrow">Question 2 of 6</small>
+					<h3 data-part="headline">Planet Earth quiz</h3>
+					<fieldset itemprop="hasPart" itemscope itemtype="https://schema.org/Question">
+					<legend itemprop="text">How much of the Earth is covered by water?</legend><meta itemprop="eduQuestionType" content="Open ended">
+					<div data-part="quiz-guess">
+						<span data-part="quiz-dots" aria-hidden="true"></span><p data-part="stat" aria-hidden="true"><b data-quiz-number="at"></b> <small>of 100</small></p>
+						<span data-part="quiz-slider"><input type="range" min="0" max="100" step="1" value="25" aria-label="Your answer, of 100"></span>
+						<label class="ui-button" data-variant="accent" data-part="quiz-submit"><input type="checkbox" data-sr required> Answer</label>
+					</div><div data-part="quiz-result" aria-live="polite" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><meta itemprop="text" content="71 of 100"><ui-chip data-verdict="correct" theme="green-100">Correct</ui-chip><ui-chip data-verdict="wrong" theme="red-200">Wrong</ui-chip><span>Your answer: <b data-quiz-number="guess"></b> of 100</span><p itemprop="answerExplanation" itemscope itemtype="https://schema.org/Comment"><span itemprop="text">About <b>71 per cent</b>, nearly all of it sea.</span></p></div>
+				</fieldset>
+				</ui-content>
+			</cq-box>
+		</ui-card>
+		<ui-card variant="col md:row-r off(md) rds(non)" theme="blue-950 dark" style="--ui-quiz-min: 0; --ui-quiz-max: 30; --ui-quiz-step: 1; --ui-quiz-right: 8; --ui-quiz-near: 1" data-quiz="number">
+			<cq-box>
+				<ui-media media="asr(4/3) obp(cc)"><img src="/assets/images/hubble.png" alt="A pink and blue nebula among stars" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=240,height=180/assets/images/hubble.png 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=320,height=240/assets/images/hubble.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=480,height=360/assets/images/hubble.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=720,height=540/assets/images/hubble.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=1200,height=900/assets/images/hubble.png 1200w" sizes="auto, (min-width: 540px) min(50vw, 640px), 100vw" loading="lazy" decoding="async" itemprop="image"></ui-media>
+				<ui-content content="plc(cs)">
+					<small data-part="eyebrow">Question 3 of 6</small>
+					<h3 data-part="headline">Planet Earth quiz</h3>
+					<fieldset itemprop="hasPart" itemscope itemtype="https://schema.org/Question">
+					<legend itemprop="text">How long does sunlight take to reach us?</legend><meta itemprop="eduQuestionType" content="Open ended">
+					<div data-part="quiz-guess">
+						<p data-part="stat" aria-hidden="true"><b data-quiz-number="at"></b> <small>minutes</small></p>
+						<span data-part="quiz-slider"><input type="range" min="0" max="30" step="1" value="15" aria-label="Your answer, minutes"></span>
+						<label class="ui-button" data-variant="accent" data-part="quiz-submit"><input type="checkbox" data-sr required> Answer</label>
+					</div><div data-part="quiz-result" aria-live="polite" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><meta itemprop="text" content="8 minutes"><ui-chip data-verdict="correct" theme="green-100">Correct</ui-chip><ui-chip data-verdict="wrong" theme="red-200">Wrong</ui-chip><span>Your answer: <b data-quiz-number="guess"></b> minutes</span><p itemprop="answerExplanation" itemscope itemtype="https://schema.org/Comment"><span itemprop="text">A little over <b>8 minutes</b>, across 150 million kilometres.</span></p></div>
+				</fieldset>
+				</ui-content>
+			</cq-box>
+		</ui-card>
+		<ui-card variant="col md:row-r off(md) rds(non)" theme="blue-950 dark" style="--ui-quiz-min: 0; --ui-quiz-max: 100000; --ui-quiz-step: 500; --ui-quiz-right: 40000; --ui-quiz-near: 5000" data-quiz="number">
+			<cq-box>
+				<ui-media media="asr(4/3) obp(cc)"><img src="/assets/images/world.png" alt="A blue world map with lines between the continents" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=240,height=180/assets/images/world.png 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=320,height=240/assets/images/world.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=480,height=360/assets/images/world.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=720,height=540/assets/images/world.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=1200,height=900/assets/images/world.png 1200w" sizes="auto, (min-width: 540px) min(50vw, 640px), 100vw" loading="lazy" decoding="async" itemprop="image"></ui-media>
+				<ui-content content="plc(cs)">
+					<small data-part="eyebrow">Question 4 of 6</small>
+					<h3 data-part="headline">Planet Earth quiz</h3>
+					<fieldset itemprop="hasPart" itemscope itemtype="https://schema.org/Question">
+					<legend itemprop="text">How far is it around the equator?</legend><meta itemprop="eduQuestionType" content="Open ended">
+					<div data-part="quiz-guess">
+						<p data-part="stat" aria-hidden="true"><b data-quiz-number="at" data-group=","></b> <small>km</small></p>
+						<span data-part="quiz-slider"><input type="range" min="0" max="100000" step="500" value="10000" aria-label="Your answer, km"></span>
+						<label class="ui-button" data-variant="accent" data-part="quiz-submit"><input type="checkbox" data-sr required> Answer</label>
+					</div><div data-part="quiz-result" aria-live="polite" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><meta itemprop="text" content="40,000 km"><ui-chip data-verdict="correct" theme="green-100">Correct</ui-chip><ui-chip data-verdict="wrong" theme="red-200">Wrong</ui-chip><span>Your answer: <b data-quiz-number="guess" data-group=","></b> km</span><p itemprop="answerExplanation" itemscope itemtype="https://schema.org/Comment"><span itemprop="text">About <b>40,000 km</b>.</span></p></div>
+				</fieldset>
+				</ui-content>
+			</cq-box>
+		</ui-card>
+		<ui-card variant="col md:row-r off(md) rds(non)" theme="blue-950 dark" data-quiz="several">
+			<cq-box>
+				<ui-media media="asr(4/3) obp(cc)"><img src="/assets/images/elephants.png" alt="Elephants wading through a river at sunset" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=240,height=180/assets/images/elephants.png 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=320,height=240/assets/images/elephants.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=480,height=360/assets/images/elephants.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=720,height=540/assets/images/elephants.png 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=1200,height=900/assets/images/elephants.png 1200w" sizes="auto, (min-width: 540px) min(50vw, 640px), 100vw" loading="lazy" decoding="async" itemprop="image"></ui-media>
+				<ui-content content="plc(cs)">
+					<small data-part="eyebrow">Question 5 of 6</small>
+					<h3 data-part="headline">Planet Earth quiz</h3>
+					<fieldset itemprop="hasPart" itemscope itemtype="https://schema.org/Question">
+					<legend itemprop="text">Which oceans touch Africa? There is more than one.</legend><meta itemprop="eduQuestionType" content="Multiple choice">
+					<ul data-part="options" aria-live="polite"><li itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><meta itemprop="position" content="1">
+						<label><input type="checkbox" class="--check" data-right> <span itemprop="text">The Atlantic Ocean</span></label> <ui-chip data-verdict="correct" theme="green-100">Correct</ui-chip>
+					<span itemprop="answerExplanation" itemscope itemtype="https://schema.org/Comment" hidden><meta itemprop="text" content="The Atlantic to the west and the Indian Ocean to the east."></span></li><li itemprop="suggestedAnswer" itemscope itemtype="https://schema.org/Answer"><meta itemprop="position" content="2">
+						<label><input type="checkbox" class="--check"> <span itemprop="text">The Pacific Ocean</span></label> <ui-chip data-verdict="wrong" theme="red-200">Wrong</ui-chip>
+					</li><li itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><meta itemprop="position" content="3">
+						<label><input type="checkbox" class="--check" data-right> <span itemprop="text">The Indian Ocean</span></label> <ui-chip data-verdict="correct" theme="green-100">Correct</ui-chip>
+					</li><li itemprop="suggestedAnswer" itemscope itemtype="https://schema.org/Answer"><meta itemprop="position" content="4">
+						<label><input type="checkbox" class="--check"> <span itemprop="text">The Arctic Ocean</span></label> <ui-chip data-verdict="wrong" theme="red-200">Wrong</ui-chip>
+					</li></ul><label class="ui-button" data-variant="accent" data-part="quiz-submit"><input type="checkbox" data-sr required> Answer</label><div data-part="quiz-result" aria-live="polite"><ui-chip data-verdict="correct" theme="green-100">Correct</ui-chip><ui-chip data-verdict="wrong" theme="red-200">Wrong</ui-chip><p>The <b>Atlantic</b> to the west and the <b>Indian Ocean</b> to the east.</p></div>
+				</fieldset>
+				</ui-content>
+			</cq-box>
+		</ui-card>
+		<ui-card variant="col md:row-r off(md) rds(non)" theme="blue-950 dark" data-quiz="one">
+			<cq-box>
+				<ui-media media="asr(4/3) obp(cc)"><img src="/assets/images/winter.jpg" alt="Grass covered in frost" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=240,height=180/assets/images/winter.jpg 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=320,height=240/assets/images/winter.jpg 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=480,height=360/assets/images/winter.jpg 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=720,height=540/assets/images/winter.jpg 720w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,fit=cover,width=1200,height=900/assets/images/winter.jpg 1200w" sizes="auto, (min-width: 540px) min(50vw, 640px), 100vw" loading="lazy" decoding="async" itemprop="image"></ui-media>
+				<ui-content content="plc(cs)">
+					<small data-part="eyebrow">Question 6 of 6</small>
+					<h3 data-part="headline">Planet Earth quiz</h3>
+					<fieldset itemprop="hasPart" itemscope itemtype="https://schema.org/Question">
+					<legend itemprop="text">How much of all water is fresh water?</legend><meta itemprop="eduQuestionType" content="Multiple choice">
+					<ul data-part="options" aria-live="polite"><li itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><meta itemprop="position" content="1">
+						<label><input type="radio" class="--check" name="quiz-planet-earth-quiz-q6" required data-right> <span itemprop="text">About 3 per cent</span></label> <ui-chip data-verdict="correct" theme="green-100">Correct</ui-chip>
+					<span itemprop="answerExplanation" itemscope itemtype="https://schema.org/Comment" hidden><meta itemprop="text" content="Only about 3 per cent, and most of that is ice."></span></li><li itemprop="suggestedAnswer" itemscope itemtype="https://schema.org/Answer"><meta itemprop="position" content="2">
+						<label><input type="radio" class="--check" name="quiz-planet-earth-quiz-q6"> <span itemprop="text">About 25 per cent</span></label> <ui-chip data-verdict="wrong" theme="red-200">Wrong</ui-chip>
+					</li><li itemprop="suggestedAnswer" itemscope itemtype="https://schema.org/Answer"><meta itemprop="position" content="3">
+						<label><input type="radio" class="--check" name="quiz-planet-earth-quiz-q6"> <span itemprop="text">About 50 per cent</span></label> <ui-chip data-verdict="wrong" theme="red-200">Wrong</ui-chip>
+					</li></ul><div data-part="quiz-result" aria-live="polite"><p>Only about <b>3 per cent</b>, and most of that is ice.</p></div>
+				</fieldset>
+				</ui-content>
+			</cq-box>
+		</ui-card>
+		<ui-card variant="col rds(non)" theme="blue-950 dark" data-quiz="score">
+			<cq-box>
+				<ui-content content="plc(cs)">
+					<small data-part="eyebrow">Your score</small>
+					<h3 data-part="headline">Planet Earth quiz</h3>
+					<p data-part="quiz-score"><b></b> of 6</p><p data-part="summary">Six questions, each answered in its own way. Your score comes at the end.</p>
+					<nav data-part="actions"><button class="ui-button" type="reset">Try again</button> <a class="ui-button" href="/ui/card/demo/schema.html">All card types</a></nav>
+				</ui-content>
+			</cq-box>
+		</ui-card>
+		</lay-out></form>
+	</section>
+	<!-- /earth-quiz -->
+
+	<h2>The gate, a free deck and one card</h2>
 	<p>Three takes on the <a href="schema.html#schema-quiz-mc">schema.org Quiz card</a>: first the gated carousel, then the same carousel with free navigation (all three dots and both arrows live from the start — no <code>required</code>, no gate rule), then the original three-fieldset card, unchanged, for comparison. The carousel: one <code>&lt;ui-card&gt;</code> per <code>Question</code> — a <code>&lt;ui-media&gt;</code> plus a <code>&lt;ui-content&gt;</code> holding that question's <code>&lt;fieldset&gt;</code> — inside a <code>&lt;lay-out overflow media="nav(end) arw(drk)"&gt;</code> scroller — <code>nav(end)</code> puts the dots + arrows <em>inside</em> the content column after the fieldset, repeating the column's <code>padding-block-end</code> above and below the row, and <code>arw(drk)</code> fills the arrow discs; <code>content="wid(2xl)"</code> lifts the prose measure so each fieldset spans the card.</p>
 	<p>The <strong>next arrow stays disabled until the current question is answered</strong>, with no JavaScript: one radio per group is <code>required</code>, and the scroller's <code>gate</code> token hides every card following an unanswered one (<code>:has(:invalid) ~ *</code>, carousel.css). The scroller then ends at the current question, so the native <code>::scroll-button()</code> is <code>:disabled</code> (dimmed by carousel.css), swiping cannot overshoot, and the marker dots appear one by one as questions unlock. The gate is <em>answered</em>-based, not correctness-based — a wrong pick still advances (its verdict chip tells you so); after the last question the arrow simply stays dimmed. In browsers on the <a href="/ui/carousel/">carousel polyfill</a> (no native <code>::scroll-marker</code>), all three dots render from load and the next button re-checks its disabled state on scroll/resize.</p>
 

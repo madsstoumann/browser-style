@@ -188,19 +188,73 @@ export const QUIZ_FORMATS = {
 /* absent/unknown falls back to the flashcard shape — resolved in ONE place, so the
    deck (DETAILS.quiz) and the flip card (REVEAL_FACES.quiz) cannot disagree */
 const quizFormat = (d) => Object.hasOwn(QUIZ_FORMATS, d?.format) ? d.format : 'flashcard';
+/* how a graded question is answered (cards[].control). Anything else falls back to buttons */
+export const QUIZ_CONTROLS = new Set(['buttons', 'pictures', 'slider', 'dots']);
+const QUIZ_NUMBER = new Set(['slider', 'dots']);
+const quizControl = (card) => QUIZ_CONTROLS.has(card.control) ? card.control : 'buttons';
+/* more than one right option makes checkboxes and an Answer button */
+const quizSeveral = (card) => (card.options || []).filter((option) => option.correct).length > 1;
+const quizInt = (value, fallback) => Number.isFinite(Number(value ?? NaN)) && value !== '' ? Math.round(Number(value)) : fallback;
+/* a number question's scale. Whole numbers: CSS counters print them. Docs: docs/schema.md § Quiz */
+const quizScale = (card) => {
+	const min = quizInt(card.min, 0);
+	const max = Math.max(min + 1, quizInt(card.max, 100));
+	return { min, max, step: Math.max(1, quizInt(card.step, 1)), right: quizInt(card.right, min), near: Math.max(0, quizInt(card.near, 0)), start: quizInt(card.start, min) };
+};
+/* what the CSS grades a question on, on the element that also counts the score: the slide's
+   <ui-card> in a deck, the <fieldset> in a card. Nothing for a plain question with no score.
+   Docs: docs/content.md § Options */
+const quizHost = (card, scored) => {
+	if (QUIZ_NUMBER.has(quizControl(card))) {
+		const { min, max, step, right, near } = quizScale(card);
+		return { 'data-quiz': 'number', style: styleAttr({ '--ui-quiz-min': min, '--ui-quiz-max': max, '--ui-quiz-step': step, '--ui-quiz-right': right, '--ui-quiz-near': near }) };
+	}
+	return quizSeveral(card) ? { 'data-quiz': 'several' } : scored ? { 'data-quiz': 'one' } : {};
+};
+const QUIZ_VERDICTS = { correct: '<ui-chip data-verdict="correct" theme="green-100">Correct</ui-chip>', wrong: '<ui-chip data-verdict="wrong" theme="red-200">Wrong</ui-chip>' };
 /* one graded question — the SAME markup for the single-card deck (DETAILS.quiz) and the
    carousel deck (renderQuizCarousel), so the two presentations cannot drift. `required`
-   on the first radio is what the scroller's `gate` token keys on. Docs: docs/schema.md § Quiz */
-const quizQuestion = (card, name, words, required = false) => {
-	const options = (card.options || []).map((option, position) =>
-		`<li${scope(option.correct ? 'acceptedAnswer' : 'suggestedAnswer', 'Answer')}>${meta('position', position + 1)}
-					<label><input type="radio" class="--check" name="${esc(name)}"${required && position === 0 ? ' required' : ''}> <span itemprop="text">${esc(option.text)}</span></label> ${option.correct ? '<ui-chip data-verdict="correct" theme="green-100">Correct</ui-chip>' : '<ui-chip data-verdict="wrong" theme="red-200">Wrong</ui-chip>'}
-				</li>`).join('');
-	return `<fieldset${scope('hasPart', 'Question')}>
-				<legend itemprop="text">${esc(card.question)}</legend>${meta('eduQuestionType', words.question)}
-				${options ? `<ul data-part="options" aria-live="polite">${options}</ul>` : ''}
+   on the first radio, or on the Answer checkbox, is what the scroller's `gate` token keys on.
+   Docs: docs/schema.md § Quiz */
+const quizQuestion = (card, name, { required = false, scored = false, host = {} } = {}) => {
+	const control = quizControl(card);
+	const number = QUIZ_NUMBER.has(control);
+	const several = !number && quizSeveral(card);
+	const why = renderInline(card.answer);
+	const submit = `<label class="ui-button" data-variant="accent" data-part="quiz-submit"><input type="checkbox" data-sr${required ? ' required' : ''}> Answer</label>`;
+	let body = '';
+	let result = '';
+	if (number) {
+		const { min, max, step, right, start } = quizScale(card);
+		const group = min >= 0 && max >= 1e3 && max < 1e6 ? ',' : null;
+		const unit = card.unit ? ` <small>${esc(card.unit)}</small>` : '';
+		body = `<div data-part="quiz-guess">
+					${control === 'dots' ? '<span data-part="quiz-dots" aria-hidden="true"></span>' : ''}<p data-part="stat" aria-hidden="true"><b data-quiz-number="at"${attrs({ 'data-group': group })}></b>${unit}</p>
+					<span data-part="quiz-slider"><input type="range"${attrs({ min: String(min), max: String(max), step: String(step), value: String(start), 'aria-label': `Your answer${card.unit ? `, ${card.unit}` : ''}` })}></span>
+					${submit}
+				</div>`;
+		result = `<div data-part="quiz-result" aria-live="polite"${scope('acceptedAnswer', 'Answer')}>${meta('text', [num(right), card.unit].filter(Boolean).join(' '))}${QUIZ_VERDICTS.correct}${QUIZ_VERDICTS.wrong}<span>Your answer: <b data-quiz-number="guess"${attrs({ 'data-group': group })}></b>${card.unit ? ` ${esc(card.unit)}` : ''}</span>${why ? `<p${scope('answerExplanation', 'Comment')}><span itemprop="text">${why}</span></p>` : ''}</div>`;
+	} else {
+		/* the explanation is read once, under the options; the machine copy sits on the first right answer */
+		const first = (card.options || []).findIndex((option) => option.correct);
+		const options = (card.options || []).map((option, position) => {
+			const input = several ? `<input type="checkbox" class="--check"` : `<input type="radio" class="--check" name="${esc(name)}"${required && position === 0 ? ' required' : ''}`;
+			const picture = control === 'pictures' && option.image ? `<img${attrs({ src: option.image })} alt="${esc(option.imageAlt || '')}" loading="lazy" decoding="async">` : '';
+			return `<li${scope(option.correct ? 'acceptedAnswer' : 'suggestedAnswer', 'Answer')}>${meta('position', position + 1)}
+					<label>${picture}${input}${option.correct && (several || scored) ? ' data-right' : ''}> <span itemprop="text">${esc(option.text)}</span></label> ${option.correct ? QUIZ_VERDICTS.correct : QUIZ_VERDICTS.wrong}
+				${why && position === first ? `<span${scope('answerExplanation', 'Comment')} hidden>${meta('text', plain(card.answer))}</span>` : ''}</li>`;
+		}).join('');
+		body = `${options ? `<ul data-part="options"${control === 'pictures' ? ' data-variant="pictures"' : ''} aria-live="polite">${options}</ul>` : ''}${several ? submit : ''}`;
+		result = several || why ? `<div data-part="quiz-result" aria-live="polite">${several ? QUIZ_VERDICTS.correct + QUIZ_VERDICTS.wrong : ''}${why ? `<p>${why}</p>` : ''}</div>` : '';
+	}
+	return `<fieldset${scope('hasPart', 'Question')}${attrs(host)}>
+				<legend itemprop="text">${esc(card.question)}</legend>${meta('eduQuestionType', number ? 'Open ended' : 'Multiple choice')}
+				${body}${result}
 			</fieldset>`;
 };
+/* the score, counted by CSS from the graded questions before it (content.quiz.css), and Try again */
+const quizScore = (total, links = [], summary = '') => `<p data-part="quiz-score"><b></b> of ${total}</p>${summary}
+				${actionsPart(['<button class="ui-button" type="reset">Try again</button>', ...links])}`;
 
 /* Fallback when a card references no preset (or an unknown one).
    Real presets live in data/card.presets.json — instances of the
@@ -562,6 +616,18 @@ const actionsPart = (links) => {
 		: [...links.slice(0, index), ...links.slice(index + 1), links[index]];
 	return `<nav data-part="actions">${ordered.join(' ')}</nav>`;
 };
+
+/* the card's own CTAs (fields.actions) as buttons */
+const actionLinks = (actions) => (actions || []).map((action) => {
+	const variant = action.style === 'primary' ? ' data-variant="accent"' : '';
+	const label = action.link?.text || '';
+	const aria = action.ariaLabel ? ` aria-label="${esc(action.ariaLabel)}"` : '';
+	const icon = iconAttrs(action.icon, action.iconAt);
+	/* no href ⇒ a real <button>: an anchor without one is not a control */
+	return action.link?.url
+		? `<a class="ui-button"${variant}${aria}${icon} href="${esc(action.link.url)}">${esc(label)}</a>`
+		: `<button class="ui-button" type="button"${variant}${aria}${icon}>${esc(label)}</button>`;
+});
 
 /* map link — `geo:lat,lng` (RFC 5870) is the standards answer and hands off to the
    OS map app on Android/desktop Linux, but iOS Safari and desktop browsers ignore
@@ -1499,16 +1565,7 @@ const buildTail = (fields, type) => {
 		).join('')}</ul>`;
 	}
 	if (fields.actions?.length) {
-		html += actionsPart(fields.actions.map((action) => {
-			const variant = action.style === 'primary' ? ' data-variant="accent"' : '';
-			const label = action.link?.text || '';
-			const aria = action.ariaLabel ? ` aria-label="${esc(action.ariaLabel)}"` : '';
-			const icon = iconAttrs(action.icon, action.iconAt);
-			/* no href ⇒ a real <button>: an anchor without one is not a control */
-			return action.link?.url
-				? `<a class="ui-button"${variant}${aria}${icon} href="${esc(action.link.url)}">${esc(label)}</a>`
-				: `<button class="ui-button" type="button"${variant}${aria}${icon}>${esc(label)}</button>`;
-		}));
+		html += actionsPart(actionLinks(fields.actions));
 	}
 	const eng = fields.engagement;
 	if (eng && Object.keys(eng).length) {
@@ -3080,7 +3137,7 @@ export const DETAILS = {
 		const format = quizFormat(d);
 		const words = QUIZ_FORMATS[format];
 		const graded = format === 'multiple-choice';
-		let html = meta('learningResourceType', words.resource)
+		let html = meta('learningResourceType', words.resource) + meta('inLanguage', d.inLanguage)
 			+ (d.subject ? `<div${scope('educationalAlignment', 'AlignmentObject')} hidden>${meta('alignmentType', 'educationalSubject')}${meta('targetName', d.subject)}</div>` : '');
 		const noun = graded ? 'question' : 'card';
 		const bits = [
@@ -3112,8 +3169,9 @@ export const DETAILS = {
 		   <fieldset> whose <legend> IS the question, so every option is announced under
 		   it; the legend must come first, so eduQuestionType follows it. */
 		const group = `quiz-${slug(plain(fields.headline))}`;
-		cards.forEach((card, index) => { html += quizQuestion(card, `${group}-q${index + 1}`, words); });
-		return html;
+		const questions = cards.map((card, index) => quizQuestion(card, `${group}-q${index + 1}`, { scored: !!d.score, host: quizHost(card, !!d.score) })).join('');
+		/* the score needs one <form> around its questions: Try again is a reset button */
+		return html + (d.score ? `<form data-part="quiz" autocomplete="off">${questions}${quizScore(cards.length)}</form>` : questions);
 	},
 
 	/* OfferCatalog is an ItemList, so itemListElement is the nesting property; the
@@ -3805,29 +3863,47 @@ const renderQuizCarousel = (fields, type, schemaType, preset, cardId) => {
 	const gated = scroller.includes('gate');
 	const group = `quiz-${slug(plain(fields.headline))}`;
 	const heading = preset.headingTag || 'h3';
-	/* a question with its own image gets its own frame; the rest share the quiz media */
+	/* a question with its own media (or image) gets its own frame; the rest share the quiz media */
 	const frameOf = (card) => {
-		if (!card.image) return frame;
+		const media = card.media?.length ? card.media : card.image ? [{ mediaType: 'image', src: card.image, alt: card.imageAlt || '' }] : null;
+		if (!media) return frame;
 		const ownTokens = { media: [] };
-		const own = buildMedia({ ...fields, media: [{ mediaType: 'image', src: card.image, alt: card.imageAlt || '' }] }, type, ownTokens, preset, {}, cardId);
+		const own = buildMedia({ ...fields, media }, type, ownTokens, preset, {}, cardId);
 		return withMedia(own?.html || '', mergeMediaTokens(preset.media, ownTokens.media));
 	};
-	const slides = cards.map((card, index) => `<ui-card${attrs({ variant: preset.variant || 'col', theme: preset.theme || null, style: styleAttr(preset.styles) })}>
+	/* the slide itself carries what its question is graded on: a count made inside a card never leaves it */
+	const slides = cards.map((card, index) => {
+		const { style, ...host } = quizHost(card, !!d.score);
+		return `<ui-card${attrs({ variant: preset.variant || 'col', theme: preset.theme || null, style: [styleAttr(preset.styles), style].filter(Boolean).join('; '), ...host })}>
 		<cq-box>
 			${frameOf(card)}
 			<ui-content${attrs({ content: preset.content || null })}>
 				<small data-part="eyebrow">Question ${index + 1} of ${cards.length}</small>
 				<${heading} data-part="headline">${renderInline(fields.headline)}</${heading}>
-				${quizQuestion(card, `${group}-q${index + 1}`, words, gated)}
+				${quizQuestion(card, `${group}-q${index + 1}`, { required: gated, scored: !!d.score })}
 			</ui-content>
 		</cq-box>
-	</ui-card>`).join('\n\t');
-	return `<section${attrs({ itemscope: true, itemtype: SCHEMA + schemaType })}>
-	${meta('name', plain(fields.headline))}${meta('description', plain(fields.summary))}${meta('learningResourceType', words.resource)}
+	</ui-card>`;
+	});
+	/* it holds text only, so the words that place a picture beside it (off(), md:row) are left out */
+	const scoreVariant = (preset.variant || 'col').split(/\s+/).filter((word) => !/^off\(|:/.test(word)).join(' ') || 'col';
+	/* the last slide: the score, the quiz's summary, its buttons and Try again. No frame */
+	if (d.score) slides.push(`<ui-card${attrs({ variant: scoreVariant, theme: preset.theme || null, style: styleAttr(preset.styles), 'data-quiz': 'score' })}>
+		<cq-box>
+			<ui-content${attrs({ content: preset.content || null })}>
+				<small data-part="eyebrow">Your score</small>
+				<${heading} data-part="headline">${renderInline(fields.headline)}</${heading}>
+				${quizScore(cards.length, actionLinks(fields.actions), fields.summary ? `<p data-part="summary">${renderInline(fields.summary)}</p>` : '')}
+			</ui-content>
+		</cq-box>
+	</ui-card>`);
+	const deck = `<lay-out${attrs({ md: 'columns(1)', overflow: true, media: scroller.join(' '), style: styleAttr(preset.carousel?.styles) })}>
+	${slides.join('\n\t')}
+	</lay-out>`;
+	return `<section${attrs({ itemscope: true, itemtype: SCHEMA + schemaType, lang: d.inLanguage || null })}>
+	${meta('name', plain(fields.headline))}${meta('description', plain(fields.summary))}${meta('learningResourceType', words.resource)}${meta('inLanguage', d.inLanguage)}
 	${d.subject ? `<div${scope('about', 'Thing')} hidden>${meta('name', d.subject)}</div><div${scope('educationalAlignment', 'AlignmentObject')} hidden>${meta('alignmentType', 'educationalSubject')}${meta('targetName', d.subject)}</div>` : ''}
-	<lay-out${attrs({ md: 'columns(1)', overflow: true, media: scroller.join(' '), style: styleAttr(preset.carousel?.styles) })}>
-	${slides}
-	</lay-out>
+	${d.score ? `<form data-part="quiz" autocomplete="off">${deck}</form>` : deck}
 </section>`;
 };
 
@@ -3894,6 +3970,7 @@ function renderCardHtml(ucf, presets = {}, cards = {}) {
 		theme: preset.theme || null,
 		media: lightboxHostMedia(fields, mediaTokens),
 		style: styleAttr(preset.styles),
+		lang: type === 'quiz' ? fields.details?.inLanguage || null : null,
 		itemscope: true,
 		itemtype
 	})}>${TYPE_CHIP && !media?.html ? `

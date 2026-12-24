@@ -1,0 +1,151 @@
+{
+  "$schema": "../../../cms/baseline/models/card.schema.json",
+  "id": "earth-quiz-1",
+  "model": "card",
+  "meta": {
+    "createdAt": "2026-12-24T10:00:00Z",
+    "updatedAt": "2026-12-24T10:00:00Z",
+    "locale": "en-US",
+    "status": "published",
+    "folder": "Cards/Learning"
+  },
+  "fields": {
+    "internalName": "Demo — Earth quiz (every control, with a score)",
+    "schemaType": "quiz",
+    "preset": {
+      "$ref": "card-preset/quiz-steps"
+    },
+    "eyebrow": "Quiz",
+    "headline": "Planet Earth quiz",
+    "summary": "Six questions, each answered in its own way. Your score comes at the end.",
+    "media": [
+      {
+        "mediaType": "image",
+        "src": "/assets/images/world.png",
+        "alt": "A blue world map with lines between the continents"
+      }
+    ],
+    "details": {
+      "format": "multiple-choice",
+      "subject": "Geography",
+      "inLanguage": "en",
+      "score": true,
+      "cards": [
+        {
+          "question": "When are the days longest?",
+          "control": "pictures",
+          "image": "/assets/images/hammershus.png",
+          "imageAlt": "A castle ruin on a cliff above the sea, in sunlight",
+          "answer": "In <b>summer</b>, when your half of the Earth leans towards the sun.",
+          "options": [
+            {
+              "text": "Spring",
+              "image": "/assets/images/spring.jpg"
+            },
+            {
+              "text": "Summer",
+              "image": "/assets/images/summer.jpg",
+              "correct": true
+            },
+            {
+              "text": "Autumn",
+              "image": "/assets/images/autumn.jpg"
+            },
+            {
+              "text": "Winter",
+              "image": "/assets/images/winter.jpg"
+            }
+          ]
+        },
+        {
+          "question": "How much of the Earth is covered by water?",
+          "control": "dots",
+          "image": "/assets/images/artwork-north-shore.png",
+          "imageAlt": "A painting of a green coast and the sea at sunset",
+          "right": 71,
+          "near": 5,
+          "min": 0,
+          "max": 100,
+          "start": 25,
+          "unit": "of 100",
+          "answer": "About <b>71 per cent</b>, nearly all of it sea."
+        },
+        {
+          "question": "How long does sunlight take to reach us?",
+          "control": "slider",
+          "image": "/assets/images/hubble.png",
+          "imageAlt": "A pink and blue nebula among stars",
+          "right": 8,
+          "near": 1,
+          "min": 0,
+          "max": 30,
+          "start": 15,
+          "unit": "minutes",
+          "answer": "A little over <b>8 minutes</b>, across 150 million kilometres."
+        },
+        {
+          "question": "How far is it around the equator?",
+          "control": "slider",
+          "image": "/assets/images/world.png",
+          "imageAlt": "A blue world map with lines between the continents",
+          "right": 40000,
+          "near": 5000,
+          "min": 0,
+          "max": 100000,
+          "step": 500,
+          "start": 10000,
+          "unit": "km",
+          "answer": "About <b>40,000 km</b>."
+        },
+        {
+          "question": "Which oceans touch Africa? There is more than one.",
+          "image": "/assets/images/elephants.png",
+          "imageAlt": "Elephants wading through a river at sunset",
+          "answer": "The <b>Atlantic</b> to the west and the <b>Indian Ocean</b> to the east.",
+          "options": [
+            {
+              "text": "The Atlantic Ocean",
+              "correct": true
+            },
+            {
+              "text": "The Pacific Ocean"
+            },
+            {
+              "text": "The Indian Ocean",
+              "correct": true
+            },
+            {
+              "text": "The Arctic Ocean"
+            }
+          ]
+        },
+        {
+          "question": "How much of all water is fresh water?",
+          "image": "/assets/images/winter.jpg",
+          "imageAlt": "Grass covered in frost",
+          "answer": "Only about <b>3 per cent</b>, and most of that is ice.",
+          "options": [
+            {
+              "text": "About 3 per cent",
+              "correct": true
+            },
+            {
+              "text": "About 25 per cent"
+            },
+            {
+              "text": "About 50 per cent"
+            }
+          ]
+        }
+      ]
+    },
+    "actions": [
+      {
+        "link": {
+          "text": "All card types",
+          "url": "/ui/card/demo/schema.html"
+        }
+      }
+    ]
+  }
+}

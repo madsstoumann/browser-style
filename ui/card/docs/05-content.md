@@ -202,6 +202,11 @@ option, and then only the chosen option shows its verdict, all in CSS. See the
 [Sport section](https://v4.browser.style/ui/card/demo/schema.html#schema-sport-quiz) and
 [content.md § Options](content.md#options--quiz-grading-is-css-only).
 
+A question can also be answered by picking a picture, by dragging a slider, or by several right options, and a quiz
+can explain each answer and end with a score. All of it is CSS too:
+[every kind of question](https://v4.browser.style/ui/card/demo/schema.quiz.html#earth-quiz) and
+[how it works](content.md#quiz-questions-number-answers-and-the-score).
+
 ## Four type groups
 
 The parts belong to four groups, and one token styles a whole group:

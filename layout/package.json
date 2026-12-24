@@ -82,8 +82,8 @@
   "homepage": "https://browser.style/layout",
   "peerDependencies": {
     "@browser.style/base": "^2.0.0-next.1",
-    "@browser.style/carousel": "^1.1.0-next.2",
-    "@browser.style/card": "^4.0.0-next.9"
+    "@browser.style/carousel": "^1.1.0-next.3",
+    "@browser.style/card": "^4.0.0-next.10"
   },
   "peerDependenciesMeta": {
     "@browser.style/carousel": {
