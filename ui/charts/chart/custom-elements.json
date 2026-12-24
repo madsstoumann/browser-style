@@ -8,29 +8,9 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "",
+          "description": "Writes a table from JSON into its light DOM; ui-data-chart.css draws it",
           "name": "DataChart",
           "members": [
-            {
-              "kind": "field",
-              "name": "#dataset",
-              "privacy": "private"
-            },
-            {
-              "kind": "field",
-              "name": "#root",
-              "privacy": "private"
-            },
-            {
-              "kind": "field",
-              "name": "#resizeObserver",
-              "privacy": "private"
-            },
-            {
-              "kind": "method",
-              "name": "#isAdvancedAttrSupported",
-              "privacy": "private"
-            },
             {
               "kind": "field",
               "name": "dataset"
@@ -57,11 +37,6 @@
             {
               "kind": "method",
               "name": "render"
-            },
-            {
-              "kind": "method",
-              "name": "#applyAdvancedAttrPolyfill",
-              "privacy": "private"
             }
           ],
           "attributes": [
@@ -80,6 +55,14 @@
         {
           "kind": "custom-element-definition",
           "name": "data-chart",
+          "declaration": {
+            "name": "DataChart",
+            "module": "index.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "DataChart",
           "declaration": {
             "name": "DataChart",
             "module": "index.js"

@@ -2,6 +2,8 @@
 	--data-chart-y-axis-w: 3rem;
 }
 .custom {
+	color: #262626;
+	color-scheme: light;
 	--c1: linear-gradient(180deg, hsla(220, 100%, 92%, .95), hsla(220, 100%, 85%, .85));
 	--c2: linear-gradient(180deg, hsla(220, 80%, 85%, .95), hsla(220, 80%, 75%, .85));
 	--c3: linear-gradient(180deg, hsla(240, 80%, 90%, .95), hsla(240, 80%, 80%, .85));

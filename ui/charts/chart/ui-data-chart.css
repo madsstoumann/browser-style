@@ -1,0 +1,405 @@
+/**
+ * ui-data-chart — <data-chart> around a <table>: columns, bars, lines and circles in CSS alone. Docs: readme.md
+ * @version 2.0.0
+ * @date 2026-12-24
+ * @author Mads Stoumann
+ */
+@layer bs-component {
+	:where(data-chart) {
+		--data-chart-bar-bdrs: clamp(0.125rem, -0.35rem + 1cqi, 0.33rem);
+		--data-chart-bar-c: currentColor;
+		--data-chart-bdw: 1px;
+		--data-chart-bds: solid;
+		--data-chart-bdc: light-dark(#CCC, #666);
+		--data-chart-nolabel-bdw: 1px;
+		--data-chart-nolabel-bds: solid;
+		--data-chart-nolabel-bdc: light-dark(#EBEBEB, #444);
+
+		--data-chart-caption-h: 1.5rem;
+		--data-chart-label-h: 20px;
+		--data-chart-label-w: 5rem;
+		--data-chart-mih: 275px;
+		--data-chart-value-w: 0px;
+		--data-chart-y-axis-w: 1.5rem;
+
+		--c1: light-dark(hsla(210, 60%, 60%, .75), hsla(210, 50%, 42%, .75));
+		--c2: light-dark(hsla(170, 45%, 55%, .75), hsla(170, 45%, 30%, .75));
+		--c3: light-dark(hsla(100, 40%, 55%, .75), hsla(100, 35%, 31%, .75));
+		--c4: light-dark(hsla(60, 40%, 60%, .75), hsla(60, 40%, 28%, .75));
+		--c5: light-dark(hsla(35, 50%, 65%, .75), hsla(35, 50%, 34%, .75));
+		--c6: light-dark(hsla(15, 55%, 60%, .75), hsla(15, 50%, 42%, .75));
+		--c7: light-dark(hsla(350, 50%, 60%, .75), hsla(350, 45%, 46%, .75));
+		--c8: light-dark(hsla(280, 40%, 60%, .75), hsla(280, 35%, 48%, .75));
+		--c9: light-dark(hsla(240, 50%, 60%, .75), hsla(240, 45%, 55%, .75));
+		--c10: light-dark(hsla(200, 30%, 65%, .75), hsla(200, 25%, 38%, .75));
+
+		background: var(--data-chart-bg, #FFF0);
+		border-radius: var(--data-chart-bdrs, .5rem);
+		box-sizing: border-box;
+		container-type: inline-size;
+		display: block;
+		font-family: var(--data-chart-ff, ui-sans-serif, system-ui);
+		padding: var(--data-chart-p, 0);
+
+		& * { box-sizing: border-box; }
+
+		/* a page's own table styles stop here */
+		& :is(table, caption, thead, tbody, tr, th, td) { background: none; border: 0; font-style: normal; line-height: normal; margin: 0; padding: 0; }
+
+		& table {
+			display: grid;
+			grid-template-rows: var(--_gtr, var(--data-chart-caption-h) 1fr);
+			inline-size: 100%;
+			min-block-size: var(--data-chart-mih);
+		}
+
+		& caption {
+			display: none;
+			font-size: var(--data-chart-caption-fs, 11px);
+			font-weight: var(--data-chart-caption-fw, 500);
+			grid-area: 1 / 1 / 2 / 2;
+			text-wrap: nowrap;
+		}
+
+		& tbody {
+			container-type: size;
+			display: grid;
+			gap: var(--data-chart-bar-gap, .25rem);
+			grid-area: 2 / 1 / 4 / 2;
+			grid-template-columns: repeat(auto-fit, minmax(var(--data-chart-bar-miw, 1.25cqi), 1fr));
+		}
+
+		& tbody tr {
+			--_c: 1;
+			align-content: end;
+			align-items: end;
+			display: grid;
+			grid-template-columns: minmax(0, 1fr);
+			&:has(> td:nth-child(3)) { --_c: 2; }
+			&:has(> td:nth-child(4)) { --_c: 3; }
+			&:has(> td:nth-child(5)) { --_c: 4; }
+			&:has(> td:nth-child(6)) { --_c: 5; }
+			&:has(> td:nth-child(7)) { --_c: 6; }
+			&:has(> td:nth-child(8)) { --_c: 7; }
+			&:has(> td:nth-child(9)) { --_c: 8; }
+		}
+
+		& tbody td {
+			--_share: calc((var(--v) - var(--min, 0)) / (var(--max, 100) - var(--min, 0)));
+			background: var(--data-chart-bar-bg, var(--_bg, light-dark(hsla(210, 100%, 70%, .8), hsla(210, 60%, 60%, .8))));
+			block-size: calc(var(--_share) * 100cqb);
+			color: #0000;
+			font-size: var(--data-chart-bar-fs, clamp(0.5625rem, 0.45rem + .5cqi, 0.75rem));
+			font-weight: var(--data-chart-bar-fw, 400);
+			padding: var(--data-chart-bar-p, .75ch 0 0 0);
+			position: relative;
+			text-align: center;
+			&:first-of-type { border-radius: var(--data-chart-bar-bdrs) var(--data-chart-bar-bdrs) 0 0; }
+		}
+
+		& tbody th {
+			height: var(--data-chart-label-h);
+			border-block-start: var(--data-chart-x-axis-bdw, 0px) var(--data-chart-x-axis-bds, solid) var(--data-chart-x-axis-bdc, hsla(0, 0%, 41%, .95));
+			color: var(--data-chart-x-axis-c, light-dark(#444, #EEE));
+			display: none;
+			font-size: var(--data-chart-x-axis-fs, clamp(0.5625rem, 0.4rem + .5cqi, 0.6875rem));
+			font-weight: var(--data-chart-x-axis-fw, 400);
+			grid-row: 2;
+			padding: var(--data-chart-x-axis-p, 0);
+			place-content: center;
+			text-align: center;
+			white-space: var(--data-chart-x-axis-ws, nowrap);
+		}
+
+		/* in the page for a reader, not drawn */
+		& tbody :is(th, td)[data-quiet][data-quiet] { color: #0000; }
+
+		& thead {
+			align-items: end;
+			color: #0000;
+			display: none;
+			grid-area: 1 / 1 / 3 / 2;
+			grid-template-rows: var(--data-chart-caption-h) repeat(auto-fit, minmax(1rem, 1fr));
+			& tr { display: contents; }
+			& th {
+				font-size: var(--data-chart-y-axis-fs, 10px);
+				font-weight: var(--data-chart-y-axis-fw, 300);
+				text-align: start;
+			}
+		}
+
+		& > ul {
+			all: unset;
+			display: flex;
+			flex-wrap: wrap;
+			font-size: var(--data-chart-legend-fs, small);
+			gap: var(--data-chart-legend-gap, .25rem 1rem);
+			justify-content: var(--data-chart-legend-jc, center);
+			list-style-type: none;
+			margin-block: var(--data-chart-legend-m, 1rem 0);
+			& li {
+				align-items: center;
+				display: flex;
+				gap: var(--data-chart-legend-item-gap, 0.5rem);
+				margin: 0;
+				&::before {
+					background: var(--_bg, #0000);
+					block-size: var(--data-chart-legend-item-h, 1rem);
+					border-radius: var(--data-chart-legend-item-bdrs, 0);
+					content: '';
+					flex: none;
+					inline-size: var(--data-chart-legend-item-w, 1.5rem);
+				}
+			}
+		}
+
+		/* === Colors: one per row, or one per column of the table (groups, stacked) === */
+
+		& > ul li:nth-child(10n+1), &:not([options*="groups"], [options*="stacked"]) tbody tr:nth-of-type(10n+1) td, &:is([options*="groups"], [options*="stacked"]) tbody td:nth-of-type(10n+1) { --_bg: var(--c1); }
+		& > ul li:nth-child(10n+2), &:not([options*="groups"], [options*="stacked"]) tbody tr:nth-of-type(10n+2) td, &:is([options*="groups"], [options*="stacked"]) tbody td:nth-of-type(10n+2) { --_bg: var(--c2); }
+		& > ul li:nth-child(10n+3), &:not([options*="groups"], [options*="stacked"]) tbody tr:nth-of-type(10n+3) td, &:is([options*="groups"], [options*="stacked"]) tbody td:nth-of-type(10n+3) { --_bg: var(--c3); }
+		& > ul li:nth-child(10n+4), &:not([options*="groups"], [options*="stacked"]) tbody tr:nth-of-type(10n+4) td, &:is([options*="groups"], [options*="stacked"]) tbody td:nth-of-type(10n+4) { --_bg: var(--c4); }
+		& > ul li:nth-child(10n+5), &:not([options*="groups"], [options*="stacked"]) tbody tr:nth-of-type(10n+5) td, &:is([options*="groups"], [options*="stacked"]) tbody td:nth-of-type(10n+5) { --_bg: var(--c5); }
+		& > ul li:nth-child(10n+6), &:not([options*="groups"], [options*="stacked"]) tbody tr:nth-of-type(10n+6) td, &:is([options*="groups"], [options*="stacked"]) tbody td:nth-of-type(10n+6) { --_bg: var(--c6); }
+		& > ul li:nth-child(10n+7), &:not([options*="groups"], [options*="stacked"]) tbody tr:nth-of-type(10n+7) td, &:is([options*="groups"], [options*="stacked"]) tbody td:nth-of-type(10n+7) { --_bg: var(--c7); }
+		& > ul li:nth-child(10n+8), &:not([options*="groups"], [options*="stacked"]) tbody tr:nth-of-type(10n+8) td, &:is([options*="groups"], [options*="stacked"]) tbody td:nth-of-type(10n+8) { --_bg: var(--c8); }
+		& > ul li:nth-child(10n+9), &:not([options*="groups"], [options*="stacked"]) tbody tr:nth-of-type(10n+9) td, &:is([options*="groups"], [options*="stacked"]) tbody td:nth-of-type(10n+9) { --_bg: var(--c9); }
+		& > ul li:nth-child(10n+0), &:not([options*="groups"], [options*="stacked"]) tbody tr:nth-of-type(10n+0) td, &:is([options*="groups"], [options*="stacked"]) tbody td:nth-of-type(10n+0) { --_bg: var(--c10); }
+
+		/* === Options === */
+
+		&[options*="caption"] caption { display: block; }
+		&[options~="caption-end"] caption { text-align: end; }
+		&[options~="caption-start"] caption { text-align: start; }
+
+		&[options*="value-labels"] tbody td { color: var(--data-chart-bar-c); }
+		&[options~="value-labels-center"] tbody td { align-content: center; }
+		&[options~="value-labels-end"] tbody td { align-content: end; }
+		&[options~="value-labels-out"] tbody td { padding: 0; white-space: nowrap; &:not([data-quiet]) { z-index: 1; } }
+
+		&[options~="x-grid"] {
+			--_line: var(--data-chart-nolabel-bdw) var(--data-chart-nolabel-bds) var(--data-chart-nolabel-bdc);
+			--data-chart-bar-gap: 0;
+			& tbody tr { border-block-end: var(--_line); border-inline-end: var(--_line); }
+			& tbody tr:first-of-type { border-inline-start: var(--_line); }
+		}
+
+		&[options*="x-labels"] {
+			--_gtr: var(--data-chart-caption-h) 1fr var(--data-chart-label-h);
+			& tbody td { block-size: calc(var(--_share) * (100cqb - var(--data-chart-label-h))); }
+			& tbody th { display: grid; }
+		}
+
+		&[options~="x-labels-vertical"]:not([type="bar"]) {
+			--data-chart-label-h: var(--data-chart-label-h-vertical, 5rem);
+			--data-chart-mih: var(--data-chart-mih-vertical, 350px);
+			& tbody th {
+				--data-chart-x-axis-p: 2ch 0 0 0;
+				place-content: center start;
+				text-orientation: mixed;
+				writing-mode: vertical-rl;
+			}
+		}
+
+		&[options~="y-grid"] thead {
+			display: grid;
+			& th { border-block-end: var(--data-chart-bdw) var(--data-chart-bds) var(--data-chart-bdc); }
+			& th:empty { border-block-end: var(--data-chart-nolabel-bdw) var(--data-chart-nolabel-bds) var(--data-chart-nolabel-bdc); }
+		}
+
+		&[options*="y-labels"] {
+			& tbody { padding-inline: var(--data-chart-y-axis-w) 0; }
+			& thead { color: var(--data-chart-y-axis-c, light-dark(#696969, #EEE)); display: grid; }
+		}
+		&[options~="y-labels-end"] {
+			& tbody { padding-inline: 0 var(--data-chart-y-axis-w); }
+			& thead th { text-align: end; }
+		}
+
+		/* === Types === */
+
+		/* -- Column -- */
+		&[type="column"] {
+			&[options~="value-labels-out"] tbody td { align-items: end; display: grid; grid-template-rows: 0; justify-content: center; }
+			&[options~="groups"] {
+				--data-chart-bar-bdrs: 0;
+				& tbody th { grid-column: 1 / -1; }
+				& tbody tr { grid-template-columns: repeat(var(--_c, 1), minmax(0, 1fr)); }
+			}
+			&[options~="stacked"] tbody {
+				& tr { align-items: stretch; display: flex; flex-direction: column; justify-content: end; }
+				& th { order: 1; }
+			}
+		}
+
+		/* -- Bar / Poll -- */
+		&:is([type="bar"], [type="poll"]) {
+			--data-chart-bar-p: 0.5ch 1ch;
+			& table { min-block-size: unset; }
+			& thead { display: none; }
+			& tbody { container-type: inline-size; grid-template-columns: minmax(0, 1fr); padding-inline: 0; }
+			& tbody td { block-size: auto; border-radius: 0; text-align: end; }
+			& tbody th {
+				--data-chart-x-axis-bdw: 0;
+				grid-row: auto;
+				height: auto;
+				line-height: 1.2;
+				padding-inline: var(--data-chart-bar-label-pi, 1ch);
+				place-content: unset;
+				text-align: end;
+				white-space: normal;
+			}
+		}
+		&[type="bar"] {
+			& tbody tr { align-items: center; grid-template-columns: var(--data-chart-label-w) minmax(0, 1fr); }
+			& tbody th { grid-row: 1 / span var(--_c, 1); }
+			& tbody td { grid-column: 2; inline-size: calc(var(--_share) * (100cqi - var(--data-chart-label-w) - var(--data-chart-value-w))); }
+			&[options~="value-labels-out"] {
+				--data-chart-value-w: 5ch;
+				& tbody td { text-align: start; text-indent: calc(100% + .75ch); }
+			}
+			&[options~="stacked"] tbody {
+				& tr { display: flex; }
+				& th { flex: none; inline-size: var(--data-chart-label-w); }
+			}
+		}
+
+		/* -- Stacked: the parts of one column or bar -- */
+		&[options~="stacked"] tbody td { border-radius: 0; display: grid; flex: none; padding: 0; place-content: center; }
+
+		/* -- Line / Area: the point stands over its label; --pv and --nv are the values before and after -- */
+		&:is([type="line"], [type="area"]) {
+			& tbody { --data-chart-bar-gap: 0; }
+			& tbody th { grid-area: 2 / 1; }
+			& tbody td {
+				--_h: calc(100cqb - var(--data-chart-label-h));
+				--_y: calc(1 - var(--_share));
+				--_py: calc(1 - (var(--pv, var(--v)) - var(--min, 0)) / (var(--max, 100) - var(--min, 0)));
+				--_ny: calc(1 - (var(--nv, var(--v)) - var(--min, 0)) / (var(--max, 100) - var(--min, 0)));
+				--_l: calc((var(--_py) + var(--_y)) * 50%);
+				--_m: calc(var(--_y) * 100%);
+				--_r: calc((var(--_y) + var(--_ny)) * 50%);
+				block-size: var(--_h);
+				border-radius: 0;
+				font-size: 0;
+				grid-area: 1 / 1;
+				margin-inline-end: -.5px;
+			}
+		}
+		&[type="area"] tbody td {
+			clip-path: polygon(0% 100%, 0% var(--_l), 50% var(--_m), 100% var(--_r), 100% 100%);
+		}
+		/* a steep line is as thick as a flat one, its two halves meet in a mitre, cut where it points. --n: the number of rows */
+		&[type="line"] tbody td {
+			--_w: calc(100cqi / var(--n, 12));
+			--_t: calc(var(--data-chart-line-h, 3px) / 2);
+			--_al: atan2((var(--_y) - var(--_py)) * var(--_h), var(--_w));
+			--_ar: atan2((var(--_ny) - var(--_y)) * var(--_h), var(--_w));
+			--_tl: calc(var(--_t) / cos(var(--_al)));
+			--_tr: calc(var(--_t) / cos(var(--_ar)));
+			--_bend: calc(tan(var(--_al)) - tan(var(--_ar)) + .0001);
+			--_dx: calc((var(--_tl) - var(--_tr)) / var(--_bend));
+			--_dy: calc(var(--_tl) - tan(var(--_al)) * var(--_dx));
+			--_peak: clamp(0, var(--_bend) * -1000, 1);
+			--_cut: min(var(--_dy), var(--_t) * 3);
+			--_up: calc(var(--_peak) * var(--_cut) + (1 - var(--_peak)) * var(--_dy));
+			--_down: calc(var(--_peak) * var(--_dy) + (1 - var(--_peak)) * var(--_cut));
+			clip-path: polygon(
+				0% calc(var(--_l) - var(--_tl)), calc(50% + var(--_dx)) calc(var(--_m) - var(--_up)), 100% calc(var(--_r) - var(--_tr)),
+				100% calc(var(--_r) + var(--_tr)), calc(50% - var(--_dx)) calc(var(--_m) + var(--_down)), 0% calc(var(--_l) + var(--_tl)));
+		}
+
+		/* -- Candlestick -- */
+		&[type="candlestick"] tbody td {
+			--_range: calc(var(--max, 100) - var(--min, 0));
+			--_share: calc((var(--high) - var(--min, 0)) / var(--_range));
+			--data-chart-bar-bg: #0000;
+			--data-chart-bar-p: 0;
+			&::before {
+				background: var(--data-chart-candlestick-wick, #666);
+				block-size: calc((var(--high) - var(--low)) / (var(--high) - var(--min, 0)) * 100%);
+				content: '';
+				inline-size: var(--data-chart-candlestick-wick-w, 1px);
+				inset-block-start: 0;
+				inset-inline-start: 50%;
+				position: absolute;
+			}
+			&::after {
+				background: var(--data-chart-candlestick-up, #22c55e);
+				block-size: calc(abs(var(--close) - var(--open)) / (var(--high) - var(--min, 0)) * 100%);
+				content: '';
+				inline-size: 80%;
+				inset-block-start: calc((var(--high) - max(var(--open), var(--close))) / (var(--high) - var(--min, 0)) * 100%);
+				inset-inline-start: 10%;
+				position: absolute;
+			}
+			&[data-direction="down"]::after { background: var(--data-chart-candlestick-down, #ef4444); }
+		}
+
+		/* -- Donut / Pie -- */
+		&:is([type="donut"], [type="pie"]) {
+			& table { min-block-size: unset; }
+			& :is(thead, tbody th) { display: none; }
+			& tbody { aspect-ratio: 1; border-radius: 50%; padding: 0; }
+			& tbody tr { display: contents; }
+			& tbody td {
+				--_start: calc(var(--av) / var(--total) * 360deg);
+				--_end: calc(var(--v) / var(--total) * 360deg);
+				background: conic-gradient(from var(--_start), var(--_bg) 0 var(--_end), #0000 var(--_end) 360deg);
+				block-size: 100cqb;
+				border-radius: 50%;
+				color: #0000;
+				grid-area: 1 / 1 / 2 / 2;
+				inline-size: 100cqi;
+				padding: 0;
+			}
+		}
+		&[type="donut"] tbody { mask: radial-gradient(circle, #0000 40%, #000 40%); }
+
+		/* -- Poll -- */
+		&[type="poll"] tbody {
+			margin-block-end: var(--data-chart-poll-row-gap, 1ch);
+			row-gap: var(--data-chart-poll-row-gap, 1ch);
+			& td {
+				background: var(--data-chart-poll-bg, light-dark(#EEE, #333));
+				&::before {
+					background: var(--_bg);
+					content: '';
+					inline-size: calc(var(--_share) * 100%);
+					inset-block: 0;
+					inset-inline-start: 0;
+					position: absolute;
+				}
+			}
+			& th { font-weight: var(--data-chart-poll-fw, 600); padding: 0; text-align: start; }
+		}
+	}
+
+	/* === items-xs and items-sm: how many rows a narrow chart shows === */
+
+	@container (max-width: 400px) {
+		data-chart:not([type="bar"], [type="poll"], [type="pie"], [type="donut"]) tbody {
+			:is([items-xs="1"]) & tr:nth-of-type(n+2),
+			:is([items-xs="2"]) & tr:nth-of-type(n+3),
+			:is([items-xs="3"]) & tr:nth-of-type(n+4),
+			:is([items-xs="4"]) & tr:nth-of-type(n+5),
+			:is([items-xs="5"]) & tr:nth-of-type(n+6),
+			:is([items-xs="6"]) & tr:nth-of-type(n+7),
+			:is([items-xs="7"]) & tr:nth-of-type(n+8),
+			:is([items-xs="8"]) & tr:nth-of-type(n+9) { display: none; }
+		}
+	}
+	@container (min-width: 400.01px) and (max-width: 700px) {
+		data-chart:not([type="bar"], [type="poll"], [type="pie"], [type="donut"]) tbody {
+			:is([items-sm="4"]) & tr:nth-of-type(n+5),
+			:is([items-sm="5"]) & tr:nth-of-type(n+6),
+			:is([items-sm="6"]) & tr:nth-of-type(n+7),
+			:is([items-sm="7"]) & tr:nth-of-type(n+8),
+			:is([items-sm="8"]) & tr:nth-of-type(n+9),
+			:is([items-sm="9"]) & tr:nth-of-type(n+10),
+			:is([items-sm="10"]) & tr:nth-of-type(n+11),
+			:is([items-sm="11"]) & tr:nth-of-type(n+12),
+			:is([items-sm="12"]) & tr:nth-of-type(n+13) { display: none; }
+		}
+	}
+}

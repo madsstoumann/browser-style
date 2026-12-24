@@ -1,23 +1,33 @@
 {
   "name": "@browser.style/data-chart",
-  "version": "1.0.0",
-  "description": "Data Chart Component",
+  "version": "2.0.0-next.0",
+  "description": "CSS-first charts: a <table> in <data-chart> drawn as columns, bars, lines, areas, circles, candlesticks or a poll",
   "type": "module",
   "module": "index.js",
+  "style": "index.css",
   "exports": {
     ".": {
-      "import": "./index.js"
-    }
+      "import": "./index.js",
+      "style": "./index.css"
+    },
+    "./style": "./index.css",
+    "./index.css": "./index.css",
+    "./ui-data-chart.css": "./ui-data-chart.css"
   },
   "files": [
-    "index.js"
+    "index.js",
+    "index.css",
+    "ui-data-chart.css"
   ],
   "publishConfig": {
     "access": "public",
-    "registry": "https://registry.npmjs.org/"
+    "registry": "https://registry.npmjs.org/",
+    "tag": "next"
   },
   "keywords": [
     "browser.style",
+    "chart",
+    "css-first",
     "web-components",
     "data-chart"
   ],
@@ -32,5 +42,8 @@
     "url": "https://github.com/madsstoumann/browser-style/issues"
   },
   "homepage": "https://browser.style/ui/charts/chart",
-  "customElements": "custom-elements.json"
+  "customElements": "custom-elements.json",
+  "peerDependencies": {
+    "@browser.style/base": "^2.0.0-next.1"
+  }
 }
