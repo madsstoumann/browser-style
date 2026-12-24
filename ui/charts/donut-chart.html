@@ -9,6 +9,7 @@
 	<meta name="view-transition" content="same-origin">
 	<link rel="stylesheet" href="/ui/base/index.css">
 	<link rel="stylesheet" href="/ui/grid/ui-grid.css">
+	<link rel="stylesheet" href="chart/index.css">
 	<link rel="stylesheet" href="chart/demo/index.css">
 </head>
 <body>
@@ -21,6 +22,21 @@
 		<data-chart type="donut" data="chart/demo/donut.json" class="customs" options="caption"></data-chart>
 		<data-chart type="donut" data="chart/demo/sales.json" options="caption"></data-chart>
 	</div>
+
+	<h2>Donut Chart from a plain table</h2>
+	<p>The page writes the table and the stylesheet draws it. Each cell has its number in <code>--v</code> and the sum of the numbers before it in <code>--av</code>. The sum of all of them is <code>--total</code> on the <code>&lt;tbody&gt;</code>.</p>
+	<data-chart type="donut" options="caption" style="max-inline-size:20rem">
+		<table>
+			<caption>Morning drinks</caption>
+			<tbody style="--total:100">
+				<tr><th scope="row">Coffee</th><td style="--v:45;--av:0">45 %</td></tr>
+				<tr><th scope="row">Tea</th><td style="--v:30;--av:45">30 %</td></tr>
+				<tr><th scope="row">Water</th><td style="--v:15;--av:75">15 %</td></tr>
+				<tr><th scope="row">Juice</th><td style="--v:10;--av:90">10 %</td></tr>
+			</tbody>
+		</table>
+		<ul><li>Coffee</li><li>Tea</li><li>Water</li><li>Juice</li></ul>
+	</data-chart>
 	</main>
 
 	<script type="module" src="chart/index.js"></script>

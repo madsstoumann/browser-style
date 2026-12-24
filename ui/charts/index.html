@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<head>
+	<title>Data Chart Demos</title>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<meta name="color-scheme" content="light dark">
+	<meta name="description" content="Index of the @browser.style/data-chart demo pages: column, bar, line, area, pie, donut, candlestick and poll charts, and the display options.">
+	<meta name="view-transition" content="same-origin">
+	<link rel="stylesheet" href="/ui/base/index.css">
+	<style>
+		.index { margin-block: var(--spacing-lg); }
+		.index > section { break-inside: avoid; margin-block-end: var(--spacing-lg); }
+		.index h2 { font-size: 1rem; letter-spacing: 0.04em; margin: 0 0 0.25rem; text-transform: uppercase; }
+		.index p { color: GrayText; font-size: 0.875rem; margin: 0 0 0.5rem; }
+		.index ol { margin: 0; padding-inline-start: 1.25rem; }
+		.index li { margin-block-end: 0.25rem; }
+		.index small { color: GrayText; }
+		@media (min-width: 45rem) {
+			.index { columns: 2; column-gap: var(--spacing-xl); }
+		}
+		@media (min-width: 70rem) {
+			.index { columns: 3; }
+		}
+	</style>
+</head>
+<body>
+	<main>
+	<h1>Data Chart Demos</h1>
+	<p><code>&lt;data-chart&gt;</code> draws a <code>&lt;table&gt;</code> as a chart, in CSS. Write the table yourself
+	and load <code>index.css</code>, or give the element JSON and let <code>index.js</code> write the table.
+	<a href="chart/readme.md">Read how</a>.</p>
+
+	<div class="index">
+		<section>
+			<h2>Columns and bars</h2>
+			<p>A length for each number, up or across.</p>
+			<ol>
+				<li><a href="column-chart.html">Column Chart</a><br><small>JSON, groups, custom styles, a plain table and stacked columns</small></li>
+				<li><a href="bar-chart.html">Bar Chart</a><br><small>JSON, groups, custom styles, a plain table and stacked bars</small></li>
+				<li><a href="poll-chart.html">Poll Chart</a><br><small>Votes as shares of the total, from JSON and a plain table</small></li>
+			</ol>
+		</section>
+		<section>
+			<h2>Lines and areas</h2>
+			<p>One point per row, joined by <code>clip-path</code>.</p>
+			<ol>
+				<li><a href="line-chart.html">Line Chart</a><br><small>JSON, groups, custom styles and a plain table</small></li>
+				<li><a href="area-chart.html">Area Chart</a><br><small>JSON, groups, custom styles and a plain table</small></li>
+			</ol>
+		</section>
+		<section>
+			<h2>Circles</h2>
+			<p>A slice per row, painted with <code>conic-gradient</code>.</p>
+			<ol>
+				<li><a href="pie-chart.html">Pie Chart</a><br><small>JSON and a plain table with a legend</small></li>
+				<li><a href="donut-chart.html">Donut Chart</a><br><small>JSON and a plain table with a legend</small></li>
+			</ol>
+		</section>
+		<section>
+			<h2>Finance</h2>
+			<p>Open, high, low and close for each row.</p>
+			<ol>
+				<li><a href="candlestick-chart.html">Candlestick Chart</a><br><small>JSON, custom styles and a plain table</small></li>
+			</ol>
+		</section>
+		<section>
+			<h2>Options</h2>
+			<p>What the <code>options</code> attribute adds to any type.</p>
+			<ol>
+				<li><a href="options.html">Display options</a><br><small>Value labels at start, center, end and outside, grid lines, axis labels and quiet names</small></li>
+			</ol>
+		</section>
+		<section>
+			<h2>Package</h2>
+			<p><code>@browser.style/data-chart</code>, in <code>chart/</code>.</p>
+			<ol>
+				<li><a href="chart/readme.md">Readme</a><br><small>Markup, custom properties, JSON format and options</small></li>
+				<li><a href="https://www.npmjs.com/package/@browser.style/data-chart">npm</a><br><small><code>npm install @browser.style/data-chart@next</code></small></li>
+			</ol>
+		</section>
+	</div>
+	</main>
+</body>
+</html>

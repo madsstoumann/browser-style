@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<head>
+	<title>Data Chart Options</title>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<meta name="color-scheme" content="light dark">
+	<meta name="description" content="The display options of <data-chart>: value labels, grid lines, axis labels and quiet names, on plain tables drawn in CSS.">
+	<meta name="view-transition" content="same-origin">
+	<link rel="stylesheet" href="/ui/base/index.css">
+	<link rel="stylesheet" href="chart/index.css">
+	<link rel="stylesheet" href="chart/demo/index.css">
+</head>
+<body>
+	<main>
+	<h1>UI: Components</h1>
+	<p><a href="./">All charts</a></p>
+
+	<h2>Value labels at the start</h2>
+	<p><code>value-labels</code> puts each number at the top of its column.</p>
+	<data-chart type="column" class="demo" options="x-labels value-labels" style="--max:100">
+		<table>
+			<tbody>
+				<tr><th scope="row">Jan</th><td style="--v:38">38</td></tr>
+				<tr><th scope="row">Feb</th><td style="--v:52">52</td></tr>
+				<tr><th scope="row">Mar</th><td style="--v:61">61</td></tr>
+				<tr><th scope="row">Apr</th><td style="--v:47">47</td></tr>
+				<tr><th scope="row">May</th><td style="--v:74">74</td></tr>
+				<tr><th scope="row">Jun</th><td style="--v:88">88</td></tr>
+			</tbody>
+		</table>
+	</data-chart>
+
+	<h2>Value labels in the center</h2>
+	<p><code>value-labels value-labels-center</code></p>
+	<data-chart type="column" class="demo" options="x-labels value-labels value-labels-center" style="--max:100">
+		<table>
+			<tbody>
+				<tr><th scope="row">Jan</th><td style="--v:38">38</td></tr>
+				<tr><th scope="row">Feb</th><td style="--v:52">52</td></tr>
+				<tr><th scope="row">Mar</th><td style="--v:61">61</td></tr>
+				<tr><th scope="row">Apr</th><td style="--v:47">47</td></tr>
+				<tr><th scope="row">May</th><td style="--v:74">74</td></tr>
+				<tr><th scope="row">Jun</th><td style="--v:88">88</td></tr>
+			</tbody>
+		</table>
+	</data-chart>
+
+	<h2>Value labels at the end</h2>
+	<p><code>value-labels value-labels-end</code></p>
+	<data-chart type="column" class="demo" options="x-labels value-labels value-labels-end" style="--max:100">
+		<table>
+			<tbody>
+				<tr><th scope="row">Jan</th><td style="--v:38">38</td></tr>
+				<tr><th scope="row">Feb</th><td style="--v:52">52</td></tr>
+				<tr><th scope="row">Mar</th><td style="--v:61">61</td></tr>
+				<tr><th scope="row">Apr</th><td style="--v:47">47</td></tr>
+				<tr><th scope="row">May</th><td style="--v:74">74</td></tr>
+				<tr><th scope="row">Jun</th><td style="--v:88">88</td></tr>
+			</tbody>
+		</table>
+	</data-chart>
+
+	<h2>Value labels outside</h2>
+	<p><code>value-labels value-labels-out</code> puts each number above its column.</p>
+	<data-chart type="column" class="demo" options="x-labels value-labels value-labels-out" style="--max:100">
+		<table>
+			<tbody>
+				<tr><th scope="row">Jan</th><td style="--v:38">38</td></tr>
+				<tr><th scope="row">Feb</th><td style="--v:52">52</td></tr>
+				<tr><th scope="row">Mar</th><td style="--v:61">61</td></tr>
+				<tr><th scope="row">Apr</th><td style="--v:47">47</td></tr>
+				<tr><th scope="row">May</th><td style="--v:74">74</td></tr>
+				<tr><th scope="row">Jun</th><td style="--v:88">88</td></tr>
+			</tbody>
+		</table>
+	</data-chart>
+
+	<h2>Grid lines</h2>
+	<p><code>x-grid</code> draws a line between the columns, <code>y-grid</code> one for each row of the <code>&lt;thead&gt;</code> y-axis.</p>
+	<data-chart type="column" class="demo" options="x-labels y-labels x-grid y-grid" style="--max:100">
+		<table>
+			<thead aria-hidden="true"><tr><th>100</th></tr><tr><th>75</th></tr><tr><th>50</th></tr><tr><th>25</th></tr><tr><th>0</th></tr></thead>
+			<tbody>
+				<tr><th scope="row">Jan</th><td style="--v:38">38</td></tr>
+				<tr><th scope="row">Feb</th><td style="--v:52">52</td></tr>
+				<tr><th scope="row">Mar</th><td style="--v:61">61</td></tr>
+				<tr><th scope="row">Apr</th><td style="--v:47">47</td></tr>
+				<tr><th scope="row">May</th><td style="--v:74">74</td></tr>
+				<tr><th scope="row">Jun</th><td style="--v:88">88</td></tr>
+			</tbody>
+		</table>
+	</data-chart>
+
+	<h2>Y-axis labels at the end</h2>
+	<p><code>y-labels y-labels-end</code></p>
+	<data-chart type="column" class="demo" options="x-labels y-labels y-labels-end y-grid" style="--max:100">
+		<table>
+			<thead aria-hidden="true"><tr><th>100</th></tr><tr><th>75</th></tr><tr><th>50</th></tr><tr><th>25</th></tr><tr><th>0</th></tr></thead>
+			<tbody>
+				<tr><th scope="row">Jan</th><td style="--v:38">38</td></tr>
+				<tr><th scope="row">Feb</th><td style="--v:52">52</td></tr>
+				<tr><th scope="row">Mar</th><td style="--v:61">61</td></tr>
+				<tr><th scope="row">Apr</th><td style="--v:47">47</td></tr>
+				<tr><th scope="row">May</th><td style="--v:74">74</td></tr>
+				<tr><th scope="row">Jun</th><td style="--v:88">88</td></tr>
+			</tbody>
+		</table>
+	</data-chart>
+
+	<h2>Vertical x-axis labels</h2>
+	<p><code>x-labels-vertical</code></p>
+	<data-chart type="column" class="demo" options="x-labels x-labels-vertical value-labels" style="--max:100">
+		<table>
+			<tbody>
+				<tr><th scope="row">Jan</th><td style="--v:38">38</td></tr>
+				<tr><th scope="row">Feb</th><td style="--v:52">52</td></tr>
+				<tr><th scope="row">Mar</th><td style="--v:61">61</td></tr>
+				<tr><th scope="row">Apr</th><td style="--v:47">47</td></tr>
+				<tr><th scope="row">May</th><td style="--v:74">74</td></tr>
+				<tr><th scope="row">Jun</th><td style="--v:88">88</td></tr>
+			</tbody>
+		</table>
+	</data-chart>
+
+	<h2>Quiet names</h2>
+	<p>Every other name has <code>data-quiet</code>: a screen reader still reads it, and the chart leaves it out. Use it when there is no room for every name.</p>
+	<data-chart type="column" class="demo" options="x-labels value-labels" style="--max:100">
+		<table>
+			<tbody>
+				<tr><th scope="row">Jan</th><td style="--v:38">38</td></tr>
+				<tr><th scope="row" data-quiet>Feb</th><td style="--v:52">52</td></tr>
+				<tr><th scope="row">Mar</th><td style="--v:61">61</td></tr>
+				<tr><th scope="row" data-quiet>Apr</th><td style="--v:47">47</td></tr>
+				<tr><th scope="row">May</th><td style="--v:74">74</td></tr>
+				<tr><th scope="row" data-quiet>Jun</th><td style="--v:88">88</td></tr>
+			</tbody>
+		</table>
+	</data-chart>
+	</main>
+</body>
+</html>
