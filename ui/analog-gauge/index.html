@@ -9,6 +9,7 @@
   <meta name="view-transition" content="same-origin">
 	<link rel="stylesheet" href="/ui/base/index.css">
 	<link rel="stylesheet" href="/ui/grid/ui-grid.css">
+	<link rel="stylesheet" href="/ui/analog-gauge/index.css">
 	<style>
 		.humidity{
 			--analog-gauge-bg: #8CF, #6BF, #46E, #24C var(--analog-gauge-range), #0000 0 var(--analog-gauge-range);
@@ -74,6 +75,18 @@
 		<analog-gauge  value="20" suffix="&deg;" min="-25" max="50" min-label="Cold" max-label="Hot" class="temperature" values="16"></analog-gauge>
 		<analog-gauge value="3.2" label="UV" min="0" max="11" min-label="Low" max-label="Extreme" class="uv"></analog-gauge>
 		<analog-gauge value="35" suffix="%" label="battery remaining" min="0" max="100" min-label="Low" max-label="Full" class="battery" values="0%,20%,40%,60%,80%,100%"></analog-gauge>
+	</div>
+
+	<h2>Without a script</h2>
+	<p><code>&lt;ui-analog-gauge&gt;</code>: the stylesheet alone, with the same custom properties</p>
+
+	<div class="ui-grid --xs-c-1 --md-c-3">
+		<ui-analog-gauge value="1032" min="950" max="1050"><ol data-part="marks"><li>950</li><li>960</li><li>970</li><li>980</li><li>990</li><li>1000</li><li>1010</li><li>1020</li><li>1030</li><li>1040</li><li>1050</li></ol><b data-part="value">1032</b><span data-part="label">hPa</span><small data-part="min">Low</small><small data-part="max">High</small></ui-analog-gauge>
+		<ui-analog-gauge class="download-speed" value="779" min="0" max="1000"><ol data-part="marks"><li>0</li><li>100</li><li>200</li><li>300</li><li>400</li><li>500</li><li>600</li><li>700</li><li>800</li><li>900</li><li>1000</li></ol><b data-part="value">779</b><span data-part="label">mbps</span></ui-analog-gauge>
+		<ui-analog-gauge class="humidity" value="55" min="0" max="100"><ol data-part="marks"><li>Arid</li><li>Dry</li><li>Crisp</li><li>Low</li><li>Fair</li><li>Mild</li><li>Moist</li><li>Damp</li><li>Wet</li><li>Soggy</li></ol><b data-part="value">55%</b><span data-part="label">Humidity</span></ui-analog-gauge>
+		<ui-analog-gauge class="temperature" value="20" min="-25" max="50"><ol data-part="marks"><li>-25</li><li>-20</li><li>-15</li><li>-10</li><li>-5</li><li>0</li><li>5</li><li>10</li><li>15</li><li>20</li><li>25</li><li>30</li><li>35</li><li>40</li><li>45</li><li>50</li></ol><b data-part="value">20&deg;</b><small data-part="min">Cold</small><small data-part="max">Hot</small></ui-analog-gauge>
+		<ui-analog-gauge class="uv" value="3.2" min="0" max="11"><b data-part="value">3.2</b><span data-part="label">UV</span><small data-part="min">Low</small><small data-part="max">Extreme</small></ui-analog-gauge>
+		<ui-analog-gauge class="battery" value="35" min="0" max="100"><ol data-part="marks"><li>0%</li><li>20%</li><li>40%</li><li>60%</li><li>80%</li><li>100%</li></ol><b data-part="value">35%</b><span data-part="label">battery remaining</span><small data-part="min">Low</small><small data-part="max">Full</small></ui-analog-gauge>
 	</div>
 
 	<script type="module" src="./index.js"></script>

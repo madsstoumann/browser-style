@@ -1,0 +1,123 @@
+/**
+ * ui-analog-gauge — the analog gauge in CSS alone: <ui-analog-gauge>, no script. Docs: readme.md
+ * @version 1.1.0
+ * @author Mads Stoumann
+ */
+@layer bs-component {
+	:where(ui-analog-gauge) {
+		--analog-gauge-at: 0;
+		--analog-gauge-min: 0;
+		--analog-gauge-max: 100;
+		@supports (background-color: attr(x type(<color>), red)) {
+			&[value] { --analog-gauge-at: attr(value type(<number>), 0); }
+			&[min] { --analog-gauge-min: attr(min type(<number>), 0); }
+			&[max] { --analog-gauge-max: attr(max type(<number>), 100); }
+		}
+
+		--analog-gauge-start-angle: 235deg;
+		--analog-gauge-range: 250deg;
+		--analog-gauge-value: calc(clamp(0, (var(--analog-gauge-at) - var(--analog-gauge-min)) / (var(--analog-gauge-max) - var(--analog-gauge-min)), 1) * var(--analog-gauge-range));
+		--analog-gauge-bdw: 10cqi;
+		--analog-gauge-bg: #009, #69f, #ff0, #f90, #f00 var(--analog-gauge-range), #0000 0 var(--analog-gauge-range);
+		--analog-gauge-segments: 1;
+		--analog-gauge-segments-w: 1deg;
+		--analog-gauge-needle-bg: light-dark(#333, #DDD);
+		--analog-gauge-needle-h: 10cqi;
+		--analog-gauge-value-mark-w: 6ch;
+
+		aspect-ratio: 1;
+		container-type: inline-size;
+		direction: ltr;
+		display: grid;
+		font-family: var(--analog-gauge-ff, var(--font-body));
+		grid-template: repeat(3, 1fr) / repeat(3, 1fr);
+		inline-size: 100%;
+
+		/* the ring */
+		&::before {
+			background: conic-gradient(from var(--analog-gauge-start-angle), var(--analog-gauge-bg));
+			border-radius: 50%;
+			content: '';
+			grid-area: 1 / 1 / 4 / 4;
+			mask:
+				var(--analog-gauge-mask-circle, radial-gradient(circle at 50% 50%, #0000 calc(50cqi - var(--analog-gauge-bdw)), #000 0)),
+				var(--analog-gauge-mask-segment, repeating-conic-gradient(
+					from var(--analog-gauge-start-angle) at 50% 50%,
+					#000 0 var(--analog-gauge-segments-w),
+					#0000 0 calc(var(--analog-gauge-range) / var(--analog-gauge-segments))));
+			mask-composite: var(--analog-gauge-mask-composite, subtract);
+		}
+
+		/* the needle: drawn pointing to 9 o'clock, turned round the hub */
+		&::after {
+			--_hub: calc(100% - 100cqi / 6);
+			align-self: center;
+			background: var(--analog-gauge-needle-bg);
+			block-size: var(--analog-gauge-needle-h);
+			clip-path: var(--analog-gauge-needle-cp, polygon(7.5% 50%, 78% 0%, 83% 35%, 83% 65%, 78% 100%));
+			content: '';
+			grid-area: 2 / 1 / 3 / 3;
+			inline-size: calc(100cqi / 3 * 2);
+			mask: radial-gradient(circle at var(--_hub) 50%, #0000 0 2.5cqi, #FFF 2.5cqi);
+			rotate: calc(var(--analog-gauge-start-angle) - 270deg + var(--analog-gauge-value));
+			transform-origin: var(--_hub) 50%;
+		}
+
+		& > * { margin: 0; }
+		& > [data-part="value"] {
+			font-size: var(--analog-gauge-value-fs, 15cqi);
+			font-weight: var(--analog-gauge-value-fw, 200);
+			grid-area: 3 / 2 / 4 / 3;
+			isolation: isolate; /* above the marks' own background */
+			line-height: 1;
+			place-self: start center;
+			text-box: cap alphabetic;
+			white-space: nowrap;
+		}
+		& > [data-part="label"] {
+			font-size: var(--analog-gauge-label-fs, 7.5cqi);
+			font-weight: var(--analog-gauge-label-fw, 200);
+			grid-area: 3 / 2 / 4 / 3;
+			isolation: isolate;
+			line-height: 1.2;
+			place-self: var(--analog-gauge-label-ps, center);
+			text-align: center;
+			text-box: ex alphabetic;
+		}
+		& > :is([data-part="min"], [data-part="max"]) {
+			font-size: var(--analog-gauge-label-fs, 5cqi);
+			font-weight: var(--analog-gauge-label-fw, 400);
+			grid-area: 3 / 1 / 4 / 2;
+			place-self: center;
+		}
+		& > [data-part="max"] { grid-column: 3 / 4; }
+
+		/* the numbers along the ring: spread by their place in the list */
+		& > [data-part="marks"] {
+			aspect-ratio: 1;
+			background: var(--analog-gauge-values-bg, none);
+			border-radius: 50%;
+			grid-area: 1 / 1 / 4 / 4;
+			inline-size: calc(100cqi - 2 * var(--analog-gauge-bdw));
+			list-style: none;
+			padding: 0;
+			place-self: center;
+			position: relative;
+
+			& > li {
+				--_a: calc(var(--analog-gauge-start-angle) - 90deg + (sibling-index() - 1) * var(--analog-gauge-range) / max(1, sibling-count() - 1));
+				--_r: calc((100cqi - 2 * var(--analog-gauge-bdw) - var(--analog-gauge-value-mark-w)) / 2);
+				aspect-ratio: var(--analog-gauge-value-mark-asr, 1);
+				color: var(--analog-gauge-value-mark-c, light-dark(#0009, #FFF9));
+				display: grid;
+				font-size: var(--analog-gauge-value-mark-fs, 3cqi);
+				font-weight: var(--analog-gauge-value-mark-fw, 400);
+				inline-size: var(--analog-gauge-value-mark-w);
+				inset: calc(var(--_r) * (1 + sin(var(--_a)))) auto auto calc(var(--_r) * (1 + cos(var(--_a))));
+				margin: 0;
+				place-content: center;
+				position: absolute;
+			}
+		}
+	}
+}
