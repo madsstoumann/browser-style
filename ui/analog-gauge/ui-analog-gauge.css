@@ -30,7 +30,7 @@
 		direction: ltr;
 		display: grid;
 		font-family: var(--analog-gauge-ff, var(--font-body));
-		grid-template: repeat(3, 1fr) / repeat(3, 1fr);
+		grid-template: repeat(3, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr)); /* a wide value stays centred on the hub */
 		inline-size: 100%;
 
 		/* the ring */
