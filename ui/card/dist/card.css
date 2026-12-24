@@ -1691,7 +1691,8 @@ ui-media[popover] > ui-carousel-controls:not(:where([data-media~=nav], [data-med
     & > fieldset.ui-button-group:where([data-variant~=inline]) {
       align-self: start;
     }
-    & > fieldset:where(:not(.ui-button-group)) {
+    & > fieldset:where(:not(.ui-button-group)),
+    & > [data-part=quiz] > fieldset {
       border: var(--ui-content-fieldset-border-width, var(--input-border-width, var(--border-width))) solid var(--ui-content-fieldset-border-color, var(--color-border));
       border-radius: var(--ui-content-fieldset-radius, 1ch);
       min-inline-size: 0;
@@ -3277,6 +3278,262 @@ ui-media[popover] > ui-carousel-controls:not(:where([data-media~=nav], [data-med
   }
   :where([content~="fnt(form)"]) {
     --ui-content-font: var(--font-form);
+  }
+}
+
+/* content.quiz.css */
+@property --ui-quiz-n { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --ui-quiz-guess { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --ui-quiz-at { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --ui-quiz-good { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --_qz-at-k { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@property --_qz-guess-k { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@keyframes ui-quiz-value {
+  from {
+    --ui-quiz-n: var(--ui-quiz-max);
+  }
+  to {
+    --ui-quiz-n: var(--ui-quiz-min);
+  }
+}
+@layer bs-component {
+  :where([data-quiz=number]) {
+    --ui-quiz-guess: calc(var(--ui-quiz-min) + round(var(--ui-quiz-n) - var(--ui-quiz-min), var(--ui-quiz-step, 1)));
+    --ui-quiz-at: var(--ui-quiz-guess);
+    --ui-quiz-good: calc(1 - min(1, max(0, max(var(--ui-quiz-guess) - var(--ui-quiz-right), var(--ui-quiz-right) - var(--ui-quiz-guess)) - var(--ui-quiz-near, 0))));
+    --_qz-at-k: round(down, var(--ui-quiz-at) / 1000, 1);
+    --_qz-guess-k: round(down, var(--ui-quiz-guess) / 1000, 1);
+    animation: ui-quiz-value linear both;
+    animation-range: entry 100% exit 0%;
+    animation-timeline: --ui-quiz-thumb;
+    timeline-scope: --ui-quiz-thumb;
+    &:dir(rtl) {
+      animation-direction: reverse;
+    }
+  }
+  :where([data-quiz=number]):has([data-part=quiz-submit] :checked) {
+    --ui-quiz-at: var(--ui-quiz-right);
+    counter-increment: ui-quiz-score var(--ui-quiz-good);
+    @media (prefers-reduced-motion: no-preference) {
+      transition: --ui-quiz-at var(--ui-quiz-duration, 0.9s) ease-out;
+    }
+  }
+  :where([data-quiz=one]):has([data-right]:checked) {
+    counter-increment: ui-quiz-score;
+  }
+  :where([data-quiz=several]):has([data-part=quiz-submit] :checked):not(:has([data-part=options] [data-right]:not(:checked), [data-part=options] :checked:not([data-right]))) {
+    --ui-quiz-good: 1;
+    counter-increment: ui-quiz-score;
+  }
+  :where([data-quiz]) fieldset,
+  :where(fieldset[data-quiz]) {
+    inline-size: 100%;
+  }
+  :where([data-part=quiz-guess]) {
+    container-type: inline-size;
+    display: grid;
+    gap: var(--ui-quiz-gap, var(--spacing-md));
+    justify-items: start;
+    position: relative;
+    & [data-part=stat] {
+      margin: 0;
+    }
+    & [data-part=quiz-slider] {
+      direction: ltr;
+      display: block;
+      inline-size: 100%;
+      overflow: hidden;
+      &:has(:focus-visible) {
+        outline: var(--ring-width) solid var(--ring-color);
+        outline-offset: var(--ring-offset);
+      }
+    }
+    & [type=range]:dir(rtl) {
+      direction: rtl;
+    }
+    & [type=range] {
+      appearance: none;
+      background: none;
+      block-size: var(--ui-quiz-slider-size, 2.75rem);
+      color: inherit;
+      cursor: grab;
+      inline-size: 100%;
+      display: block;
+      margin: 0;
+      outline: none;
+      overflow: visible;
+      touch-action: pan-y;
+      &::-webkit-slider-runnable-track {
+        background: linear-gradient(currentColor, currentColor) center / 100% var(--ui-quiz-track-size, 2px) no-repeat;
+        block-size: 100%;
+      }
+      &::-webkit-slider-thumb {
+        appearance: none;
+        background: var(--ui-quiz-thumb-bg, var(--color-accent));
+        block-size: 70%;
+        border: 2px solid currentColor;
+        border-radius: var(--ui-quiz-thumb-radius, 1rem);
+        box-sizing: border-box;
+        inline-size: var(--ui-quiz-thumb-size, 1.5rem);
+        margin-block-start: calc(var(--ui-quiz-slider-size, 2.75rem) * 0.15);
+        view-timeline: --ui-quiz-thumb inline;
+      }
+    }
+  }
+  :where([data-quiz-number]) {
+    --_qz: var(--ui-quiz-at);
+    --_qz-k: var(--_qz-at-k);
+    counter-reset: ui-quiz-i var(--_qz) ui-quiz-k var(--_qz-k) ui-quiz-r mod(var(--_qz), 1000);
+    font-variant-numeric: tabular-nums;
+    &[data-quiz-number=guess] {
+      --_qz: var(--ui-quiz-guess);
+      --_qz-k: var(--_qz-guess-k);
+    }
+    &::before {
+      content: counter(ui-quiz-i);
+    }
+    &[data-group]::before {
+      content: counter(ui-quiz-k) attr(data-group) counter(ui-quiz-r, ui-count-pad3);
+    }
+  }
+  @container style(--_qz-at-k: 0) {
+    :where([data-quiz-number=at])[data-group]::before {
+      content: counter(ui-quiz-i);
+    }
+  }
+  @container style(--_qz-guess-k: 0) {
+    :where([data-quiz-number=guess])[data-group]::before {
+      content: counter(ui-quiz-i);
+    }
+  }
+  :where([data-part=quiz-dots]) {
+    --_d: round(down, min(100cqi / var(--ui-quiz-dots, 25), var(--ui-quiz-dot-max, 1.25rem)), 1px);
+    --_dot:
+      radial-gradient(
+        circle,
+        currentColor 32%,
+        #0000 36%) 0 0 / var(--_d) var(--_d);
+    block-size: calc(var(--_d) * round(up, var(--ui-quiz-max) / var(--ui-quiz-dots, 25), 1));
+    display: block;
+    inline-size: calc(var(--_d) * var(--ui-quiz-dots, 25));
+    position: relative;
+    &::before,
+    &::after {
+      background: var(--_dot);
+      content: "";
+      inset-inline-start: 0;
+      position: absolute;
+    }
+    &::before {
+      block-size: calc(var(--_d) * round(down, var(--ui-quiz-at) / var(--ui-quiz-dots, 25), 1));
+      inline-size: 100%;
+      inset-block-start: 0;
+    }
+    &::after {
+      block-size: var(--_d);
+      inline-size: calc(var(--_d) * mod(var(--ui-quiz-at), var(--ui-quiz-dots, 25)));
+      inset-block-start: calc(var(--_d) * round(down, var(--ui-quiz-at) / var(--ui-quiz-dots, 25), 1));
+    }
+  }
+  :where([data-part=quiz-submit]) {
+    justify-self: start;
+    &:has(:focus-visible) {
+      outline: var(--ring-width) solid var(--ring-color);
+      outline-offset: var(--ring-offset);
+    }
+  }
+  :where([data-part=options]) + [data-part=quiz-submit] {
+    margin-block-start: var(--ui-quiz-result-rhythm, 1em);
+  }
+  :where(fieldset):has([data-part=quiz-submit]):not(:has([data-part=quiz-submit] :checked)) [data-part=options] ui-chip[data-verdict] {
+    display: none;
+  }
+  :where(fieldset):has([data-part=quiz-submit] :checked) {
+    & [data-part=quiz-submit] {
+      display: none;
+    }
+    & [data-part=options] {
+      pointer-events: none;
+    }
+    & [data-part=quiz-slider] {
+      inset: 0 0 auto;
+      position: absolute;
+      visibility: hidden;
+    }
+  }
+  :where([data-part=quiz] fieldset):has([type=radio]:checked) [data-part=options] {
+    pointer-events: none;
+  }
+  :where([data-part=quiz-result]) {
+    display: grid;
+    gap: var(--ui-quiz-result-gap, var(--spacing-sm));
+    justify-items: start;
+    & > * {
+      display: none;
+      margin: 0;
+    }
+  }
+  :where(fieldset):has([type=radio]:checked, [data-part=quiz-submit] :checked) > [data-part=quiz-result] {
+    margin-block-start: var(--ui-quiz-result-rhythm, 1em);
+    & > :not([data-verdict]) {
+      display: block;
+    }
+    & > [data-verdict=wrong] {
+      display: inline-flex;
+    }
+  }
+  @container style(--ui-quiz-good: 1) {
+    :where(fieldset):has([data-part=quiz-submit] :checked) > [data-part=quiz-result] {
+      & > [data-verdict=correct] {
+        display: inline-flex;
+      }
+      & > [data-verdict=wrong] {
+        display: none;
+      }
+    }
+  }
+  [data-part=options][data-variant=pictures] {
+    display: grid;
+    gap: var(--ui-quiz-pictures-gap, var(--spacing-md));
+    grid-template-columns: repeat(auto-fit, minmax(var(--ui-quiz-picture-min, max(8rem, min(40%, 14rem))), 1fr));
+    & > li {
+      align-content: start;
+    }
+    & label {
+      cursor: pointer;
+    }
+    & img {
+      aspect-ratio: var(--ui-quiz-picture-ratio, 4 / 3);
+      block-size: auto;
+      border-radius: var(--ui-quiz-picture-radius, var(--radius-md));
+      grid-column: 1 / -1;
+      inline-size: 100%;
+      object-fit: cover;
+    }
+  }
+  :where(form[data-part=quiz]) {
+    counter-reset: ui-quiz-score;
+    display: grid;
+    gap: var(--ui-quiz-questions-gap, var(--spacing-md));
+    min-inline-size: 0;
+  }
+  ui-card[data-quiz=score] {
+    container-type: normal;
+    & > cq-box {
+      align-content: center;
+    }
+  }
+  [data-part=quiz-score] {
+    line-height: 1;
+    margin-block: var(--ui-quiz-score-rhythm, 0.35em);
+    font-size: var(--ui-quiz-score-fs, 1.5em);
+    font-weight: var(--font-weight-bold);
+    & b {
+      font-size: 2em;
+      &::before {
+        content: counter(ui-quiz-score);
+      }
+    }
   }
 }
 

@@ -905,7 +905,9 @@ card scrolls into view; a preset with `parts.stat: "still"` shows it without cou
 | `format` | select | select | QUIZ_FORMATS · falls back to flashcard |
 | `subject` | string | text |  |
 | `pace` | string | text |  |
-| `cards` | array | repeater | {question, answer, image, imageAlt, options} |
+| `inLanguage` | string | text | BCP 47, when the quiz is not in the page's language: lang on the quiz and the Quiz's inLanguage |
+| `score` | boolean | toggle | multiple-choice: counts the right answers, and adds Try again |
+| `cards` | array | repeater | {question, control, answer, media, image, imageAlt, options, min, max, step, start, right, near, unit} |
 <!-- /details -->
 
 ### `service` — Service
@@ -1196,6 +1198,7 @@ editor is the only place a mistake is catchable.
 | `FACT_DECIMALS` | fact | `0` `1` `2` |
 | `TIER_BENEFITS` | loyalty | `TierBenefitLoyaltyPoints` `TierBenefitLoyaltyPrice` `TierBenefitLoyaltyReturns` `TierBenefitLoyaltyShipping` |
 | `QUIZ_FORMATS` | quiz | `flashcard` `multiple-choice` |
+| `QUIZ_CONTROLS` | quiz | `buttons` `pictures` `slider` `dots` |
 | `RESIDENCE_TYPES` | realestate | `Accommodation` `Apartment` `House` `SingleFamilyResidence` `Suite` `Room` |
 | `RESTRICTED_DIETS` | menu | `DiabeticDiet` `GlutenFreeDiet` `HalalDiet` `HinduDiet` `KosherDiet` `LowCalorieDiet` `LowFatDiet` `LowLactoseDiet` `LowSaltDiet` `VeganDiet` `VegetarianDiet` |
 | `MEDICAL_SPECIALTIES` | medical | 41 values — read from the generated LOOKUPS |

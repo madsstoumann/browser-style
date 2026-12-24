@@ -1248,6 +1248,35 @@ flashcard deck sent through a lay-out preset renders the card with a loud commen
 is the accordion's. The page's graded Quiz is the gated deck; the single-card form stays renderable
 (`data/quiz-mc.json`, `stack` preset) and covered by the renderer suite.
 
+**The fields of a graded question** (`details.cards[]`), demo `demo/schema.quiz.html`, data `data/earth-quiz.json`:
+
+| Field | Value | What |
+|---|---|---|
+| `question` | text | `Question.text`, the `<legend>` |
+| `control` | `buttons` (default), `pictures`, `slider`, `dots` | how it is answered |
+| `options[]` | `text`, `correct`, `image`, `imageAlt` | buttons and pictures. Two or more `correct` make checkboxes and an Answer button |
+| `right`, `near` | whole numbers; `near` 0 | slider and dots: the answer, and how far off still counts |
+| `min`, `max`, `step`, `start` | 0, 100, 1, `min` | slider and dots: the scale and where it starts; about 1,000 steps at most |
+| `unit` | text | after the number: `km`, `of 100` |
+| `answer` | inline markup | the explanation, shown once answered |
+| `media` | as `fields.media` | the slide's own frame, a picture or a film |
+| `image`, `imageAlt` | url, text | the same, for one picture |
+
+| Field on `details` | What |
+|---|---|
+| `score` | counts the right answers, adds Try again; in a deck, a last slide with the summary and the card's `actions` |
+| `inLanguage` | a BCP 47 tag when the quiz is not in the page's language: `lang` on the quiz, `inLanguage` on the `Quiz` |
+
+| The question | `eduQuestionType` | Its answers |
+|---|---|---|
+| one right option | `Multiple choice` | `suggestedAnswer` per wrong option, one `acceptedAnswer` |
+| several right options | `Multiple choice` | an `acceptedAnswer` per right option (schema.org: "The answer(s) that has been accepted") |
+| a number | `Open ended` | one `acceptedAnswer`, its `text` the number and the unit |
+
+The explanation is the right `Answer`'s [`answerExplanation`](https://schema.org/answerExplanation), a `Comment`. It is a
+term in schema.org's "new" area, and no Google feature reads it. How the grading works, and its limits:
+[content.md § Quiz questions, number answers and the score](content.md#quiz-questions-number-answers-and-the-score).
+
 The **flip card** is the one place the generic reveal shape does not fit. A reveal normally shows one
 item twice — a teaser front, a fuller back, both in the host's scope — but a flashcard's question is
 on the front and its `acceptedAnswer` on the back, and both are properties of a `Question` that is

@@ -2338,6 +2338,8 @@ describe('one property, one value', () => {
 		'variesBy', 'video',
 		/* VideoGame: a game ships on several platforms and supports several play modes —
 		   both are genuinely many-valued, unlike gameEdition, which is one Text */
+		/* a quiz question with several right options: schema.org says "The answer(s)" */
+		'acceptedAnswer',
 		'characterAttribute', 'gameItem', 'gamePlatform', 'playMode', 'quest', 'screenshot'
 	]);
 	/* Live collisions of the same class, found BY this check, deferred because their
@@ -3344,6 +3346,119 @@ describe('goal — AchieveAction', () => {
 		assert.ok(!html.includes('<img src=x'), 'escaped');
 		assert.match(html, /&lt;img src=x/);
 
+	});
+});
+
+/* ── quiz — every control, a score and explanations ────────────────────────────
+   details.cards[].control says how a question is answered and details.score counts the
+   right answers. Graded in content.quiz.css alone: what is held here is the markup it
+   reads. Docs: docs/content.md § Options, docs/schema.md § Quiz */
+describe('quiz — controls, score, explanation', () => {
+	const options = [{ text: 'A', correct: true }, { text: 'B' }];
+	const deckPreset = { deck: { element: 'lay-out', variant: 'col md:row-r off(md) rds(non)', theme: 'blue-950 dark', styles: { '--x': 1 }, carousel: { media: 'nav(end) gate' } } };
+	const quiz = (cards, details = {}, preset) => renderCard(
+		{ fields: { schemaType: 'quiz', headline: 'Quiz', summary: 'Sum.', media: [{ mediaType: 'image', src: '/q.png', alt: 'Q' }], details: { format: 'multiple-choice', cards, ...details }, ...(preset && { preset: { $ref: `card-preset/${preset}` } }) } },
+		deckPreset);
+	const number = { question: 'How many?', control: 'slider', min: 0, max: 5000, step: 10, start: 100, right: 1200, near: 50, unit: 'km', answer: 'About <b>1,200</b>.' };
+
+	test('a plain question is what it always was: no form, no grading hook, no result', () => {
+		const html = quiz([{ question: 'Q', options }]);
+		for (const hook of ['data-quiz', 'data-part="quiz', 'data-right', '<form']) assert.ok(!html.includes(hook), hook);
+	});
+
+	test('several right options make checkboxes, each an acceptedAnswer, and an Answer button', () => {
+		const html = quiz([{ question: 'Q', options: [...options, { text: 'C', correct: true }] }]);
+		assert.equal(count(html, 'type="radio"'), 0);
+		assert.equal(count(html, '<input type="checkbox" class="--check"'), 3);
+		assert.equal(count(html, 'data-right'), 2);
+		assert.equal(count(html, 'itemprop="acceptedAnswer"'), 2);
+		assert.match(html, /<fieldset[^>]* data-quiz="several"/);
+		assert.match(html, /data-part="quiz-submit"><input type="checkbox" data-sr> Answer<\/label>/);
+	});
+
+	test('pictures: an image in each label, the control word on the list', () => {
+		const html = quiz([{ question: 'Q', control: 'pictures', options: [{ ...options[0], image: '/a.png' }, { ...options[1], image: '/b.png', imageAlt: 'Bee' }] }]);
+		assert.match(html, /<ul data-part="options" data-variant="pictures"/);
+		assert.match(html, /<label><img src="\/a\.png" alt=""/);
+		assert.match(html, /<label><img src="\/b\.png" alt="Bee"/);
+	});
+
+	test('a number question: a native range, its scale as custom properties, and one acceptedAnswer', () => {
+		const html = quiz([number]);
+		assert.match(html, /<fieldset[^>]* data-quiz="number"[^>]*style="--ui-quiz-min: 0; --ui-quiz-max: 5000; --ui-quiz-step: 10; --ui-quiz-right: 1200; --ui-quiz-near: 50"|<fieldset[^>]*style="--ui-quiz-min: 0; --ui-quiz-max: 5000; --ui-quiz-step: 10; --ui-quiz-right: 1200; --ui-quiz-near: 50"[^>]* data-quiz="number"/);
+		assert.match(html, /<span data-part="quiz-slider"><input type="range" min="0" max="5000" step="10" value="100" aria-label="Your answer, km"><\/span>/);
+		assert.match(html, /<meta itemprop="eduQuestionType" content="Open ended">/);
+		assert.match(html, /itemprop="acceptedAnswer" itemscope itemtype="https:\/\/schema\.org\/Answer"><meta itemprop="text" content="1,200 km">/);
+		assert.equal(count(html, 'data-group=","'), 2, 'thousands are grouped where the scale reaches them');
+		assert.ok(!html.includes('quiz-dots'));
+		assert.match(quiz([{ ...number, control: 'dots', max: 100, right: 40 }]), /<span data-part="quiz-dots" aria-hidden="true">/);
+	});
+
+	/* CSS counters print integers, and a scale of zero steps would divide by nothing */
+	test('a scale is whole numbers and never empty', () => {
+		const html = quiz([{ question: 'Q', control: 'slider', min: 5, max: 5, step: 0, right: 'x' }]);
+		assert.match(html, /--ui-quiz-min: 5; --ui-quiz-max: 6; --ui-quiz-step: 1; --ui-quiz-right: 5; --ui-quiz-near: 0/);
+	});
+
+	test('an unknown control is drawn as buttons', () => {
+		assert.equal(quiz([{ question: 'Q', control: 'wheel', options }]), quiz([{ question: 'Q', options }]));
+	});
+
+	/* visible in a live region that is always in the page; the property itself belongs to the Answer */
+	test('the explanation is shown once, and is the right answer\'s answerExplanation', () => {
+		const html = quiz([{ question: 'Q', options, answer: 'Because <b>A</b>.' }]);
+		assert.match(html, /<div data-part="quiz-result" aria-live="polite"><p>Because <b>A<\/b>\.<\/p><\/div>/);
+		assert.match(html, /<span itemprop="answerExplanation" itemscope itemtype="https:\/\/schema\.org\/Comment" hidden><meta itemprop="text" content="Because A\."><\/span><\/li>/);
+		assert.match(quiz([number]), /<p itemprop="answerExplanation" itemscope itemtype="https:\/\/schema\.org\/Comment"><span itemprop="text">About <b>1,200<\/b>\.<\/span><\/p>/);
+	});
+
+	test('the score: one form round the questions, a counter to print in, and a reset button', () => {
+		const html = quiz([{ question: 'Q', options }, number], { score: true });
+		assert.equal(count(html, '<form data-part="quiz" autocomplete="off">'), 1);
+		assert.match(html, /<p data-part="quiz-score"><b><\/b> of 2<\/p>/);
+		assert.match(html, /<button class="ui-button" type="reset">Try again<\/button>/);
+		assert.match(html, /<fieldset[^>]* data-quiz="one"/);
+		assert.equal(count(html, 'data-right'), 1);
+	});
+
+	/* a CSS counter made inside a size container never leaves it, so the slide's <ui-card> is what
+	   counts, and the score slide says so too (content.quiz.css) */
+	test('in a deck the slides carry the grading, and the last one shows the score', () => {
+		const html = quiz([{ question: 'Q', options }, number], { score: true }, 'deck');
+		assert.equal(count(html, '<ui-card '), 3);
+		assert.equal(count(html, '<fieldset itemprop="hasPart" itemscope itemtype="https://schema.org/Question">'), 2, 'the fieldsets stay plain');
+		assert.match(html, /<ui-card [^>]*style="--x: 1; --ui-quiz-min: 0;[^"]*" data-quiz="number">/);
+		const score = html.slice(html.indexOf('data-quiz="score"'));
+		assert.match(html, /<ui-card variant="col rds\(non\)" theme="blue-950 dark" style="--x: 1" data-quiz="score">/, 'no picture beside it, so no words that place one');
+		assert.ok(!score.includes('<ui-media') && !score.includes('itemprop'), 'the score is not part of the quiz\'s data');
+		assert.match(html, /<form data-part="quiz" autocomplete="off"><lay-out /);
+	});
+
+	test('the gate waits for the Answer button where there is one', () => {
+		const html = quiz([number, { question: 'Q', options: [...options, { text: 'C', correct: true }] }], {}, 'deck');
+		assert.equal(count(html, 'data-sr required> Answer'), 2);
+		assert.equal(count(html, ' required'), 2);
+	});
+
+	test('a question\'s own media is its slide\'s frame, before image', () => {
+		const html = quiz([{ question: 'Q', options, image: '/i.png', media: [{ mediaType: 'video', src: '/f.mp4', alt: 'Film' }] }], {}, 'deck');
+		assert.match(html, /<video[^>]*src="\/f\.mp4"|<source[^>]*src="\/f\.mp4"/);
+		assert.ok(!html.includes('/i.png') && !html.includes('/q.png'));
+	});
+
+	test('inLanguage: lang on the quiz, and the property', () => {
+		for (const preset of [undefined, 'deck']) {
+			const html = quiz([{ question: 'Q', options }], { inLanguage: 'da' }, preset);
+			assert.match(html, /^<(ui-card|section)[^>]* lang="da"/);
+			assert.match(html, /<meta itemprop="inLanguage" content="da">/);
+		}
+		assert.ok(!quiz([{ question: 'Q', options }]).includes('lang='));
+	});
+
+	test('hostile strings come out escaped', () => {
+		const evil = '"><img src=x onerror=alert(1)>';
+		const html = quiz([{ ...number, unit: evil, question: evil, answer: evil }, { question: 'Q', control: 'pictures', options: [{ text: evil, image: evil, imageAlt: evil, correct: true }], answer: evil }], { score: true, inLanguage: evil });
+		assert.ok(!html.includes('<img src=x'), 'escaped');
 	});
 });
 

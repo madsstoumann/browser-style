@@ -729,6 +729,59 @@ both selectors above miss it.
 rather than a DOM mutation, and a live region is what makes the browser expose it. It is
 **not** `role="status"`, which would replace the list role and cost the option count.
 
+#### Quiz questions, number answers and the score
+
+`content.quiz.css` does the rest of the quiz with no script: how a question is answered beyond a radio list, the
+explanation, and the score. The renderer writes this markup; [schema.md § Quiz](schema.md#quiz--quiz-three-cards-one-type-different-eligibility)
+has the fields. `data-quiz` sits on the question's **host**: the slide's `<ui-card>` in a deck, the `<fieldset>` in one card.
+
+| `data-quiz` | The question | Right when |
+|---|---|---|
+| `one` | a radio per option; only when there is a score | the checked radio has `data-right` |
+| `several` | a checkbox per option and an Answer button | every `data-right` is checked and nothing else |
+| `number` | `<input type="range">`, as a slider or as dots, and an Answer button | the guess is within `--ui-quiz-near` of `--ui-quiz-right` |
+| `score` | the deck's last slide | |
+
+| Part | What it is |
+|---|---|
+| `quiz` | the `<form>` round the questions: resets the score's counter, and its reset button is Try again |
+| `options` with `data-variant="pictures"` | an `<img>` in each label |
+| `quiz-guess` | the number question: `quiz-dots`, the number, `quiz-slider` round the range, `quiz-submit` |
+| `quiz-submit` | `<label>` with a `required` checkbox: the Answer button. The scroller's `gate` waits for it |
+| `quiz-result` | a live region: the verdict, the guess and the explanation, shown once the question is answered |
+| `quiz-score` | `<b></b> of N`, the `<b>` printing the counter |
+
+**The slider's value.** CSS cannot read an input's value, but it can see where the thumb is: the thumb has a
+`view-timeline`, the host animates the registered `--ui-quiz-n` along it, and `round()` puts it on a step.
+
+| Limit | Why |
+|---|---|
+| whole numbers | a counter prints integers: ask in minutes, not in 1.5 hours |
+| about 1,000 steps from `min` to `max` | the value comes from the thumb's place on screen: on a phone 0 to 1,000 by 1 is right, 0 to 5,000 by 1 is off by one here and there |
+| `quiz-slider` is `direction: ltr`, and an RTL host reverses the animation | the engines count an RTL scroller from different ends |
+
+**The score.** `counter-increment` sits on the host, never inside it: a counter made inside a size container stays there.
+The score's own `<ui-card>` is no size container either (`container-type: normal`), or WebKit prints 0. The score counts
+right answers, so it can be read from the page's source, as a quiz with no server always can.
+
+After an answer the options and the slider are out of reach until Try again: `pointer-events: none` on the options, so
+arrow keys still move through a radio group, and the slider is hidden but laid out, because its thumb holds the guess.
+
+| Custom property | Default | What |
+|---|---|---|
+| `--ui-quiz-dots` | `25` | dots in a row |
+| `--ui-quiz-dot-max` | `1.25rem` | the largest dot, with its gap |
+| `--ui-quiz-duration` | `0.9s` | the count to the right number; off with reduced motion |
+| `--ui-quiz-slider-size`, `--ui-quiz-track-size` | `2.75rem`, `2px` | the slider's height, its line |
+| `--ui-quiz-thumb-size`, `--ui-quiz-thumb-bg`, `--ui-quiz-thumb-radius` | `1.5rem`, `--color-accent`, `1rem` | the thumb |
+| `--ui-quiz-picture-min`, `--ui-quiz-picture-ratio`, `--ui-quiz-picture-radius`, `--ui-quiz-pictures-gap` | two a row, more on a wide card; `4 / 3`; `--radius-md`; `--spacing-md` | the pictures |
+| `--ui-quiz-gap`, `--ui-quiz-result-gap`, `--ui-quiz-result-rhythm`, `--ui-quiz-questions-gap` | `--spacing-md`, `--spacing-sm`, `1em`, `--spacing-md` | the space between the parts |
+| `--ui-quiz-score-fs`, `--ui-quiz-score-rhythm` | `1.5em`, `0.35em` | the score |
+
+**A control of your own** reads the same properties on the host: `--ui-quiz-at` is the number to draw (the guess, then the
+right answer), `--ui-quiz-guess`, `--ui-quiz-right`, `--ui-quiz-min` and `--ui-quiz-max`. A speedometer is an element with
+`rotate: calc(var(--ui-quiz-at) * 1deg)` in place of the dots.
+
 #### Variant picker — who owns the look
 
 The product pages' size picker (`details.variants.control: "buttons"`, [schema.md § Product](schema.md#product--product-subtype-productgroup)) is a **second** `<fieldset>` in the text column, and the two must not be confused:

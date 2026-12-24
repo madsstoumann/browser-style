@@ -2354,6 +2354,14 @@
 				"pace": {
 					"type": "string"
 				},
+				"inLanguage": {
+					"type": "string",
+					"note": "BCP 47, when the quiz is not in the page's language: lang on the quiz and the Quiz's inLanguage"
+				},
+				"score": {
+					"type": "boolean",
+					"note": "multiple-choice: counts the right answers, and adds Try again"
+				},
 				"cards": {
 					"type": "array",
 					"items": {
@@ -2361,8 +2369,19 @@
 							"question": {
 								"type": "text"
 							},
+							"control": {
+								"type": "select",
+								"lookup": "QUIZ_CONTROLS",
+								"note": "multiple-choice: how the question is answered; falls back to buttons"
+							},
 							"answer": {
-								"type": "text"
+								"type": "text",
+								"note": "flashcard: the answer. multiple-choice: the explanation, shown once answered (inline markup)"
+							},
+							"media": {
+								"type": "array",
+								"open": true,
+								"note": "carousel deck: this question's own frame, a picture or a film, as fields.media; before image"
 							},
 							"image": {
 								"type": "url",
@@ -2379,10 +2398,45 @@
 											"type": "string"
 										},
 										"correct": {
-											"type": "boolean"
+											"type": "boolean",
+											"note": "more than one right option makes checkboxes and an Answer button"
+										},
+										"image": {
+											"type": "url",
+											"note": "control pictures"
+										},
+										"imageAlt": {
+											"type": "string"
 										}
 									}
 								}
+							},
+							"min": {
+								"type": "number",
+								"note": "slider and dots, whole numbers: default 0"
+							},
+							"max": {
+								"type": "number",
+								"note": "default 100"
+							},
+							"step": {
+								"type": "number",
+								"note": "default 1; about 1,000 steps at most"
+							},
+							"start": {
+								"type": "number",
+								"note": "default min"
+							},
+							"right": {
+								"type": "number",
+								"note": "the right answer"
+							},
+							"near": {
+								"type": "number",
+								"note": "this far off still counts as right; default 0"
+							},
+							"unit": {
+								"type": "string"
 							}
 						}
 					}

@@ -3131,6 +3131,16 @@ export const DETAILS_SCHEMAS = {
 			"type": "string",
 			"control": "text"
 		},
+		"inLanguage": {
+			"type": "string",
+			"note": "BCP 47, when the quiz is not in the page's language: lang on the quiz and the Quiz's inLanguage",
+			"control": "text"
+		},
+		"score": {
+			"type": "boolean",
+			"note": "multiple-choice: counts the right answers, and adds Try again",
+			"control": "toggle"
+		},
 		"cards": {
 			"type": "array",
 			"items": {
@@ -3139,9 +3149,22 @@ export const DETAILS_SCHEMAS = {
 						"type": "text",
 						"control": "textarea"
 					},
+					"control": {
+						"type": "select",
+						"lookup": "QUIZ_CONTROLS",
+						"note": "multiple-choice: how the question is answered; falls back to buttons",
+						"control": "select"
+					},
 					"answer": {
 						"type": "text",
+						"note": "flashcard: the answer. multiple-choice: the explanation, shown once answered (inline markup)",
 						"control": "textarea"
+					},
+					"media": {
+						"type": "array",
+						"open": true,
+						"note": "carousel deck: this question's own frame, a picture or a film, as fields.media; before image",
+						"control": "repeater"
 					},
 					"image": {
 						"type": "url",
@@ -3162,11 +3185,55 @@ export const DETAILS_SCHEMAS = {
 								},
 								"correct": {
 									"type": "boolean",
+									"note": "more than one right option makes checkboxes and an Answer button",
 									"control": "toggle"
+								},
+								"image": {
+									"type": "url",
+									"note": "control pictures",
+									"control": "url"
+								},
+								"imageAlt": {
+									"type": "string",
+									"control": "text"
 								}
 							}
 						},
 						"control": "repeater"
+					},
+					"min": {
+						"type": "number",
+						"note": "slider and dots, whole numbers: default 0",
+						"control": "number"
+					},
+					"max": {
+						"type": "number",
+						"note": "default 100",
+						"control": "number"
+					},
+					"step": {
+						"type": "number",
+						"note": "default 1; about 1,000 steps at most",
+						"control": "number"
+					},
+					"start": {
+						"type": "number",
+						"note": "default min",
+						"control": "number"
+					},
+					"right": {
+						"type": "number",
+						"note": "the right answer",
+						"control": "number"
+					},
+					"near": {
+						"type": "number",
+						"note": "this far off still counts as right; default 0",
+						"control": "number"
+					},
+					"unit": {
+						"type": "string",
+						"control": "text"
 					}
 				}
 			},
@@ -6287,6 +6354,24 @@ export const LOOKUPS = {
 		{
 			"value": "multiple-choice",
 			"label": "multiple-choice"
+		}
+	],
+	"QUIZ_CONTROLS": [
+		{
+			"value": "buttons",
+			"label": "buttons"
+		},
+		{
+			"value": "pictures",
+			"label": "pictures"
+		},
+		{
+			"value": "slider",
+			"label": "slider"
+		},
+		{
+			"value": "dots",
+			"label": "dots"
 		}
 	],
 	"RESIDENCE_TYPES": [

@@ -229,6 +229,8 @@ export function initControls(scroller, options = {}) {
 		if (raf) return;
 		raf = requestAnimationFrame(() => { raf = 0; sync(); });
 	}, { passive: true });
+	/* `gate`: an answer opens the next slide with no scroll and often no resize */
+	scroller.addEventListener('change', () => requestAnimationFrame(sync));
 
 	scroller.prepend(controls);
 	measure(scroller);   // synchronous first sizing — no unsized first paint

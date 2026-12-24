@@ -26,7 +26,7 @@ const MEDIA_ONLY = ['media'];
 /* ui/map owns map= entirely — no card sheet may needle it, and it needles nothing else */
 const MAP_ONLY = ['map'];
 const SHEETS = [
-	['ui/card/content.css', ALL], ['ui/card/content.typography.css', ALL], ['ui/card/demo.layout.css', ALL],
+	['ui/card/content.css', ALL], ['ui/card/content.typography.css', ALL], ['ui/card/content.quiz.css', ALL], ['ui/card/demo.layout.css', ALL],
 	['ui/card/index.css', ALL], ['ui/card/media.carousel.css', ALL], ['ui/card/media.css', ALL],
 	['ui/card/media.lightbox.css', ALL],
 	['ui/card/media.hover.css', ALL], ['ui/card/media.shapes.css', ALL], ['ui/card/media.tint.css', ALL],
