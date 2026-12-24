@@ -1,23 +1,32 @@
 {
   "name": "@browser.style/analog-gauge",
-  "version": "1.0.0",
-  "description": "Analog Gauge Component",
+  "version": "1.1.0-next.0",
+  "description": "Analog gauge: a stylesheet for <ui-analog-gauge>, and <analog-gauge> as a web component",
   "type": "module",
   "module": "index.js",
+  "style": "index.css",
   "exports": {
     ".": {
-      "import": "./index.js"
-    }
+      "import": "./index.js",
+      "style": "./index.css"
+    },
+    "./style": "./index.css",
+    "./index.css": "./index.css",
+    "./ui-analog-gauge.css": "./ui-analog-gauge.css"
   },
   "files": [
-    "index.js"
+    "index.js",
+    "index.css",
+    "ui-analog-gauge.css"
   ],
   "publishConfig": {
     "access": "public",
-    "registry": "https://registry.npmjs.org/"
+    "registry": "https://registry.npmjs.org/",
+    "tag": "next"
   },
   "keywords": [
     "browser.style",
+    "css-first",
     "web-components",
     "analog-gauge"
   ],
@@ -32,5 +41,8 @@
     "url": "https://github.com/madsstoumann/browser-style/issues"
   },
   "homepage": "https://browser.style/ui/analog-gauge",
-  "customElements": "custom-elements.json"
+  "customElements": "custom-elements.json",
+  "peerDependencies": {
+    "@browser.style/base": "^2.0.0-next.1"
+  }
 }
