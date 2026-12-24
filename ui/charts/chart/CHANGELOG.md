@@ -5,6 +5,25 @@ All notable changes to the Data Chart Component component will be documented in 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.0-next.0] - 2026-12-24
+
+### Changed
+- `ui-data-chart.css` draws the chart from a plain `<table>`; `index.js` is optional and only writes the table from JSON
+- Light DOM instead of a shadow root, `@layer bs-component`, numbers as custom properties (`--v`, `--min`, `--max`) instead of `data-v` and typed `attr()`
+- Grouped bars stand under each other from one start line; `stacked` puts them after each other
+- The ten colours and the poll's track have a dark variant, so the numbers in them are readable in dark mode (4.5:1)
+- `--data-chart-line-h` replaces `--line-chart-line-h`
+
+### Added
+- `options="stacked"` and `options="value-labels-out"`, `data-quiet`, `--data-chart-value-w`, `--data-chart-x-axis-ws`
+
+### Fixed
+- Columns and candlesticks stood too low against the y-axis when names were shown
+- Bar lengths follow the numbers; a line's point stands over its name and steep parts keep their thickness
+
+### Removed
+- The Safari polyfill, `items-md`, `items-lg` and `items-xl` (no rule read them)
+
 ## [1.0] - 2025-12-01
 
 ### Changed

@@ -1,20 +1,50 @@
 # Data Chart
 
-Data Chart is a web component for creating various types of charts. It is built with HTML, CSS, and JavaScript, and can be used with any framework.
-
-## Installation
-
-To install the component, run the following command in your terminal:
+A `<table>` drawn as columns, bars, a line, an area, a circle, candlesticks or a poll, in CSS alone. `<data-chart>` is a
+light-DOM element: write the table yourself and load the stylesheet, or give the element JSON and let its script write the table.
 
 ```bash
-npm install @browser.style/data-chart
+npm install @browser.style/data-chart@next
 ```
 
-## Usage
+| File | What it is |
+|------|------------|
+| `index.css` (`ui-data-chart.css`) | Draws the table. No JavaScript needed |
+| `index.js` | Optional. Writes the table from JSON, and brings the stylesheet itself |
 
-Here are some examples of how to use the component.
+## CSS only: a table with its numbers as properties
 
-### Loading Data from a JSON file
+```html
+<link rel="stylesheet" href="/ui/charts/chart/index.css">
+
+<data-chart type="column" options="x-labels value-labels value-labels-out" style="--min:0;--max:100">
+  <table>
+    <tbody>
+      <tr><th scope="row">1975</th><td style="--v:23">23 %</td></tr>
+      <tr><th scope="row">1976</th><td style="--v:77">77 %</td></tr>
+    </tbody>
+  </table>
+</data-chart>
+```
+
+| Property | On | Needed by |
+|----------|----|-----------|
+| `--min`, `--max` | `<data-chart>` | Every type but pie and donut. Default 0 and 100 |
+| `--v` | `<td>` | Every type but candlestick: the number |
+| `--pv`, `--nv` | `<td>` | Line, area: the number before and the number after. The first and last repeat their own |
+| `--n` | `<data-chart>` | Line: how many rows there are. Default 12 |
+| `--av` | `<td>` | Pie, donut: the sum of the numbers before this one |
+| `--total` | `<tbody>` | Pie, donut: the sum of all numbers |
+| `--open`, `--high`, `--low`, `--close` | `<td>` | Candlestick, with `data-direction="up"` or `"down"` |
+
+- A `<th>` or `<td>` with `data-quiet` is in the page for a reader and not drawn: use it when there is no room for every name.
+- Several `<td>` in a row are a group (`options="groups"`) or the parts of one column or bar (`options="stacked"`).
+  A row holds up to eight.
+- A legend is a `<ul>` after the table. The y-axis is a `<thead aria-hidden="true">` with one row per line, top first.
+
+## JSON: let the script write the table
+
+### Loading data from a JSON file
 
 You can load data from an external JSON file by providing the path to the file in the `data` attribute.
 
@@ -55,7 +85,7 @@ Example `temperature.json`:
 }
 ```
 
-### Inline Data
+### Inline data
 
 You can also provide the data directly as a JSON string in the `data` attribute. The JSON should include a `settings` object (optional) and a `data` array.
 
@@ -193,15 +223,10 @@ You can also provide the data directly as a JSON string in the `data` attribute.
 
 ### Responsiveness
 
-The chart component is responsive and allows you to control the number of data points displayed at different screen sizes using the `items-*` attributes.
+`items-xs` (chart narrower than 400px, 1 to 8) and `items-sm` (400px to 700px, 4 to 12) are how many rows are shown. The width is the
+chart's own, not the screen's. Bars, polls, pies and donuts always show every row.
 
-- `items-xs`: Number of items to show on extra-small screens (<400px).
-- `items-sm`: Number of items to show on small screens (400px - 700px).
-- `items-md`: Number of items to show on medium screens.
-- `items-lg`: Number of items to show on large screens.
-- `items-xl`: Number of items to show on extra-large screens.
-
-In this example, the chart will show 5 items on screens smaller than 400px and 10 items on screens between 400px and 700px.
+In this example, the chart will show 5 items when it is narrower than 400px, and 10 between 400px and 700px.
 
 ```html
 <data-chart
@@ -214,32 +239,15 @@ In this example, the chart will show 5 items on screens smaller than 400px and 1
 
 ## Attributes
 
-| Attribute | Type | Default | Description |
-|-----------|------|---------|-------------|
-| `data` | String | — | JSON string or URL to JSON file |
-| `type` | String | `"column"` | Chart type (see below) |
-| `options` | String | — | Space-separated display options |
-| `min` | Number | `0` | Scale minimum (auto-set from settings) |
-| `max` | Number | `100` | Scale maximum (auto-set from settings) |
-| `reverse` | Boolean | — | Reverse y-axis label order |
-| `items-xs` | Number | — | Max items at <400px width |
-| `items-sm` | Number | — | Max items at 400-700px width |
-| `items-md` | Number | — | Max items at medium width |
-| `items-lg` | Number | — | Max items at large width |
-| `items-xl` | Number | — | Max items at extra-large width |
+| Attribute | Default | Description |
+|-----------|---------|-------------|
+| `type` | — | `column`, `bar`, `line`, `area`, `pie`, `donut`, `candlestick` or `poll` |
+| `options` | — | Space-separated display options |
+| `items-xs`, `items-sm` | — | Rows shown in a narrow chart |
+| `data` | — | With the script: JSON, or the URL of a JSON file |
+| `reverse` | — | With the script: the y-axis labels in the order given |
 
 ## Data Structure
-
-### Chart Types
-The `type` attribute can be:
-- `column` (default)
-- `area`
-- `bar`
-- `candlestick`
-- `donut`
-- `line`
-- `pie`
-- `poll`
 
 ### Data Properties
 
@@ -293,32 +301,36 @@ The `options` attribute controls chart display features. Multiple options can be
 - `value-labels`: Show value labels on data points
 - `value-labels-center`: Center-align value labels
 - `value-labels-end`: End-align value labels
+- `value-labels-out`: Values outside the column or bar, above or after it
 
 ### Grouping Options
-- `groups`: Enable grouped data styling (for multi-series charts)
+- `groups`: Several numbers in a row, side by side (columns) or under each other (bars)
+- `stacked`: Several numbers in a row as the parts of one column or bar
 
 Example:
 ```html
 <data-chart options="caption-end x-labels y-grid y-labels groups"></data-chart>
 ```
 
-## Browser Compatibility
+## Browser compatibility
 
-The component uses modern CSS features and includes automatic fallbacks for browsers that don't support advanced CSS attribute functions. Safari and older browsers will receive a JavaScript polyfill for full functionality.
+Chrome 150+ and Safari 26.5+. The numbers are custom properties, not typed `attr()`, so no engine needs a polyfill.
 
-## Error Handling
+## Accessibility
 
-The component includes built-in validation and will display error messages for:
-- Missing or invalid data
-- Incorrect data structure
-- Network errors when loading external JSON files
+The chart is a table and is read as one. With `value-labels` left out, or with `data-quiet`, the text is still in the table, only not drawn.
+When the chart is repeated by a full table beside it, put `aria-hidden="true"` on the `<data-chart>`.
+
+## Errors
+
+The script logs data it cannot read to the console, and leaves the chart as it was.
 
 ## Custom Properties
 
 | Name | Description |
 |------|-------------|
 | `--data-chart-bar-bdrs` | Border radius for bars |
-| `--data-chart-bar-c` | Text color for bar value labels |
+| `--data-chart-bar-c` | Text color for value labels |
 | `--data-chart-bar-fs` | Font size for bar value labels |
 | `--data-chart-bar-fw` | Font weight for bar value labels |
 | `--data-chart-bar-gap` | Gap between bars |
@@ -337,7 +349,8 @@ The component includes built-in validation and will display error messages for:
 | `--data-chart-ff` | Font family for the chart |
 | `--data-chart-label-h` | Height of the x-axis label area |
 | `--data-chart-label-h-vertical` | Height of x-axis label area when vertical |
-| `--data-chart-label-w` | Width of the y-axis label area for bar charts |
+| `--data-chart-label-w` | Width of the names' column in bar charts |
+| `--data-chart-value-w` | Room kept after the longest bar for its value (`value-labels-out`) |
 | `--data-chart-legend-bdrs` | Border radius for legend color swatch |
 | `--data-chart-legend-fs` | Font size for legend |
 | `--data-chart-legend-gap` | Gap between legend items |
@@ -360,12 +373,12 @@ The component includes built-in validation and will display error messages for:
 | `--data-chart-x-axis-fs` | Font size for x-axis labels |
 | `--data-chart-x-axis-fw` | Font weight for x-axis labels |
 | `--data-chart-x-axis-p` | Padding for x-axis labels |
+| `--data-chart-x-axis-ws` | `white-space` of x-axis labels (`nowrap`) |
 | `--data-chart-y-axis-c` | Text color for y-axis labels |
 | `--data-chart-y-axis-fs` | Font size for y-axis labels |
 | `--data-chart-y-axis-fw` | Font weight for y-axis labels |
 | `--data-chart-y-axis-w` | Width of the y-axis label area |
-| `--chart-group-bar-miw` | Minimum width for grouped bars |
-| `--line-chart-line-h` | Height of the line in line chart |
+| `--data-chart-line-h` | Thickness of the line in a line chart |
 
 ### Candlestick Chart Properties
 | Name | Description |
