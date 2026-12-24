@@ -3445,6 +3445,9 @@ ui-media[popover] > ui-carousel-controls:not(:where([data-media~=nav], [data-med
   :where([data-part=options]) + [data-part=quiz-submit] {
     margin-block-start: var(--ui-quiz-result-rhythm, 1em);
   }
+  :where(fieldset):has([data-part=quiz-submit]):not(:has([data-part=quiz-submit] :checked)) [data-part=options] ui-chip[data-verdict] {
+    display: none;
+  }
   :where(fieldset):has([data-part=quiz-submit] :checked) {
     & [data-part=quiz-submit] {
       display: none;

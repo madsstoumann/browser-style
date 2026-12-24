@@ -123,6 +123,8 @@
 		&:has(:focus-visible) { outline: var(--ring-width) solid var(--ring-color); outline-offset: var(--ring-offset); }
 	}
 	:where([data-part="options"]) + [data-part="quiz-submit"] { margin-block-start: var(--ui-quiz-result-rhythm, 1em); }
+	/* several right options: no verdict beside an option until Answer is pressed */
+	:where(fieldset):has([data-part="quiz-submit"]):not(:has([data-part="quiz-submit"] :checked)) [data-part="options"] ui-chip[data-verdict] { display: none; }
 	/* the picks stand once Answer is pressed. The slider stays laid out, so its guess does, and leaves the tab order */
 	:where(fieldset):has([data-part="quiz-submit"] :checked) {
 		& [data-part="quiz-submit"] { display: none; }
