@@ -3446,6 +3446,13 @@ describe('quiz — controls, score, explanation', () => {
 		assert.ok(!html.includes('/i.png') && !html.includes('/q.png'));
 	});
 
+	test('two questions with a film each: each play button has its own film', () => {
+		const film = (src) => [{ mediaType: 'video', src, alt: 'Film' }];
+		const html = renderCard({ id: 'q1', model: 'card', fields: { schemaType: 'quiz', preset: { $ref: 'card-preset/deck' }, headline: 'Q', furniture: { play: {} }, details: { format: 'multiple-choice', cards: [{ question: 'A', options, media: film('/a.mp4') }, { question: 'B', options, media: film('/b.mp4') }] } } }, deckPreset);
+		assert.deepEqual([...html.matchAll(/<video[^>]* id="([^"]+)"/g)].map((match) => match[1]), ['q1-q1-video', 'q1-q2-video']);
+		assert.deepEqual([...html.matchAll(/commandfor="([^"]+)"/g)].map((match) => match[1]), ['q1-q1-video', 'q1-q2-video']);
+	});
+
 	test('inLanguage: lang on the quiz, and the property', () => {
 		for (const preset of [undefined, 'deck']) {
 			const html = quiz([{ question: 'Q', options }], { inLanguage: 'da' }, preset);

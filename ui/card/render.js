@@ -3864,11 +3864,12 @@ const renderQuizCarousel = (fields, type, schemaType, preset, cardId) => {
 	const group = `quiz-${slug(plain(fields.headline))}`;
 	const heading = preset.headingTag || 'h3';
 	/* a question with its own media (or image) gets its own frame; the rest share the quiz media */
-	const frameOf = (card) => {
+	const frameOf = (card, index) => {
 		const media = card.media?.length ? card.media : card.image ? [{ mediaType: 'image', src: card.image, alt: card.imageAlt || '' }] : null;
 		if (!media) return frame;
 		const ownTokens = { media: [] };
-		const own = buildMedia({ ...fields, media }, type, ownTokens, preset, {}, cardId);
+		/* its own ids too, so a question's play or lightbox button opens its own film */
+		const own = buildMedia({ ...fields, media }, type, ownTokens, preset, {}, cardId && `${cardId}-q${index + 1}`);
 		return withMedia(own?.html || '', mergeMediaTokens(preset.media, ownTokens.media));
 	};
 	/* the slide itself carries what its question is graded on: a count made inside a card never leaves it */
@@ -3876,7 +3877,7 @@ const renderQuizCarousel = (fields, type, schemaType, preset, cardId) => {
 		const { style, ...host } = quizHost(card, !!d.score);
 		return `<ui-card${attrs({ variant: preset.variant || 'col', theme: preset.theme || null, style: [styleAttr(preset.styles), style].filter(Boolean).join('; '), ...host })}>
 		<cq-box>
-			${frameOf(card)}
+			${frameOf(card, index)}
 			<ui-content${attrs({ content: preset.content || null })}>
 				<small data-part="eyebrow">Question ${index + 1} of ${cards.length}</small>
 				<${heading} data-part="headline">${renderInline(fields.headline)}</${heading}>
