@@ -64,6 +64,7 @@ export const ATTR_MAP = {
 		'--_gradient': ['gradient', '#0077ff, #00e7df, #0077ff'],
 		'--_size': ['size', '150%'],
 	},
+	'ui-image-compare[value]': { '--_value': ['value', '50'] },
 	'high-light[fill]': { '--_fill': ['fill', '#82ffad', ['green', 'yellow', 'orange', 'pink']] },
 	'high-light[ink]': { '--_ink': ['ink', 'currentColor'] },
 	'ui-marquee[fill]': { '--ui-marquee-bg': ['fill', 'var(--color-surface)'] },

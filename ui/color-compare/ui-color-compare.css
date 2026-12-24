@@ -4,7 +4,9 @@
 		--ui-color-compare-mask: url('https://assets.stoumann.dk/img/colors-base.webp');
 		--ui-color-compare-color-w: min(9cqi, 5em);
 		--ui-color-compare-thumb-c: var(--ButtonBorder);
-		--ui-color-compare-thumb-w: min(3cqi, 1.25em);
+		--ui-color-compare-arrow-c: var(--Canvas);
+		--ui-color-compare-circle: min(12cqi, 3em);
+		--ui-color-compare-thumb-w: min(1cqi, .25em);
 		all: unset;
 		
 		clip-path: inset(0 0 0 0 round var(--ui-color-compare-bdrs));
@@ -40,27 +42,34 @@
 			}
 		}
 		& [type=range] {
+			--_a: calc(var(--ui-color-compare-circle) * .2);
+			--_g: calc(var(--ui-color-compare-circle) * .06 + var(--_a) / 2);
+			--_c: var(--ui-color-compare-thumb-c);
+			--_thumb:
+				conic-gradient(from 45deg at 0 50%, var(--ui-color-compare-arrow-c) 90deg, #0000 0) calc(50% - var(--_g)) 50% / var(--_a) calc(var(--_a) * 2) no-repeat,
+				conic-gradient(from 225deg at 100% 50%, var(--ui-color-compare-arrow-c) 90deg, #0000 0) calc(50% + var(--_g)) 50% / var(--_a) calc(var(--_a) * 2) no-repeat,
+				radial-gradient(circle, var(--_c) calc(var(--ui-color-compare-circle) / 2 - .5px), #0000 calc(var(--ui-color-compare-circle) / 2)),
+				linear-gradient(var(--_c), var(--_c)) 50% 50% / var(--ui-color-compare-thumb-w) 100% no-repeat;
 			background: transparent;
 			height: 100%;
-			margin: 0;
+			margin: 0 calc(var(--ui-color-compare-circle) / -2);
 			touch-action: none;
 			&::-webkit-slider-runnable-track { height: 100%; }
 			&::-webkit-slider-thumb {
 				appearance: none;
-				background-color: var(--ui-color-compare-thumb-c);
+				background: var(--_thumb);
 				border-radius: 0;
 				cursor: ew-resize;
 				height: 100%;
-				transition: background-color .2s ease-in-out;
-				width: var(--ui-color-compare-thumb-w);
+				width: var(--ui-color-compare-circle);
 			}
 			&::-moz-range-thumb {
-				background-color: var(--ui-color-compare-thumb-c);
+				background: var(--_thumb);
+				border: 0;
 				border-radius: 0;
 				cursor: ew-resize;
 				height: 100%;
-				transition: background-color .2s ease-in-out;
-				width: var(--ui-color-compare-thumb-w);
+				width: var(--ui-color-compare-circle);
 			}
 		}
 		& label {

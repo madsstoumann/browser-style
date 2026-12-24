@@ -1,50 +1,69 @@
+/**
+ * ui-image-compare — before/after image slider with an arrow-circle thumb. Docs: readme.md
+ * @version 4.0.0 · @author Mads Stoumann
+ */
 @layer bs-component {
-	:where(.ui-image-compare) { 
-		--ui-image-compare-bdrs: var(--input-bdrs);
-		--ui-image-compare-thumb-c: var(--ButtonBorder);
-		--ui-image-compare-thumb-w: min(3cqi, 1.25em);
-		all: unset;
-		clip-path: inset(0 0 0 0 round var(--ui-image-compare-bdrs));
+	:where(ui-image-compare) {
+		--ui-image-compare-circle-size: min(12cqi, 3em);
+		--ui-image-compare-radius: var(--radius-md);
+		--ui-image-compare-thumb-color: var(--color-border);
+		--ui-image-compare-value: calc(var(--_value, 50) * 1%);
+		clip-path: inset(0 round var(--ui-image-compare-radius));
 		direction: ltr;
 		display: grid;
-		& * { grid-area: 1 / 1; }
-		& img {
-			border: 1px solid var(--ButtonBorder);
-			border-radius: var(--ui-image-compare-bdrs);
-			pointer-events: none;
-			&:first-of-type { clip-path: polygon(0% 0%, var(--value) 0%, var(--value) 100%, 0% 100%); }
-			&:last-of-type { clip-path: polygon(100% 0%, var(--value) 0%, var(--value) 100%, 100% 100%); } 
+		&[value] { --_value: attr(value type(<number>), 50); }
+		@supports not (background-color: attr(x type(<color>), red)) {
+			&[value] { --_value: 50; }
 		}
-		& input {
+		& > * { grid-area: 1 / 1; }
+		& img {
+			block-size: 100%;
+			border: var(--border-width) solid var(--color-border);
+			border-radius: var(--ui-image-compare-radius);
+			inline-size: 100%;
+			object-fit: cover;
+			pointer-events: none;
+			&:first-of-type { clip-path: inset(0 calc(100% - var(--ui-image-compare-value)) 0 0); }
+			&:last-of-type { clip-path: inset(0 0 0 var(--ui-image-compare-value)); }
+		}
+		& input[type="range"] {
+			--_arrow: calc(var(--ui-image-compare-circle-size) * .2);
+			--_gap: calc(var(--ui-image-compare-circle-size) * .06 + var(--_arrow) / 2);
+			--_arrow-color: var(--ui-image-compare-arrow-color, var(--color-surface));
+			--_thumb:
+				conic-gradient(from 45deg at 0 50%, var(--_arrow-color) 90deg, #0000 0) calc(50% - var(--_gap)) 50% / var(--_arrow) calc(var(--_arrow) * 2) no-repeat,
+				conic-gradient(from 225deg at 100% 50%, var(--_arrow-color) 90deg, #0000 0) calc(50% + var(--_gap)) 50% / var(--_arrow) calc(var(--_arrow) * 2) no-repeat,
+				radial-gradient(circle, var(--ui-image-compare-thumb-color) calc(var(--ui-image-compare-circle-size) / 2 - .5px), #0000 calc(var(--ui-image-compare-circle-size) / 2)),
+				linear-gradient(var(--ui-image-compare-thumb-color), var(--ui-image-compare-thumb-color)) 50% 50% / var(--ui-image-compare-line-width, min(1cqi, .25em)) 100% no-repeat;
+			appearance: none;
 			background: none;
-			height: 100%;
+			block-size: 100%;
+			cursor: ew-resize;
 			isolation: isolate;
-			margin: 0;
+			margin: 0 calc(var(--ui-image-compare-circle-size) / -2);
+			outline: none;
 			touch-action: none;
-			&::-webkit-slider-runnable-track,
-			&::-webkit-slider-thumb {
-				height: 100%;
-			}
+			&::-webkit-slider-runnable-track { block-size: 100%; }
 			&::-webkit-slider-thumb {
 				appearance: none;
-				background-color: var(--ui-image-compare-thumb-c);
+				background: var(--_thumb);
+				block-size: 100%;
+				border: 0;
 				border-radius: 0;
-				cursor: ew-resize;
-				width: var(--ui-image-compare-thumb-w);
+				inline-size: var(--ui-image-compare-circle-size);
 			}
 			&::-moz-range-progress { opacity: 0; }
 			&::-moz-range-thumb {
-				background-color: var(--ui-image-compare-thumb-c);
+				background: var(--_thumb);
+				block-size: 100%;
+				border: 0;
 				border-radius: 0;
-				cursor: ew-resize;
-				height: 100%;
-				width: var(--ui-image-compare-thumb-w);
+				inline-size: var(--ui-image-compare-circle-size);
 			}
 		}
-		& label { display: contents; }
-		& legend { padding-block-end: var(--label-rg); }
+		&:has(input:focus-visible) { --ui-image-compare-thumb-color: var(--color-accent); }
 		@media (hover: hover) {
-			&:hover { --ui-image-compare-thumb-c: var(--AccentColor); }
+			&:hover { --ui-image-compare-thumb-color: var(--color-accent); }
 		}
 	}
 }
