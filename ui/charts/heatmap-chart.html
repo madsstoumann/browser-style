@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<head>
+	<title>Heatmap</title>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<meta name="color-scheme" content="light dark">
+	<meta name="description" content="A heatmap drawn from a plain table in CSS: each cell coloured by its number.">
+	<meta name="view-transition" content="same-origin">
+	<link rel="stylesheet" href="/ui/base/index.css">
+	<link rel="stylesheet" href="chart/index.css">
+	<link rel="stylesheet" href="chart/demo/index.css">
+</head>
+<body>
+	<main>
+	<h1>UI: Components</h1>
+	<p><a href="./">All charts</a></p>
+
+	<h2>Heatmap</h2>
+	<p>A row per name and a cell per column; the colour is the number's share of the range, mixed from <code>--data-chart-heat-lo</code> to <code>--data-chart-heat-hi</code>. The <code>&lt;thead&gt;</code> names the columns.</p>
+	<data-chart type="heatmap" options="caption value-labels" style="--max:100;--data-chart-label-w:3rem">
+		<table>
+			<caption>Busy hours</caption>
+			<thead><tr><th scope="col">6:00</th><th scope="col">9:00</th><th scope="col">12:00</th><th scope="col">15:00</th><th scope="col">18:00</th><th scope="col">21:00</th></tr></thead>
+			<tbody>
+				<tr><th scope="row">Mon</th><td style="--v:11">11</td><td style="--v:34">34</td><td style="--v:48">48</td><td style="--v:81">81</td><td style="--v:70">70</td><td style="--v:60">60</td></tr>
+				<tr><th scope="row">Tue</th><td style="--v:8">8</td><td style="--v:27">27</td><td style="--v:47">47</td><td style="--v:58">58</td><td style="--v:70">70</td><td style="--v:62">62</td></tr>
+				<tr><th scope="row">Wed</th><td style="--v:33">33</td><td style="--v:34">34</td><td style="--v:70">70</td><td style="--v:82">82</td><td style="--v:59">59</td><td style="--v:52">52</td></tr>
+				<tr><th scope="row">Thu</th><td style="--v:20">20</td><td style="--v:42">42</td><td style="--v:56">56</td><td style="--v:66">66</td><td style="--v:82">82</td><td style="--v:50">50</td></tr>
+				<tr><th scope="row">Fri</th><td style="--v:30">30</td><td style="--v:28">28</td><td style="--v:53">53</td><td style="--v:64">64</td><td style="--v:88">88</td><td style="--v:74">74</td></tr>
+				<tr><th scope="row">Sat</th><td style="--v:4">4</td><td style="--v:51">51</td><td style="--v:65">65</td><td style="--v:100">100</td><td style="--v:91">91</td><td style="--v:95">95</td></tr>
+				<tr><th scope="row">Sun</th><td style="--v:12">12</td><td style="--v:31">31</td><td style="--v:50">50</td><td style="--v:92">92</td><td style="--v:92">92</td><td style="--v:90">90</td></tr>
+			</tbody>
+		</table>
+	</data-chart>
+
+	<h2>Heatmap without numbers</h2>
+	<data-chart type="heatmap" options="caption" style="--max:100;--data-chart-label-w:3rem;--data-chart-heat-hi:light-dark(#b91c1c, #f87171);--data-chart-heat-h:1.25rem">
+		<table>
+			<caption>Busy hours</caption>
+			<thead><tr><th scope="col">6:00</th><th scope="col">9:00</th><th scope="col">12:00</th><th scope="col">15:00</th><th scope="col">18:00</th><th scope="col">21:00</th></tr></thead>
+			<tbody>
+				<tr><th scope="row">Mon</th><td style="--v:11">11</td><td style="--v:34">34</td><td style="--v:48">48</td><td style="--v:81">81</td><td style="--v:70">70</td><td style="--v:60">60</td></tr>
+				<tr><th scope="row">Tue</th><td style="--v:8">8</td><td style="--v:27">27</td><td style="--v:47">47</td><td style="--v:58">58</td><td style="--v:70">70</td><td style="--v:62">62</td></tr>
+				<tr><th scope="row">Wed</th><td style="--v:33">33</td><td style="--v:34">34</td><td style="--v:70">70</td><td style="--v:82">82</td><td style="--v:59">59</td><td style="--v:52">52</td></tr>
+				<tr><th scope="row">Thu</th><td style="--v:20">20</td><td style="--v:42">42</td><td style="--v:56">56</td><td style="--v:66">66</td><td style="--v:82">82</td><td style="--v:50">50</td></tr>
+				<tr><th scope="row">Fri</th><td style="--v:30">30</td><td style="--v:28">28</td><td style="--v:53">53</td><td style="--v:64">64</td><td style="--v:88">88</td><td style="--v:74">74</td></tr>
+				<tr><th scope="row">Sat</th><td style="--v:4">4</td><td style="--v:51">51</td><td style="--v:65">65</td><td style="--v:100">100</td><td style="--v:91">91</td><td style="--v:95">95</td></tr>
+				<tr><th scope="row">Sun</th><td style="--v:12">12</td><td style="--v:31">31</td><td style="--v:50">50</td><td style="--v:92">92</td><td style="--v:92">92</td><td style="--v:90">90</td></tr>
+			</tbody>
+		</table>
+	</data-chart>
+	</main>
+
+	<script type="module" src="chart/index.js"></script>
+</body>
+</html>

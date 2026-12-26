@@ -30,6 +30,13 @@ Public API: `readme.md`.
   A slice's label sits at its middle angle, `--_start + --_end / 2`, at `--_r` of the size from the centre: `sin()` for x, `-cos()`
   for y. `value-labels` moves the cell's own text there with uneven padding on a grid cell; `percent` writes
   `round(--v / --total * 100)` into a counter and shows it in `::after`, with the cell's own text at `font-size: 0`.
+- **Waterfall**: a column of `abs(--v)`, lifted by `margin-block-end` to `min(--av, --av + --v)`. The colour mixes rise and fall by
+  `clamp(0, --v * 1e6, 1)`, the sign of `--v`.
+- **Polar**: the pie's circle with equal slices (`--_i` from `tr:nth-of-type()`, up to 16, over `--n`) and a radial mask at the share.
+- **Radar**: every cell a full square cut by a `clip-path` triangle: the centre, its point, the next point (`--nv`). Names are the
+  `th`s, absolutely placed around the tbody. `index.js` wraps `--nv` on the last row for radar only.
+- **Heatmap**: each row a flex row; the cell's `--_heat` is `color-mix()` from lo to hi by the share, and its text is
+  `contrast-color(--_heat)`. The thead is the column names, above the tbody.
 - **Candlestick**: the cell reaches from `--min` to `--high`; `::before` is the wick, `::after` the body.
 - **Stacked**: the row is a flex column or row, and every cell keeps its own share of the plot.
 

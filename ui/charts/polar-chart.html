@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<head>
+	<title>Polar Area Chart</title>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<meta name="color-scheme" content="light dark">
+	<meta name="description" content="A polar area chart drawn from a plain table in CSS: equal slices, the radius follows the number.">
+	<meta name="view-transition" content="same-origin">
+	<link rel="stylesheet" href="/ui/base/index.css">
+	<link rel="stylesheet" href="/ui/grid/ui-grid.css">
+	<link rel="stylesheet" href="chart/index.css">
+	<link rel="stylesheet" href="chart/demo/index.css">
+</head>
+<body>
+	<main>
+	<h1>UI: Components</h1>
+	<p><a href="./">All charts</a></p>
+
+	<h2>Polar Area Chart</h2>
+	<p>Every row gets the same angle; the radius is the number's share of <code>--max</code>. <code>--n</code> is the number of rows.</p>
+	<div class="ui-grid --xs-c-1 --sm-c-2 --md-c-3">
+		<data-chart type="polar" options="caption gaps y-grid value-labels" style="--max:100;--n:7">
+			<table>
+				<caption>Visits per day</caption>
+				<tbody>
+				<tr><th scope="row">Mon</th><td style="--v:62">62</td></tr>
+				<tr><th scope="row">Tue</th><td style="--v:48">48</td></tr>
+				<tr><th scope="row">Wed</th><td style="--v:85">85</td></tr>
+				<tr><th scope="row">Thu</th><td style="--v:70">70</td></tr>
+				<tr><th scope="row">Fri</th><td style="--v:95">95</td></tr>
+				<tr><th scope="row">Sat</th><td style="--v:40">40</td></tr>
+				<tr><th scope="row">Sun</th><td style="--v:30">30</td></tr>
+				</tbody>
+			</table>
+			<ul><li>Mon</li><li>Tue</li><li>Wed</li><li>Thu</li><li>Fri</li><li>Sat</li><li>Sun</li></ul>
+		</data-chart>
+		<data-chart type="polar" data="chart/demo/sales.json" options="caption gaps y-grid"></data-chart>
+	</div>
+	</main>
+
+	<script type="module" src="chart/index.js"></script>
+</body>
+</html>

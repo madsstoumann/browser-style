@@ -35,11 +35,15 @@ npm install @browser.style/data-chart@next
 | `--n` | `<data-chart>` | Line: how many rows there are. Default 12 |
 | `--av` | `<td>` | Pie, donut: the sum of the numbers before this one |
 | `--total` | `<tbody>` | Pie, donut: the sum of all numbers |
+| `--av` | `<td>` | Waterfall: the running total before this change. A `<td data-total>` starts at zero |
+| `--n` | `<data-chart>` | Polar, radar: how many rows there are |
+| `--nv` | `<td>` | Radar: the next row's number; on the last row, the first row's |
 | `--open`, `--high`, `--low`, `--close` | `<td>` | Candlestick, with `data-direction="up"` or `"down"` |
 
 - A `<th>` or `<td>` with `data-quiet` is in the page for a reader and not drawn: use it when there is no room for every name.
 - Several `<td>` in a row are a group (`options="groups"`) or the parts of one column or bar (`options="stacked"`).
   A row holds up to eight.
+- A heatmap's `<thead>` is one row of column names (`<th scope="col">`), read with the table; `y-grid` draws rings on polar and radar charts.
 - A legend is a `<ul>` after the table. The y-axis is a `<thead aria-hidden="true">` with one row per line, top first.
 
 ## JSON: let the script write the table
@@ -241,7 +245,7 @@ In this example, the chart will show 5 items when it is narrower than 400px, and
 
 | Attribute | Default | Description |
 |-----------|---------|-------------|
-| `type` | — | `column`, `bar`, `line`, `area`, `pie`, `donut`, `candlestick` or `poll` |
+| `type` | — | `column`, `bar`, `waterfall`, `line`, `area`, `pie`, `donut`, `polar`, `radar`, `heatmap`, `candlestick` or `poll` |
 | `options` | — | Space-separated display options |
 | `items-xs`, `items-sm` | — | Rows shown in a narrow chart |
 | `data` | — | With the script: JSON, or the URL of a JSON file |
@@ -351,6 +355,10 @@ The script logs data it cannot read to the console, and leaves the chart as it w
 | `--data-chart-bdrs` | Border radius for the chart container |
 | `--data-chart-bdw` | Border width for labeled grid lines |
 | `--data-chart-bg` | Chart background |
+| `--data-chart-heat-lo`, `--data-chart-heat-hi` | Heatmap: the colours for the lowest and highest number |
+| `--data-chart-heat-h`, `--data-chart-heat-gap`, `--data-chart-heat-bdrs` | Heatmap: cell height, gap and radius |
+| `--data-chart-radar-bg`, `--data-chart-radar-p` | Radar: the shape's colour, and the room around it for the names |
+| `--data-chart-waterfall-up`, `--data-chart-waterfall-down`, `--data-chart-waterfall-total` | Waterfall: the colours of a rise, a fall and a total |
 | `--data-chart-gap-c` | Pie, donut with `gaps`: the colour between the slices. Default `Canvas`; set it to the chart's own background when that is not the page's |
 | `--data-chart-hole` | Donut: the hole as a share of the radius, 0 to 1. Default `0.57`; `hole-sm` and `hole-lg` set 0.4 and 0.75 |
 | `--data-chart-label-min` | Pie, donut: the smallest share, 0 to 1, that shows a label. Default `0.04` |

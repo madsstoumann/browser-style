@@ -337,7 +337,7 @@
 		}
 
 		/* -- Donut / Pie -- */
-		&:is([type="donut"], [type="pie"]) {
+		&:is([type="donut"], [type="pie"], [type="polar"]) {
 			& table { min-block-size: unset; }
 			& :is(thead, tbody th) { display: none; }
 			& tbody { aspect-ratio: 1; border-radius: 50%; padding: 0; }
@@ -354,7 +354,7 @@
 				padding: 0;
 			}
 		}
-		&:is([type="donut"], [type="pie"])[options~="gaps"] tbody {
+		&:is([type="donut"], [type="pie"], [type="polar"])[options~="gaps"] tbody {
 			& td::before {
 				background: var(--data-chart-gap-c, Canvas);
 				block-size: 50%;
@@ -369,7 +369,7 @@
 			}
 			& tr:only-of-type td::before { display: none; }
 		}
-		&:is([type="donut"], [type="pie"]) {
+		&:is([type="donut"], [type="pie"], [type="polar"]) {
 			--_r: 0.32;
 			& tbody td {
 				--_mid: calc(var(--_start) + var(--_end) / 2);
@@ -408,6 +408,115 @@
 			&[options~="hole-sm"] { --_hole: 0.4; }
 			&[options~="hole-lg"] { --_hole: 0.75; }
 			& tbody { mask: radial-gradient(circle closest-side, #0000 calc(var(--_hole) * 100%), #000 calc(var(--_hole) * 100%)); }
+		}
+
+		/* -- Polar area: equal slices, the radius is the share of --max. --n: the number of rows -- */
+		&:is([type="polar"], [type="radar"]) tbody {
+			& tr:nth-of-type(2) { --_i: 1; } & tr:nth-of-type(3) { --_i: 2; } & tr:nth-of-type(4) { --_i: 3; } & tr:nth-of-type(5) { --_i: 4; }
+			& tr:nth-of-type(6) { --_i: 5; } & tr:nth-of-type(7) { --_i: 6; } & tr:nth-of-type(8) { --_i: 7; } & tr:nth-of-type(9) { --_i: 8; }
+			& tr:nth-of-type(10) { --_i: 9; } & tr:nth-of-type(11) { --_i: 10; } & tr:nth-of-type(12) { --_i: 11; } & tr:nth-of-type(13) { --_i: 12; }
+			& tr:nth-of-type(14) { --_i: 13; } & tr:nth-of-type(15) { --_i: 14; } & tr:nth-of-type(16) { --_i: 15; }
+		}
+		&:is([type="polar"], [type="radar"])[options~="y-grid"] tbody {
+			background: repeating-radial-gradient(circle closest-side, #0000 0 calc(25% - var(--data-chart-nolabel-bdw)), var(--data-chart-nolabel-bdc) 0 25%);
+			background-clip: content-box;
+			background-origin: content-box;
+		}
+		&[type="polar"] tbody td {
+			--_start: calc(var(--_i, 0) * 360deg / var(--n, 12));
+			--_end: calc(360deg / var(--n, 12));
+			--_r: calc(var(--_share) * 0.35);
+			mask: radial-gradient(circle closest-side, #000 calc(var(--_share) * 100%), #0000 calc(var(--_share) * 100%));
+		}
+
+		/* -- Radar: each cell is a wedge from the centre to its point and the next one (--nv; the last row's is the first row's) -- */
+		&[type="radar"] {
+			& table { min-block-size: unset; }
+			& thead { display: none; }
+			& tbody { aspect-ratio: 1; padding: var(--data-chart-radar-p, 2.5rem); position: relative; }
+			& tbody tr { display: contents; }
+			& tbody td {
+				--_a: calc(var(--_i, 0) * 360deg / var(--n, 12));
+				--_b: calc((var(--_i, 0) + 1) * 360deg / var(--n, 12));
+				--_ns: calc((var(--nv, var(--v)) - var(--min, 0)) / (var(--max, 100) - var(--min, 0)));
+				background: var(--data-chart-radar-bg, var(--c1));
+				block-size: 100cqb;
+				border-radius: 0;
+				clip-path: polygon(50% 50%,
+					calc(50% + sin(var(--_a)) * var(--_share) * 50%) calc(50% - cos(var(--_a)) * var(--_share) * 50%),
+					calc(50% + sin(var(--_b)) * var(--_ns) * 50%) calc(50% - cos(var(--_b)) * var(--_ns) * 50%));
+				font-size: 0;
+				grid-area: 1 / 1;
+				inline-size: 100cqi;
+				padding: 0;
+			}
+			& tbody th {
+				--_a: calc(var(--_i, 0) * 360deg / var(--n, 12));
+				display: block;
+				grid-row: auto;
+				height: auto;
+				left: calc(50% + sin(var(--_a)) * (50cqi + 1.25rem));
+				position: absolute;
+				top: calc(50% - cos(var(--_a)) * (50cqb + 0.75rem));
+				translate: -50% -50%;
+			}
+		}
+		&[type="radar"][options~="y-grid"] tbody {
+			background: none;
+			&::before {
+				--_l: var(--data-chart-nolabel-bdc);
+				background:
+					repeating-radial-gradient(circle closest-side, #0000 0 calc(25% - var(--data-chart-nolabel-bdw)), var(--_l) 0 25%),
+					repeating-conic-gradient(var(--_l) 0 0.3deg, #0000 0.3deg calc(360deg / var(--n, 12)));
+				border-radius: 50%;
+				content: '';
+				inset: var(--data-chart-radar-p, 2.5rem);
+				position: absolute;
+			}
+		}
+
+		/* -- Waterfall: a column from the running total before it (--av) over --v; data-total starts at 0 -- */
+		&[type="waterfall"] tbody td {
+			--_ph: 100cqb;
+			--_range: calc(var(--max, 100) - var(--min, 0));
+			--_lo: min(var(--av, 0), var(--av, 0) + var(--v));
+			--_rise: clamp(0, var(--v) * 1000000, 1);
+			background: color-mix(in oklab, var(--data-chart-waterfall-up, var(--c3)) calc(var(--_rise) * 100%), var(--data-chart-waterfall-down, var(--c7)));
+			block-size: calc(abs(var(--v)) / var(--_range) * var(--_ph));
+			border-radius: 0;
+			margin-block-end: calc((var(--_lo) - var(--min, 0)) / var(--_range) * var(--_ph));
+			&[data-total] { --_lo: min(0, var(--v)); background: var(--data-chart-waterfall-total, var(--c1)); }
+		}
+		&[type="waterfall"][options*="x-labels"] tbody td { --_ph: calc(100cqb - var(--data-chart-label-h)); }
+
+		/* -- Heatmap: rows of cells, the colour is the share of the range. thead: the column names -- */
+		&[type="heatmap"] {
+			--_gtr: var(--data-chart-caption-h) auto 1fr;
+			& table { min-block-size: unset; }
+			& thead {
+				display: flex;
+				gap: var(--data-chart-heat-gap, 2px);
+				grid-area: 2 / 1 / 3 / 2;
+				padding-inline-start: calc(var(--data-chart-label-w) + var(--data-chart-heat-gap, 2px));
+				& tr { display: contents; }
+				& th { color: var(--data-chart-x-axis-c, light-dark(#444, #EEE)); flex: 1 1 0; font-size: var(--data-chart-x-axis-fs, clamp(0.5625rem, 0.4rem + .5cqi, 0.6875rem)); min-inline-size: 0; overflow: hidden; text-align: center; }
+			}
+			& tbody { container-type: inline-size; gap: var(--data-chart-heat-gap, 2px); grid-area: 3 / 1 / 4 / 2; grid-template-columns: minmax(0, 1fr); padding: 0; }
+			& tbody tr { align-items: stretch; display: flex; gap: var(--data-chart-heat-gap, 2px); }
+			& tbody th { display: grid; flex: none; height: auto; inline-size: var(--data-chart-label-w); padding-inline-end: 1ch; place-content: center end; }
+			& tbody td {
+				--_heat: color-mix(in oklab, var(--data-chart-heat-hi, light-dark(#1d4ed8, #60a5fa)) calc(var(--_share) * 100%), var(--data-chart-heat-lo, light-dark(#eef2f7, #1e293b)));
+				background: var(--_heat);
+				block-size: auto;
+				border-radius: var(--data-chart-heat-bdrs, 2px);
+				display: grid;
+				flex: 1 1 0;
+				min-block-size: var(--data-chart-heat-h, 2rem);
+				min-inline-size: 0;
+				padding: 0;
+				place-content: center;
+			}
+			&[options*="value-labels"] tbody td:not([data-quiet]) { color: contrast-color(var(--_heat)); }
 		}
 
 		/* -- Poll -- */

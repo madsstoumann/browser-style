@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `options="gaps"` on pie and donut: a gap between the slices in `--data-chart-gap-c` (default `Canvas`), `--data-chart-gap-w` wide (default `2px`)
 - Pie and donut: `value-labels` puts the cell's text in its slice; `percent` shows each slice's share; `--data-chart-label-min` hides labels on small slices; `--data-chart-slice-fs`
 - Donut: `hole-sm`, `hole-lg` and `--data-chart-hole` set the size of the hole
+- Types `waterfall`, `polar`, `radar` and `heatmap`, with demo pages
 
 ### Changed
 - The donut's hole is measured against the radius (57%, as before in practice)

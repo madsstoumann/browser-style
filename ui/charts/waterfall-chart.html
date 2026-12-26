@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<head>
+	<title>Waterfall Chart</title>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<meta name="color-scheme" content="light dark">
+	<meta name="description" content="A waterfall chart drawn from a plain table in CSS: running totals with rises and falls.">
+	<meta name="view-transition" content="same-origin">
+	<link rel="stylesheet" href="/ui/base/index.css">
+	<link rel="stylesheet" href="chart/index.css">
+	<link rel="stylesheet" href="chart/demo/index.css">
+</head>
+<body>
+	<main>
+	<h1>UI: Components</h1>
+	<p><a href="./">All charts</a></p>
+
+	<h2>Waterfall Chart</h2>
+	<p>Each column starts where the one before it ended: <code>--av</code> is the running total before the cell, <code>--v</code> the change. A cell with <code>data-total</code> starts at zero.</p>
+	<data-chart type="waterfall" class="demo" options="caption x-labels value-labels y-grid y-labels" style="--max:200">
+		<table>
+			<caption>Cash flow (k€)</caption>
+			<thead aria-hidden="true"><tr><th>200</th></tr><tr><th>150</th></tr><tr><th>100</th></tr><tr><th>50</th></tr><tr><th>0</th></tr></thead>
+			<tbody>
+				<tr><th scope="row">Start</th><td data-total style="--v:120">120</td></tr>
+				<tr><th scope="row">Sales</th><td style="--v:80;--av:120">+80</td></tr>
+				<tr><th scope="row">Returns</th><td style="--v:-25;--av:200">−25</td></tr>
+				<tr><th scope="row">Costs</th><td style="--v:-60;--av:175">−60</td></tr>
+				<tr><th scope="row">Grants</th><td style="--v:30;--av:115">+30</td></tr>
+				<tr><th scope="row">Tax</th><td style="--v:-20;--av:145">−20</td></tr>
+				<tr><th scope="row">End</th><td data-total style="--v:125">125</td></tr>
+			</tbody>
+		</table>
+	</data-chart>
+	</main>
+
+	<script type="module" src="chart/index.js"></script>
+</body>
+</html>

@@ -73,7 +73,7 @@ class DataChart extends HTMLElement {
 					cell.dataset.direction = close >= open ? 'up' : 'down';
 					return set(cell, { open, high, low, close });
 				}
-				const near = (step) => number(list(data[row + step]?.value ?? item.value)[column]);
+				const near = (step) => number(list((data[row + step] ?? (this.getAttribute('type') === 'radar' ? data.at((row + step) % data.length) : item)).value)[column]);
 				set(cell, { v: number(value), pv: near(-1), nv: near(1), av: sums[column] });
 				sums[column] += number(value);
 				return cell;
