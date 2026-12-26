@@ -619,9 +619,8 @@
 				aspect-ratio: 1;
 				background: var(--data-chart-waffle-empty, light-dark(#EEE, #333));
 				gap: 0;
-				mask: linear-gradient(to right, #000 calc(100% - var(--_g)), #0000 0) 0 0 / 10% 10%, linear-gradient(#000 calc(100% - var(--_g)), #0000 0) 0 0 / 10% 10%;
+				mask: repeating-linear-gradient(to right, #000 0 calc(10% - var(--_g)), #0000 0 10%), repeating-linear-gradient(#000 0 calc(10% - var(--_g)), #0000 0 10%);
 				mask-composite: intersect;
-				mask-repeat: round;
 				padding: 0;
 			}
 			& tbody tr { display: contents; }
