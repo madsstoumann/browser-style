@@ -1,6 +1,6 @@
 {
   "name": "@browser.style/data-chart",
-  "version": "2.0.0-next.0",
+  "version": "2.0.0-next.1",
   "description": "CSS-first charts: a <table> in <data-chart> drawn as columns, bars, lines, areas, circles, candlesticks or a poll",
   "type": "module",
   "module": "index.js",

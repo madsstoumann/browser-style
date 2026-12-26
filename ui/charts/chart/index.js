@@ -1,7 +1,7 @@
 /**
  * <data-chart> — writes a table from JSON data into its light DOM; ui-data-chart.css draws it. Docs: readme.md
  * A page that writes the table itself needs the stylesheet only.
- * @version 2.0.0 · @author Mads Stoumann
+ * @version 2.0.0-next.1 · @author Mads Stoumann
  */
 const sheet = new CSSStyleSheet();
 const loaded = fetch(new URL('ui-data-chart.css', import.meta.url)).then((res) => res.text()).then((css) => sheet.replace(css));
