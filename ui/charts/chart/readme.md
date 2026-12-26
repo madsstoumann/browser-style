@@ -303,6 +303,9 @@ The `options` attribute controls chart display features. Multiple options can be
 - `value-labels-end`: End-align value labels
 - `value-labels-out`: Values outside the column or bar, above or after it
 
+### Pie and Donut Options
+- `gaps`: A line in `--data-chart-gap-c` between the slices, `--data-chart-gap-w` wide
+
 ### Grouping Options
 - `groups`: Several numbers in a row, side by side (columns) or under each other (bars)
 - `stacked`: Several numbers in a row as the parts of one column or bar
@@ -343,6 +346,8 @@ The script logs data it cannot read to the console, and leaves the chart as it w
 | `--data-chart-bdrs` | Border radius for the chart container |
 | `--data-chart-bdw` | Border width for labeled grid lines |
 | `--data-chart-bg` | Chart background |
+| `--data-chart-gap-c` | Pie, donut with `gaps`: the colour between the slices. Default `Canvas`; set it to the chart's own background when that is not the page's |
+| `--data-chart-gap-w` | Pie, donut with `gaps`: the width between the slices. Default `2px` |
 | `--data-chart-caption-fs` | Font size for chart caption |
 | `--data-chart-caption-fw` | Font weight for chart caption |
 | `--data-chart-caption-h` | Height of the chart caption area |

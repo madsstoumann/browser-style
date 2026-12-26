@@ -24,7 +24,9 @@ Public API: `readme.md`.
 - **Line, area**: every cell fills its slot and is cut by one `clip-path`. The point is in the middle of the slot, over its name; the
   slot's edges are half way to `--pv` and `--nv`. The line's thickness is divided by `cos()` of each half's angle, and the two halves
   meet in a mitre that is cut at three times the thickness.
-- **Pie, donut**: every cell is a full circle on top of the others, with one slice painted by `conic-gradient` from `--av` over `--v`.
+- **Pie, donut**: every cell is a full circle on top of the others, with one slice painted by `conic-gradient` from `--av` over `--v`. With
+  `gaps`, each cell's `::before` is a bar from the centre to the edge, turned to the slice's start, so a gap keeps its width all the
+  way out. The donut's mask cuts it at the hole.
 - **Candlestick**: the cell reaches from `--min` to `--high`; `::before` is the wick, `::after` the body.
 - **Stacked**: the row is a flex column or row, and every cell keeps its own share of the plot.
 

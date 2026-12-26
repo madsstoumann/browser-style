@@ -5,6 +5,11 @@ All notable changes to the Data Chart Component component will be documented in 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+- `options="gaps"` on pie and donut: a gap between the slices in `--data-chart-gap-c` (default `Canvas`), `--data-chart-gap-w` wide (default `2px`)
+
 ## [2.0.0-next.0] - 2026-12-24
 
 ### Changed

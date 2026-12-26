@@ -23,6 +23,13 @@
 		<data-chart type="donut" data="chart/demo/sales.json" options="caption"></data-chart>
 	</div>
 
+	<h2>Donut Chart with gaps</h2>
+	<p><code>options="gaps"</code> puts a line between the slices, in <code>--data-chart-gap-c</code> (default <code>Canvas</code>) and <code>--data-chart-gap-w</code> wide (default <code>2px</code>).</p>
+	<div class="ui-grid --xs-c-1 --sm-c-2 --md-c-3">
+		<data-chart type="donut" data="chart/demo/donut.json" options="caption gaps"></data-chart>
+		<data-chart type="donut" data="chart/demo/sales.json" options="caption gaps" style="--data-chart-gap-w:4px"></data-chart>
+	</div>
+
 	<h2>Donut Chart from a plain table</h2>
 	<p>The page writes the table and the stylesheet draws it. Each cell has its number in <code>--v</code> and the sum of the numbers before it in <code>--av</code>. The sum of all of them is <code>--total</code> on the <code>&lt;tbody&gt;</code>.</p>
 	<data-chart type="donut" options="caption" style="max-inline-size:20rem">

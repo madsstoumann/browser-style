@@ -354,6 +354,21 @@
 				padding: 0;
 			}
 		}
+		&:is([type="donut"], [type="pie"])[options~="gaps"] tbody {
+			& td::before {
+				background: var(--data-chart-gap-c, Canvas);
+				block-size: 50%;
+				content: '';
+				inline-size: var(--data-chart-gap-w, 2px);
+				inset-block-start: 0;
+				inset-inline-start: calc(50% - var(--data-chart-gap-w, 2px) / 2);
+				position: absolute;
+				rotate: var(--_start);
+				transform-origin: 50% 100%;
+				z-index: 1;
+			}
+			& tr:only-of-type td::before { display: none; }
+		}
 		&[type="donut"] tbody { mask: radial-gradient(circle, #0000 40%, #000 40%); }
 
 		/* -- Poll -- */
