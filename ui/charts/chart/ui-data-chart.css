@@ -619,6 +619,7 @@
 				aspect-ratio: 1;
 				background: var(--data-chart-waffle-empty, light-dark(#EEE, #333));
 				gap: 0;
+				grid-template: 1fr / 1fr;
 				mask: repeating-linear-gradient(to right, #000 0 calc(10% - var(--_g)), #0000 0 10%), repeating-linear-gradient(#000 0 calc(10% - var(--_g)), #0000 0 10%);
 				mask-composite: intersect;
 				padding: 0;
@@ -632,17 +633,20 @@
 				--_ca: calc(var(--_a) - var(--_ra) * 10);
 				--_cb: calc(var(--_b) - var(--_rb) * 10);
 				--_same: calc(1 - min(1, var(--_rb) - var(--_ra)));
-				--_s: 10cqi;
+				--_w1: calc(var(--_same) * var(--_cb) + (1 - var(--_same)) * 10 - var(--_ca));
+				--_h2: max(0, var(--_rb) - var(--_ra) - 1);
 				--_f: linear-gradient(var(--_bg) 0 0);
+				align-self: stretch;
 				background:
-					var(--_f) calc(var(--_ca) * var(--_s)) calc(var(--_ra) * var(--_s)) / calc((var(--_same) * var(--_cb) + (1 - var(--_same)) * 10 - var(--_ca)) * var(--_s)) var(--_s) no-repeat,
-					var(--_f) 0 calc((var(--_ra) + 1) * var(--_s)) / 100% calc(max(0, var(--_rb) - var(--_ra) - 1) * var(--_s)) no-repeat,
-					var(--_f) 0 calc(var(--_rb) * var(--_s)) / calc((1 - var(--_same)) * var(--_cb) * var(--_s)) var(--_s) no-repeat;
-				block-size: 100cqb;
+					var(--_f) calc(var(--_ca) / max(10 - var(--_w1), 0.001) * 100%) calc(var(--_ra) / 9 * 100%) / calc(var(--_w1) * 10%) 10% no-repeat,
+					var(--_f) 0 calc((var(--_ra) + 1) / max(10 - var(--_h2), 0.001) * 100%) / 100% calc(var(--_h2) * 10%) no-repeat,
+					var(--_f) 0 calc(var(--_rb) / 9 * 100%) / calc((1 - var(--_same)) * var(--_cb) * 10%) 10% no-repeat;
+				block-size: auto;
 				border-radius: 0;
 				font-size: 0;
 				grid-area: 1 / 1;
-				inline-size: 100cqi;
+				inline-size: auto;
+				justify-self: stretch;
 				padding: 0;
 			}
 		}
