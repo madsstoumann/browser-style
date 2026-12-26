@@ -621,6 +621,7 @@
 				gap: 0;
 				mask: linear-gradient(to right, #000 calc(100% - var(--_g)), #0000 0) 0 0 / 10% 10%, linear-gradient(#000 calc(100% - var(--_g)), #0000 0) 0 0 / 10% 10%;
 				mask-composite: intersect;
+				mask-repeat: round;
 				padding: 0;
 			}
 			& tbody tr { display: contents; }
