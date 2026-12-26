@@ -305,6 +305,11 @@ The `options` attribute controls chart display features. Multiple options can be
 
 ### Pie and Donut Options
 - `gaps`: A line in `--data-chart-gap-c` between the slices, `--data-chart-gap-w` wide
+- `value-labels`: The cell's own text in the middle of its slice
+- `percent`: Each slice's share of the total, rounded to a whole percent, in the middle of its slice. Rounded shares can add up to 99 or 101
+- `hole-sm`, `hole-lg`: Donut only. A hole of 40% or 75% of the radius; the default is 57%
+
+A slice smaller than `--data-chart-label-min` (default `0.04`, 4%) shows no label.
 
 ### Grouping Options
 - `groups`: Several numbers in a row, side by side (columns) or under each other (bars)
@@ -347,6 +352,9 @@ The script logs data it cannot read to the console, and leaves the chart as it w
 | `--data-chart-bdw` | Border width for labeled grid lines |
 | `--data-chart-bg` | Chart background |
 | `--data-chart-gap-c` | Pie, donut with `gaps`: the colour between the slices. Default `Canvas`; set it to the chart's own background when that is not the page's |
+| `--data-chart-hole` | Donut: the hole as a share of the radius, 0 to 1. Default `0.57`; `hole-sm` and `hole-lg` set 0.4 and 0.75 |
+| `--data-chart-label-min` | Pie, donut: the smallest share, 0 to 1, that shows a label. Default `0.04` |
+| `--data-chart-slice-fs` | Pie, donut: font size of the labels in the slices |
 | `--data-chart-gap-w` | Pie, donut with `gaps`: the width between the slices. Default `2px` |
 | `--data-chart-caption-fs` | Font size for chart caption |
 | `--data-chart-caption-fw` | Font weight for chart caption |

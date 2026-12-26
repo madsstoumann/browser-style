@@ -26,7 +26,10 @@ Public API: `readme.md`.
   meet in a mitre that is cut at three times the thickness.
 - **Pie, donut**: every cell is a full circle on top of the others, with one slice painted by `conic-gradient` from `--av` over `--v`. With
   `gaps`, each cell's `::before` is a bar from the centre to the edge, turned to the slice's start, so a gap keeps its width all the
-  way out. The donut's mask cuts it at the hole.
+  way out. The donut's mask cuts it at the hole (`circle closest-side`, so `--_hole` is a share of the radius).
+  A slice's label sits at its middle angle, `--_start + --_end / 2`, at `--_r` of the size from the centre: `sin()` for x, `-cos()`
+  for y. `value-labels` moves the cell's own text there with uneven padding on a grid cell; `percent` writes
+  `round(--v / --total * 100)` into a counter and shows it in `::after`, with the cell's own text at `font-size: 0`.
 - **Candlestick**: the cell reaches from `--min` to `--high`; `::before` is the wick, `::after` the body.
 - **Stacked**: the row is a flex column or row, and every cell keeps its own share of the plot.
 
@@ -38,5 +41,7 @@ Public API: `readme.md`.
 - `data-quiet` is doubled in its selector to beat `[options*="value-labels"]`. A quiet cell keeps its text: it is transparent, not hidden.
 - An empty `data-quiet=""` is still quiet: a template must leave the attribute out.
 - `options` is matched by word (`~=`) where one word is the start of another (`value-labels`, `value-labels-out`), else by substring.
+- Slice labels use physical `left`/`top`/padding on purpose: a conic gradient does not mirror in RTL, so logical offsets would put
+  the label in the wrong slice.
 - The colours are ten properties, `--c1` to `--c10`: per row, or per cell with `groups` and `stacked`.
 - `index.js` adds the stylesheet to the root the chart is in, so a chart inside a component's shadow root is drawn too.

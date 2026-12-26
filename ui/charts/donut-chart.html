@@ -30,6 +30,22 @@
 		<data-chart type="donut" data="chart/demo/sales.json" options="caption gaps" style="--data-chart-gap-w:4px"></data-chart>
 	</div>
 
+	<h2>Donut Chart with labels</h2>
+	<p><code>value-labels</code> puts each cell's text in its slice. <code>percent</code> shows each slice's share instead. A slice under 4% shows no label, and a label keeps its width, so keep long text for wide slices.</p>
+	<div class="ui-grid --xs-c-1 --sm-c-2 --md-c-3">
+		<data-chart type="donut" data="chart/demo/donut.json" options="caption gaps value-labels"></data-chart>
+		<data-chart type="donut" data="chart/demo/donut.json" options="caption gaps percent"></data-chart>
+		<data-chart type="donut" data="chart/demo/sales.json" options="caption gaps percent"></data-chart>
+	</div>
+
+	<h2>Donut hole sizes</h2>
+	<p><code>hole-sm</code>, the default and <code>hole-lg</code>. <code>--data-chart-hole</code> takes any share of the radius.</p>
+	<div class="ui-grid --xs-c-1 --sm-c-2 --md-c-3">
+		<data-chart type="donut" data="chart/demo/donut.json" options="caption gaps percent hole-sm"></data-chart>
+		<data-chart type="donut" data="chart/demo/donut.json" options="caption gaps percent"></data-chart>
+		<data-chart type="donut" data="chart/demo/donut.json" options="caption gaps percent hole-lg"></data-chart>
+	</div>
+
 	<h2>Donut Chart from a plain table</h2>
 	<p>The page writes the table and the stylesheet draws it. Each cell has its number in <code>--v</code> and the sum of the numbers before it in <code>--av</code>. The sum of all of them is <code>--total</code> on the <code>&lt;tbody&gt;</code>.</p>
 	<data-chart type="donut" options="caption" style="max-inline-size:20rem">

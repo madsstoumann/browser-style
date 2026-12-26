@@ -369,7 +369,46 @@
 			}
 			& tr:only-of-type td::before { display: none; }
 		}
-		&[type="donut"] tbody { mask: radial-gradient(circle, #0000 40%, #000 40%); }
+		&:is([type="donut"], [type="pie"]) {
+			--_r: 0.32;
+			& tbody td {
+				--_mid: calc(var(--_start) + var(--_end) / 2);
+				--_dx: calc(sin(var(--_mid)) * var(--_r) * 100cqi);
+				--_dy: calc(cos(var(--_mid)) * var(--_r) * -100cqi);
+				--_show: clamp(0, (var(--v) / var(--total) - var(--data-chart-label-min, 0.04)) * 1000, 1);
+			}
+			/* Physical offsets on purpose: the conic slices do not mirror in RTL */
+			&[options*="value-labels"]:not([options~="percent"]) tbody td:not([data-quiet]) {
+				box-sizing: border-box;
+				color: var(--data-chart-bar-c);
+				display: grid;
+				font-size: var(--data-chart-slice-fs, clamp(0.5625rem, 0.3rem + 2cqi, 1rem));
+				opacity: var(--_show);
+				padding: max(0px, 2 * var(--_dy)) max(0px, -2 * var(--_dx)) max(0px, -2 * var(--_dy)) max(0px, 2 * var(--_dx));
+				place-content: center;
+			}
+			&[options~="percent"] tbody td {
+				color: var(--data-chart-bar-c);
+				counter-reset: pct round(var(--v) / var(--total) * 100);
+				font-size: 0;
+				&::after {
+					content: counter(pct) "%";
+					font-size: var(--data-chart-slice-fs, clamp(0.5625rem, 0.3rem + 2cqi, 1rem));
+					left: calc(50% + var(--_dx));
+					opacity: var(--_show);
+					position: absolute;
+					top: calc(50% + var(--_dy));
+					translate: -50% -50%;
+				}
+			}
+		}
+		&[type="donut"] {
+			--_hole: var(--data-chart-hole, 0.57);
+			--_r: calc((1 + var(--_hole)) / 4);
+			&[options~="hole-sm"] { --_hole: 0.4; }
+			&[options~="hole-lg"] { --_hole: 0.75; }
+			& tbody { mask: radial-gradient(circle closest-side, #0000 calc(var(--_hole) * 100%), #000 calc(var(--_hole) * 100%)); }
+		}
 
 		/* -- Poll -- */
 		&[type="poll"] tbody {
