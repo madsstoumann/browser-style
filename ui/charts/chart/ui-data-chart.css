@@ -233,7 +233,7 @@
 		}
 
 		/* -- Bar / Poll -- */
-		&:is([type="bar"], [type="poll"], [type="range"]) {
+		&:is([type="bar"], [type="poll"], [type="range"], [type="funnel"], [type="bullet"]) {
 			--data-chart-bar-p: 0.5ch 1ch;
 			& table { min-block-size: unset; }
 			& thead { display: none; }
@@ -250,7 +250,7 @@
 				white-space: normal;
 			}
 		}
-		&:is([type="bar"], [type="range"]) {
+		&:is([type="bar"], [type="range"], [type="funnel"], [type="bullet"]) {
 			& tbody tr { align-items: center; grid-template-columns: var(--data-chart-label-w) minmax(0, 1fr); }
 			& tbody th { grid-row: 1 / span var(--_c, 1); }
 			& tbody td { grid-column: 2; inline-size: calc(var(--_share) * (100cqi - var(--data-chart-label-w) - var(--data-chart-value-w))); }
@@ -479,6 +479,224 @@
 			}
 		}
 
+		/* -- Funnel: bars centred on one axis -- */
+		&[type="funnel"] tbody td { justify-self: center; text-align: center; }
+
+		/* -- Diverging: bars from zero, every cell of a row on one line (a pyramid with a negative and a positive cell) -- */
+		&[type="bar"][options~="diverging"] tbody {
+			& th { grid-row: 1; }
+			& td {
+				--_w: calc(100cqi - var(--data-chart-label-w) - var(--data-chart-value-w));
+				--_z: calc((0 - var(--min, 0)) / (var(--max, 100) - var(--min, 0)));
+				grid-row: 1;
+				inline-size: calc(abs(var(--_share) - var(--_z)) * var(--_w));
+				margin-inline-start: calc(min(var(--_share), var(--_z)) * var(--_w));
+				text-align: center;
+			}
+		}
+
+		/* -- Bullet: the bar over bands (--b1, --b2) and a target mark (--target), on the scale of --min and --max -- */
+		&[type="bullet"] tbody td {
+			--_w: calc(100cqi - var(--data-chart-label-w) - var(--data-chart-value-w));
+			--_range: calc(var(--max, 100) - var(--min, 0));
+			--_b1: calc((var(--b1, var(--min, 0)) - var(--min, 0)) / var(--_range) * 100%);
+			--_b2: calc((var(--b2, var(--min, 0)) - var(--min, 0)) / var(--_range) * 100%);
+			background: linear-gradient(to var(--_dir-e, right),
+				var(--data-chart-bullet-band1, light-dark(#C8C8C8, #555)) 0 var(--_b1),
+				var(--data-chart-bullet-band2, light-dark(#DDD, #444)) 0 var(--_b2),
+				var(--data-chart-bullet-band3, light-dark(#EEE, #333)) 0);
+			border-radius: 0;
+			inline-size: var(--_w);
+			min-block-size: var(--data-chart-bullet-h, 1.75rem);
+			&::before, &::after { content: ''; position: absolute; }
+			&::before {
+				background: var(--data-chart-bullet-bar, var(--_bg));
+				block-size: 36%;
+				inline-size: calc(var(--_share) * 100%);
+				inset-block-start: 32%;
+				inset-inline-start: 0;
+			}
+			&::after {
+				background: var(--data-chart-bullet-target, light-dark(#222, #EEE));
+				block-size: 70%;
+				inline-size: var(--data-chart-bullet-target-w, 3px);
+				inset-block-start: 15%;
+				inset-inline-start: calc((var(--target, var(--v)) - var(--min, 0)) / var(--_range) * 100% - var(--data-chart-bullet-target-w, 3px) / 2);
+			}
+		}
+
+		/* -- Lollipop: a stick and a dot instead of a column or a bar -- */
+		&:is([type="column"], [type="bar"])[options~="lollipop"] tbody td {
+			--_d: var(--data-chart-dot, 0.75rem);
+			--_t: var(--data-chart-stick-w, 2px);
+			background: none;
+			overflow: visible;
+			&::before, &::after { background: var(--_bg); content: ''; position: absolute; }
+			&::after { block-size: var(--_d); border-radius: 50%; inline-size: var(--_d); }
+		}
+		&[type="column"][options~="lollipop"] tbody td {
+			padding-block-start: calc(var(--_d) / 2 + .5ch);
+			&::before { inline-size: var(--_t); inset-block: 0; inset-inline-start: calc(50% - var(--_t) / 2); }
+			&::after { inset-block-start: calc(var(--_d) / -2); inset-inline-start: calc(50% - var(--_d) / 2); }
+		}
+		&[type="bar"][options~="lollipop"] tbody td {
+			&::before { block-size: var(--_t); inset-block-start: calc(50% - var(--_t) / 2); inset-inline: 0; }
+			&::after { inset-block-start: calc(50% - var(--_d) / 2); inset-inline-end: calc(var(--_d) / -2); }
+		}
+
+		/* -- Dumbbell: a range drawn as two dots and a line -- */
+		&[type="range"][options~="dumbbell"] tbody td {
+			--_d: var(--data-chart-dot, 0.75rem);
+			background: linear-gradient(var(--data-chart-dumbbell-line, light-dark(#BBB, #666)) 0 0) 0 50% / 100% var(--data-chart-stick-w, 2px) no-repeat;
+			color: #0000;
+			min-block-size: calc(var(--_d) + 0.5rem);
+			&::before, &::after {
+				block-size: var(--_d);
+				border-radius: 50%;
+				content: '';
+				inline-size: var(--_d);
+				inset-block-start: calc(50% - var(--_d) / 2);
+				position: absolute;
+			}
+			&::before { background: var(--data-chart-dumbbell-from, var(--c1)); inset-inline-start: calc(var(--_d) / -2); }
+			&::after { background: var(--data-chart-dumbbell-to, var(--c2)); inset-inline-end: calc(var(--_d) / -2); }
+		}
+
+		/* -- Box plot: whiskers from --low to --high, a box from --q1 to --q3, a line at --median -- */
+		&[type="box"] tbody td {
+			--_range: calc(var(--max, 100) - var(--min, 0));
+			--_share: calc((var(--high) - var(--min, 0)) / var(--_range));
+			--_top: calc(var(--high) - var(--min, 0));
+			--_m: calc((var(--q3) - var(--median)) / (var(--q3) - var(--q1)) * 100%);
+			--data-chart-bar-bg: #0000;
+			--data-chart-bar-p: 0;
+			&::before, &::after { content: ''; position: absolute; }
+			&::before {
+				background: linear-gradient(to right, #0000 calc(50% - .5px), var(--data-chart-box-whisker, light-dark(#666, #AAA)) 0 calc(50% + .5px), #0000 0);
+				block-size: calc((var(--high) - var(--low)) / var(--_top) * 100%);
+				border-block: 1px solid var(--data-chart-box-whisker, light-dark(#666, #AAA));
+				inline-size: 40%;
+				inset-block-start: 0;
+				inset-inline-start: 30%;
+			}
+			&::after {
+				background: linear-gradient(var(--_bg) 0 calc(var(--_m) - 1px), var(--data-chart-box-median, light-dark(#222, #EEE)) 0 calc(var(--_m) + 1px), var(--_bg) 0);
+				block-size: calc((var(--q3) - var(--q1)) / var(--_top) * 100%);
+				inline-size: 70%;
+				inset-block-start: calc((var(--high) - var(--q3)) / var(--_top) * 100%);
+				inset-inline-start: 15%;
+			}
+		}
+
+		/* -- Scatter / bubble: a point at --x (on --x-min, --x-max) and --v; --size (on --size-max) makes it a bubble -- */
+		&[type="scatter"] {
+			--_ps: 0px;
+			&[options*="y-labels"]:not([options~="y-labels-end"]) { --_ps: var(--data-chart-y-axis-w); }
+			& tbody { position: relative; }
+			& tbody tr { display: contents; }
+			& tbody th { display: none; }
+			&:not([options*="groups"], [options*="stacked"]) tbody tr td { --_bg: var(--c1); }
+			& tbody td {
+				--_xs: calc((var(--x, 0) - var(--x-min, 0)) / (var(--x-max, 100) - var(--x-min, 0)));
+				--_d: calc(var(--data-chart-dot, 0.75rem) + sqrt(var(--size, 0) / var(--size-max, 1)) * var(--data-chart-bubble-max, 4rem));
+				block-size: var(--_d);
+				border-radius: 50%;
+				font-size: 0;
+				inline-size: var(--_d);
+				inset-block-end: calc(var(--_share) * 100cqb - var(--_d) / 2);
+				inset-inline-start: calc(var(--_ps) + var(--_xs) * 100cqi - var(--_d) / 2);
+				padding: 0;
+				position: absolute;
+			}
+		}
+
+		/* -- Waffle: 100 squares, each row a run of its rounded share, row by row from the top -- */
+		&[type="waffle"] {
+			& table { min-block-size: unset; }
+			& :is(thead, tbody th) { display: none; }
+			& tbody {
+				--_g: var(--data-chart-waffle-gap, 2px);
+				aspect-ratio: 1;
+				background: var(--data-chart-waffle-empty, light-dark(#EEE, #333));
+				gap: 0;
+				mask: linear-gradient(to right, #000 calc(100% - var(--_g)), #0000 0) 0 0 / 10% 10%, linear-gradient(#000 calc(100% - var(--_g)), #0000 0) 0 0 / 10% 10%;
+				mask-composite: intersect;
+				padding: 0;
+			}
+			& tbody tr { display: contents; }
+			& tbody td {
+				--_a: round(var(--av) / var(--total) * 100);
+				--_b: round((var(--av) + var(--v)) / var(--total) * 100);
+				--_ra: round(down, var(--_a) / 10);
+				--_rb: round(down, var(--_b) / 10);
+				--_ca: calc(var(--_a) - var(--_ra) * 10);
+				--_cb: calc(var(--_b) - var(--_rb) * 10);
+				--_same: calc(1 - min(1, var(--_rb) - var(--_ra)));
+				--_s: 10cqi;
+				--_f: linear-gradient(var(--_bg) 0 0);
+				background:
+					var(--_f) calc(var(--_ca) * var(--_s)) calc(var(--_ra) * var(--_s)) / calc((var(--_same) * var(--_cb) + (1 - var(--_same)) * 10 - var(--_ca)) * var(--_s)) var(--_s) no-repeat,
+					var(--_f) 0 calc((var(--_ra) + 1) * var(--_s)) / 100% calc(max(0, var(--_rb) - var(--_ra) - 1) * var(--_s)) no-repeat,
+					var(--_f) 0 calc(var(--_rb) * var(--_s)) / calc((1 - var(--_same)) * var(--_cb) * var(--_s)) var(--_s) no-repeat;
+				block-size: 100cqb;
+				border-radius: 0;
+				font-size: 0;
+				grid-area: 1 / 1;
+				inline-size: 100cqi;
+				padding: 0;
+			}
+		}
+
+		/* -- Sparkline: any line, area or column chart, inline and text-sized -- */
+		&[options~="spark"] {
+			--data-chart-bar-gap: 1px;
+			--data-chart-caption-h: 0px;
+			--data-chart-label-h: 0px;
+			--data-chart-line-h: 1.5px;
+			block-size: var(--data-chart-spark-h, 1.25em);
+			display: inline-block;
+			inline-size: var(--data-chart-spark-w, 6em);
+			vertical-align: middle;
+			& table { block-size: 100%; min-block-size: 0; }
+			& :is(caption, thead, tbody th) { display: none; }
+			& > ul { display: none; }
+			& tbody { padding: 0; }
+			& tbody td { --data-chart-bar-bdrs: 0; color: #0000; padding: 0; }
+			&:not([options*="groups"], [options*="stacked"]) tbody tr td { --_bg: var(--c1); }
+		}
+
+		/* -- Meter: every row a segment of one bar, on a track up to --max -- */
+		&[type="meter"] {
+			--data-chart-legend-item-bdrs: 50%;
+			--data-chart-legend-item-w: var(--data-chart-legend-item-h, 1rem);
+			& table { min-block-size: unset; }
+			& :is(thead, tbody th) { display: none; }
+			& tbody {
+				background: var(--data-chart-meter-track, light-dark(#E5E7EB, #2A2A2E));
+				block-size: var(--data-chart-meter-h, 0.75rem);
+				border-radius: var(--data-chart-meter-bdrs, 99rem);
+				container-type: inline-size;
+				display: flex;
+				gap: 0;
+				overflow: hidden;
+				padding: 0;
+			}
+			& tbody tr { display: contents; }
+			& tbody td {
+				block-size: auto;
+				border-radius: 0;
+				flex: none;
+				font-size: 0;
+				inline-size: calc(var(--_share) * 100cqi);
+				padding: 0;
+			}
+			& tbody tr:last-of-type td {
+				border-end-end-radius: var(--data-chart-meter-bdrs, 99rem);
+				border-start-end-radius: var(--data-chart-meter-bdrs, 99rem);
+			}
+			&[options~="gaps"] tbody tr:not(:last-of-type) td { border-inline-end: var(--data-chart-gap-w, 2px) solid var(--data-chart-gap-c, Canvas); }
+		}
+
 		/* -- Polar area: equal slices, the radius is the share of --max. --n: the number of rows -- */
 		&:is([type="polar"], [type="radar"]) tbody {
 			& tr:nth-of-type(2) { --_i: 1; } & tr:nth-of-type(3) { --_i: 2; } & tr:nth-of-type(4) { --_i: 3; } & tr:nth-of-type(5) { --_i: 4; }
@@ -610,7 +828,7 @@
 	/* === items-xs and items-sm: how many rows a narrow chart shows === */
 
 	@container (max-width: 400px) {
-		data-chart:not([type="bar"], [type="poll"], [type="range"], [type="pie"], [type="donut"]) tbody {
+		data-chart:not([type="bar"], [type="poll"], [type="range"], [type="funnel"], [type="bullet"], [type="pie"], [type="donut"], [type="scatter"], [type="waffle"], [type="meter"]) tbody {
 			:is([items-xs="1"]) & tr:nth-of-type(n+2),
 			:is([items-xs="2"]) & tr:nth-of-type(n+3),
 			:is([items-xs="3"]) & tr:nth-of-type(n+4),
@@ -622,7 +840,7 @@
 		}
 	}
 	@container (min-width: 400.01px) and (max-width: 700px) {
-		data-chart:not([type="bar"], [type="poll"], [type="range"], [type="pie"], [type="donut"]) tbody {
+		data-chart:not([type="bar"], [type="poll"], [type="range"], [type="funnel"], [type="bullet"], [type="pie"], [type="donut"], [type="scatter"], [type="waffle"], [type="meter"]) tbody {
 			:is([items-sm="4"]) & tr:nth-of-type(n+5),
 			:is([items-sm="5"]) & tr:nth-of-type(n+6),
 			:is([items-sm="6"]) & tr:nth-of-type(n+7),

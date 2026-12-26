@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<head>
+	<title>Sparkline</title>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<meta name="color-scheme" content="light dark">
+	<meta name="description" content="Sparklines drawn from a plain table in CSS: tiny line, area and column charts inline in text and tables.">
+	<meta name="view-transition" content="same-origin">
+	<link rel="stylesheet" href="/ui/base/index.css">
+	<link rel="stylesheet" href="chart/index.css">
+	<link rel="stylesheet" href="chart/demo/index.css">
+</head>
+<body>
+	<main>
+	<h1>UI: Components</h1>
+	<p><a href="./">All charts</a></p>
+
+	<h2>Sparkline</h2>
+	<p><code>options="spark"</code> on a line, area or column chart makes it text-sized and inline, with no caption, axes or names. <code>--data-chart-spark-w</code> and <code>--data-chart-spark-h</code> set its size. A <code>&lt;table&gt;</code> cannot sit in a <code>&lt;p&gt;</code>, so a sentence with a sparkline is a <code>&lt;div&gt;</code>.</p>
+	<div>Visitors are up <data-chart type="line" options="spark" style="--max:13;--n:10"><table><tbody><tr><th scope="row">1</th><td style="--v:3;--pv:3;--nv:5">3</td></tr><tr><th scope="row">2</th><td style="--v:5;--pv:3;--nv:4">5</td></tr><tr><th scope="row">3</th><td style="--v:4;--pv:5;--nv:7">4</td></tr><tr><th scope="row">4</th><td style="--v:7;--pv:4;--nv:6">7</td></tr><tr><th scope="row">5</th><td style="--v:6;--pv:7;--nv:9">6</td></tr><tr><th scope="row">6</th><td style="--v:9;--pv:6;--nv:8">9</td></tr><tr><th scope="row">7</th><td style="--v:8;--pv:9;--nv:11">8</td></tr><tr><th scope="row">8</th><td style="--v:11;--pv:8;--nv:10">11</td></tr><tr><th scope="row">9</th><td style="--v:10;--pv:11;--nv:13">10</td></tr><tr><th scope="row">10</th><td style="--v:13;--pv:10;--nv:13">13</td></tr></tbody></table></data-chart> this month, sign-ups are down <data-chart type="area" options="spark" style="--max:13;--n:10"><table><tbody><tr><th scope="row">1</th><td style="--v:12;--pv:12;--nv:11">12</td></tr><tr><th scope="row">2</th><td style="--v:11;--pv:12;--nv:13">11</td></tr><tr><th scope="row">3</th><td style="--v:13;--pv:11;--nv:9">13</td></tr><tr><th scope="row">4</th><td style="--v:9;--pv:13;--nv:10">9</td></tr><tr><th scope="row">5</th><td style="--v:10;--pv:9;--nv:8">10</td></tr><tr><th scope="row">6</th><td style="--v:8;--pv:10;--nv:7">8</td></tr><tr><th scope="row">7</th><td style="--v:7;--pv:8;--nv:9">7</td></tr><tr><th scope="row">8</th><td style="--v:9;--pv:7;--nv:6">9</td></tr><tr><th scope="row">9</th><td style="--v:6;--pv:9;--nv:5">6</td></tr><tr><th scope="row">10</th><td style="--v:5;--pv:6;--nv:5">5</td></tr></tbody></table></data-chart> and orders go <data-chart type="column" options="spark" style="--max:10;--n:10"><table><tbody><tr><th scope="row">1</th><td style="--v:4;--pv:4;--nv:8">4</td></tr><tr><th scope="row">2</th><td style="--v:8;--pv:4;--nv:3">8</td></tr><tr><th scope="row">3</th><td style="--v:3;--pv:8;--nv:9">3</td></tr><tr><th scope="row">4</th><td style="--v:9;--pv:3;--nv:5">9</td></tr><tr><th scope="row">5</th><td style="--v:5;--pv:9;--nv:7">5</td></tr><tr><th scope="row">6</th><td style="--v:7;--pv:5;--nv:6">7</td></tr><tr><th scope="row">7</th><td style="--v:6;--pv:7;--nv:10">6</td></tr><tr><th scope="row">8</th><td style="--v:10;--pv:6;--nv:4">10</td></tr><tr><th scope="row">9</th><td style="--v:4;--pv:10;--nv:8">4</td></tr><tr><th scope="row">10</th><td style="--v:8;--pv:4;--nv:8">8</td></tr></tbody></table></data-chart> day by day.</div>
+	<table>
+		<thead><tr><th scope="col">Store</th><th scope="col">Last 10 days</th><th scope="col">Today</th></tr></thead>
+		<tbody>
+			<tr><td>Copenhagen</td><td><data-chart type="line" options="spark" style="--max:13;--n:10"><table><tbody><tr><th scope="row">1</th><td style="--v:3;--pv:3;--nv:5">3</td></tr><tr><th scope="row">2</th><td style="--v:5;--pv:3;--nv:4">5</td></tr><tr><th scope="row">3</th><td style="--v:4;--pv:5;--nv:7">4</td></tr><tr><th scope="row">4</th><td style="--v:7;--pv:4;--nv:6">7</td></tr><tr><th scope="row">5</th><td style="--v:6;--pv:7;--nv:9">6</td></tr><tr><th scope="row">6</th><td style="--v:9;--pv:6;--nv:8">9</td></tr><tr><th scope="row">7</th><td style="--v:8;--pv:9;--nv:11">8</td></tr><tr><th scope="row">8</th><td style="--v:11;--pv:8;--nv:10">11</td></tr><tr><th scope="row">9</th><td style="--v:10;--pv:11;--nv:13">10</td></tr><tr><th scope="row">10</th><td style="--v:13;--pv:10;--nv:13">13</td></tr></tbody></table></data-chart></td><td>13</td></tr>
+			<tr><td>Aarhus</td><td><data-chart type="line" options="spark" style="--max:13;--n:10"><table><tbody><tr><th scope="row">1</th><td style="--v:12;--pv:12;--nv:11">12</td></tr><tr><th scope="row">2</th><td style="--v:11;--pv:12;--nv:13">11</td></tr><tr><th scope="row">3</th><td style="--v:13;--pv:11;--nv:9">13</td></tr><tr><th scope="row">4</th><td style="--v:9;--pv:13;--nv:10">9</td></tr><tr><th scope="row">5</th><td style="--v:10;--pv:9;--nv:8">10</td></tr><tr><th scope="row">6</th><td style="--v:8;--pv:10;--nv:7">8</td></tr><tr><th scope="row">7</th><td style="--v:7;--pv:8;--nv:9">7</td></tr><tr><th scope="row">8</th><td style="--v:9;--pv:7;--nv:6">9</td></tr><tr><th scope="row">9</th><td style="--v:6;--pv:9;--nv:5">6</td></tr><tr><th scope="row">10</th><td style="--v:5;--pv:6;--nv:5">5</td></tr></tbody></table></data-chart></td><td>5</td></tr>
+			<tr><td>Odense</td><td><data-chart type="column" options="spark" style="--max:10;--n:10"><table><tbody><tr><th scope="row">1</th><td style="--v:4;--pv:4;--nv:8">4</td></tr><tr><th scope="row">2</th><td style="--v:8;--pv:4;--nv:3">8</td></tr><tr><th scope="row">3</th><td style="--v:3;--pv:8;--nv:9">3</td></tr><tr><th scope="row">4</th><td style="--v:9;--pv:3;--nv:5">9</td></tr><tr><th scope="row">5</th><td style="--v:5;--pv:9;--nv:7">5</td></tr><tr><th scope="row">6</th><td style="--v:7;--pv:5;--nv:6">7</td></tr><tr><th scope="row">7</th><td style="--v:6;--pv:7;--nv:10">6</td></tr><tr><th scope="row">8</th><td style="--v:10;--pv:6;--nv:4">10</td></tr><tr><th scope="row">9</th><td style="--v:4;--pv:10;--nv:8">4</td></tr><tr><th scope="row">10</th><td style="--v:8;--pv:4;--nv:8">8</td></tr></tbody></table></data-chart></td><td>8</td></tr>
+		</tbody>
+	</table>
+	</main>
+
+	<script type="module" src="chart/index.js"></script>
+</body>
+</html>

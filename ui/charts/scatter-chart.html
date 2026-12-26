@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<head>
+	<title>Scatter and Bubble Chart</title>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<meta name="color-scheme" content="light dark">
+	<meta name="description" content="Scatter and bubble charts drawn from a plain table in CSS: points placed by two numbers, sized by a third.">
+	<meta name="view-transition" content="same-origin">
+	<link rel="stylesheet" href="/ui/base/index.css">
+	<link rel="stylesheet" href="chart/index.css">
+	<link rel="stylesheet" href="chart/demo/index.css">
+</head>
+<body>
+	<main>
+	<h1>UI: Components</h1>
+	<p><a href="./">All charts</a></p>
+
+	<h2>Scatter Chart</h2>
+	<p>Each cell is a point: <code>--x</code> on the scale of <code>--x-min</code> and <code>--x-max</code>, <code>--v</code> on <code>--min</code> and <code>--max</code>.</p>
+	<data-chart type="scatter" class="demo" options="caption y-grid y-labels" style="--max:100;--x-max:100">
+		<table>
+			<caption>Hours studied and score</caption>
+			<thead aria-hidden="true"><tr><th>100</th></tr><tr><th>75</th></tr><tr><th>50</th></tr><tr><th>25</th></tr><tr><th>0</th></tr></thead>
+			<tbody>
+				<tr><th scope="row">Point 1</th><td style="--x:46;--v:21">46, 21</td></tr>
+				<tr><th scope="row">Point 2</th><td style="--x:55;--v:59">55, 59</td></tr>
+				<tr><th scope="row">Point 3</th><td style="--x:11;--v:3">11, 3</td></tr>
+				<tr><th scope="row">Point 4</th><td style="--x:73;--v:37">73, 37</td></tr>
+				<tr><th scope="row">Point 5</th><td style="--x:51;--v:52">51, 52</td></tr>
+				<tr><th scope="row">Point 6</th><td style="--x:12;--v:20">12, 20</td></tr>
+				<tr><th scope="row">Point 7</th><td style="--x:32;--v:4">32, 4</td></tr>
+				<tr><th scope="row">Point 8</th><td style="--x:16;--v:18">16, 18</td></tr>
+				<tr><th scope="row">Point 9</th><td style="--x:58;--v:24">58, 24</td></tr>
+				<tr><th scope="row">Point 10</th><td style="--x:35;--v:9">35, 9</td></tr>
+				<tr><th scope="row">Point 11</th><td style="--x:75;--v:59">75, 59</td></tr>
+				<tr><th scope="row">Point 12</th><td style="--x:12;--v:24">12, 24</td></tr>
+				<tr><th scope="row">Point 13</th><td style="--x:20;--v:8">20, 8</td></tr>
+				<tr><th scope="row">Point 14</th><td style="--x:85;--v:79">85, 79</td></tr>
+				<tr><th scope="row">Point 15</th><td style="--x:79;--v:38">79, 38</td></tr>
+				<tr><th scope="row">Point 16</th><td style="--x:78;--v:71">78, 71</td></tr>
+				<tr><th scope="row">Point 17</th><td style="--x:55;--v:21">55, 21</td></tr>
+				<tr><th scope="row">Point 18</th><td style="--x:33;--v:5">33, 5</td></tr>
+				<tr><th scope="row">Point 19</th><td style="--x:76;--v:41">76, 41</td></tr>
+				<tr><th scope="row">Point 20</th><td style="--x:42;--v:35">42, 35</td></tr>
+				<tr><th scope="row">Point 21</th><td style="--x:23;--v:30">23, 30</td></tr>
+				<tr><th scope="row">Point 22</th><td style="--x:20;--v:30">20, 30</td></tr>
+				<tr><th scope="row">Point 23</th><td style="--x:44;--v:45">44, 45</td></tr>
+				<tr><th scope="row">Point 24</th><td style="--x:92;--v:55">92, 55</td></tr>
+			</tbody>
+		</table>
+	</data-chart>
+
+	<h2>Bubble Chart</h2>
+	<p><code>--size</code> on the scale of <code>--size-max</code> sets the bubble's area, up to <code>--data-chart-bubble-max</code>.</p>
+	<data-chart type="scatter" class="demo" options="caption y-grid y-labels" style="--min:76;--max:86;--x-min:30;--x-max:65;--size-max:84">
+		<table>
+			<caption>Income, life expectancy and population</caption>
+			<thead aria-hidden="true"><tr><th>86</th></tr><tr><th></th></tr><tr><th>81</th></tr><tr><th></th></tr><tr><th>76</th></tr></thead>
+			<tbody>
+				<tr><th scope="row">Denmark</th><td style="--x:60;--v:81;--size:6">Denmark: 60k, 81 years, 6M</td></tr>
+				<tr><th scope="row">Germany</th><td style="--x:55;--v:81;--size:84">Germany: 55k, 81 years, 84M</td></tr>
+				<tr><th scope="row">Spain</th><td style="--x:35;--v:83;--size:48">Spain: 35k, 83 years, 48M</td></tr>
+				<tr><th scope="row">Poland</th><td style="--x:40;--v:78;--size:37">Poland: 40k, 78 years, 37M</td></tr>
+				<tr><th scope="row">Sweden</th><td style="--x:58;--v:83;--size:10">Sweden: 58k, 83 years, 10M</td></tr>
+				<tr><th scope="row">Italy</th><td style="--x:43;--v:83;--size:59">Italy: 43k, 83 years, 59M</td></tr>
+			</tbody>
+		</table>
+	</data-chart>
+	</main>
+
+	<script type="module" src="chart/index.js"></script>
+</body>
+</html>

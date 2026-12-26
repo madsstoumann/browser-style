@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<head>
+	<title>Box Plot</title>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<meta name="color-scheme" content="light dark">
+	<meta name="description" content="A box plot drawn from a plain table in CSS: whiskers, quartiles and the median.">
+	<meta name="view-transition" content="same-origin">
+	<link rel="stylesheet" href="/ui/base/index.css">
+	<link rel="stylesheet" href="chart/index.css">
+	<link rel="stylesheet" href="chart/demo/index.css">
+</head>
+<body>
+	<main>
+	<h1>UI: Components</h1>
+	<p><a href="./">All charts</a></p>
+
+	<h2>Box Plot</h2>
+	<p>Whiskers from <code>--low</code> to <code>--high</code>, a box from <code>--q1</code> to <code>--q3</code>, and a line at <code>--median</code>.</p>
+	<data-chart type="box" class="demo" options="caption x-labels y-grid y-labels" style="--max:80">
+		<table>
+			<caption>Wait time in minutes</caption>
+			<thead aria-hidden="true"><tr><th>80</th></tr><tr><th>60</th></tr><tr><th>40</th></tr><tr><th>20</th></tr><tr><th>0</th></tr></thead>
+			<tbody>
+				<tr><th scope="row">Mon</th><td style="--low:12;--q1:20;--median:26;--q3:33;--high:45">Median 26, 12 to 45</td></tr>
+				<tr><th scope="row">Tue</th><td style="--low:15;--q1:22;--median:28;--q3:36;--high:48">Median 28, 15 to 48</td></tr>
+				<tr><th scope="row">Wed</th><td style="--low:10;--q1:18;--median:24;--q3:30;--high:41">Median 24, 10 to 41</td></tr>
+				<tr><th scope="row">Thu</th><td style="--low:14;--q1:25;--median:31;--q3:38;--high:52">Median 31, 14 to 52</td></tr>
+				<tr><th scope="row">Fri</th><td style="--low:20;--q1:30;--median:38;--q3:46;--high:60">Median 38, 20 to 60</td></tr>
+				<tr><th scope="row">Sat</th><td style="--low:25;--q1:35;--median:44;--q3:52;--high:68">Median 44, 25 to 68</td></tr>
+				<tr><th scope="row">Sun</th><td style="--low:18;--q1:27;--median:33;--q3:40;--high:55">Median 33, 18 to 55</td></tr>
+			</tbody>
+		</table>
+	</data-chart>
+	</main>
+
+	<script type="module" src="chart/index.js"></script>
+</body>
+</html>

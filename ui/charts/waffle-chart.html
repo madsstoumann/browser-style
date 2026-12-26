@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<head>
+	<title>Waffle Chart</title>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<meta name="color-scheme" content="light dark">
+	<meta name="description" content="A waffle chart drawn from a plain table in CSS: a hundred squares filled by share.">
+	<meta name="view-transition" content="same-origin">
+	<link rel="stylesheet" href="/ui/base/index.css">
+	<link rel="stylesheet" href="/ui/grid/ui-grid.css">
+	<link rel="stylesheet" href="chart/index.css">
+	<link rel="stylesheet" href="chart/demo/index.css">
+</head>
+<body>
+	<main>
+	<h1>UI: Components</h1>
+	<p><a href="./">All charts</a></p>
+
+	<h2>Waffle Chart</h2>
+	<p>A hundred squares, filled row by row with each row's rounded share. <code>--av</code> is the sum before the cell and <code>--total</code> on the <code>&lt;tbody&gt;</code> the sum of all, as on a pie.</p>
+	<div class="ui-grid --xs-c-1 --sm-c-2 --md-c-3">
+		<data-chart type="waffle" options="caption" style="max-inline-size:20rem">
+			<table>
+				<caption>Electricity in Denmark (%)</caption>
+				<tbody style="--total:100">
+					<tr><th scope="row">Wind</th><td style="--v:57;--av:0">57%</td></tr>
+					<tr><th scope="row">Solar</th><td style="--v:12;--av:57">12%</td></tr>
+					<tr><th scope="row">Biomass</th><td style="--v:18;--av:69">18%</td></tr>
+					<tr><th scope="row">Fossil</th><td style="--v:13;--av:87">13%</td></tr>
+				</tbody>
+			</table>
+			<ul><li>Wind</li><li>Solar</li><li>Biomass</li><li>Fossil</li></ul>
+		</data-chart>
+		<data-chart type="waffle" options="caption" style="max-inline-size:20rem">
+			<table>
+				<caption>Poll answers</caption>
+				<tbody style="--total:100">
+					<tr><th scope="row">Yes</th><td style="--v:34;--av:0">34%</td></tr>
+					<tr><th scope="row">No</th><td style="--v:58;--av:34">58%</td></tr>
+					<tr><th scope="row">Don’t know</th><td style="--v:8;--av:92">8%</td></tr>
+				</tbody>
+			</table>
+			<ul><li>Yes</li><li>No</li><li>Don’t know</li></ul>
+		</data-chart>
+	</div>
+	</main>
+
+	<script type="module" src="chart/index.js"></script>
+</body>
+</html>

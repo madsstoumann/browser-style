@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<head>
+	<title>Bullet Chart</title>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<meta name="color-scheme" content="light dark">
+	<meta name="description" content="A bullet chart drawn from a plain table in CSS: a bar over bands with a target mark.">
+	<meta name="view-transition" content="same-origin">
+	<link rel="stylesheet" href="/ui/base/index.css">
+	<link rel="stylesheet" href="chart/index.css">
+	<link rel="stylesheet" href="chart/demo/index.css">
+</head>
+<body>
+	<main>
+	<h1>UI: Components</h1>
+	<p><a href="./">All charts</a></p>
+
+	<h2>Bullet Chart</h2>
+	<p>A bar over bands: <code>--v</code> is the bar, <code>--target</code> the mark, <code>--b1</code> and <code>--b2</code> where the bands change. Here every number is a share of its row's maximum.</p>
+	<data-chart type="bullet" class="demo" options="caption x-labels" style="--max:100;--data-chart-label-w:8rem">
+		<table>
+			<caption>Quarter results</caption>
+			<tbody>
+				<tr><th scope="row">Revenue</th><td style="--v:91.7;--target:83.3;--b1:50.0;--b2:75.0">275k€ of 250k€</td></tr>
+				<tr><th scope="row">Profit</th><td style="--v:73.3;--target:86.7;--b1:66.7;--b2:83.3">22% of 26%</td></tr>
+				<tr><th scope="row">New customers</th><td style="--v:82.5;--target:85.0;--b1:50.0;--b2:70.0">1650 of 1700</td></tr>
+				<tr><th scope="row">Satisfaction</th><td style="--v:88.0;--target:90.0;--b1:70.0;--b2:85.0">4.4/5 of 4.5/5</td></tr>
+			</tbody>
+		</table>
+	</data-chart>
+	</main>
+
+	<script type="module" src="chart/index.js"></script>
+</body>
+</html>

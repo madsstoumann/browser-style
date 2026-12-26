@@ -35,6 +35,10 @@ npm install @browser.style/data-chart@next
 | `--n` | `<data-chart>` | Line: how many rows there are. Default 12 |
 | `--av` | `<td>` | Pie, donut: the sum of the numbers before this one |
 | `--total` | `<tbody>` | Pie, donut: the sum of all numbers |
+| `--x` | `<td>` | Scatter: the point's x, on the scale of `--x-min` and `--x-max` (on `<data-chart>`, default 0 and 100) |
+| `--size` | `<td>` | Scatter: makes the point a bubble, on the scale of `--size-max` |
+| `--target`, `--b1`, `--b2` | `<td>` | Bullet: the target mark, and where the bands change |
+| `--low`, `--q1`, `--median`, `--q3`, `--high` | `<td>` | Box plot |
 | `--from`, `--to` | `<td>` | Range: where the bar starts and ends, on the scale of `--min` and `--max` |
 | `--total` | `<tr>` | `stacked-full`: the row's sum |
 | `--av` | `<td>` | Waterfall: the running total before this change. A `<td data-total>` starts at zero |
@@ -247,7 +251,7 @@ In this example, the chart will show 5 items when it is narrower than 400px, and
 
 | Attribute | Default | Description |
 |-----------|---------|-------------|
-| `type` | — | `column`, `bar`, `range`, `waterfall`, `line`, `area`, `pie`, `donut`, `polar`, `radar`, `gauge`, `heatmap`, `candlestick` or `poll` |
+| `type` | — | `column`, `bar`, `range`, `funnel`, `bullet`, `meter`, `waterfall`, `line`, `area`, `pie`, `donut`, `polar`, `radar`, `gauge`, `heatmap`, `waffle`, `scatter`, `box`, `candlestick` or `poll` |
 | `options` | — | Space-separated display options |
 | `items-xs`, `items-sm` | — | Rows shown in a narrow chart |
 | `data` | — | With the script: JSON, or the URL of a JSON file |
@@ -321,6 +325,10 @@ A slice smaller than `--data-chart-label-min` (default `0.04`, 4%) shows no labe
 - `groups`: Several numbers in a row, side by side (columns) or under each other (bars)
 - `stacked`: Several numbers in a row as the parts of one column or bar
 - `stacked-full`: With `stacked`, each row fills the plot (100% stacked). Needs `--total` on each `<tr>`; the script sets it
+- `diverging`: Bar: bars from zero, both ways, and every cell of a row on one line (a population pyramid). Needs a negative `--min`
+- `lollipop`: Column, bar: a stick and a dot instead of the bar
+- `dumbbell`: Range: two dots joined by a line
+- `spark`: Line, area, column: inline and text-sized, with no caption, axes or names. A `<table>` cannot sit in a `<p>`: put the sentence in a `<div>`
 - `combo`: Column with `groups`: the last cell of every row is drawn as a line over the columns, on the same axis. Its cells need `--pv` and `--nv`, and the chart `--n`
 
 Example:
@@ -363,6 +371,14 @@ The script logs data it cannot read to the console, and leaves the chart as it w
 | `--data-chart-heat-h`, `--data-chart-heat-gap`, `--data-chart-heat-bdrs` | Heatmap: cell height, gap and radius |
 | `--data-chart-radar-bg`, `--data-chart-radar-p` | Radar: the shape's colour, and the room around it for the names |
 | `--data-chart-waterfall-up`, `--data-chart-waterfall-down`, `--data-chart-waterfall-total` | Waterfall: the colours of a rise, a fall and a total |
+| `--data-chart-dot`, `--data-chart-stick-w` | Lollipop, dumbbell, scatter: the dot's size and the stick's width |
+| `--data-chart-bubble-max` | Scatter: the size of the largest bubble. Default `4rem` |
+| `--data-chart-bullet-band1`, `-band2`, `-band3`, `--data-chart-bullet-bar`, `--data-chart-bullet-target` | Bullet colours |
+| `--data-chart-box-whisker`, `--data-chart-box-median` | Box plot: the whisker and median colours |
+| `--data-chart-dumbbell-from`, `--data-chart-dumbbell-to`, `--data-chart-dumbbell-line` | Dumbbell colours |
+| `--data-chart-meter-h`, `--data-chart-meter-track`, `--data-chart-meter-bdrs` | Meter: the track's height, colour and radius |
+| `--data-chart-spark-w`, `--data-chart-spark-h` | Sparkline size. Default `6em` by `1.25em` |
+| `--data-chart-waffle-empty`, `--data-chart-waffle-gap` | Waffle: the colour of an empty square, and the gap |
 | `--data-chart-gauge-track`, `--data-chart-gauge-fs`, `--data-chart-gauge-fw` | Gauge: the colour of the empty part of the ring, and the number's font size and weight |
 | `--data-chart-range-ticks` | Range with `x-grid`: how many parts the grid has. Default 4 |
 | `--data-chart-gap-c` | Pie, donut with `gaps`: the colour between the slices. Default `Canvas`; set it to the chart's own background when that is not the page's |

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<head>
+	<title>Diverging Bar Chart</title>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<meta name="color-scheme" content="light dark">
+	<meta name="description" content="Diverging bar charts and a population pyramid drawn from a plain table in CSS: bars from zero, both ways.">
+	<meta name="view-transition" content="same-origin">
+	<link rel="stylesheet" href="/ui/base/index.css">
+	<link rel="stylesheet" href="chart/index.css">
+	<link rel="stylesheet" href="chart/demo/index.css">
+</head>
+<body>
+	<main>
+	<h1>UI: Components</h1>
+	<p><a href="./">All charts</a></p>
+
+	<h2>Population Pyramid</h2>
+	<p><code>diverging</code> on a bar chart draws each bar from zero, and puts every cell of a row on one line. Here <code>--min:-8</code> and <code>--max:8</code>, and one cell per row is negative.</p>
+	<data-chart type="bar" class="demo" options="caption x-labels value-labels groups diverging" style="--min:-8;--max:8;--data-chart-label-w:4rem">
+		<table>
+			<caption>Population by age (%)</caption>
+			<tbody>
+				<tr><th scope="row">80+</th><td style="--v:-2.0">2.0%</td><td style="--v:3.2">3.2%</td></tr>
+				<tr><th scope="row">70–79</th><td style="--v:-4.1">4.1%</td><td style="--v:4.6">4.6%</td></tr>
+				<tr><th scope="row">60–69</th><td style="--v:-5.9">5.9%</td><td style="--v:6.0">6.0%</td></tr>
+				<tr><th scope="row">50–59</th><td style="--v:-6.8">6.8%</td><td style="--v:6.7">6.7%</td></tr>
+				<tr><th scope="row">40–49</th><td style="--v:-6.2">6.2%</td><td style="--v:6.0">6.0%</td></tr>
+				<tr><th scope="row">30–39</th><td style="--v:-6.6">6.6%</td><td style="--v:6.3">6.3%</td></tr>
+				<tr><th scope="row">20–29</th><td style="--v:-6.4">6.4%</td><td style="--v:6.1">6.1%</td></tr>
+				<tr><th scope="row">10–19</th><td style="--v:-5.8">5.8%</td><td style="--v:5.5">5.5%</td></tr>
+				<tr><th scope="row">0–9</th><td style="--v:-5.4">5.4%</td><td style="--v:5.1">5.1%</td></tr>
+			</tbody>
+		</table>
+		<ul><li>Men</li><li>Women</li></ul>
+	</data-chart>
+
+	<h2>Diverging Bar Chart</h2>
+	<data-chart type="bar" class="demo" options="caption x-labels value-labels groups diverging" style="--min:-50;--max:100;--data-chart-label-w:10rem">
+		<table>
+			<caption>Survey: disagree and agree</caption>
+			<tbody>
+				<tr><th scope="row">The app is easy to use</th><td style="--v:-8">8%</td><td style="--v:62">62%</td></tr>
+				<tr><th scope="row">I found what I needed</th><td style="--v:-21">21%</td><td style="--v:48">48%</td></tr>
+				<tr><th scope="row">Support was helpful</th><td style="--v:-35">35%</td><td style="--v:30">30%</td></tr>
+				<tr><th scope="row">I would recommend it</th><td style="--v:-12">12%</td><td style="--v:55">55%</td></tr>
+			</tbody>
+		</table>
+		<ul><li>Disagree</li><li>Agree</li></ul>
+	</data-chart>
+	</main>
+
+	<script type="module" src="chart/index.js"></script>
+</body>
+</html>

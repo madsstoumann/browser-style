@@ -37,6 +37,17 @@ Public API: `readme.md`.
   absolutely over its row (`grid-area: auto`, or the containing block is the grid area) and widened by half the row gap each way so
   the segments meet. The `--_c` ladder is redone one lower so the line cell takes no column.
 - **100% stacked**: `--_share` is `--v / --total`, with `--total` on the `<tr>`.
+- **Funnel**: the bar layout, `justify-self: center`. **Bullet**: the bar layout, a full-width cell; bands are its background (towards
+  `--_dir-e`, from ui/base), the bar `::before`, the target `::after`. **Meter**: the tbody is a flex track; each cell `--_share` of it.
+- **Diverging**: `--_z` is where zero is; the cell is `abs(--_share - --_z)` wide from `min(--_share, --_z)`, all cells on row 1.
+- **Lollipop / dumbbell**: the cell's background goes; `::before` and `::after` are the stick and the dot(s).
+- **Box**: like candlestick: the cell reaches `--high`; `::before` the whiskers (`border-block` caps), `::after` the box, the median a
+  hard stop in its gradient.
+- **Scatter**: cells absolutely placed in the tbody at `--x` and `--v` with `cqi`/`cqb`; a bubble's diameter grows with
+  `sqrt(--size / --size-max)` so its area follows the number. One colour unless `groups`.
+- **Waffle**: each cell a full square with three background rectangles: the rest of its first row, the full rows, the start of its last
+  row. Indices are `round()` of the cumulative percent, so runs meet. The tbody mask cuts the 10×10 grid.
+- **Spark**: an option on any type; the caption, axes and names go, and the table is the element's height.
 - **Waterfall**: a column of `abs(--v)`, lifted by `margin-block-end` to `min(--av, --av + --v)`. The colour mixes rise and fall by
   `clamp(0, --v * 1e6, 1)`, the sign of `--v`.
 - **Polar**: the pie's circle with equal slices (`--_i` from `tr:nth-of-type()`, up to 16, over `--n`) and a radial mask at the share.

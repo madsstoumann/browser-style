@@ -68,14 +68,18 @@ class DataChart extends HTMLElement {
 				const cell = element('td', { textContent: typeof item.displayValue === 'string' ? item.displayValue : value });
 				if (item.displayValue === false) cell.dataset.quiet = '';
 				cell.style.cssText = (typeof item.styles === 'string' ? item.styles : item.styles?.[column]) ?? '';
-				if (this.getAttribute('type') === 'range') return set(cell, { from: item.from, to: item.to });
-				if (this.getAttribute('type') === 'candlestick') {
+				const type = this.getAttribute('type');
+				if (type === 'range') return set(cell, { from: item.from, to: item.to });
+				if (type === 'box') return set(cell, { low: item.low, q1: item.q1, median: item.median, q3: item.q3, high: item.high });
+				if (type === 'candlestick') {
 					const { open, high, low, close } = item;
 					cell.dataset.direction = close >= open ? 'up' : 'down';
 					return set(cell, { open, high, low, close });
 				}
 				const near = (step) => number(list((data[row + step] ?? (this.getAttribute('type') === 'radar' ? data.at((row + step) % data.length) : item)).value)[column]);
 				set(cell, { v: number(value), pv: near(-1), nv: near(1), av: sums[column] });
+				const [b1, b2] = item.bands ?? [];
+				for (const [key, extra] of Object.entries({ x: item.x, size: item.size, target: item.target, b1, b2 })) if (extra !== undefined) set(cell, { [key]: extra });
 				sums[column] += number(value);
 				return cell;
 			}));

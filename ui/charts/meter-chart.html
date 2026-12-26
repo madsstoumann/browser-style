@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<head>
+	<title>Meter</title>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<meta name="color-scheme" content="light dark">
+	<meta name="description" content="A meter drawn from a plain table in CSS: the parts of one bar on a track, such as storage used.">
+	<meta name="view-transition" content="same-origin">
+	<link rel="stylesheet" href="/ui/base/index.css">
+	<link rel="stylesheet" href="chart/index.css">
+	<link rel="stylesheet" href="chart/demo/index.css">
+</head>
+<body>
+	<main>
+	<h1>UI: Components</h1>
+	<p><a href="./">All charts</a></p>
+
+	<h2>Meter</h2>
+	<p>Every row is a segment of one bar, on a track up to <code>--max</code>: storage, a budget, a quota. <code>gaps</code> puts a line between the segments; <code>--data-chart-meter-h</code>, <code>--data-chart-meter-track</code> and <code>--data-chart-meter-bdrs</code> style the track.</p>
+	<data-chart type="meter" options="caption caption-start gaps" style="--max:2200;--c1:hsl(140 25% 40%);--c2:hsl(130 50% 55%);--c3:hsl(110 55% 70%);--c4:hsl(100 50% 82%);--c5:hsl(90 30% 90%)">
+		<table>
+			<caption>Storage: 550.3 GB of 2.2 TB used</caption>
+			<tbody>
+				<tr><th scope="row">Family</th><td style="--v:418.5">418.5 GB</td></tr>
+				<tr><th scope="row">iCloud Drive</th><td style="--v:46">46 GB</td></tr>
+				<tr><th scope="row">iCloud Photos</th><td style="--v:44">44 GB</td></tr>
+				<tr><th scope="row">Apple Books</th><td style="--v:22">22 GB</td></tr>
+				<tr><th scope="row">Others</th><td style="--v:19.8">19.8 GB</td></tr>
+			</tbody>
+		</table>
+		<ul><li>Family 19%</li><li>iCloud Drive 2%</li><li>iCloud Photos 2%</li><li>Apple Books 1%</li><li>Others 0.9%</li></ul>
+	</data-chart>
+
+	<h2>Meter, budget</h2>
+	<data-chart type="meter" options="caption caption-start" style="--max:5000;--data-chart-meter-h:1.25rem">
+		<table>
+			<caption>December budget: 3,900 of 5,000 kr spent</caption>
+			<tbody>
+				<tr><th scope="row">Food</th><td style="--v:1800">1,800 kr</td></tr>
+				<tr><th scope="row">Gifts</th><td style="--v:1500">1,500 kr</td></tr>
+				<tr><th scope="row">Transport</th><td style="--v:600">600 kr</td></tr>
+			</tbody>
+		</table>
+		<ul><li>Food</li><li>Gifts</li><li>Transport</li></ul>
+	</data-chart>
+	</main>
+
+	<script type="module" src="chart/index.js"></script>
+</body>
+</html>

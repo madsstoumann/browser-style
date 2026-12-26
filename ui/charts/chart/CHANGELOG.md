@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Donut: `hole-sm`, `hole-lg` and `--data-chart-hole` set the size of the hole
 - Types `waterfall`, `polar`, `radar` and `heatmap`, with demo pages
 - Types `range` and `gauge`, options `stacked-full` (100% stacked) and `combo` (columns with a line), with demo pages
+- Types `scatter` (and bubble), `funnel`, `bullet`, `box`, `waffle` and `meter`; options `spark`, `diverging`, `lollipop` and `dumbbell`, with demo pages
 
 ### Changed
 - The donut's hole is measured against the radius (57%, as before in practice)

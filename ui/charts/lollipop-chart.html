@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<head>
+	<title>Lollipop and Dumbbell Chart</title>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<meta name="color-scheme" content="light dark">
+	<meta name="description" content="Lollipop and dumbbell charts drawn from a plain table in CSS: sticks with dots, and two dots joined by a line.">
+	<meta name="view-transition" content="same-origin">
+	<link rel="stylesheet" href="/ui/base/index.css">
+	<link rel="stylesheet" href="chart/index.css">
+	<link rel="stylesheet" href="chart/demo/index.css">
+</head>
+<body>
+	<main>
+	<h1>UI: Components</h1>
+	<p><a href="./">All charts</a></p>
+
+	<h2>Lollipop Chart</h2>
+	<p><code>lollipop</code> on a column or bar chart draws a stick and a dot. <code>--data-chart-dot</code> and <code>--data-chart-stick-w</code> set their sizes.</p>
+	<data-chart type="column" class="demo" options="caption x-labels value-labels y-grid lollipop" style="--max:100">
+		<table>
+			<caption>Score per month</caption>
+			<thead aria-hidden="true"><tr><th>100</th></tr><tr><th>75</th></tr><tr><th>50</th></tr><tr><th>25</th></tr><tr><th>0</th></tr></thead>
+			<tbody>
+				<tr><th scope="row">Jan</th><td style="--v:42">42</td></tr>
+				<tr><th scope="row">Feb</th><td style="--v:58">58</td></tr>
+				<tr><th scope="row">Mar</th><td style="--v:71">71</td></tr>
+				<tr><th scope="row">Apr</th><td style="--v:64">64</td></tr>
+				<tr><th scope="row">May</th><td style="--v:90">90</td></tr>
+				<tr><th scope="row">Jun</th><td style="--v:77">77</td></tr>
+			</tbody>
+		</table>
+	</data-chart>
+
+	<h2>Lollipop Bar Chart</h2>
+	<data-chart type="bar" class="demo" options="caption x-labels lollipop" style="--max:100">
+		<table>
+			<caption>Score per month</caption>
+			<tbody>
+				<tr><th scope="row">Jan</th><td style="--v:42">42</td></tr>
+				<tr><th scope="row">Feb</th><td style="--v:58">58</td></tr>
+				<tr><th scope="row">Mar</th><td style="--v:71">71</td></tr>
+				<tr><th scope="row">Apr</th><td style="--v:64">64</td></tr>
+				<tr><th scope="row">May</th><td style="--v:90">90</td></tr>
+				<tr><th scope="row">Jun</th><td style="--v:77">77</td></tr>
+			</tbody>
+		</table>
+	</data-chart>
+
+	<h2>Dumbbell Chart</h2>
+	<p><code>dumbbell</code> on a range chart draws the start and the end as two dots, joined by a line: a before and after.</p>
+	<data-chart type="range" class="demo" options="caption x-labels x-grid dumbbell" style="--min:30;--max:80;--data-chart-range-ticks:5;--data-chart-label-w:6rem">
+		<table>
+			<caption>Bike share of trips, 2015 and 2025 (%)</caption>
+			<tbody>
+				<tr><th scope="row">Copenhagen</th><td style="--from:62;--to:78">62 to 78</td></tr>
+				<tr><th scope="row">Aarhus</th><td style="--from:55;--to:71">55 to 71</td></tr>
+				<tr><th scope="row">Odense</th><td style="--from:48;--to:52">48 to 52</td></tr>
+				<tr><th scope="row">Aalborg</th><td style="--from:40;--to:58">40 to 58</td></tr>
+				<tr><th scope="row">Esbjerg</th><td style="--from:35;--to:41">35 to 41</td></tr>
+			</tbody>
+		</table>
+		<ul><li>2015</li><li>2025</li></ul>
+	</data-chart>
+	</main>
+
+	<script type="module" src="chart/index.js"></script>
+</body>
+</html>
