@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<head>
+	<title>Range Chart</title>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<meta name="color-scheme" content="light dark">
+	<meta name="description" content="A range chart (Gantt) drawn from a plain table in CSS: a bar from a start to an end value.">
+	<meta name="view-transition" content="same-origin">
+	<link rel="stylesheet" href="/ui/base/index.css">
+	<link rel="stylesheet" href="chart/index.css">
+	<link rel="stylesheet" href="chart/demo/index.css">
+</head>
+<body>
+	<main>
+	<h1>UI: Components</h1>
+	<p><a href="./">All charts</a></p>
+
+	<h2>Range Chart (Gantt)</h2>
+	<p>A bar from <code>--from</code> to <code>--to</code> on each row, on the scale of <code>--min</code> and <code>--max</code>. <code>x-grid</code> draws <code>--data-chart-range-ticks</code> lines (default 4).</p>
+	<data-chart type="range" class="demo" options="caption x-labels value-labels x-grid" style="--max:90;--data-chart-range-ticks:6;--data-chart-label-w:6rem">
+		<table>
+			<caption>Project plan (days)</caption>
+			<tbody>
+				<tr><th scope="row">Research</th><td style="--from:0;--to:14">Day 0–14</td></tr>
+				<tr><th scope="row">Design</th><td style="--from:10;--to:30">Day 10–30</td></tr>
+				<tr><th scope="row">Build</th><td style="--from:25;--to:62">Day 25–62</td></tr>
+				<tr><th scope="row">Test</th><td style="--from:50;--to:70">Day 50–70</td></tr>
+				<tr><th scope="row">Launch</th><td style="--from:68;--to:75">Day 68–75</td></tr>
+				<tr><th scope="row">Follow-up</th><td style="--from:72;--to:90">Day 72–90</td></tr>
+			</tbody>
+		</table>
+	</data-chart>
+	</main>
+
+	<script type="module" src="chart/index.js"></script>
+</body>
+</html>

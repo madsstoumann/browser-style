@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Pie and donut: `value-labels` puts the cell's text in its slice; `percent` shows each slice's share; `--data-chart-label-min` hides labels on small slices; `--data-chart-slice-fs`
 - Donut: `hole-sm`, `hole-lg` and `--data-chart-hole` set the size of the hole
 - Types `waterfall`, `polar`, `radar` and `heatmap`, with demo pages
+- Types `range` and `gauge`, options `stacked-full` (100% stacked) and `combo` (columns with a line), with demo pages
 
 ### Changed
 - The donut's hole is measured against the radius (57%, as before in practice)

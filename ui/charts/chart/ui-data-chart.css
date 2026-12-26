@@ -233,7 +233,7 @@
 		}
 
 		/* -- Bar / Poll -- */
-		&:is([type="bar"], [type="poll"]) {
+		&:is([type="bar"], [type="poll"], [type="range"]) {
 			--data-chart-bar-p: 0.5ch 1ch;
 			& table { min-block-size: unset; }
 			& thead { display: none; }
@@ -250,7 +250,7 @@
 				white-space: normal;
 			}
 		}
-		&[type="bar"] {
+		&:is([type="bar"], [type="range"]) {
 			& tbody tr { align-items: center; grid-template-columns: var(--data-chart-label-w) minmax(0, 1fr); }
 			& tbody th { grid-row: 1 / span var(--_c, 1); }
 			& tbody td { grid-column: 2; inline-size: calc(var(--_share) * (100cqi - var(--data-chart-label-w) - var(--data-chart-value-w))); }
@@ -266,31 +266,33 @@
 
 		/* -- Stacked: the parts of one column or bar -- */
 		&[options~="stacked"] tbody td { border-radius: 0; display: grid; flex: none; padding: 0; place-content: center; }
+		/* each row fills the plot: --total on the <tr> is the row's sum */
+		&[options~="stacked-full"] tbody td { --_share: calc(var(--v) / var(--total, 100)); }
 
 		/* -- Line / Area: the point stands over its label; --pv and --nv are the values before and after -- */
 		&:is([type="line"], [type="area"]) {
 			& tbody { --data-chart-bar-gap: 0; }
 			& tbody th { grid-area: 2 / 1; }
-			& tbody td {
-				--_h: calc(100cqb - var(--data-chart-label-h));
-				--_y: calc(1 - var(--_share));
-				--_py: calc(1 - (var(--pv, var(--v)) - var(--min, 0)) / (var(--max, 100) - var(--min, 0)));
-				--_ny: calc(1 - (var(--nv, var(--v)) - var(--min, 0)) / (var(--max, 100) - var(--min, 0)));
-				--_l: calc((var(--_py) + var(--_y)) * 50%);
-				--_m: calc(var(--_y) * 100%);
-				--_r: calc((var(--_y) + var(--_ny)) * 50%);
-				block-size: var(--_h);
-				border-radius: 0;
-				font-size: 0;
-				grid-area: 1 / 1;
-				margin-inline-end: -.5px;
-			}
+		}
+		&:is([type="line"], [type="area"]) tbody td, &[options~="combo"] tbody td:last-child {
+			--_h: calc(100cqb - var(--data-chart-label-h));
+			--_y: calc(1 - var(--_share));
+			--_py: calc(1 - (var(--pv, var(--v)) - var(--min, 0)) / (var(--max, 100) - var(--min, 0)));
+			--_ny: calc(1 - (var(--nv, var(--v)) - var(--min, 0)) / (var(--max, 100) - var(--min, 0)));
+			--_l: calc((var(--_py) + var(--_y)) * 50%);
+			--_m: calc(var(--_y) * 100%);
+			--_r: calc((var(--_y) + var(--_ny)) * 50%);
+			block-size: var(--_h);
+			border-radius: 0;
+			font-size: 0;
+			grid-area: 1 / 1;
+			margin-inline-end: -.5px;
 		}
 		&[type="area"] tbody td {
 			clip-path: polygon(0% 100%, 0% var(--_l), 50% var(--_m), 100% var(--_r), 100% 100%);
 		}
 		/* a steep line is as thick as a flat one, its two halves meet in a mitre, cut where it points. --n: the number of rows */
-		&[type="line"] tbody td {
+		&[type="line"] tbody td, &[options~="combo"] tbody td:last-child {
 			--_w: calc(100cqi / var(--n, 12));
 			--_t: calc(var(--data-chart-line-h, 3px) / 2);
 			--_al: atan2((var(--_y) - var(--_py)) * var(--_h), var(--_w));
@@ -408,6 +410,73 @@
 			&[options~="hole-sm"] { --_hole: 0.4; }
 			&[options~="hole-lg"] { --_hole: 0.75; }
 			& tbody { mask: radial-gradient(circle closest-side, #0000 calc(var(--_hole) * 100%), #000 calc(var(--_hole) * 100%)); }
+		}
+
+		/* -- Combo: the last cell of every row is a line over the columns; the --_c ladder skips it -- */
+		&[type="column"][options~="combo"] tbody {
+			& tr { --_c: 1; position: relative; }
+			& tr:has(> td:nth-child(4)) { --_c: 2; } & tr:has(> td:nth-child(5)) { --_c: 3; } & tr:has(> td:nth-child(6)) { --_c: 4; }
+			& tr:has(> td:nth-child(7)) { --_c: 5; } & tr:has(> td:nth-child(8)) { --_c: 6; } & tr:has(> td:nth-child(9)) { --_c: 7; }
+			& td:last-child {
+				--_h: 100cqb;
+				grid-area: auto;
+				inset-block-start: 0;
+				inset-inline: calc(var(--data-chart-bar-gap, .25rem) / -2);
+				position: absolute;
+				z-index: 1;
+			}
+		}
+		&[type="column"][options~="combo"][options*="x-labels"] tbody td:last-child { --_h: calc(100cqb - var(--data-chart-label-h)); }
+
+		/* -- Range: a bar from --from to --to, on the bar layout -- */
+		&[type="range"] tbody td {
+			--_w: calc(100cqi - var(--data-chart-label-w) - var(--data-chart-value-w));
+			--_range: calc(var(--max, 100) - var(--min, 0));
+			border-radius: var(--data-chart-bar-bdrs);
+			inline-size: calc((var(--to) - var(--from)) / var(--_range) * var(--_w));
+			margin-inline-start: calc((var(--from) - var(--min, 0)) / var(--_range) * var(--_w));
+			text-align: start;
+			white-space: nowrap;
+		}
+		&[type="range"][options~="x-grid"] tbody tr {
+			background: repeating-linear-gradient(to right, var(--data-chart-nolabel-bdc) 0 1px, #0000 1px calc((100% - var(--data-chart-label-w)) / var(--data-chart-range-ticks, 4))) var(--data-chart-label-w) 0 / calc(100% - var(--data-chart-label-w) + 1px) 100% no-repeat;
+			border: 0;
+			&:dir(rtl) { background-position: 0 0; }
+		}
+
+		/* -- Gauge: the first row as a half ring from --min to --max -- */
+		&[type="gauge"] {
+			--_hole: var(--data-chart-hole, 0.7);
+			&[options~="hole-sm"] { --_hole: 0.5; }
+			&[options~="hole-lg"] { --_hole: 0.85; }
+			& table { min-block-size: unset; }
+			& :is(thead, tbody th) { display: none; }
+			& tbody { aspect-ratio: 2; overflow: hidden; padding: 0; }
+			& tbody tr { display: contents; }
+			& tbody tr:not(:first-of-type) { display: none; }
+			& tbody td {
+				background: none;
+				block-size: 100cqi;
+				border-radius: 0;
+				color: var(--data-chart-bar-c);
+				display: grid;
+				font-size: var(--data-chart-gauge-fs, clamp(1rem, 0.5rem + 8cqi, 3rem));
+				font-weight: var(--data-chart-gauge-fw, 600);
+				grid-area: 1 / 1;
+				inline-size: 100cqi;
+				isolation: isolate;
+				padding: 0 0 50%;
+				place-content: end center;
+				&::before {
+					background: conic-gradient(from -90deg, var(--_bg) 0 calc(var(--_share) * 180deg), var(--data-chart-gauge-track, light-dark(#E5E7EB, #333)) 0 180deg, #0000 0);
+					border-radius: 50%;
+					content: '';
+					inset: 0;
+					mask: radial-gradient(circle closest-side, #0000 calc(var(--_hole) * 100%), #000 calc(var(--_hole) * 100%));
+					position: absolute;
+					z-index: -1;
+				}
+			}
 		}
 
 		/* -- Polar area: equal slices, the radius is the share of --max. --n: the number of rows -- */
@@ -541,7 +610,7 @@
 	/* === items-xs and items-sm: how many rows a narrow chart shows === */
 
 	@container (max-width: 400px) {
-		data-chart:not([type="bar"], [type="poll"], [type="pie"], [type="donut"]) tbody {
+		data-chart:not([type="bar"], [type="poll"], [type="range"], [type="pie"], [type="donut"]) tbody {
 			:is([items-xs="1"]) & tr:nth-of-type(n+2),
 			:is([items-xs="2"]) & tr:nth-of-type(n+3),
 			:is([items-xs="3"]) & tr:nth-of-type(n+4),
@@ -553,7 +622,7 @@
 		}
 	}
 	@container (min-width: 400.01px) and (max-width: 700px) {
-		data-chart:not([type="bar"], [type="poll"], [type="pie"], [type="donut"]) tbody {
+		data-chart:not([type="bar"], [type="poll"], [type="range"], [type="pie"], [type="donut"]) tbody {
 			:is([items-sm="4"]) & tr:nth-of-type(n+5),
 			:is([items-sm="5"]) & tr:nth-of-type(n+6),
 			:is([items-sm="6"]) & tr:nth-of-type(n+7),

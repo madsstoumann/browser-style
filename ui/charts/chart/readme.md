@@ -35,6 +35,8 @@ npm install @browser.style/data-chart@next
 | `--n` | `<data-chart>` | Line: how many rows there are. Default 12 |
 | `--av` | `<td>` | Pie, donut: the sum of the numbers before this one |
 | `--total` | `<tbody>` | Pie, donut: the sum of all numbers |
+| `--from`, `--to` | `<td>` | Range: where the bar starts and ends, on the scale of `--min` and `--max` |
+| `--total` | `<tr>` | `stacked-full`: the row's sum |
 | `--av` | `<td>` | Waterfall: the running total before this change. A `<td data-total>` starts at zero |
 | `--n` | `<data-chart>` | Polar, radar: how many rows there are |
 | `--nv` | `<td>` | Radar: the next row's number; on the last row, the first row's |
@@ -245,7 +247,7 @@ In this example, the chart will show 5 items when it is narrower than 400px, and
 
 | Attribute | Default | Description |
 |-----------|---------|-------------|
-| `type` | — | `column`, `bar`, `waterfall`, `line`, `area`, `pie`, `donut`, `polar`, `radar`, `heatmap`, `candlestick` or `poll` |
+| `type` | — | `column`, `bar`, `range`, `waterfall`, `line`, `area`, `pie`, `donut`, `polar`, `radar`, `gauge`, `heatmap`, `candlestick` or `poll` |
 | `options` | — | Space-separated display options |
 | `items-xs`, `items-sm` | — | Rows shown in a narrow chart |
 | `data` | — | With the script: JSON, or the URL of a JSON file |
@@ -311,13 +313,15 @@ The `options` attribute controls chart display features. Multiple options can be
 - `gaps`: A line in `--data-chart-gap-c` between the slices, `--data-chart-gap-w` wide
 - `value-labels`: The cell's own text in the middle of its slice
 - `percent`: Each slice's share of the total, rounded to a whole percent, in the middle of its slice. Rounded shares can add up to 99 or 101
-- `hole-sm`, `hole-lg`: Donut only. A hole of 40% or 75% of the radius; the default is 57%
+- `hole-sm`, `hole-lg`: Donut: a hole of 40% or 75% of the radius (default 57%). Gauge: 50% or 85% (default 70%)
 
 A slice smaller than `--data-chart-label-min` (default `0.04`, 4%) shows no label.
 
 ### Grouping Options
 - `groups`: Several numbers in a row, side by side (columns) or under each other (bars)
 - `stacked`: Several numbers in a row as the parts of one column or bar
+- `stacked-full`: With `stacked`, each row fills the plot (100% stacked). Needs `--total` on each `<tr>`; the script sets it
+- `combo`: Column with `groups`: the last cell of every row is drawn as a line over the columns, on the same axis. Its cells need `--pv` and `--nv`, and the chart `--n`
 
 Example:
 ```html
@@ -359,8 +363,10 @@ The script logs data it cannot read to the console, and leaves the chart as it w
 | `--data-chart-heat-h`, `--data-chart-heat-gap`, `--data-chart-heat-bdrs` | Heatmap: cell height, gap and radius |
 | `--data-chart-radar-bg`, `--data-chart-radar-p` | Radar: the shape's colour, and the room around it for the names |
 | `--data-chart-waterfall-up`, `--data-chart-waterfall-down`, `--data-chart-waterfall-total` | Waterfall: the colours of a rise, a fall and a total |
+| `--data-chart-gauge-track`, `--data-chart-gauge-fs`, `--data-chart-gauge-fw` | Gauge: the colour of the empty part of the ring, and the number's font size and weight |
+| `--data-chart-range-ticks` | Range with `x-grid`: how many parts the grid has. Default 4 |
 | `--data-chart-gap-c` | Pie, donut with `gaps`: the colour between the slices. Default `Canvas`; set it to the chart's own background when that is not the page's |
-| `--data-chart-hole` | Donut: the hole as a share of the radius, 0 to 1. Default `0.57`; `hole-sm` and `hole-lg` set 0.4 and 0.75 |
+| `--data-chart-hole` | Donut, gauge: the hole as a share of the radius, 0 to 1. Donut default `0.57`, gauge `0.7` |
 | `--data-chart-label-min` | Pie, donut: the smallest share, 0 to 1, that shows a label. Default `0.04` |
 | `--data-chart-slice-fs` | Pie, donut: font size of the labels in the slices |
 | `--data-chart-gap-w` | Pie, donut with `gaps`: the width between the slices. Default `2px` |

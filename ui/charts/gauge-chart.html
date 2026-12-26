@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<head>
+	<title>Gauge</title>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<meta name="color-scheme" content="light dark">
+	<meta name="description" content="A gauge drawn from a plain table in CSS: one number as a half ring.">
+	<meta name="view-transition" content="same-origin">
+	<link rel="stylesheet" href="/ui/base/index.css">
+	<link rel="stylesheet" href="/ui/grid/ui-grid.css">
+	<link rel="stylesheet" href="chart/index.css">
+	<link rel="stylesheet" href="chart/demo/index.css">
+</head>
+<body>
+	<main>
+	<h1>UI: Components</h1>
+	<p><a href="./">All charts</a></p>
+
+	<h2>Gauge</h2>
+	<p>The first row's number as a half ring from <code>--min</code> to <code>--max</code>. <code>hole-sm</code>, the default and <code>hole-lg</code> set its width; <code>--data-chart-gauge-track</code> colours the rest.</p>
+	<div class="ui-grid --xs-c-1 --sm-c-2 --md-c-3">
+		<data-chart type="gauge" options="caption hole-sm" style="--max:100">
+			<table>
+				<caption>Storage used</caption>
+				<tbody><tr><th scope="row">Storage used</th><td style="--v:72">72%</td></tr></tbody>
+			</table>
+		</data-chart>
+		<data-chart type="gauge" options="caption" style="--max:100">
+			<table>
+				<caption>Battery</caption>
+				<tbody><tr><th scope="row">Battery</th><td style="--v:45">45%</td></tr></tbody>
+			</table>
+		</data-chart>
+		<data-chart type="gauge" options="caption hole-lg" style="--max:100;--c1:light-dark(hsla(350, 50%, 60%, .9), hsla(350, 45%, 46%, .9))">
+			<table>
+				<caption>CPU</caption>
+				<tbody><tr><th scope="row">CPU</th><td style="--v:91">91%</td></tr></tbody>
+			</table>
+		</data-chart>
+	</div>
+	</main>
+
+	<script type="module" src="chart/index.js"></script>
+</body>
+</html>

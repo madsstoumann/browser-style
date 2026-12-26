@@ -30,6 +30,13 @@ Public API: `readme.md`.
   A slice's label sits at its middle angle, `--_start + --_end / 2`, at `--_r` of the size from the centre: `sin()` for x, `-cos()`
   for y. `value-labels` moves the cell's own text there with uneven padding on a grid cell; `percent` writes
   `round(--v / --total * 100)` into a counter and shows it in `::after`, with the cell's own text at `font-size: 0`.
+- **Range**: the bar layout; the cell is `(--to - --from)` of the width, lifted by `margin-inline-start` to `--from`.
+- **Gauge**: the first row only. The tbody is 2:1 with `overflow: hidden`; the cell a full square whose top half shows. The arc is
+  `::before` (conic from -90deg over 180deg, radial mask at `--_hole`), behind the cell's text by `isolation` + `z-index: -1`.
+- **Combo**: a grouped column chart whose last cell takes the line's variables and clip-path (shared selectors), positioned
+  absolutely over its row (`grid-area: auto`, or the containing block is the grid area) and widened by half the row gap each way so
+  the segments meet. The `--_c` ladder is redone one lower so the line cell takes no column.
+- **100% stacked**: `--_share` is `--v / --total`, with `--total` on the `<tr>`.
 - **Waterfall**: a column of `abs(--v)`, lifted by `margin-block-end` to `min(--av, --av + --v)`. The colour mixes rise and fall by
   `clamp(0, --v * 1e6, 1)`, the sign of `--v`.
 - **Polar**: the pie's circle with equal slices (`--_i` from `tr:nth-of-type()`, up to 16, over `--n`) and a radial mask at the share.

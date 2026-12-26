@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<head>
+	<title>Combo Chart</title>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<meta name="color-scheme" content="light dark">
+	<meta name="description" content="A combo chart drawn from a plain table in CSS: grouped columns with a line over them.">
+	<meta name="view-transition" content="same-origin">
+	<link rel="stylesheet" href="/ui/base/index.css">
+	<link rel="stylesheet" href="chart/index.css">
+	<link rel="stylesheet" href="chart/demo/index.css">
+</head>
+<body>
+	<main>
+	<h1>UI: Components</h1>
+	<p><a href="./">All charts</a></p>
+
+	<h2>Combo Chart</h2>
+	<p><code>combo</code> on a grouped column chart draws the last cell of every row as a line over the columns, on the same axis. The line's cells need <code>--pv</code> and <code>--nv</code>, and the chart <code>--n</code>.</p>
+	<data-chart type="column" class="demo" options="caption x-labels y-grid y-labels groups combo" style="--max:80;--n:6">
+		<table>
+			<caption>Sales, costs and margin (k€)</caption>
+			<thead aria-hidden="true"><tr><th>80</th></tr><tr><th>60</th></tr><tr><th>40</th></tr><tr><th>20</th></tr><tr><th>0</th></tr></thead>
+			<tbody>
+				<tr><th scope="row">Jan</th><td style="--v:42">42</td><td style="--v:30">30</td><td style="--v:12;--pv:12;--nv:18">12</td></tr>
+				<tr><th scope="row">Feb</th><td style="--v:51">51</td><td style="--v:33">33</td><td style="--v:18;--pv:12;--nv:13">18</td></tr>
+				<tr><th scope="row">Mar</th><td style="--v:48">48</td><td style="--v:35">35</td><td style="--v:13;--pv:18;--nv:25">13</td></tr>
+				<tr><th scope="row">Apr</th><td style="--v:63">63</td><td style="--v:38">38</td><td style="--v:25;--pv:13;--nv:29">25</td></tr>
+				<tr><th scope="row">May</th><td style="--v:70">70</td><td style="--v:41">41</td><td style="--v:29;--pv:25;--nv:33">29</td></tr>
+				<tr><th scope="row">Jun</th><td style="--v:77">77</td><td style="--v:44">44</td><td style="--v:33;--pv:29;--nv:33">33</td></tr>
+			</tbody>
+		</table>
+		<ul><li>Sales</li><li>Costs</li><li>Margin</li></ul>
+	</data-chart>
+
+	<h2>Combo Chart from JSON</h2>
+	<data-chart type="column" data="chart/demo/data.json" class="demo" options="caption x-labels y-grid y-labels groups combo" items-xs="3" items-sm="6"></data-chart>
+	</main>
+
+	<script type="module" src="chart/index.js"></script>
+</body>
+</html>

@@ -64,10 +64,11 @@ class DataChart extends HTMLElement {
 		const rows = data.map((item, row) => {
 			const label = element('th', { scope: 'row', textContent: item.label ?? '' });
 			if (item.displayLabel === false) label.dataset.quiet = '';
-			return element('tr', {}, label, ...list(item.value).map((value, column) => {
+			const tr = element('tr', {}, label, ...list(item.value).map((value, column) => {
 				const cell = element('td', { textContent: typeof item.displayValue === 'string' ? item.displayValue : value });
 				if (item.displayValue === false) cell.dataset.quiet = '';
 				cell.style.cssText = (typeof item.styles === 'string' ? item.styles : item.styles?.[column]) ?? '';
+				if (this.getAttribute('type') === 'range') return set(cell, { from: item.from, to: item.to });
 				if (this.getAttribute('type') === 'candlestick') {
 					const { open, high, low, close } = item;
 					cell.dataset.direction = close >= open ? 'up' : 'down';
@@ -78,6 +79,8 @@ class DataChart extends HTMLElement {
 				sums[column] += number(value);
 				return cell;
 			}));
+			if (/\bstacked-full\b/.test(this.getAttribute('options'))) set(tr, { total: list(item.value).reduce((sum, value) => sum + number(value), 0) });
+			return tr;
 		});
 
 		const axis = this.hasAttribute('reverse') ? settings.yAxis ?? [] : (settings.yAxis ?? []).toReversed();

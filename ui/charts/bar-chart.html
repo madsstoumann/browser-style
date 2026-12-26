@@ -52,6 +52,20 @@
 		</table>
 		<ul><li>Car</li><li>Train</li><li>Bicycle</li></ul>
 	</data-chart>
+
+	<h2>100% Stacked Bar Chart</h2>
+	<p><code>stacked stacked-full</code>: each row fills the plot. <code>--total</code> on the <code>&lt;tr&gt;</code> is the row's sum.</p>
+	<data-chart type="bar" class="demo" options="x-labels value-labels stacked stacked-full">
+		<table>
+			<tbody>
+				<tr style="--total:75"><th scope="row">2020</th><td style="--v:40">53%</td><td style="--v:25">33%</td><td style="--v:10">13%</td></tr>
+				<tr style="--total:80"><th scope="row">2021</th><td style="--v:35">44%</td><td style="--v:30">38%</td><td style="--v:15">19%</td></tr>
+				<tr style="--total:85"><th scope="row">2022</th><td style="--v:30">35%</td><td style="--v:30">35%</td><td style="--v:25">29%</td></tr>
+				<tr style="--total:90"><th scope="row">2023</th><td style="--v:20">22%</td><td style="--v:35">39%</td><td style="--v:35">39%</td></tr>
+			</tbody>
+		</table>
+		<ul><li>Car</li><li>Train</li><li>Bicycle</li></ul>
+	</data-chart>
 	</main>
 
 	<script type="module" src="chart/index.js"></script>
