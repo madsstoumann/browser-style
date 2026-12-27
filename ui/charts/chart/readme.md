@@ -247,11 +247,28 @@ In this example, the chart will show 5 items when it is narrower than 400px, and
 ></data-chart>
 ```
 
+## Special types
+
+Three types are not in `ui-data-chart.css`. Each is its own sheet in `special/`, loaded after the main one:
+
+| Type | Sheet | Draws |
+|------|-------|-------|
+| `bullet` | `special/bullet.css` | A bar over bands (`--b1`, `--b2`) with a `--target` mark |
+| `box` | `special/box.css` | Whiskers from `--low` to `--high`, a box from `--q1` to `--q3`, a line at `--median` |
+| `waffle` | `special/waffle.css` | A hundred squares filled by share (`--v`, `--av`, `--total`) |
+
+```html
+<link rel="stylesheet" href="/ui/charts/chart/index.css">
+<link rel="stylesheet" href="/ui/charts/chart/special/waffle.css">
+```
+
+From npm: `@browser.style/data-chart/special/waffle.css`.
+
 ## Attributes
 
 | Attribute | Default | Description |
 |-----------|---------|-------------|
-| `type` | — | `column`, `bar`, `range`, `funnel`, `bullet`, `meter`, `waterfall`, `line`, `area`, `pie`, `donut`, `polar`, `radar`, `gauge`, `heatmap`, `waffle`, `scatter`, `box`, `candlestick` or `poll` |
+| `type` | — | `column`, `bar`, `range`, `funnel`, `meter`, `waterfall`, `line`, `area`, `pie`, `donut`, `polar`, `radar`, `gauge`, `heatmap`, `scatter`, `candlestick` or `poll` |
 | `options` | — | Space-separated display options |
 | `items-xs`, `items-sm` | — | Rows shown in a narrow chart |
 | `data` | — | With the script: JSON, or the URL of a JSON file |

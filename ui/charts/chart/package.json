@@ -12,12 +12,14 @@
     },
     "./style": "./index.css",
     "./index.css": "./index.css",
-    "./ui-data-chart.css": "./ui-data-chart.css"
+    "./ui-data-chart.css": "./ui-data-chart.css",
+    "./special/*": "./special/*"
   },
   "files": [
     "index.js",
     "index.css",
-    "ui-data-chart.css"
+    "ui-data-chart.css",
+    "special/"
   ],
   "publishConfig": {
     "access": "public",

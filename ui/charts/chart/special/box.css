@@ -1,0 +1,35 @@
+/**
+ * data-chart special: box plot: whiskers, quartiles and the median. Opt-in, after ui-data-chart.css. Docs: ../readme.md § Special types
+ * @version 2.0.0-next.1
+ * @author Mads Stoumann
+ */
+@layer bs-component {
+	:where(data-chart) {
+		/* [type] doubled: index.js adopts the main sheet after this one, so a tie would lose */
+		/* -- Box plot: whiskers from --low to --high, a box from --q1 to --q3, a line at --median -- */
+		&[type="box"][type="box"] tbody td {
+			--_range: calc(var(--max, 100) - var(--min, 0));
+			--_share: calc((var(--high) - var(--min, 0)) / var(--_range));
+			--_top: calc(var(--high) - var(--min, 0));
+			--_m: calc((var(--q3) - var(--median)) / (var(--q3) - var(--q1)) * 100%);
+			--data-chart-bar-bg: #0000;
+			--data-chart-bar-p: 0;
+			&::before, &::after { content: ''; position: absolute; }
+			&::before {
+				background: linear-gradient(to right, #0000 calc(50% - .5px), var(--data-chart-box-whisker, light-dark(#666, #AAA)) 0 calc(50% + .5px), #0000 0);
+				block-size: calc((var(--high) - var(--low)) / var(--_top) * 100%);
+				border-block: 1px solid var(--data-chart-box-whisker, light-dark(#666, #AAA));
+				inline-size: 40%;
+				inset-block-start: 0;
+				inset-inline-start: 30%;
+			}
+			&::after {
+				background: linear-gradient(var(--_bg) 0 calc(var(--_m) - 1px), var(--data-chart-box-median, light-dark(#222, #EEE)) 0 calc(var(--_m) + 1px), var(--_bg) 0);
+				block-size: calc((var(--q3) - var(--q1)) / var(--_top) * 100%);
+				inline-size: 70%;
+				inset-block-start: calc((var(--high) - var(--q3)) / var(--_top) * 100%);
+				inset-inline-start: 15%;
+			}
+		}
+	}
+}

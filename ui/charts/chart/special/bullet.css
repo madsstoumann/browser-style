@@ -1,0 +1,59 @@
+/**
+ * data-chart special: a bar over bands with a target mark. Opt-in, after ui-data-chart.css. Docs: ../readme.md § Special types
+ * @version 2.0.0-next.1
+ * @author Mads Stoumann
+ */
+@layer bs-component {
+	:where(data-chart) {
+		/* [type] doubled: index.js adopts the main sheet after this one, so a tie would lose */
+		/* the bar layout, as in ui-data-chart.css */
+		&[type="bullet"][type="bullet"] {
+			--data-chart-bar-p: 0.5ch 1ch;
+			& table { min-block-size: unset; }
+			& thead { display: none; }
+			& tbody { container-type: inline-size; grid-template-columns: minmax(0, 1fr); padding-inline: 0; }
+			& tbody tr { align-items: center; grid-template-columns: var(--data-chart-label-w) minmax(0, 1fr); }
+			& tbody th {
+				--data-chart-x-axis-bdw: 0;
+				grid-row: auto;
+				height: auto;
+				line-height: 1.2;
+				padding-inline: var(--data-chart-bar-label-pi, 1ch);
+				place-content: unset;
+				text-align: end;
+				white-space: normal;
+			}
+			& tbody td { block-size: auto; grid-column: 2; text-align: end; }
+		}
+
+		/* -- Bullet: the bar over bands (--b1, --b2) and a target mark (--target), on the scale of --min and --max -- */
+		&[type="bullet"][type="bullet"] tbody td {
+			--_w: calc(100cqi - var(--data-chart-label-w) - var(--data-chart-value-w));
+			--_range: calc(var(--max, 100) - var(--min, 0));
+			--_b1: calc((var(--b1, var(--min, 0)) - var(--min, 0)) / var(--_range) * 100%);
+			--_b2: calc((var(--b2, var(--min, 0)) - var(--min, 0)) / var(--_range) * 100%);
+			background: linear-gradient(to var(--_dir-e, right),
+				var(--data-chart-bullet-band1, light-dark(#C8C8C8, #555)) 0 var(--_b1),
+				var(--data-chart-bullet-band2, light-dark(#DDD, #444)) 0 var(--_b2),
+				var(--data-chart-bullet-band3, light-dark(#EEE, #333)) 0);
+			border-radius: 0;
+			inline-size: var(--_w);
+			min-block-size: var(--data-chart-bullet-h, 1.75rem);
+			&::before, &::after { content: ''; position: absolute; }
+			&::before {
+				background: var(--data-chart-bullet-bar, var(--_bg));
+				block-size: 36%;
+				inline-size: calc(var(--_share) * 100%);
+				inset-block-start: 32%;
+				inset-inline-start: 0;
+			}
+			&::after {
+				background: var(--data-chart-bullet-target, light-dark(#222, #EEE));
+				block-size: 70%;
+				inline-size: var(--data-chart-bullet-target-w, 3px);
+				inset-block-start: 15%;
+				inset-inline-start: calc((var(--target, var(--v)) - var(--min, 0)) / var(--_range) * 100% - var(--data-chart-bullet-target-w, 3px) / 2);
+			}
+		}
+	}
+}

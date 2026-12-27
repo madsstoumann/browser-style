@@ -58,6 +58,13 @@ Public API: `readme.md`.
 - **Candlestick**: the cell reaches from `--min` to `--high`; `::before` is the wick, `::after` the body.
 - **Stacked**: the row is a flex column or row, and every cell keeps its own share of the plot.
 
+## Special types
+
+`special/bullet.css`, `special/box.css` and `special/waffle.css` are opt-in sheets, kept out of `ui-data-chart.css` so the main
+bundle holds the common types. Each is self-contained (bullet repeats the bar layout it needs); `index.js` still writes their
+properties from JSON. Their `[type]` is doubled: `index.js` adopts the main sheet, which then comes after every `<link>`, so
+a selector that only ties with a main-sheet rule (the `x-labels` block-size) loses.
+
 ## Easy to get wrong
 
 - `writing-mode` turns `block-size` into the width: a vertical name is sized with `height`.

@@ -5,6 +5,11 @@ All notable changes to the Data Chart Component component will be documented in 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+- `bullet`, `box` and `waffle` moved out of `ui-data-chart.css` into opt-in sheets in `special/` (exported as `./special/*`)
+
 ## [2.0.0-next.1] - 2026-12-26
 
 ### Added

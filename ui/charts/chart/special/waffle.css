@@ -1,0 +1,50 @@
+/**
+ * data-chart special: a hundred squares filled by share. Opt-in, after ui-data-chart.css. Docs: ../readme.md § Special types
+ * @version 2.0.0-next.1
+ * @author Mads Stoumann
+ */
+@layer bs-component {
+	:where(data-chart) {
+		/* [type] doubled: index.js adopts the main sheet after this one, so a tie would lose */
+		/* -- Waffle: 100 squares, each row a run of its rounded share, row by row from the top -- */
+		&[type="waffle"][type="waffle"] {
+			& table { min-block-size: unset; }
+			& :is(thead, tbody th) { display: none; }
+			& tbody {
+				--_g: var(--data-chart-waffle-gap, 2px);
+				aspect-ratio: 1;
+				background: var(--data-chart-waffle-empty, light-dark(#EEE, #333));
+				gap: 0;
+				grid-template: 1fr / 1fr;
+				mask: repeating-linear-gradient(to right, #000 0 calc(10% - var(--_g)), #0000 0 10%), repeating-linear-gradient(#000 0 calc(10% - var(--_g)), #0000 0 10%);
+				mask-composite: intersect;
+				padding: 0;
+			}
+			& tbody tr { display: contents; }
+			& tbody td {
+				--_a: round(var(--av) / var(--total) * 100);
+				--_b: round((var(--av) + var(--v)) / var(--total) * 100);
+				--_ra: round(down, var(--_a) / 10);
+				--_rb: round(down, var(--_b) / 10);
+				--_ca: calc(var(--_a) - var(--_ra) * 10);
+				--_cb: calc(var(--_b) - var(--_rb) * 10);
+				--_same: calc(1 - min(1, var(--_rb) - var(--_ra)));
+				--_w1: calc(var(--_same) * var(--_cb) + (1 - var(--_same)) * 10 - var(--_ca));
+				--_h2: max(0, var(--_rb) - var(--_ra) - 1);
+				--_f: linear-gradient(var(--_bg) 0 0);
+				align-self: stretch;
+				background:
+					var(--_f) calc(var(--_ca) / max(10 - var(--_w1), 0.001) * 100%) calc(var(--_ra) / 9 * 100%) / calc(var(--_w1) * 10%) 10% no-repeat,
+					var(--_f) 0 calc((var(--_ra) + 1) / max(10 - var(--_h2), 0.001) * 100%) / 100% calc(var(--_h2) * 10%) no-repeat,
+					var(--_f) 0 calc(var(--_rb) / 9 * 100%) / calc((1 - var(--_same)) * var(--_cb) * 10%) 10% no-repeat;
+				block-size: auto;
+				border-radius: 0;
+				font-size: 0;
+				grid-area: 1 / 1;
+				inline-size: auto;
+				justify-self: stretch;
+				padding: 0;
+			}
+		}
+	}
+}
