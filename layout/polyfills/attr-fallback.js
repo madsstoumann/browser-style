@@ -1,19 +1,11 @@
 (function() {
 	'use strict';
 
+	// Ask the parser, not the page: probing an element with getComputedStyle() forced a
+	// full style and layout pass on every page, also where nothing has to be polyfilled.
+	// A REAL property: CSS.supports('--x', 'attr(…)') is true even without support.
 	function supportsEnhancedAttr() {
-		const el = document.createElement('div');
-		document.body.appendChild(el);
-		try {
-			el.style.setProperty('--test', 'attr(data-test type(<number>), 0)');
-			el.dataset.test = '123';
-			const value = getComputedStyle(el).getPropertyValue('--test').trim();
-			return value === '123';
-		} catch (e) {
-			return false;
-		} finally {
-			el.remove();
-		}
+		return CSS.supports('opacity', 'attr(x type(<number>), 0)');
 	}
 
 	if (supportsEnhancedAttr()) return;
