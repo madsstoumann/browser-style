@@ -12,9 +12,9 @@
   "files": [
     "index.js"
   ],
-	"peerDependencies": {
+  "peerDependencies": {
     "@browser.style/weather-widget": "^1.0.0",
-    "@browser.style/data-chart": "^1.0.0"
+    "@browser.style/data-chart": "^2.0.0-next.1"
   },
   "publishConfig": {
     "access": "public",

@@ -14,7 +14,7 @@
   ],
 	"peerDependencies": {
     "@browser.style/weather-widget": "^1.0.0",
-    "@browser.style/analog-gauge": "^1.0.0"
+    "@browser.style/analog-gauge": "^1.1.0-next.0"
   },
   "publishConfig": {
     "access": "public",
