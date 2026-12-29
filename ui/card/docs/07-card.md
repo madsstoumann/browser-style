@@ -61,7 +61,7 @@ Add it to any arrangement:
 | Token | Effect |
 |---|---|
 | `off(sm)` `off(md)` `off(lg)` | How far the parts shift and overlap |
-| `off(txt)` | The text panel sits on top of the media |
+| `off(txt)` | The text panel sits on top of the media, lifted a little off its edge |
 
 The text area gets the card's background, so `theme=` colours the panel, and the media sits
 on top unless you add `off(txt)`.
