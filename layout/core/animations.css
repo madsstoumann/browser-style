@@ -120,6 +120,7 @@
 		@media (orientation: portrait) {
 			--_sty-gtc: 1fr;
 			--_sty-gar: var(--layout-story-step, 100dvh);
+			--layout-gtr: none;
 			& > :first-child { --_sty-ga: 1 / 1 / span calc(sibling-count() - 1); }
 			& > :not(:first-child) {
 				--_sty-ga: calc(sibling-index() - 1) / 1;
