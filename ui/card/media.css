@@ -103,6 +103,7 @@
 	:where([media*="rds(md-sq)"]) { --ui-media-radius: var(--radius-md-sq); --ui-media-squircle-exp: var(--squircle-md); }
 	:where([media*="rds(lg-sq)"]) { --ui-media-radius: var(--radius-lg-sq); --ui-media-squircle-exp: var(--squircle-lg); }
 	:where([media*="rds(xl-sq)"]) { --ui-media-radius: var(--radius-xl-sq); --ui-media-squircle-exp: var(--squircle-xl); }
+	:where([media*="rds(2xl-sq)"]) { --ui-media-radius: var(--radius-2xl-sq); --ui-media-squircle-exp: var(--squircle-2xl); }
 	/* rds(prg) — radius ramps with the CONTAINER's width (cqi, scrollbar-free). Docs: docs/media.md § Progressive radius */
 	:where([media*="rds(prg)"]) {
 		--ui-media-radius: calc(
@@ -110,7 +111,7 @@
 			* var(--ui-media-radius-max, var(--radius-4xl)));
 	}
 	:where([media*="-sq)"]) ui-media,
-	:where(ui-media[media*="-sq)"]) { corner-shape: superellipse(var(--ui-media-squircle-exp, 1.8)); }
+	:where(ui-media[media*="-sq)"]) { corner-shape: superellipse(var(--ui-media-squircle-exp, 2)); }
 
 	/* clip — clip-path to the rds() radius (reliable during scroll; -sq clips as plain round) */
 	:where(ui-media[media*="clip"]) { clip-path: inset(0 round var(--ui-media-radius, var(--ui-card-radius, 0))); }

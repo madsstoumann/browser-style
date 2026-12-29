@@ -115,7 +115,7 @@ Argument vocabularies, the custom properties each token writes, and which tokens
 | `tx()` | type-group | **size** sm md lg xl · **tone** shr lgt med drk sld accent inv · **weight** 200 300 400 500 600 700 800 900 · **flag** shd | — | — | --ui-content-body-ink --ui-content-body-weight --ui-content-body-text-shadow --ui-content-body-fs | — | — |
 | `mt()` | type-group | **size** sm md lg xl · **tone** shr lgt med drk sld accent inv · **weight** 200 300 400 500 600 700 800 900 · **flag** shd | — | — | --ui-content-meta-ink --ui-content-meta-weight --ui-content-meta-text-shadow --ui-content-meta-base | — | — |
 | `fnt()` | font | **font** body head serif mono form | — | — | --ui-content-font | — | — |
-| `rds()` | corners | **size** non sm md lg xl 2xl full pill sm-sq md-sq lg-sq xl-sq | — | — | --ui-content-radius --ui-content-squircle-exp | — | — |
+| `rds()` | corners | **size** non sm md lg xl 2xl full pill sm-sq md-sq lg-sq xl-sq 2xl-sq | — | — | --ui-content-radius --ui-content-squircle-exp | — | — |
 | `plc()` | placement | **pos** ts tc te cs cc ce bs bc be | — | — | --ui-content-place-block --ui-content-place-inline | — | — |
 | `wid()` | measure | **size** sm md lg xl 2xl | — | — | --ui-content-max | — | — |
 | `tal()` | alignment | **value** start ctr end | — | — | --ui-content-text-align | — | — |
@@ -208,10 +208,10 @@ Inside a `<ui-card>` / `<ui-reveal>` the host owns the corners: it rounds itself
 
 ```
 rds(sm)  rds(md)  rds(lg)  rds(xl)  rds(2xl)  rds(full)  rds(pill)   rds(non)
-rds(sm-sq)  rds(md-sq)  rds(lg-sq)  rds(xl-sq)       ← squircle (superellipse corner-shape)
+rds(sm-sq)  rds(md-sq)  rds(lg-sq)  rds(xl-sq)  rds(2xl-sq)  ← squircle (superellipse corner-shape)
 ```
 
-Same scale as `variant="rds()"` on the card and `media="rds()"` on a standalone frame — the values come from the global `--radius-*` / `--radius-*-sq` / `--squircle-*` tokens in `@browser.style/base`, so all three stay in lock-step.
+Same scale as `variant="rds()"` on the card and `media="rds()"` on a standalone frame — the values come from the global `--radius-*` / `--radius-*-sq-fixed` / `--squircle-*` tokens in `@browser.style/base`, so all three stay in lock-step. Content takes the fixed-length squircle radii, where the card and media take percentages (`DESIGN.md` § Squircle corners).
 
 > **Corners need a background to be visible.** `--ui-content-radius` defaults to `0` and is inert inside a card, because `<ui-content>` paints no background *until you give it one*. The canonical way is **`theme=`** — `<ui-content theme="gray-200" content="rds(lg)">` is a rounded plate (see [Theme surface](#theme-surface)); `style="background: …"` or a utility class work too. Rounding a transparent box is a no-op. For a **native node** inside the text column — a `data-part` group such as `office` — the pairing is `data-theme` + `data-box` (padding + corners from `theme.css`; `data-box="brd"` for a theme-matched hairline — [base/theme.md § Box](../../base/theme.md#box)).
 

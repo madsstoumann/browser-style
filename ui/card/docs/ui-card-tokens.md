@@ -61,7 +61,7 @@ attribute and therefore the same table; they are explained under *Reveal tokens*
 <!-- tokens:summary attr=variant -->
 | token | axis | args | aliases | bare | writes | md:/lg: | deprecated |
 |---|---|---|---|---|---|---|---|
-| `rds()` | corners | **size** non sm md lg xl 2xl full pill sm-sq md-sq lg-sq xl-sq · **mode** prg | — | — | --ui-card-radius --ui-card-squircle-exp | — | — |
+| `rds()` | corners | **size** non sm md lg xl 2xl full pill sm-sq md-sq lg-sq xl-sq 2xl-sq · **mode** prg | — | — | --ui-card-radius --ui-card-squircle-exp | — | — |
 | `shd()` | elevation | **size** non sm md lg xl | — | — | --ui-card-shadow | — | — |
 | `bdr()` | border | **size** sm md lg · **tone** lgt drk | — | yes | --ui-card-border-width --ui-card-border-color | — | — |
 | `spl()` | split | **ratio** 1/1 1/2 2/1 1/3 3/1 | — | — | --ui-card-split | md: lg: (ratio) | — |
@@ -193,13 +193,13 @@ Demo: the Offset section of [cards.html](https://v4.browser.style/ui/card/demo/c
 | Token | Default | Controls |
 |-------|---------|----------|
 | `--ui-card-radius` | `var(--radius-2xl)` | corner radius |
-| `--ui-card-squircle-exp` | `1.8` | superellipse exponent for `-sq` variants |
+| `--ui-card-squircle-exp` | `2` | superellipse exponent for `-sq` variants |
 | `--ui-card-radius-max` | `var(--radius-4xl)` | `rds(prg)` only — the radius at full saturation |
 | `--ui-card-radius-wmin` | `32rem` | `rds(prg)` only — container width at or below which the card is square |
 | `--ui-card-radius-wmax` | `64rem` | `rds(prg)` only — container width at or above which the radius is `max` |
 
 - **Round** (global radius scale): `rds(non · sm · md · lg · xl · 2xl · full · pill)`. The old `rds(none)` spelling was **removed in v5** — migrate to `rds(non)`. The same scale exists on `media=` (standalone frame) and `content=` (standalone content corners), and the alias is gone on all three.
-- **Squircle** (bespoke radius + `corner-shape: superellipse()`): `rds(sm-sq · md-sq · lg-sq · xl-sq)` → radii `1.25 / 2 / 2.8 / 3.5rem` with exponents `1.5 / 1.7 / 1.8 / 2`. `ui-reveal` reads `--ui-card-squircle-exp` to apply the same corner-shape to its `<details>`.
+- **Squircle** (bespoke radius + `corner-shape: superellipse()`): `rds(sm-sq · md-sq · lg-sq · xl-sq · 2xl-sq)` → radii `10 / 20 / 30 / 40 / 50%` of the card, with exponents `1.5 / 1.7 / 1.8 / 2 / 2`. `2xl-sq` on a square card is the whole-shape squircle of an app icon; on 16:9 or 3:4 cards stay at `lg-sq` or below, since a percentage radius turns elliptical. See `DESIGN.md` § Squircle corners. `ui-reveal` reads `--ui-card-squircle-exp` to apply the same corner-shape to its `<details>`.
 - **Progressive**: `rds(prg)` — not a step but a ramp across the container's width: square at `--ui-card-radius-wmin`, `--ui-card-radius-max` at `--ui-card-radius-wmax`. See below; `media=` has the same value, `content=` deliberately does not.
 
 > **Three `rds()` blocks, one scale — keep them in lock-step.** `ui-card.css`

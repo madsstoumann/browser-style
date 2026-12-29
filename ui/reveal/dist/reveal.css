@@ -128,7 +128,7 @@
       --ui-reveal-shadow: none;
       border-radius: calc(var(--ui-card-radius, var(--ui-reveal-radius)) + var(--_theme-bw, var(--border-width, 1px)));
       &[variant*="-sq)"] {
-        corner-shape: superellipse(var(--ui-card-squircle-exp, 1.8));
+        corner-shape: superellipse(var(--ui-card-squircle-exp, 2));
       }
     }
     @container bs-rvl style(--_rvl: flp) or style(--_rvl: sld) or style(--_rvl: grw) {
@@ -188,7 +188,7 @@
       --ui-reveal-icon-sz: var(--size-8);
     }
     &[variant*="-sq)"] > details {
-      corner-shape: superellipse(var(--ui-card-squircle-exp, 1.8));
+      corner-shape: superellipse(var(--ui-card-squircle-exp, 2));
     }
   }
   @container bs-rvl style(--_rvl: exp) {
@@ -224,7 +224,7 @@
       border-radius: var(--ui-card-radius, var(--ui-reveal-radius));
       container-type: normal;
       &[variant*="-sq)"] {
-        corner-shape: superellipse(var(--ui-card-squircle-exp, 1.8));
+        corner-shape: superellipse(var(--ui-card-squircle-exp, 2));
       }
       &::before {
         animation: ui-reveal-backdrop var(--_trs) both;

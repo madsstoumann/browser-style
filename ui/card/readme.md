@@ -221,7 +221,7 @@ Argument vocabularies, **generated from `data/tokens.json`** so they can't drift
 | `obp()` | **pos** | ts tc te cs cc ce bs bc be | — |
 | `flp()` | **mode** | h v hv | — |
 | `hov()` | **mode** | zoom pan track drift tilt tilt-out tilt-in rot-r rot-l shape shape-rev gray blur bright sat dim tint | — |
-| `rds()` | **size** | non sm md lg xl 2xl full pill sm-sq md-sq lg-sq xl-sq | — |
+| `rds()` | **size** | non sm md lg xl 2xl full pill sm-sq md-sq lg-sq xl-sq 2xl-sq | — |
 | `rds()` | **mode** | prg | — |
 | `scm()` | **pos** | ts tc te cs cc ce bs bc be | — |
 | `scm()` | **size** | sm md lg xl | — |

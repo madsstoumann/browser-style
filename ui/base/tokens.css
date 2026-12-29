@@ -389,16 +389,22 @@
 		--radius-circle: 50%;
 		--radius-pill: calc(infinity * 1px);
 
-		/* Squircle corners — bespoke radius + superellipse exponent, shared by
-		   every rds(*-sq) variant (ui-card variant=, ui-media media=). */
-		--radius-sm-sq: 1.25rem;
-		--radius-md-sq: 2rem;
-		--radius-lg-sq: 2.8rem;
-		--radius-xl-sq: 3.5rem;
+		/* Squircle corners — % of the box (card, media) and fixed lengths (content). Docs: DESIGN.md § Radius */
+		--radius-sm-sq: 10%;
+		--radius-md-sq: 20%;
+		--radius-lg-sq: 30%;
+		--radius-xl-sq: 40%;
+		--radius-2xl-sq: 50%;
+		--radius-sm-sq-fixed: 1.25rem;
+		--radius-md-sq-fixed: 2rem;
+		--radius-lg-sq-fixed: 2.8rem;
+		--radius-xl-sq-fixed: 3.5rem;
+		--radius-2xl-sq-fixed: 4.5rem;
 		--squircle-sm: 1.5;
 		--squircle-md: 1.7;
 		--squircle-lg: 1.8;
 		--squircle-xl: 2;
+		--squircle-2xl: 2;
 
 		/* Shadows */
 		--shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);

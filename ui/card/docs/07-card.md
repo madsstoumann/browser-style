@@ -74,7 +74,7 @@ on top unless you add `off(txt)`.
 
 | Token | Values | Does |
 |---|---|---|
-| `rds()` | `non sm md lg xl 2xl full pill`, and the squircles `sm-sq` to `xl-sq` | Corner radius |
+| `rds()` | `non sm md lg xl 2xl full pill`, and the squircles `sm-sq` to `2xl-sq` | Corner radius |
 | `shd()` | `non sm md lg xl` | Shadow. The default is `xl`; `shd(non)` for a card used as a flat surface |
 | `bdr` | Bare `bdr`, or a width `bdr(sm)` `bdr(md)` `bdr(lg)` and a tone `bdr(lgt)` `bdr(drk)` | A hairline border |
 

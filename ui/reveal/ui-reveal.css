@@ -156,7 +156,7 @@
 			--ui-reveal-shadow: none;
 			border-radius: calc(var(--ui-card-radius, var(--ui-reveal-radius)) + var(--_theme-bw, var(--border-width, 1px)));
 
-			&[variant*="-sq)"] { corner-shape: superellipse(var(--ui-card-squircle-exp, 1.8)); }
+			&[variant*="-sq)"] { corner-shape: superellipse(var(--ui-card-squircle-exp, 2)); }
 		}
 
 		/* flp/sld/grw panels paint from the START of the reveal */
@@ -207,7 +207,7 @@
 		&[variant~="icc(lg)"] > details[open] > summary > ui-icon { --ui-reveal-icon-sz: var(--size-8); }
 
 		/* squircle — reveal only applies corner-shape to its <details> */
-		&[variant*="-sq)"] > details { corner-shape: superellipse(var(--ui-card-squircle-exp, 1.8)); }
+		&[variant*="-sq)"] > details { corner-shape: superellipse(var(--ui-card-squircle-exp, 2)); }
 	}
 
 	/* === exp — expand === */
@@ -238,7 +238,7 @@
 			border-radius: var(--ui-card-radius, var(--ui-reveal-radius)); /* placeholder keeps the card's corners (bg clips to radius) */
 			container-type: normal; /* the host's inline-size container implies contain:layout, which would trap the fixed popup + backdrop — release it while open */
 
-			&[variant*="-sq)"] { corner-shape: superellipse(var(--ui-card-squircle-exp, 1.8)); }
+			&[variant*="-sq)"] { corner-shape: superellipse(var(--ui-card-squircle-exp, 2)); }
 
 			&::before {
 				animation: ui-reveal-backdrop var(--_trs) both;

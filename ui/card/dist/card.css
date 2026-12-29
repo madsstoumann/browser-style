@@ -154,12 +154,16 @@
     --ui-media-radius: var(--radius-xl-sq);
     --ui-media-squircle-exp: var(--squircle-xl);
   }
+  :where([media*="rds(2xl-sq)"]) {
+    --ui-media-radius: var(--radius-2xl-sq);
+    --ui-media-squircle-exp: var(--squircle-2xl);
+  }
   :where([media*="rds(prg)"]) {
     --ui-media-radius: calc( progress(100cqi, var(--ui-media-radius-wmin, 32rem), var(--ui-media-radius-wmax, 64rem)) * var(--ui-media-radius-max, var(--radius-4xl)));
   }
   :where([media*="-sq)"]) ui-media,
   :where(ui-media[media*="-sq)"]) {
-    corner-shape: superellipse(var(--ui-media-squircle-exp, 1.8));
+    corner-shape: superellipse(var(--ui-media-squircle-exp, 2));
   }
   :where(ui-media[media*=clip]) {
     clip-path: inset(0 round var(--ui-media-radius, var(--ui-card-radius, 0)));
@@ -1673,24 +1677,28 @@ ui-media[popover] > ui-carousel-controls:not(:where([data-media~=nav], [data-med
     --ui-content-radius: var(--radius-pill, 100px);
   }
   :where([content*="rds(sm-sq)"]) {
-    --ui-content-radius: var(--radius-sm-sq);
+    --ui-content-radius: var(--radius-sm-sq-fixed);
     --ui-content-squircle-exp: var(--squircle-sm);
   }
   :where([content*="rds(md-sq)"]) {
-    --ui-content-radius: var(--radius-md-sq);
+    --ui-content-radius: var(--radius-md-sq-fixed);
     --ui-content-squircle-exp: var(--squircle-md);
   }
   :where([content*="rds(lg-sq)"]) {
-    --ui-content-radius: var(--radius-lg-sq);
+    --ui-content-radius: var(--radius-lg-sq-fixed);
     --ui-content-squircle-exp: var(--squircle-lg);
   }
   :where([content*="rds(xl-sq)"]) {
-    --ui-content-radius: var(--radius-xl-sq);
+    --ui-content-radius: var(--radius-xl-sq-fixed);
     --ui-content-squircle-exp: var(--squircle-xl);
+  }
+  :where([content*="rds(2xl-sq)"]) {
+    --ui-content-radius: var(--radius-2xl-sq-fixed);
+    --ui-content-squircle-exp: var(--squircle-2xl);
   }
   :where([content*="-sq)"]) ui-content,
   :where(ui-content[content*="-sq)"]) {
-    corner-shape: superellipse(var(--ui-content-squircle-exp, 1.8));
+    corner-shape: superellipse(var(--ui-content-squircle-exp, 2));
   }
   :where(ui-content) {
     align-items: var(--ui-content-ov-align, var(--ui-content-place-inline, normal));
@@ -3676,11 +3684,15 @@ ui-media[popover] > ui-carousel-controls:not(:where([data-media~=nav], [data-med
     --ui-card-radius: var(--radius-xl-sq);
     --ui-card-squircle-exp: var(--squircle-xl);
   }
+  :where([variant~="rds(2xl-sq)"]) {
+    --ui-card-radius: var(--radius-2xl-sq);
+    --ui-card-squircle-exp: var(--squircle-2xl);
+  }
   :where([variant~="rds(prg)"]) {
     --ui-card-radius: calc( progress(100cqi, var(--ui-card-radius-wmin, 32rem), var(--ui-card-radius-wmax, 64rem)) * var(--ui-card-radius-max, var(--radius-4xl)));
   }
   :where(ui-card[variant*="-sq)"]) {
-    corner-shape: superellipse(var(--ui-card-squircle-exp, 1.8));
+    corner-shape: superellipse(var(--ui-card-squircle-exp, 2));
   }
   :where([variant*=bdr]:not(ui-reveal)) {
     border: var(--ui-card-border-width, var(--border-width, 1px)) var(--ui-card-border-style, solid) var(--ui-card-border-color, var(--color-border));

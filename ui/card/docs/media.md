@@ -129,7 +129,7 @@ drift from the CSS. (`md:/lg:` is the container-query prefix column: only `asr()
 |---|---|---|---|---|---|---|---|
 | `asr()` | aspect | **ratio** 1/1 1/2 6/7 3/4 4/3 3/2 2/3 16/9 2/1 21/9 | — | — | --ui-media-ar | md: lg: (ratio) | — |
 | `obp()` | position | **pos** ts tc te cs cc ce bs bc be | — | — | --ui-media-op | — | — |
-| `rds()` | corners | **size** non sm md lg xl 2xl full pill sm-sq md-sq lg-sq xl-sq · **mode** prg | — | — | --ui-media-radius --ui-media-squircle-exp | — | — |
+| `rds()` | corners | **size** non sm md lg xl 2xl full pill sm-sq md-sq lg-sq xl-sq 2xl-sq · **mode** prg | — | — | --ui-media-radius --ui-media-squircle-exp | — | — |
 | `obf()` | fit | **mode** cover contain fill none | — | — | --ui-media-fit | — | — |
 | `flp()` | flip | **mode** h v hv | — | — | --ui-media-fl-x --ui-media-fl-y | — | — |
 | `shp()` | shape | **shape** pt-d pt-u pt-l pt-r cut-r cut-l skew-r skew-l para rhomb inset hex chev-l chev-r arr-l arr-r star plus minus close bolt msg frame frame-in blinds-h blinds-v curve-d curve-u curve-r curve-l circle circ-45 | — | — | --ui-media-shape --ui-shape-morph --_shp --_shp-full --_r4 --_shp-clip | — | — |
@@ -236,7 +236,7 @@ Inside `<ui-card>`/`<ui-reveal>` the **parent** rounds and clips the frame (via 
 
 ```
 rds(non) rds(sm)  rds(md)  rds(lg)  rds(xl)  rds(2xl)  rds(full)  rds(pill)
-rds(sm-sq)  rds(md-sq)  rds(lg-sq)  rds(xl-sq)      ← squircle (superellipse corner-shape)
+rds(sm-sq)  rds(md-sq)  rds(lg-sq)  rds(xl-sq)  rds(2xl-sq) ← squircle (superellipse corner-shape)
 rds(prg)                                            ← progressive (see below)
 ```
 

@@ -74,7 +74,7 @@ A frame on its own takes `rds()`:
 <ui-media media="asr(21/9) rds(lg)">…</ui-media>
 ```
 
-Sizes are `non sm md lg xl 2xl full pill`, and `sm-sq` to `xl-sq` are squircles.
+Sizes are `non sm md lg xl 2xl full pill`, and `sm-sq` to `2xl-sq` are squircles.
 On a square frame `pill` looks the same as `full`, so give a pill a wide ratio:
 `media="asr(2/1) rds(pill)"`.
 

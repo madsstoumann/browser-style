@@ -1292,7 +1292,7 @@ is live. One value per token instance — `chip(ts) chip(red-700)`, never `chip(
 |---|---|---|---|
 | `asr()` | **ratio** | 1/1 1/2 6/7 3/4 4/3 3/2 2/3 16/9 2/1 21/9 | — |
 | `obp()` | **pos** | ts tc te cs cc ce bs bc be | — |
-| `rds()` | **size** | non sm md lg xl 2xl full pill sm-sq md-sq lg-sq xl-sq | — |
+| `rds()` | **size** | non sm md lg xl 2xl full pill sm-sq md-sq lg-sq xl-sq 2xl-sq | — |
 | `rds()` | **mode** | prg | — |
 | `obf()` | **mode** | cover contain fill none | — |
 | `flp()` | **mode** | h v hv | — |
@@ -1376,7 +1376,7 @@ is live. One value per token instance — `chip(ts) chip(red-700)`, never `chip(
 <!-- tokens:args attr=variant -->
 | token | arg class | values | aliases |
 |---|---|---|---|
-| `rds()` | **size** | non sm md lg xl 2xl full pill sm-sq md-sq lg-sq xl-sq | — |
+| `rds()` | **size** | non sm md lg xl 2xl full pill sm-sq md-sq lg-sq xl-sq 2xl-sq | — |
 | `rds()` | **mode** | prg | — |
 | `shd()` | **size** | non sm md lg xl | — |
 | `bdr()` | **size** | sm md lg | — |
@@ -1440,7 +1440,7 @@ is live. One value per token instance — `chip(ts) chip(red-700)`, never `chip(
 | `mt()` | **weight** | 200 300 400 500 600 700 800 900 | — |
 | `mt()` | **flag** | shd | — |
 | `fnt()` | **font** | body head serif mono form | — |
-| `rds()` | **size** | non sm md lg xl 2xl full pill sm-sq md-sq lg-sq xl-sq | — |
+| `rds()` | **size** | non sm md lg xl 2xl full pill sm-sq md-sq lg-sq xl-sq 2xl-sq | — |
 | `plc()` | **pos** | ts tc te cs cc ce bs bc be | — |
 | `wid()` | **size** | sm md lg xl 2xl | — |
 | `tal()` | **value** | start ctr end | — |
