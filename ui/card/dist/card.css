@@ -4481,6 +4481,8 @@ ui-media[popover] > ui-carousel-controls:not(:where([data-media~=nav], [data-med
     --_obe: 0;
     --_ois: 0;
     --_oie: 0;
+    --_otx: 1 / 2 / 3 / 4;
+    --_oax: end;
     background: none;
     box-shadow: none;
     overflow: visible;
@@ -4490,6 +4492,8 @@ ui-media[popover] > ui-carousel-controls:not(:where([data-media~=nav], [data-med
     --_ot: 1 / 1 / 3 / 3;
     --_obs: 0;
     --_obe: 1;
+    --_otx: 2 / 1 / 4 / 3;
+    --_oax: start;
   }
   :where([variant~="off(sm)"], [variant~="off(md)"], [variant~="off(lg)"]):where([variant~=row]) {
     --_oc: minmax(0, 1fr) var(--_ofo) minmax(0, 1fr);
@@ -4498,6 +4502,8 @@ ui-media[popover] > ui-carousel-controls:not(:where([data-media~=nav], [data-med
     --_ot: 2 / 2 / 4 / 4;
     --_obs: 0;
     --_ois: 1;
+    --_otx: 2 / 2 / 4 / 4;
+    --_oax: stretch;
   }
   :where([variant~="off(sm)"], [variant~="off(md)"], [variant~="off(lg)"]):where([variant~=row-r]) {
     --_oc: minmax(0, 1fr) var(--_ofo) minmax(0, 1fr);
@@ -4506,6 +4512,8 @@ ui-media[popover] > ui-carousel-controls:not(:where([data-media~=nav], [data-med
     --_ot: 1 / 1 / 3 / 3;
     --_obs: 0;
     --_oie: 1;
+    --_otx: 1 / 1 / 3 / 3;
+    --_oax: stretch;
   }
   :where(ui-card):where([variant~="off(sm)"], [variant~="off(md)"], [variant~="off(lg)"]) > cq-box {
     grid-template-columns: var(--_oc);
@@ -4530,6 +4538,12 @@ ui-media[popover] > ui-carousel-controls:not(:where([data-media~=nav], [data-med
       padding-inline-end: calc(var(--ui-content-pie, var(--ui-content-pi, var(--ui-content-p, var(--spacing-md)))) + var(--_oie) * var(--_oco));
     }
   }
+  :where(ui-card[variant~="off(txt)"]):where([variant~="off(sm)"], [variant~="off(md)"], [variant~="off(lg)"]) > cq-box > ui-content {
+    --_ofl: var(--ui-card-off-lift, calc(var(--_ofs) / 2));
+    align-self: var(--_oax);
+    grid-area: var(--_otx);
+    margin-block: calc(var(--_obe) * var(--_ofl)) calc(var(--_obs) * var(--_ofl));
+  }
   @container bs-card (inline-size >= 25rem) {
     :where([variant~="md:col"]) cq-box {
       --_oc: var(--_ofs) minmax(0, 1fr) var(--_ofs);
@@ -4540,6 +4554,8 @@ ui-media[popover] > ui-carousel-controls:not(:where([data-media~=nav], [data-med
       --_obe: 0;
       --_ois: 0;
       --_oie: 0;
+      --_otx: 1 / 2 / 3 / 4;
+      --_oax: end;
     }
     :where([variant~="md:col-r"]) cq-box {
       --_oc: var(--_ofs) minmax(0, 1fr) var(--_ofs);
@@ -4550,6 +4566,8 @@ ui-media[popover] > ui-carousel-controls:not(:where([data-media~=nav], [data-med
       --_obe: 1;
       --_ois: 0;
       --_oie: 0;
+      --_otx: 2 / 1 / 4 / 3;
+      --_oax: start;
     }
     :where([variant~="md:row"]) cq-box {
       --_oc: minmax(0, 1fr) var(--_ofo) minmax(0, 1fr);
@@ -4560,6 +4578,8 @@ ui-media[popover] > ui-carousel-controls:not(:where([data-media~=nav], [data-med
       --_obe: 0;
       --_ois: 1;
       --_oie: 0;
+      --_otx: 2 / 2 / 4 / 4;
+      --_oax: stretch;
     }
     :where([variant~="md:row-r"]) cq-box {
       --_oc: minmax(0, 1fr) var(--_ofo) minmax(0, 1fr);
@@ -4570,6 +4590,8 @@ ui-media[popover] > ui-carousel-controls:not(:where([data-media~=nav], [data-med
       --_obe: 0;
       --_ois: 0;
       --_oie: 1;
+      --_otx: 1 / 1 / 3 / 3;
+      --_oax: stretch;
     }
   }
   @container bs-card (inline-size >= 44rem) {
@@ -4582,6 +4604,8 @@ ui-media[popover] > ui-carousel-controls:not(:where([data-media~=nav], [data-med
       --_obe: 0;
       --_ois: 0;
       --_oie: 0;
+      --_otx: 1 / 2 / 3 / 4;
+      --_oax: end;
     }
     :where([variant~="lg:col-r"]) cq-box {
       --_oc: var(--_ofs) minmax(0, 1fr) var(--_ofs);
@@ -4592,6 +4616,8 @@ ui-media[popover] > ui-carousel-controls:not(:where([data-media~=nav], [data-med
       --_obe: 1;
       --_ois: 0;
       --_oie: 0;
+      --_otx: 2 / 1 / 4 / 3;
+      --_oax: start;
     }
     :where([variant~="lg:row"]) cq-box {
       --_oc: minmax(0, 1fr) var(--_ofo) minmax(0, 1fr);
@@ -4602,6 +4628,8 @@ ui-media[popover] > ui-carousel-controls:not(:where([data-media~=nav], [data-med
       --_obe: 0;
       --_ois: 1;
       --_oie: 0;
+      --_otx: 2 / 2 / 4 / 4;
+      --_oax: stretch;
     }
     :where([variant~="lg:row-r"]) cq-box {
       --_oc: minmax(0, 1fr) var(--_ofo) minmax(0, 1fr);
@@ -4612,6 +4640,8 @@ ui-media[popover] > ui-carousel-controls:not(:where([data-media~=nav], [data-med
       --_obe: 0;
       --_ois: 0;
       --_oie: 1;
+      --_otx: 1 / 1 / 3 / 3;
+      --_oax: stretch;
     }
   }
 }
