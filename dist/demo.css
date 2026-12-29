@@ -363,16 +363,11 @@
     --radius-4xl: 2rem;
     --radius-circle: 50%;
     --radius-pill: calc(infinity * 1px);
-    --radius-sm-sq: 10%;
-    --radius-md-sq: 20%;
-    --radius-lg-sq: 30%;
-    --radius-xl-sq: 40%;
+    --radius-sm-sq: 1.25rem;
+    --radius-md-sq: 2rem;
+    --radius-lg-sq: 2.8rem;
+    --radius-xl-sq: 3.5rem;
     --radius-2xl-sq: 50%;
-    --radius-sm-sq-fixed: 1.25rem;
-    --radius-md-sq-fixed: 2rem;
-    --radius-lg-sq-fixed: 2.8rem;
-    --radius-xl-sq-fixed: 3.5rem;
-    --radius-2xl-sq-fixed: 4.5rem;
     --squircle-sm: 1.5;
     --squircle-md: 1.7;
     --squircle-lg: 1.8;
@@ -18879,23 +18874,23 @@ ui-media[popover] > ui-carousel-controls:not(:where([data-media~=nav], [data-med
     --ui-content-radius: var(--radius-pill, 100px);
   }
   :where([content*="rds(sm-sq)"]) {
-    --ui-content-radius: var(--radius-sm-sq-fixed);
+    --ui-content-radius: var(--radius-sm-sq);
     --ui-content-squircle-exp: var(--squircle-sm);
   }
   :where([content*="rds(md-sq)"]) {
-    --ui-content-radius: var(--radius-md-sq-fixed);
+    --ui-content-radius: var(--radius-md-sq);
     --ui-content-squircle-exp: var(--squircle-md);
   }
   :where([content*="rds(lg-sq)"]) {
-    --ui-content-radius: var(--radius-lg-sq-fixed);
+    --ui-content-radius: var(--radius-lg-sq);
     --ui-content-squircle-exp: var(--squircle-lg);
   }
   :where([content*="rds(xl-sq)"]) {
-    --ui-content-radius: var(--radius-xl-sq-fixed);
+    --ui-content-radius: var(--radius-xl-sq);
     --ui-content-squircle-exp: var(--squircle-xl);
   }
   :where([content*="rds(2xl-sq)"]) {
-    --ui-content-radius: var(--radius-2xl-sq-fixed);
+    --ui-content-radius: var(--radius-2xl-sq);
     --ui-content-squircle-exp: var(--squircle-2xl);
   }
   :where([content*="-sq)"]) ui-content,

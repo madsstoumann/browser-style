@@ -282,17 +282,17 @@ The `xl`/`2xl` steps extend the scale for the theme axis' `border(<size>)` modif
 
 ### Squircle corners
 
-Squircles pair a radius with `corner-shape: superellipse()`. The argument is on the spec's log scale: `1` is round and `2` is the `squircle` keyword ([MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/superellipse)). A superellipse corner looks much tighter than a round one of the same radius, so the card and media squircles use a **percentage of the box**: the corner grows with the card, and `2xl-sq` (50%) gives the whole-shape squircle of an app icon or `<ui-avatar>`. On a non-square box a percentage radius is elliptical; up to `lg-sq` (30%) that still reads naturally on 16:9 and 3:4, while `xl-sq` and `2xl-sq` are meant for square frames.
+Squircles pair a **bespoke radius** with a **superellipse exponent** — the radius values are deliberately larger than the `--radius-*` scale because `corner-shape: superellipse()` flattens the curve. The argument is on the spec's log scale: `1` is round and `2` is the `squircle` keyword ([MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/superellipse)). `2xl-sq` is 50% of the box, so on a square frame it gives the whole-shape squircle of an app icon or `<ui-avatar>`; on other ratios it turns elliptical. Consumed as a pair by every `rds(*-sq)` variant (`ui-card variant=`, `ui-media media=`, `ui-content content=`):
 
-| Radius token | Value | Fixed token (`content=`) | Value | Exponent token | Value |
-|--------------|-------|--------------------------|-------|----------------|-------|
-| `--radius-sm-sq` | 10% | `--radius-sm-sq-fixed` | 1.25rem | `--squircle-sm` | 1.5 |
-| `--radius-md-sq` | 20% | `--radius-md-sq-fixed` | 2rem | `--squircle-md` | 1.7 |
-| `--radius-lg-sq` | 30% | `--radius-lg-sq-fixed` | 2.8rem | `--squircle-lg` | 1.8 |
-| `--radius-xl-sq` | 40% | `--radius-xl-sq-fixed` | 3.5rem | `--squircle-xl` | 2 |
-| `--radius-2xl-sq` | 50% | `--radius-2xl-sq-fixed` | 4.5rem | `--squircle-2xl` | 2 |
+| Radius token | Value | Exponent token | Value |
+|--------------|-------|----------------|-------|
+| `--radius-sm-sq` | 1.25rem | `--squircle-sm` | 1.5 |
+| `--radius-md-sq` | 2rem | `--squircle-md` | 1.7 |
+| `--radius-lg-sq` | 2.8rem | `--squircle-lg` | 1.8 |
+| `--radius-xl-sq` | 3.5rem | `--squircle-xl` | 2 |
+| `--radius-2xl-sq` | 50% | `--squircle-2xl` | 2 |
 
-`ui-card variant=` and `ui-media media=` use the percentage tokens. `ui-content content=` uses the fixed ones, because a standalone text panel is often much taller than it is wide. `--squircle-md` is also the corner of every furniture `sqr` radius (chip, sticker, save, play, beacon, marquee, lightbox, icon).
+`--squircle-md` is also the corner of every furniture `sqr` radius (chip, sticker, save, play, beacon, marquee, lightbox, icon).
 
 ```css
 border-radius: var(--radius-md-sq);

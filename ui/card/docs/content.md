@@ -211,7 +211,7 @@ rds(sm)  rds(md)  rds(lg)  rds(xl)  rds(2xl)  rds(full)  rds(pill)   rds(non)
 rds(sm-sq)  rds(md-sq)  rds(lg-sq)  rds(xl-sq)  rds(2xl-sq)  ← squircle (superellipse corner-shape)
 ```
 
-Same scale as `variant="rds()"` on the card and `media="rds()"` on a standalone frame — the values come from the global `--radius-*` / `--radius-*-sq-fixed` / `--squircle-*` tokens in `@browser.style/base`, so all three stay in lock-step. Content takes the fixed-length squircle radii, where the card and media take percentages (`DESIGN.md` § Squircle corners).
+Same scale as `variant="rds()"` on the card and `media="rds()"` on a standalone frame — the values come from the global `--radius-*` / `--radius-*-sq` / `--squircle-*` tokens in `@browser.style/base`, so all three stay in lock-step.
 
 > **Corners need a background to be visible.** `--ui-content-radius` defaults to `0` and is inert inside a card, because `<ui-content>` paints no background *until you give it one*. The canonical way is **`theme=`** — `<ui-content theme="gray-200" content="rds(lg)">` is a rounded plate (see [Theme surface](#theme-surface)); `style="background: …"` or a utility class work too. Rounding a transparent box is a no-op. For a **native node** inside the text column — a `data-part` group such as `office` — the pairing is `data-theme` + `data-box` (padding + corners from `theme.css`; `data-box="brd"` for a theme-matched hairline — [base/theme.md § Box](../../base/theme.md#box)).
 

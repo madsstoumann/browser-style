@@ -199,7 +199,7 @@ Demo: the Offset section of [cards.html](https://v4.browser.style/ui/card/demo/c
 | `--ui-card-radius-wmax` | `64rem` | `rds(prg)` only — container width at or above which the radius is `max` |
 
 - **Round** (global radius scale): `rds(non · sm · md · lg · xl · 2xl · full · pill)`. The old `rds(none)` spelling was **removed in v5** — migrate to `rds(non)`. The same scale exists on `media=` (standalone frame) and `content=` (standalone content corners), and the alias is gone on all three.
-- **Squircle** (bespoke radius + `corner-shape: superellipse()`): `rds(sm-sq · md-sq · lg-sq · xl-sq · 2xl-sq)` → radii `10 / 20 / 30 / 40 / 50%` of the card, with exponents `1.5 / 1.7 / 1.8 / 2 / 2`. `2xl-sq` on a square card is the whole-shape squircle of an app icon; on 16:9 or 3:4 cards stay at `lg-sq` or below, since a percentage radius turns elliptical. See `DESIGN.md` § Squircle corners. `ui-reveal` reads `--ui-card-squircle-exp` to apply the same corner-shape to its `<details>`.
+- **Squircle** (bespoke radius + `corner-shape: superellipse()`): `rds(sm-sq · md-sq · lg-sq · xl-sq · 2xl-sq)` → radii `1.25 / 2 / 2.8 / 3.5rem / 50%` with exponents `1.5 / 1.7 / 1.8 / 2 / 2`. `2xl-sq` on a square card is the whole-shape squircle of an app icon. `ui-reveal` reads `--ui-card-squircle-exp` to apply the same corner-shape to its `<details>`.
 - **Progressive**: `rds(prg)` — not a step but a ramp across the container's width: square at `--ui-card-radius-wmin`, `--ui-card-radius-max` at `--ui-card-radius-wmax`. See below; `media=` has the same value, `content=` deliberately does not.
 
 > **Three `rds()` blocks, one scale — keep them in lock-step.** `ui-card.css`

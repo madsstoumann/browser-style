@@ -1677,23 +1677,23 @@ ui-media[popover] > ui-carousel-controls:not(:where([data-media~=nav], [data-med
     --ui-content-radius: var(--radius-pill, 100px);
   }
   :where([content*="rds(sm-sq)"]) {
-    --ui-content-radius: var(--radius-sm-sq-fixed);
+    --ui-content-radius: var(--radius-sm-sq);
     --ui-content-squircle-exp: var(--squircle-sm);
   }
   :where([content*="rds(md-sq)"]) {
-    --ui-content-radius: var(--radius-md-sq-fixed);
+    --ui-content-radius: var(--radius-md-sq);
     --ui-content-squircle-exp: var(--squircle-md);
   }
   :where([content*="rds(lg-sq)"]) {
-    --ui-content-radius: var(--radius-lg-sq-fixed);
+    --ui-content-radius: var(--radius-lg-sq);
     --ui-content-squircle-exp: var(--squircle-lg);
   }
   :where([content*="rds(xl-sq)"]) {
-    --ui-content-radius: var(--radius-xl-sq-fixed);
+    --ui-content-radius: var(--radius-xl-sq);
     --ui-content-squircle-exp: var(--squircle-xl);
   }
   :where([content*="rds(2xl-sq)"]) {
-    --ui-content-radius: var(--radius-2xl-sq-fixed);
+    --ui-content-radius: var(--radius-2xl-sq);
     --ui-content-squircle-exp: var(--squircle-2xl);
   }
   :where([content*="-sq)"]) ui-content,
