@@ -360,8 +360,8 @@ scrolls in:
 <ui-card content="hl(rise)">…</ui-card>
 ```
 
-It follows the scroll on the card's `--ui-card-view` timeline (from `entry 20%` to
-`cover 35%`). When the card is an item of a layout with a trigger word
+It follows the scroll on the card's `--ui-card-view` timeline (from `entry 50%` to
+`entry 100%`, so a card that is fully in view shows the whole headline). When the card is an item of a layout with a trigger word
 (`<lay-out animate="fade-up() trigger">`), the headline plays on the card's trigger instead,
 `--ui-content-hl-rise-dur` (`0.7s`) long, just after the card itself. The headline moves as
 one block and its text stays whole for screen readers. It is off with reduced motion.

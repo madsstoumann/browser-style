@@ -1072,14 +1072,15 @@
 		:where(ui-card[content~="hl(rise)"], ui-reveal[content~="hl(rise)"], [content~="hl(rise)"] :is(ui-card, ui-reveal)):not(:where([animate~="deep"]) > *) { view-timeline: --ui-card-view; }
 		:where([content~="hl(rise)"]) :where([data-part="headline"]) {
 			animation: ui-content-hl-rise var(--animtm, var(--ease-out-3)) both;
-			animation-range: entry 20% cover 35%;
+			animation-range: entry 50% entry 100%;
 			animation-timeline: --ui-card-view;
 		}
 		:where([animate~="deep"] > *) :where([content~="hl(rise)"]) :where([data-part="headline"]),
 		:where([animate~="deep"] > [content~="hl(rise)"]) :where([data-part="headline"]) { animation-timeline: --animate-item; }
 		@supports (timeline-trigger-name: --t) {
 			:where(:is([animate~="trigger"], [animate~="trigger-both"], [animate~="trigger-down"], [animate~="trigger-up"], [animate~="trigger-replay"]) > *) :where([content~="hl(rise)"]) :where([data-part="headline"]),
-			:where(:is([animate~="trigger"], [animate~="trigger-both"], [animate~="trigger-down"], [animate~="trigger-up"], [animate~="trigger-replay"]) > [content~="hl(rise)"]) :where([data-part="headline"]) {
+			:where(:is([animate~="trigger"], [animate~="trigger-both"], [animate~="trigger-down"], [animate~="trigger-up"], [animate~="trigger-replay"]) > [content~="hl(rise)"]) :where([data-part="headline"]),
+			:where(:is([animate~="trigger"], [animate~="trigger-both"], [animate~="trigger-down"], [animate~="trigger-up"], [animate~="trigger-replay"])[content~="hl(rise)"] > *) :where([data-part="headline"]) {
 				animation: ui-content-hl-rise var(--ui-content-hl-rise-dur, 0.7s) var(--ease-out-3) both;
 				animation-delay: calc(var(--_anim-n, 0) * var(--animate-stagger) * var(--animate-delay) + 0.1s);
 				animation-trigger: --animate-trigger play-forwards;
