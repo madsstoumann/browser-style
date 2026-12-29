@@ -29,6 +29,41 @@ member) renders a grey minus. On a `--check` radio it renders that radio's own g
 in the same grey instead, so an unvoted poll previews the checkmark rather than a
 minus. Demo: [`ui/check-radio/index.html`](../check-radio/index.html).
 
+## Select
+
+`form.css` styles the plain `<select>`. Where the browser supports
+`appearance: base-select` (Chrome 135+, Safari 27), single selects (no `multiple`, no
+`size`) switch to the customizable select: the closed select keeps its look, and the
+picker gets the form tokens, the same check icon and a size that fits the list. Other
+browsers show the native picker.
+
+```html
+<select>
+  <option>Denmark</option>
+  <option>Norway</option>
+</select>
+```
+
+Options can hold images or icons. Keep the text too, because it is the option's
+accessible name. Add `<button><selectedcontent></selectedcontent></button>` as the first
+child to show the chosen option's markup in the closed select.
+
+The picker sizing follows Jake Archibald's
+[Goldilocks select height](https://jakearchibald.com/2026/goldilocks-select-height/):
+
+| Token | Default | Effect |
+|---|---|---|
+| `--select-picker-margin` | `1em` | gap to the viewport edge |
+| `--select-picker-min-size` | `12em` | minimum height, unless the list is shorter |
+| `--select-picker-max-size` | `30em` | maximum height |
+
+The picker opens on the side with more room and flips with its margin. In browsers without
+`calc-size()`, lists with fewer than four options and one optgroup drop the
+minimum instead.
+
+To keep the native picker on one select, set `appearance: none` on it. Demo:
+[`ui/select/index.html`](../select/index.html).
+
 ## Polyfills
 
 - [`polyfills/attr-fallback.js`](polyfills/readme.md) — typed `attr()` for

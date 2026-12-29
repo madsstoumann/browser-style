@@ -4,7 +4,7 @@
 -----------------
 */
 @layer bs-core {
-	:where(button, .ui-button), [type=file]::file-selector-button {
+	:where(button:not(select > button), .ui-button), [type=file]::file-selector-button {
 		--button-bg--hover: color-mix(in srgb, var(--button-bg, var(--color-button, hsl(0, 0%, 90%))), var(--button-hover-mix, var(--color-text, hsl(0, 0%, 15%)) 25%));
 		--button-bxsh--hover: color-mix(in srgb, var(--button-bg, var(--color-button, hsl(0, 0%, 90%))), transparent 75%) 0px 0px 0px .16em;
 		--button-c--hover: var(--button-c, inherit);

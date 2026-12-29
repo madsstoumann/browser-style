@@ -363,7 +363,7 @@ site in `ui/button-group@4.1.0`; the naming split that produced it is untouched.
 **The call to make:** settle on one convention — most likely `--button-{prop}--hover`, since
 three of the four already use it — and alias `--button-hover-mix`. It is a `bs-core` change
 with seven in-repo consumers that write these tokens: `ui/button-group`, `ui/reaction`,
-`ui/select`, `ui/notification`, `ui/toolbar`, `ui/play`, `ui/price-card`, `ui/video-embed`.
+`ui/notification`, `ui/toolbar`, `ui/play`, `ui/price-card`, `ui/video-embed`.
 Deliberately left out of the button-group pass, which fixed only the call site.
 
 ---

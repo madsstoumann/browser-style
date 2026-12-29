@@ -14,6 +14,9 @@
 		--input-range-height: .5em;
 		--input-thumb-size: 1.5rem;
 		--label-gap: var(--spacing-xs, 0.25rem);
+		--select-picker-margin: 1em;
+		--select-picker-max-size: 30em;
+		--select-picker-min-size: 12em;
 
 		/* Legacy aliases (remove in next major version) */
 		--fieldset-rg: var(--fieldset-gap);
@@ -280,6 +283,46 @@
 		padding-inline-end: calc((2 * var(--input-padding-inline)) + 1.25ch);
 		text-overflow: ellipsis;
 	}
+
+	/* Customizable select — Docs: readme.md § Select */
+	@supports (appearance: base-select) {
+		:where(select:not([multiple],[size])) {
+			&, &::picker(select) { appearance: base-select; }
+			&::picker-icon { display: none; }
+			& > button { all: unset; inline-size: 100%; }
+			& > button, & selectedcontent { align-items: center; display: flex; gap: 1ch; }
+			& option {
+				gap: 1ch;
+				&::checkmark { display: none; }
+				&:is(:hover, :focus-visible) { background-color: var(--color-surface-alt); outline: none; }
+			}
+			&::picker(select) {
+				background-color: var(--color-surface);
+				border: var(--input-border-width) solid var(--color-border);
+				border-radius: var(--input-radius);
+				box-shadow: var(--shadow-md);
+				color: var(--color-text);
+				max-block-size: min(100% - var(--select-picker-margin), var(--select-picker-max-size));
+				min-block-size: var(--select-picker-min-size);
+				padding: 0;
+				position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+			}
+		}
+		@supports (min-block-size: calc-size(fit-content, min(size, 1px))) {
+			:where(select:not([multiple],[size]))::picker(select) {
+				margin-block-end: var(--select-picker-margin);
+				max-block-size: calc-size(stretch, min(size, var(--select-picker-max-size)));
+				min-block-size: calc-size(fit-content, min(size, var(--select-picker-min-size)));
+			}
+		}
+		@supports not (min-block-size: calc-size(fit-content, min(size, 1px))) {
+			:where(select:not([multiple],[size],:has(option:nth-of-type(4), optgroup:nth-of-type(2))))::picker(select) {
+				max-block-size: fit-content;
+				min-block-size: 0;
+			}
+		}
+	}
+
 	:where(textarea) {
 		/* field-sizing: content; */
 		min-block-size: var(--input-block-size);
