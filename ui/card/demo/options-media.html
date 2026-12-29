@@ -9,7 +9,7 @@
 	<meta name="description" content="Card options for media and surface, each shown with its editor icon and a live card">
 	<meta name="referrer" content="no-referrer">
 	<link rel="preconnect" href="https://v4.browser.style">
-	<link rel="stylesheet" href="/dist/demo.a34fac50.min.css">
+	<link rel="stylesheet" href="/dist/demo.d13ccc3c.min.css">
 	<link rel="stylesheet" href="../media.shapes.css">
 	<link rel="stylesheet" href="../media.tint.css">
 	<link rel="stylesheet" href="/layout/demo.css">
@@ -45,7 +45,7 @@
 		<a href="options-furniture.html">Furniture and interaction</a>
 	</nav>
 		<p>Every option in this group, shown with its editor icon and a live card. Each set is one choice. The markup under each heading is the card it builds, with the tokens the choice writes in bold. The icons on their own are on <a href="icons-media.html">Card Icons: Media and surface</a>.</p>
-		<p><a href="#media-aspect">Media aspect</a>, <a href="#focal-point">Focal point</a>, <a href="#corners">Corners</a>, <a href="#shape">Shape</a>, <a href="#fit-mirror-and-tint">Fit, mirror and tint</a>, <a href="#hover">Hover</a>, <a href="#card-frame">Card frame</a>, <a href="#theme">Theme</a></p>
+		<p><a href="#media-aspect">Media aspect</a>, <a href="#focal-point">Focal point</a>, <a href="#corners">Corners</a>, <a href="#shape">Shape</a>, <a href="#fit-mirror-and-tint">Fit, mirror and tint</a>, <a href="#hover">Hover</a>, <a href="#scroll-motion">Scroll motion</a>, <a href="#card-frame">Card frame</a>, <a href="#theme">Theme</a></p>
 
 		<h2 id="media-aspect">Media aspect <small><code>asr()</code></small></h2>
 		<p>Every ratio asr() ships, labelled inside like the numbers in the layout icons.</p>
@@ -424,6 +424,16 @@
 				<h3><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor"><polygon points="4,4 96,4 96,82 50,96 4,82" /><circle cx="61.14" cy="31.3" r="5.56" class="white" fill="#fff" /><polygon points="24.68,59.66 42.92,36.36 55.06,50.54 61.14,44.46 75.32,59.66" class="white" fill="#fff" /><polygon points="68,62 68,90 75,83 80,94 85,92 80,81 89,81" class="white" fill="#fff" /></svg>Shape morph</h3>
 				<small><code>&lt;ui-card variant=&quot;col&quot; media=&quot;asr(4/3) <b>hov(shape)</b> <b>shp(pt-d)</b>&quot;&gt;</code></small>
 				<ui-card variant="col" media="asr(4/3) hov(shape) shp(pt-d)"><cq-box><ui-media><img src="/assets/images/gastronomy.png" alt="" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=240/assets/images/gastronomy.png 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/gastronomy.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/gastronomy.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/gastronomy.png 720w" sizes="auto, (min-width: 720px) 24rem, 100vw" loading="lazy" decoding="async"></ui-media><ui-content><small data-part="eyebrow">Travel</small><h4 data-part="headline">Ten quiet places to visit</h4></ui-content></cq-box></ui-card>
+			</section>
+		</div>
+
+		<h2 id="scroll-motion">Scroll motion <small><code>plx</code></small></h2>
+		<p>The image drifts against the frame as the card scrolls past. Scroll the page to see it move.</p>
+		<div class="choices">
+			<section>
+				<h3><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor"><rect rx="4" width="100" height="100" x="0" y="0" /><circle cx="62.25" cy="41.63" r="6.12" class="white" fill="#fff" /><polygon points="22.15,72.83 42.21,47.2 55.57,62.79 62.25,56.11 77.85,72.83" class="white" fill="#fff" /><path d="M14 22v56M8 29l6-7 6 7M8 71l6 7 6-7" fill="none" stroke="#999" class="mid" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /></svg>Parallax</h3>
+				<small><code>&lt;ui-card variant=&quot;col&quot; media=&quot;asr(16/9) <b>plx</b>&quot;&gt;</code></small>
+				<ui-card variant="col" media="asr(16/9) plx"><cq-box><ui-media><img src="/assets/images/hammershus.png" alt="" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=240/assets/images/hammershus.png 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/hammershus.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/hammershus.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/hammershus.png 720w" sizes="auto, (min-width: 720px) 24rem, 100vw" loading="lazy" decoding="async"></ui-media><ui-content><small data-part="eyebrow">Travel</small><h4 data-part="headline">Ten quiet places to visit</h4></ui-content></cq-box></ui-card>
 			</section>
 		</div>
 

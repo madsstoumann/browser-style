@@ -10,7 +10,7 @@ each one stands on its own.
 3. [Breakpoints: a different layout at every width](03-breakpoints.md): the idea the whole
    system is built around.
 4. [The layouts](04-layouts.md): columns, ratio, grid, asym, bento, lanes, mosaic, stack,
-   conveyor (sticky or `flow`), circle and auto, the scroll stacks seq, deck, pan and depth, and lining up card rows with
+   conveyor (sticky or `flow`), story, circle and auto, the scroll stacks seq, deck, pan and depth, and lining up card rows with
    `subgrid` and `items()`.
 5. [Spacing: padding, margins and gaps](05-spacing.md): the spacing tokens, the scale they
    use, and the space between sections.
@@ -18,7 +18,7 @@ each one stands on its own.
    narrower than the page.
 7. [Themes and sections](07-themes-and-sections.md): coloured bands, and section headers
    with `<lay-out-group>` and `hdr()`.
-8. [Animations](08-animations.md): scroll-driven entrances for the layout and its items.
+8. [Animations](08-animations.md): scroll-driven entrances for the layout and its items, stagger per row and page, and `morph` for animated layout changes.
 9. [Carousels](09-carousels.md): turning any layout into a scroller, with or without
    controls, the 3D `tilt` scroller, and back into a grid from a breakpoint with `until()`.
 10. [Configuration and custom builds](10-configuration.md): shipping only the CSS your site

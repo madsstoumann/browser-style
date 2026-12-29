@@ -2868,6 +2868,34 @@ export default {
 						"ui/card/media.lightbox.css:101"
 					],
 					"notes": "OPT-OUT of the lightbox's default furniture hiding: while a frame is :popover-open, direct-child ui-chip/ui-sticker/ui-beacon/ui-marquee/ui-save are display:none unless this bare flag is present (ui-play and ui-lightbox always stay — video control and close affordance). Whole-token, open-state family — see open:grid."
+				},
+				"plx": {
+					"axis": "motion",
+					"element": null,
+					"args": {},
+					"argAliases": {},
+					"bare": true,
+					"matching": "whole",
+					"writes": [
+						"--ui-media-plx-scale",
+						"--ui-media-plx-shift"
+					],
+					"realProperties": true,
+					"cqPrefixes": [],
+					"cqArgs": [],
+					"selfArm": true,
+					"hosts": [
+						"ui-media",
+						"ui-card",
+						"ui-reveal"
+					],
+					"requiresJs": {},
+					"deprecated": false,
+					"canonical": null,
+					"sources": [
+						"ui/card/media.css:241"
+					],
+					"notes": "Scroll parallax: the card names --ui-card-view (a standalone frame names --ui-media-plx; a deep item reuses --animate-item) and its img/picture/video drifts from -18% to +18% (--ui-media-plx-shift) at a fixed overscan scale (--ui-media-plx-scale, 1.4) while the frame crosses the viewport. Scrubbed, so it runs in Chrome and Safari; off under reduced motion. Animates translate and sets scale, so it overrides hov(pan|track) and replaces the hov(zoom) scale. Inside an overflow carousel the frame's scroller is the carousel, so the picture rests at its start offset. Whole-token."
 				}
 			}
 		},
@@ -4138,6 +4166,9 @@ export default {
 							"caps",
 							"wide",
 							"tight"
+						],
+						"anim": [
+							"rise"
 						]
 					},
 					"argAliases": {},
@@ -4176,9 +4207,10 @@ export default {
 						"ui/card/content.typography.css:511-518",
 						"ui/card/content.typography.css:519-526",
 						"ui/card/content.css:237-247",
-						"ui/card/content.css:250-256"
+						"ui/card/content.css:250-256",
+						"ui/card/content.css:1066"
 					],
-					"notes": "Headings group — restyles headline (+ bare h2-h6) and subheadline. Four DISJOINT arg vocabularies on one stem (size / tone / weight / font / flag), so whole-token matching can never confuse them and they compose freely on the same token: `hl(lg) hl(accent) hl(700)`. Tone maps to the 5-step ink ramp (shr 30% / lgt 45% / med 65% = --ui-content-muted / drk 85% / sld = --color-text) plus accent (--color-accent-ink) and inv (#fff, for overlays) — note the CSS var names are NOT the arg names: lgt -> --ui-content-soft, med -> --ui-content-muted. Weight maps to --font-weight-* except 800, which is a literal (there is no --font-weight-extrabold). SIZE args are RELATIONAL: they read the ladder var with the absolute stop as fallback (`var(--ui-content-hl-lg, var(--ui-content-headline-lg))`), so with no scl() present the token IS its absolute stop, and with scl() it shifts. Size rules are DUAL-DECLARED — on the token host AND on the host's OWN queryable descendant, `:where(ui-card[content~=\"…\"]) > cq-box` and `:where(ui-reveal[content~=\"…\"] > details) > summary` — because var() substitution happens where the property is declared, and only a re-declaration on cq-box/summary can pick up a responsive md:/lg:scl() ladder remap made there. The dual declaration is deliberately scoped to the host's own box (not the broad `:is(cq-box, summary)` the md:/lg: rules use) so a size token on an outer group cannot reach into nested cards (nearest-host-wins). hl(<size>) sizes the HEADLINE only (sm-3xl, two display steps beyond the scl() ramp) and must sit AFTER every scl() form in source, because both write --ui-content-headline at tying specificity — that ordering is what lets an explicit hl() beat the master step at every breakpoint. hl(<font>) writes --ui-content-heading-font; because --font-heading resolves to `inherit`, a headline follows fnt() unless hl(<font>) overrides. hl(grad) was REMOVED in v5 — gradient headlines are now the <ui-gradient-text> element (@browser.style/gradient-text) wrapping the words in the headline data, which the renderer passes through renderInline()'s tag allowlist; the card no longer owns any background-clip styling. hl(shd)/the group shadow prop is also set automatically by a host ovr() for legibility over a scrim. No md:/lg: forms for tone/weight/flag (deferred: one rule per token x tier x arm); hl(<size>) IS prefixable. hl(xs) is the one step BELOW the scl() ramp (fluid 0.90-1.05rem, fix --font-size-base), for small section titles; it rides the relational ladder like the others (--ui-content-hl-xs, one step under hl-sm, saturating at xs). Weight 200 is a literal (no --font-weight-extralight token), like 800. hl(caps) writes --ui-content-heading-transform: uppercase; hl(wide) and hl(tight) write --ui-content-heading-tracking (--tracking-wide / --tracking-tighter). The headline reads its own -headline-transform/-tracking first, then the group prop, then --tracking-tight, so a theme can set the group props on :root and a preset word still wins."
+					"notes": "Headings group — restyles headline (+ bare h2-h6) and subheadline. Four DISJOINT arg vocabularies on one stem (size / tone / weight / font / flag), so whole-token matching can never confuse them and they compose freely on the same token: `hl(lg) hl(accent) hl(700)`. Tone maps to the 5-step ink ramp (shr 30% / lgt 45% / med 65% = --ui-content-muted / drk 85% / sld = --color-text) plus accent (--color-accent-ink) and inv (#fff, for overlays) — note the CSS var names are NOT the arg names: lgt -> --ui-content-soft, med -> --ui-content-muted. Weight maps to --font-weight-* except 800, which is a literal (there is no --font-weight-extrabold). SIZE args are RELATIONAL: they read the ladder var with the absolute stop as fallback (`var(--ui-content-hl-lg, var(--ui-content-headline-lg))`), so with no scl() present the token IS its absolute stop, and with scl() it shifts. Size rules are DUAL-DECLARED — on the token host AND on the host's OWN queryable descendant, `:where(ui-card[content~=\"…\"]) > cq-box` and `:where(ui-reveal[content~=\"…\"] > details) > summary` — because var() substitution happens where the property is declared, and only a re-declaration on cq-box/summary can pick up a responsive md:/lg:scl() ladder remap made there. The dual declaration is deliberately scoped to the host's own box (not the broad `:is(cq-box, summary)` the md:/lg: rules use) so a size token on an outer group cannot reach into nested cards (nearest-host-wins). hl(<size>) sizes the HEADLINE only (sm-3xl, two display steps beyond the scl() ramp) and must sit AFTER every scl() form in source, because both write --ui-content-headline at tying specificity — that ordering is what lets an explicit hl() beat the master step at every breakpoint. hl(<font>) writes --ui-content-heading-font; because --font-heading resolves to `inherit`, a headline follows fnt() unless hl(<font>) overrides. hl(grad) was REMOVED in v5 — gradient headlines are now the <ui-gradient-text> element (@browser.style/gradient-text) wrapping the words in the headline data, which the renderer passes through renderInline()'s tag allowlist; the card no longer owns any background-clip styling. hl(shd)/the group shadow prop is also set automatically by a host ovr() for legibility over a scrim. No md:/lg: forms for tone/weight/flag (deferred: one rule per token x tier x arm); hl(<size>) IS prefixable. hl(xs) is the one step BELOW the scl() ramp (fluid 0.90-1.05rem, fix --font-size-base), for small section titles; it rides the relational ladder like the others (--ui-content-hl-xs, one step under hl-sm, saturating at xs). Weight 200 is a literal (no --font-weight-extralight token), like 800. hl(caps) writes --ui-content-heading-transform: uppercase; hl(wide) and hl(tight) write --ui-content-heading-tracking (--tracking-wide / --tracking-tighter). The headline reads its own -headline-transform/-tracking first, then the group prop, then --tracking-tight, so a theme can set the group props on :root and a preset word still wins. hl(rise) (anim class): the headline rises out of a mask at its own lower edge, scrubbed on the card's --ui-card-view timeline (entry 50% → entry 100%, so a card fully in view shows the whole headline), or played on --animate-trigger when the card is an item of a triggered <lay-out animate=\"… trigger…\"> (hl(rise) on the card or on the layout itself); off under reduced motion."
 				},
 				"eb": {
 					"axis": "type-group",

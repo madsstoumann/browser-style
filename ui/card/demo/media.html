@@ -12,7 +12,7 @@
 	<meta name="referrer" content="no-referrer">
 	<!-- preconnect: CDN handshake parallel to the CSS download. Docs: docs/performance.md -->
 	<link rel="preconnect" href="https://v4.browser.style">
-	<link rel="stylesheet" href="/dist/demo.a34fac50.min.css">
+	<link rel="stylesheet" href="/dist/demo.d13ccc3c.min.css">
 	<link rel="stylesheet" href="/dist/icon-font.c6950688.min.css">
 	<link rel="stylesheet" href="../media.shapes.css">
 	<style>
@@ -159,6 +159,29 @@
 	     scm() / ovr() — scrim over media
 	     ============================================================ -->
 	<section>
+	<h2>Parallax — <code>plx</code></h2>
+	<p>The picture drifts a little inside its frame while the card crosses the screen. It follows the scroll and is off with reduced motion. Docs: <code>docs/media.md</code> § Parallax.</p>
+	<lay-out md="columns(2)" lg="columns(3)">
+		<ui-card variant="col" media="plx">
+			<cq-box>
+				<ui-media media="asr(16/9)"><img src="/assets/images/hubble.png" alt="" loading="lazy" decoding="async"></ui-media>
+				<ui-content><small data-part="eyebrow">plx</small><h2 data-part="headline">Scroll past</h2><p data-part="summary">The picture moves from 18% above its place to 18% below.</p></ui-content>
+			</cq-box>
+		</ui-card>
+		<ui-card variant="col" media="plx">
+			<cq-box>
+				<ui-media media="asr(16/9)"><img src="/assets/images/elephants.png" alt="" loading="lazy" decoding="async"></ui-media>
+				<ui-content><small data-part="eyebrow">plx</small><h2 data-part="headline">Overscan</h2><p data-part="summary">Scaled to <code>--ui-media-plx-scale</code> (1.4) so the frame stays covered.</p></ui-content>
+			</cq-box>
+		</ui-card>
+		<ui-card variant="col" media="plx">
+			<cq-box>
+				<ui-media media="asr(16/9)"><img src="/assets/images/hammershus.png" alt="" loading="lazy" decoding="async"></ui-media>
+				<ui-content><small data-part="eyebrow">plx</small><h2 data-part="headline">Shift</h2><p data-part="summary"><code>--ui-media-plx-shift</code> sets how far it drifts.</p></ui-content>
+			</cq-box>
+		</ui-card>
+	</lay-out>
+
 	<h2>Scrim — <code>scm</code> over media</h2>
 	<p>A <strong>scrim</strong> is the darkening gradient painted over the image (via <code>ui-media::after</code>) so overlaid text stays legible. It has three composable axes: <strong>direction</strong> (<code>scm(pos)</code> — the 3×3 grid below), <strong>size</strong> (<code>scm(sm md lg xl)</code>), and <strong>intensity</strong> (<code>scm(shr lgt med drk sld)</code>). The nine cards show every <code>scm(pos)</code> with an <code>ovr()</code> eyebrow + headline over the scrim; the dropdowns apply a <strong>size</strong>, <strong>intensity</strong>, and <strong>colour</strong> to all of them at once (colour defaults to the standard dark — switch to <code>hotpink</code> to see the gradient shape clearly).</p>
 	<div class="scrim-controls">

@@ -1368,6 +1368,7 @@ is live. One value per token instance — `chip(ts) chip(red-700)`, never `chip(
 | `gate` | *(bare flag)* | — | — |
 | `pages` | *(bare flag)* | — | — |
 | `open:furniture` | *(bare flag)* | — | — |
+| `plx` | *(bare flag)* | — | — |
 <!-- /tokens -->
 
 ### `variant=`
@@ -1425,6 +1426,7 @@ is live. One value per token instance — `chip(ts) chip(red-700)`, never `chip(
 | `hl()` | **weight** | 200 300 400 500 600 700 800 900 | — |
 | `hl()` | **font** | body head serif mono form | — |
 | `hl()` | **flag** | shd caps wide tight | — |
+| `hl()` | **anim** | rise | — |
 | `eb()` | **size** | sm md lg xl | — |
 | `eb()` | **tone** | shr lgt med drk sld accent inv | — |
 | `eb()` | **weight** | 200 300 400 500 600 700 800 900 | — |

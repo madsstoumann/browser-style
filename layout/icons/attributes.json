@@ -1,0 +1,9 @@
+{
+  "morph": [
+    { "x": 0, "y": 0, "w": 66, "h": 66, "class": "light", "label": false },
+    { "x": 0, "y": 0, "w": 40, "h": 40, "label": false },
+    { "x": 48, "y": 48, "w": 16, "h": 16, "shape": "corner", "corner": "be", "class": "mid", "label": false },
+    { "x": 66, "y": 0, "w": 34, "h": 66, "label": false },
+    { "x": 0, "y": 66, "w": 100, "h": 34, "label": false }
+  ]
+}

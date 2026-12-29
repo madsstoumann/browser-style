@@ -12,7 +12,7 @@
 	<meta name="referrer" content="no-referrer">
 	<!-- preconnect: CDN handshake parallel to the CSS download. Docs: docs/performance.md -->
 	<link rel="preconnect" href="https://v4.browser.style">
-	<link rel="stylesheet" href="/dist/demo.a34fac50.min.css">
+	<link rel="stylesheet" href="/dist/demo.d13ccc3c.min.css">
 	<link rel="stylesheet" href="/dist/icon-font.c6950688.min.css">
 	<style>
 		main > lay-out { margin-block-end: var(--spacing-2xl); }
@@ -248,6 +248,50 @@
 			<address data-part="byline"><span>By Jane Smith · Jul 14, 2026</span></address>
 		</ui-content>
 	</div>
+	<h2>Headline reveal — <code>hl(rise)</code></h2>
+	<p>The headline rises into place from behind its own lower edge as the card scrolls in. In a layout with a trigger word it plays on the card's trigger instead (second row). Docs: <code>docs/typography.md</code> § Headline reveal.</p>
+	<lay-out md="columns(2)" lg="columns(3)" content="hl(rise)">
+		<ui-card variant="col">
+			<cq-box>
+				<ui-media media="asr(16/9)"><img src="/assets/images/quantum.png" alt="" loading="lazy" decoding="async"></ui-media>
+				<ui-content><small data-part="eyebrow">scroll-driven</small><h2 data-part="headline">Rises with the scroll</h2><p data-part="summary">The headline follows the card's view timeline.</p></ui-content>
+			</cq-box>
+		</ui-card>
+		<ui-card variant="col">
+			<cq-box>
+				<ui-media media="asr(16/9)"><img src="/assets/images/gastronomy.png" alt="" loading="lazy" decoding="async"></ui-media>
+				<ui-content><small data-part="eyebrow">scroll-driven</small><h2 data-part="headline">On every card</h2><p data-part="summary"><code>content</code> flows down, so one token on the layout covers all of them.</p></ui-content>
+			</cq-box>
+		</ui-card>
+		<ui-card variant="col">
+			<cq-box>
+				<ui-media media="asr(16/9)"><img src="/assets/images/summersalad.png" alt="" loading="lazy" decoding="async"></ui-media>
+				<ui-content><small data-part="eyebrow">scroll-driven</small><h2 data-part="headline">Block, not letters</h2><p data-part="summary">The heading moves as one block and reads as one heading.</p></ui-content>
+			</cq-box>
+		</ui-card>
+	</lay-out>
+	<lay-out md="columns(2)" lg="columns(3)" animate="fade-up() trigger" content="hl(rise)">
+		<ui-card variant="col">
+			<cq-box>
+				<ui-media media="asr(16/9)"><img src="/assets/images/mindfulness.png" alt="" loading="lazy" decoding="async"></ui-media>
+				<ui-content><small data-part="eyebrow">trigger</small><h2 data-part="headline">Plays on the trigger</h2><p data-part="summary">Just after the card fades up.</p></ui-content>
+			</cq-box>
+		</ui-card>
+		<ui-card variant="col">
+			<cq-box>
+				<ui-media media="asr(16/9)"><img src="/assets/images/techpeople.png" alt="" loading="lazy" decoding="async"></ui-media>
+				<ui-content><small data-part="eyebrow">trigger</small><h2 data-part="headline">Staggered</h2><p data-part="summary">Each headline follows its own card.</p></ui-content>
+			</cq-box>
+		</ui-card>
+		<ui-card variant="col">
+			<cq-box>
+				<ui-media media="asr(16/9)"><img src="/assets/images/destinations.png" alt="" loading="lazy" decoding="async"></ui-media>
+				<ui-content><small data-part="eyebrow">trigger</small><h2 data-part="headline">Once</h2><p data-part="summary">With <code>trigger-replay</code> it plays again on every entry.</p></ui-content>
+			</cq-box>
+		</ui-card>
+	</lay-out>
+
+<div class="demo-runway" style="block-size: 50dvh"></div>
 </main>
 </body>
 </html>

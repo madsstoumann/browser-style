@@ -105,8 +105,8 @@ step override only where the delay is a real `<time>`:
 |---|---|---|
 | adapter 1 (`<details>`) transition delay | ✓ | ✓ |
 | adapter 2 (snap carousel) — cards **and** content | ✓ | ✓ |
-| adapter 3 (`<lay-out stagger>`) scrubbed `animation-range` | ✓ (capped at 3) | — (range-based, no time term) |
-| adapter 3 `stagger="… trigger"` one-shot delay | ✓ (capped at 3 on a grid) | — (paced by `--animate-stagger`/`--animate-delay`) |
+| adapter 3 (`<lay-out stagger>`) scrubbed `animation-range` | ✓ (per pattern, offset capped at 3) | — (range-based, no time term) |
+| adapter 3 `stagger="… trigger"` one-shot delay | ✓ (restarts every pattern or page) | — (paced by `--animate-stagger`/`--animate-delay`) |
 | shimmer delay | ✓ | — (shimmer keeps `--stagger-shimmer-step`) |
 
 Details that matter:
@@ -199,14 +199,16 @@ natural `opacity: 1` (visible, no animation).
 
 | Markup | Behaviour |
 |--------|-----------|
-| `<lay-out stagger>` (grid) | Each card runs on its **own** `view()` timeline, `entry 0%` → `entry 75%`, so it plays when its own row scrolls in. The cascade is an offset into that range: one step per card, capped at the third card (`min(index − 1, 2)`), a step being 20% of the card's entry but never more than `--stagger-distance`. |
+| `<lay-out stagger>` (grid) | Each card runs on its **own** `view()` timeline, `entry 0%` → `entry 75%`, so it plays when its own row scrolls in. The cascade is an offset into that range: the card's position in its pattern (`mod(index − 1, --_pn)`, so every row of `columns(3)` runs 0, 1, 2), capped at two steps, a step being 20% of the card's entry but never more than `--stagger-distance`. |
 | `<lay-out overflow stagger>` (carousel) | **Two** reveals on different elements: the **container** reveals on vertical scroll-in (`view()` block); each **card** reveals on horizontal scroll (`view(inline)`) as it enters the inline viewport — later pages cascade in as you swipe. Split because one element can't cleanly run two scroll-axis animations. |
 
 **`stagger="… trigger"`** (Chrome 145+, behind `@supports (timeline-trigger-name: --t)`)
 switches the scrubbed reveal to a **one-shot** on entry — plays once at full duration and
 stays, does not reverse on scroll-back. Mirrors the `[animate]` `trigger` token. On a grid
-each card triggers on its own entry (25%), delayed by the same capped index × `--animate-stagger`
-× `--animate-delay`.
+each card triggers on its own entry (`--animate-trigger-start`, default `entry 25%`), delayed by its position in
+the pattern × `--animate-stagger` × `--animate-delay`. In a carousel the position counts within the page, so the
+first card of every page starts at once. `--_pn` is written by the layout token (the items in one pattern, the
+columns in `columns(n)`); set `--layout-stagger` on the layout to override it.
 
 **Why each card has its own timeline.** Until October 2026 the grid published one
 `view-timeline` on the `<lay-out>` and card *n* ran from `entry (n−1)·20%` to

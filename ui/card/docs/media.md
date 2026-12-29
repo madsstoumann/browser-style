@@ -164,6 +164,7 @@ drift from the CSS. (`md:/lg:` is the container-query prefix column: only `asr()
 | `gate` | carousel | — | — | yes | — | — | — |
 | `pages` | carousel | — | — | yes | --_pg | — | — |
 | `open:furniture` | open-state | — | — | yes | — | — | — |
+| `plx` | motion | — | — | yes | --ui-media-plx-scale --ui-media-plx-shift | — | — |
 <!-- /tokens -->
 
 What each one is *for*:
@@ -932,6 +933,23 @@ A top-layer element leaves flow, so the frame's grid cell would collapse. While 
 - **Support**: Popover is Baseline (Safari 17+/Firefox 125+); `command=`/`commandfor=` invokers are newer (Chrome/Edge 135+, Safari 26+) — hence the click fallback in `lightbox.js`, or use `popovertarget`.
 
 ---
+
+## Parallax
+
+`plx` makes the picture drift a little inside its frame while the card crosses the screen:
+it moves from 18% above its place to 18% below (`--ui-media-plx-shift`), scaled up to
+`--ui-media-plx-scale` (`1.4`) so the frame stays covered.
+
+```html
+<ui-card media="plx asr(16/9)">…</ui-card>
+```
+
+Put `plx` on the card, or on a `<ui-media>` that stands on its own. The card names the
+timeline (`--ui-card-view`), because the frame clips its picture and so can't follow the page
+itself. It follows the scroll, so it runs in Chrome and Safari, and it is off with reduced
+motion. It sets `translate` and `scale` on the picture, so it replaces `hov(pan)`,
+`hov(track)` and the `hov(zoom)` scale. Inside a carousel the frame's scroller is the
+carousel, and the picture stays at its starting offset.
 
 ## Scrim
 

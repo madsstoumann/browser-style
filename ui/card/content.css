@@ -1037,11 +1037,11 @@
 	@keyframes ui-count-arm { from { --ui-content-count-on: 0; } to { --ui-content-count-on: 1; } }
 	@media (prefers-reduced-motion: no-preference) {
 		/* the card is a scroll box (overflow: hidden), so it names the timeline; a deep item keeps --animate-item */
-		:where(ui-card):not(:where([animate~="deep"]) > *):has([data-part="stat"] > data[data-count]) { view-timeline: --ui-card-count; }
+		:where(ui-card):not(:where([animate~="deep"]) > *):has([data-part="stat"] > data[data-count]) { view-timeline: --ui-card-view; }
 		:where([data-part="stat"]):has(> data[data-count]) {
 			animation: ui-count-arm linear both;
 			animation-range: entry 40% entry 60%;
-			animation-timeline: --ui-card-count;
+			animation-timeline: --ui-card-view;
 		}
 		:where([animate~="deep"] > *) :where([data-part="stat"]):has(> data[data-count]) { animation-timeline: --animate-item; }
 		@container style(--ui-content-count-on: 0) { :where([data-part="stat"] > data[data-count]) { --_count-at: var(--ui-content-count-from, 0); } }
@@ -1050,7 +1050,7 @@
 		}
 		/* in a triggered layout the count plays on the card's own --animate-trigger (ui/base/animate.css) */
 		@supports (timeline-trigger-name: --t) {
-			:where(:is([animate~="trigger"], [animate~="trigger-both"], [animate~="trigger-down"], [animate~="trigger-up"]) > *) {
+			:where(:is([animate~="trigger"], [animate~="trigger-both"], [animate~="trigger-down"], [animate~="trigger-up"], [animate~="trigger-replay"]) > *) {
 				& :where([data-part="stat"]):has(> data[data-count]) { animation: none; }
 				& :where([data-part="stat"] > data[data-count]) {
 					animation: ui-count var(--ui-content-count-dur, 1.6s) var(--ui-content-count-ease, var(--ease-out-3)) both;
@@ -1058,7 +1058,35 @@
 				}
 			}
 			:where([animate~="trigger"] > *) :where([data-part="stat"] > data[data-count]) { animation-trigger: --animate-trigger play-forwards; }
+			:where([animate~="trigger-replay"] > *) :where([data-part="stat"] > data[data-count]) { animation-trigger: --animate-trigger play-forwards reset; }
 			:where(:is([animate~="trigger-both"], [animate~="trigger-down"], [animate~="trigger-up"]) > *) :where([data-part="stat"] > data[data-count]) { animation-trigger: --animate-trigger play-forwards play-backwards; }
+		}
+	}
+
+	/* hl(rise) — the headline rises out of a mask at its lower edge as the card enters, or on its layout's trigger. Docs: docs/typography.md § Headline reveal */
+	@keyframes ui-content-hl-rise {
+		from { clip-path: inset(-100% -1em 100% -1em); translate: 0 100%; }
+		to { clip-path: inset(-100% -1em -0.3em -1em); translate: 0 0; }
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		:where(ui-card[content~="hl(rise)"], ui-reveal[content~="hl(rise)"], [content~="hl(rise)"] :is(ui-card, ui-reveal)):not(:where([animate~="deep"]) > *) { view-timeline: --ui-card-view; }
+		:where([content~="hl(rise)"]) :where([data-part="headline"]) {
+			animation: ui-content-hl-rise var(--animtm, var(--ease-out-3)) both;
+			animation-range: entry 50% entry 100%;
+			animation-timeline: --ui-card-view;
+		}
+		:where([animate~="deep"] > *) :where([content~="hl(rise)"]) :where([data-part="headline"]),
+		:where([animate~="deep"] > [content~="hl(rise)"]) :where([data-part="headline"]) { animation-timeline: --animate-item; }
+		@supports (timeline-trigger-name: --t) {
+			:where(:is([animate~="trigger"], [animate~="trigger-both"], [animate~="trigger-down"], [animate~="trigger-up"], [animate~="trigger-replay"]) > *) :where([content~="hl(rise)"]) :where([data-part="headline"]),
+			:where(:is([animate~="trigger"], [animate~="trigger-both"], [animate~="trigger-down"], [animate~="trigger-up"], [animate~="trigger-replay"]) > [content~="hl(rise)"]) :where([data-part="headline"]),
+			:where(:is([animate~="trigger"], [animate~="trigger-both"], [animate~="trigger-down"], [animate~="trigger-up"], [animate~="trigger-replay"])[content~="hl(rise)"] > *) :where([data-part="headline"]) {
+				animation: ui-content-hl-rise var(--ui-content-hl-rise-dur, 0.7s) var(--ease-out-3) both;
+				animation-delay: calc(var(--_anim-n, 0) * var(--animate-stagger) * var(--animate-delay) + 0.1s);
+				animation-trigger: --animate-trigger play-forwards;
+			}
+			:where(:is([animate~="trigger-both"], [animate~="trigger-down"], [animate~="trigger-up"]) > *) :where([data-part="headline"]) { animation-trigger: --animate-trigger play-forwards play-backwards; }
+			:where([animate~="trigger-replay"] > *) :where([data-part="headline"]) { animation-trigger: --animate-trigger play-forwards reset; }
 		}
 	}
 

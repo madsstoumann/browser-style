@@ -334,7 +334,7 @@
 	.ar-exit { --animrs: exit 0%; --animre: exit 100%; }
 
 	@media (prefers-reduced-motion: no-preference) {
-	@supports (view-transition-name: none) {
+	@supports (animation-timeline: view()) {
 		:where([class*="an-"]) {
 			animation:
 				var(--animn)

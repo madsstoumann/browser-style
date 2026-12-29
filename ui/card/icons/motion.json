@@ -1,0 +1,15 @@
+{
+  "name": "Scroll motion",
+  "token": "plx",
+  "desc": "The image drifts against the frame as the card scrolls past.",
+  "order": 20.5,
+  "page": "media",
+  "icons": [
+    { "id": "plx", "label": "Parallax", "icon": [
+      { "x": 0, "y": 0, "w": 100, "h": 100 },
+      { "type": "circle", "cx": 62.25, "cy": 41.63, "r": 6.12, "class": "white" },
+      { "type": "polygon", "points": "22.15,72.83 42.21,47.2 55.57,62.79 62.25,56.11 77.85,72.83", "class": "white" },
+      { "type": "path", "d": "M14 22v56M8 29l6-7 6 7M8 71l6 7 6-7", "stroke": 3, "class": "mid" }
+    ] }
+  ]
+}

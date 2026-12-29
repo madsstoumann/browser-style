@@ -74,7 +74,10 @@ export const srcsetMap = {
   "stack(seq)": "100%",
   "stack(deck)": "100%",
   "stack(pan)": "100%",
-  "stack(depth)": "100%"
+  "stack(depth)": "100%",
+  "story(fade)": "50%",
+  "story(wipe)": "50%",
+  "story(zoom)": "50%"
 }
 
 export const srcsetConfig = {

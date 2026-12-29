@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<head>
+	<title>Story Layouts</title>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<meta name="text-scale" content="scale">
+	<meta name="color-scheme" content="light dark">
+	<meta name="description" content="Story Layouts — a sticky stage beside text steps; each step brings in its own layer">
+	<link rel="stylesheet" href="/ui/base/index.css">
+	<link rel="stylesheet" href="layout.min.css">
+	<link rel="stylesheet" href="/layout/demo.css">
+	<script type="module" src="../polyfills/attr-fallback.js"></script>
+	<style>
+		/* Demo-only paint: story() places the stage, the layers and the steps */
+		.stage { margin: 0; }
+		.stage img { border-radius: 0.5rem; inline-size: 100%; object-fit: cover; }
+		.step { font-size: 1.25rem; max-inline-size: 28ch; }
+		.step strong { display: block; font-size: 1.75rem; }
+	</style>
+</head>
+<body>
+	<h1>Story Layouts</h1>
+	<p>The <strong>story()</strong> layout is for scrollytelling: a stage that sticks to the screen
+	beside a column of text steps. The first child is the stage and holds the layers, one per step.
+	Every other child is a step. When a step reaches the middle of the screen, its layer comes in
+	over the one before it, and scrolling back up takes it away again. It works from <code>md</code>;
+	below that the stage and the steps stack.</p>
+	<p>In Chrome each change is a scroll-triggered animation that runs for
+	<code>--layout-story-dur</code> (0.6s). In Safari the layer follows the scroll over the first
+	<code>--layout-story-blend</code> (15%) of its step. Up to eight steps are supported. With reduced
+	motion, layers swap without an animation.</p>
+
+	<h2>Fade</h2>
+	<section>
+		<small>Each layer fades in over the one before it.</small>
+		<p><code>&lt;lay-out xs="story(fade)"&gt;</code></p>
+		<lay-out xs="story(fade)">
+			<figure class="stage">
+				<img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=960/assets/images/hubble.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/hubble.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=960/assets/images/hubble.png 960w" sizes="50vw" alt="" loading="lazy" decoding="async">
+				<img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=960/assets/images/quantum.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/quantum.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=960/assets/images/quantum.png 960w" sizes="50vw" alt="" loading="lazy" decoding="async">
+				<img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=960/assets/images/destinations.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/destinations.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=960/assets/images/destinations.png 960w" sizes="50vw" alt="" loading="lazy" decoding="async">
+				<img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=960/assets/images/city.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/city.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=960/assets/images/city.png 960w" sizes="50vw" alt="" loading="lazy" decoding="async">
+			</figure>
+			<div class="step"><strong>Look up</strong><p>The stage holds four photos in one cell. The first one is there from the start.</p></div>
+			<div class="step"><strong>Step two</strong><p>When this step reaches the middle of the screen, the second photo fades in over the first.</p></div>
+			<div class="step"><strong>Step three</strong><p>Every step has its own layer. Scroll back up and the layer fades out again.</p></div>
+			<div class="step"><strong>Step four</strong><p>The last step shows the last layer, and the stage scrolls away with the section.</p></div>
+		</lay-out>
+	</section>
+
+
+	<h2>Wipe</h2>
+	<section>
+		<small>Each layer wipes up from the bottom.</small>
+		<p><code>&lt;lay-out xs="story(wipe)"&gt;</code></p>
+		<lay-out xs="story(wipe)">
+			<figure class="stage">
+				<img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=960/assets/images/elephants.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/elephants.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=960/assets/images/elephants.png 960w" sizes="50vw" alt="" loading="lazy" decoding="async">
+				<img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=960/assets/images/gastronomy.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/gastronomy.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=960/assets/images/gastronomy.png 960w" sizes="50vw" alt="" loading="lazy" decoding="async">
+				<img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=960/assets/images/summersalad.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/summersalad.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=960/assets/images/summersalad.png 960w" sizes="50vw" alt="" loading="lazy" decoding="async">
+				<img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=960/assets/images/mindfulness.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/mindfulness.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=960/assets/images/mindfulness.png 960w" sizes="50vw" alt="" loading="lazy" decoding="async">
+			</figure>
+			<div class="step"><strong>From the bottom</strong><p><code>story(wipe)</code> uses a clip-path wipe instead of a fade.</p></div>
+			<div class="step"><strong>Second layer</strong><p>The new layer wipes up from the bottom edge of the stage.</p></div>
+			<div class="step"><strong>Third layer</strong><p>The layer under it stays, so nothing flashes between steps.</p></div>
+			<div class="step"><strong>Fourth layer</strong><p>Scroll up to wipe the layers away in reverse.</p></div>
+		</lay-out>
+	</section>
+
+
+	<h2>Zoom</h2>
+	<section>
+		<small>Each layer fades in from a little larger. The stage sits on the other side.</small>
+		<p><code>&lt;lay-out xs="story(zoom)" style="--layout-story-stage: 2"&gt;</code></p>
+		<lay-out xs="story(zoom)" style="--layout-story-stage: 2">
+			<figure class="stage">
+				<img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=960/assets/images/hammershus.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/hammershus.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=960/assets/images/hammershus.png 960w" sizes="50vw" alt="" loading="lazy" decoding="async">
+				<img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=960/assets/images/nordic-table-series.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/nordic-table-series.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=960/assets/images/nordic-table-series.png 960w" sizes="50vw" alt="" loading="lazy" decoding="async">
+				<img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=960/assets/images/techpeople.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/techpeople.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=960/assets/images/techpeople.png 960w" sizes="50vw" alt="" loading="lazy" decoding="async">
+				<img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=960/assets/images/destinations.png" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/destinations.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=960/assets/images/destinations.png 960w" sizes="50vw" alt="" loading="lazy" decoding="async">
+			</figure>
+			<div class="step"><strong>Zoom</strong><p><code>story(zoom)</code> fades a layer in from a little larger.</p></div>
+			<div class="step"><strong>Second layer</strong><p>A subtle push towards the reader.</p></div>
+			<div class="step"><strong>Third layer</strong><p><code>--layout-story-dur</code> sets the length of each change.</p></div>
+			<div class="step"><strong>Fourth layer</strong><p><code>--layout-story-stage: 2</code> puts the stage on the other side.</p></div>
+		</lay-out>
+	</section>
+
+	<div class="demo-runway"></div>
+</body>
+</html>

@@ -9,7 +9,7 @@
 	<meta name="description" content="Card options for layout and text, each shown with its editor icon and a live card">
 	<meta name="referrer" content="no-referrer">
 	<link rel="preconnect" href="https://v4.browser.style">
-	<link rel="stylesheet" href="/dist/demo.a34fac50.min.css">
+	<link rel="stylesheet" href="/dist/demo.d13ccc3c.min.css">
 	<link rel="stylesheet" href="../media.shapes.css">
 	<link rel="stylesheet" href="../media.tint.css">
 	<link rel="stylesheet" href="/layout/demo.css">
@@ -45,7 +45,7 @@
 		<a href="options-furniture.html">Furniture and interaction</a>
 	</nav>
 		<p>Every option in this group, shown with its editor icon and a live card. Each set is one choice. The markup under each heading is the card it builds, with the tokens the choice writes in bold. The icons on their own are on <a href="icons.html">Card Icons: Layout and text</a>.</p>
-		<p><a href="#layout">Layout</a>, <a href="#text-position-on-media">Text position on media</a>, <a href="#text-position-beside-media">Text position beside media</a>, <a href="#legibility">Legibility</a>, <a href="#fade-strength">Fade strength</a>, <a href="#fade-reach">Fade reach</a>, <a href="#split">Split</a>, <a href="#offset">Offset</a>, <a href="#text-alignment">Text alignment</a>, <a href="#text-size">Text size</a>, <a href="#text-width">Text width</a></p>
+		<p><a href="#layout">Layout</a>, <a href="#text-position-on-media">Text position on media</a>, <a href="#text-position-beside-media">Text position beside media</a>, <a href="#legibility">Legibility</a>, <a href="#fade-strength">Fade strength</a>, <a href="#fade-reach">Fade reach</a>, <a href="#split">Split</a>, <a href="#offset">Offset</a>, <a href="#text-alignment">Text alignment</a>, <a href="#text-size">Text size</a>, <a href="#headline-motion">Headline motion</a>, <a href="#text-width">Text width</a></p>
 
 		<h2 id="layout">Layout <small><code>variant=</code></small></h2>
 		<p>Step 1: where the media and the text go.</p>
@@ -364,6 +364,16 @@
 				<h3><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor"><rect rx="2.9" width="71.4" height="11.6" x="8" y="30.43" /><rect rx="2.9" width="84" height="7.25" x="8" y="50.73" /><rect rx="2.9" width="50.4" height="7.25" x="8" y="62.33" /></svg>XL</h3>
 				<small><code>&lt;ui-card variant=&quot;col&quot; media=&quot;asr(16/9)&quot; content=&quot;<b>scl(xl)</b>&quot;&gt;</code></small>
 				<ui-card variant="col" media="asr(16/9)" content="scl(xl)"><cq-box><ui-media><img src="/assets/images/river.png" alt="" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=240/assets/images/river.png 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/river.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/river.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/river.png 720w" sizes="auto, (min-width: 720px) 24rem, 100vw" loading="lazy" decoding="async"></ui-media><ui-content><small data-part="eyebrow">Travel</small><h4 data-part="headline">Ten quiet places to visit this spring</h4><p data-part="summary">Small towns, slow trains and long walks, picked by our readers.</p></ui-content></cq-box></ui-card>
+			</section>
+		</div>
+
+		<h2 id="headline-motion">Headline motion <small><code>hl(rise)</code></small></h2>
+		<p>The headline rises into view through a mask as the card scrolls in. Scroll the page to see it move.</p>
+		<div class="choices">
+			<section>
+				<h3><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor"><rect rx="2.3" width="64" height="9.2" x="8" y="30" /><rect rx="2.3" width="64" height="9.2" x="8" y="42" class="light" fill="#CCC" /><rect rx="2.3" width="84" height="5.75" x="8" y="58" /><rect rx="2.3" width="50.4" height="5.75" x="8" y="67.2" /><path d="M87 50V28M81 34l6-6 6 6" fill="none" stroke="#999" class="mid" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /></svg>Rise</h3>
+				<small><code>&lt;ui-card variant=&quot;col&quot; media=&quot;asr(16/9)&quot; content=&quot;<b>hl(rise)</b>&quot;&gt;</code></small>
+				<ui-card variant="col" media="asr(16/9)" content="hl(rise)"><cq-box><ui-media><img src="/assets/images/river.png" alt="" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=240/assets/images/river.png 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/river.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/river.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/river.png 720w" sizes="auto, (min-width: 720px) 24rem, 100vw" loading="lazy" decoding="async"></ui-media><ui-content><small data-part="eyebrow">Travel</small><h4 data-part="headline">Ten quiet places to visit this spring</h4><p data-part="summary">Small towns, slow trains and long walks, picked by our readers.</p></ui-content></cq-box></ui-card>
 			</section>
 		</div>
 

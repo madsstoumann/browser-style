@@ -68,8 +68,8 @@ marks which sets an editor needs first.
 | Offset | `off()` | Stacked, Text first, Media left, Media right |
 | Media aspect | `asr()` | Stacked, Text first, Text on media, Media only |
 | Text alignment | `tal()` | Stacked, Text first, Text only |
-| Text size, Text width | `scl()`, `wid()` | any layout with text |
-| Focal point, Shape, Fit/mirror/tint, Hover | `obp()`, `shp()`, `obf()` `flp()` `tnt()`, `hov()` | any layout with media |
+| Text size, Headline motion, Text width | `scl()`, `hl(rise)`, `wid()` | any layout with text |
+| Focal point, Shape, Fit/mirror/tint, Hover, Scroll motion | `obp()`, `shp()`, `obf()` `flp()` `tnt()`, `hov()`, `plx` | any layout with media |
 | Corners, Card frame, Theme | `rds()`, `shd()` `bdr()`, `theme=` | always |
 | Furniture, Interaction, Reveal toggle | `chip()` … `ai()`, reveal tokens, `ico()` | on demand |
 | Carousel controls, Lightbox grid | `nav()` `mrk()` `arw()` `axis()`, `open:grid()` | media with several slides; a lightbox |
