@@ -117,11 +117,11 @@
 		& > :first-child > :nth-child(6) { animation-trigger: --story-6 play-forwards play-backwards; }
 		& > :first-child > :nth-child(7) { animation-trigger: --story-7 play-forwards play-backwards; }
 		& > :first-child > :nth-child(8) { animation-trigger: --story-8 play-forwards play-backwards; }
-		@media (orientation: portrait) {
+		@media (orientation: portrait) and (width < 540px) {
 			--_sty-gtc: 1fr;
 			--_sty-gar: var(--layout-story-step, 100dvh);
 			--layout-gtr: none;
-			& > :first-child { --_sty-ga: 1 / 1 / span calc(sibling-count() - 1); }
+			& > :first-child { --_sty-ar: auto; --_sty-lbs: 100%; --_sty-ga: 1 / 1 / span calc(sibling-count() - 1); }
 			& > :not(:first-child) {
 				--_sty-ga: calc(sibling-index() - 1) / 1;
 				--_sty-as: center;

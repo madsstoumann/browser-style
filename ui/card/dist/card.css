@@ -553,7 +553,7 @@
     :where(ui-media[media~=plx], :is(ui-card, ui-reveal)[media~=plx] ui-media) > :is(img, picture, video) {
       animation: ui-media-plx linear both;
       animation-timeline: --ui-media-plx;
-      scale: var(--ui-media-plx-scale, 1.3);
+      scale: var(--ui-media-plx-scale, 1.4);
     }
     :where(:is(ui-card, ui-reveal)[media~=plx] ui-media) > :is(img, picture, video) {
       animation-timeline: --ui-card-view;
@@ -564,10 +564,10 @@
   }
   @keyframes ui-media-plx {
     from {
-      translate: 0 calc(-1 * var(--ui-media-plx-shift, 10%));
+      translate: 0 calc(-1 * var(--ui-media-plx-shift, 18%));
     }
     to {
-      translate: 0 var(--ui-media-plx-shift, 10%);
+      translate: 0 var(--ui-media-plx-shift, 18%);
     }
   }
 }
@@ -2575,7 +2575,7 @@ ui-media[popover] > ui-carousel-controls:not(:where([data-media~=nav], [data-med
       translate: 0 100%;
     }
     to {
-      clip-path: inset(-100% -1em 0 -1em);
+      clip-path: inset(-100% -1em -0.3em -1em);
       translate: 0 0;
     }
   }

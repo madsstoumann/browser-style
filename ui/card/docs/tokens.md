@@ -166,7 +166,7 @@ sit on. Notes below each table carry the per-token caveats.
 **`open:furniture`** *(whole-matched, self arm)* — OPT-OUT of the lightbox's default furniture hiding: while a frame is :popover-open, direct-child ui-chip/ui-sticker/ui-beacon/ui-marquee/ui-save are display:none unless this bare flag is present (ui-play and ui-lightbox always stay — video control and close affordance). Whole-token, open-state family — see open:grid.
 <sub>ui/card/media.lightbox.css:101</sub>
 
-**`plx`** *(whole-matched, self arm)* — Scroll parallax: the card names --ui-card-view (a standalone frame names --ui-media-plx; a deep item reuses --animate-item) and its img/picture/video drifts from -10% to +10% (--ui-media-plx-shift) at a fixed overscan scale (--ui-media-plx-scale, 1.3) while the frame crosses the viewport. Scrubbed, so it runs in Chrome and Safari; off under reduced motion. Animates translate and sets scale, so it overrides hov(pan|track) and replaces the hov(zoom) scale. Inside an overflow carousel the frame's scroller is the carousel, so the picture rests at its start offset. Whole-token.
+**`plx`** *(whole-matched, self arm)* — Scroll parallax: the card names --ui-card-view (a standalone frame names --ui-media-plx; a deep item reuses --animate-item) and its img/picture/video drifts from -18% to +18% (--ui-media-plx-shift) at a fixed overscan scale (--ui-media-plx-scale, 1.4) while the frame crosses the viewport. Scrubbed, so it runs in Chrome and Safari; off under reduced motion. Animates translate and sets scale, so it overrides hov(pan|track) and replaces the hov(zoom) scale. Inside an overflow carousel the frame's scroller is the carousel, so the picture rests at its start offset. Whole-token.
 <sub>ui/card/media.css:241</sub>
 
 ## `variant=`

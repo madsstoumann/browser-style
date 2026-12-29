@@ -937,8 +937,8 @@ A top-layer element leaves flow, so the frame's grid cell would collapse. While 
 ## Parallax
 
 `plx` makes the picture drift a little inside its frame while the card crosses the screen:
-it moves from 10% above its place to 10% below (`--ui-media-plx-shift`), scaled up to
-`--ui-media-plx-scale` (`1.3`) so the frame stays covered.
+it moves from 18% above its place to 18% below (`--ui-media-plx-shift`), scaled up to
+`--ui-media-plx-scale` (`1.4`) so the frame stays covered.
 
 ```html
 <ui-card media="plx asr(16/9)">…</ui-card>

@@ -1066,7 +1066,7 @@
 	/* hl(rise) — the headline rises out of a mask at its lower edge as the card enters, or on its layout's trigger. Docs: docs/typography.md § Headline reveal */
 	@keyframes ui-content-hl-rise {
 		from { clip-path: inset(-100% -1em 100% -1em); translate: 0 100%; }
-		to { clip-path: inset(-100% -1em 0 -1em); translate: 0 0; }
+		to { clip-path: inset(-100% -1em -0.3em -1em); translate: 0 0; }
 	}
 	@media (prefers-reduced-motion: no-preference) {
 		:where(ui-card[content~="hl(rise)"], ui-reveal[content~="hl(rise)"], [content~="hl(rise)"] :is(ui-card, ui-reveal)):not(:where([animate~="deep"]) > *) { view-timeline: --ui-card-view; }
