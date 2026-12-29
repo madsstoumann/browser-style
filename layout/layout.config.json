@@ -78,7 +78,8 @@
 				"autofit",
 				{ "circle": ["circle(*)", "circle(hub)"] },
 				"conveyor",
-				"stack"
+				"stack",
+				"story"
 			]
 		},
 		"sm": {
@@ -111,8 +112,7 @@
 					"grid": [
 						"grid(3a)"
 					]
-				},
-				"story"
+				}
 			]
 		},
 		"lg": {

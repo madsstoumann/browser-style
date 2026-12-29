@@ -339,7 +339,7 @@ A band that sticks to the top of the screen while its children move one after an
 
 **Story:**
 ```html
-<lay-out md="story(fade)"><figure>…layers…</figure><div>step</div><div>step</div>…</lay-out>
+<lay-out xs="story(fade)"><figure>…layers…</figure><div>step</div><div>step</div>…</lay-out>
 ```
 Scrollytelling: the first child is a sticky stage holding one layer per step, every other child is a text step. When step n reaches the middle of the screen, layer n comes in over the one before (`fade`, `wipe` or `zoom`); scrolling back takes it away. Up to eight steps. Scroll-triggered in Chrome (`--layout-story-dur`), scroll-driven in Safari (`--layout-story-blend`). Knobs: `--layout-story-cols`, `--layout-story-stage` (`2` for the other side), `--layout-story-height`, `--layout-story-step`, `--layout-story-top`. Generated at `md` in the shipped config. [Story demo](https://v4.browser.style/layout/dist/story.html). Guide: [docs/04-layouts.md § Story](docs/04-layouts.md#story).
 

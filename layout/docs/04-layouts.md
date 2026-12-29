@@ -350,7 +350,7 @@ step. When a step reaches the middle of the screen, its layer comes in over the 
 it, and scrolling back up takes it away again.
 
 ```html
-<lay-out md="story(fade)">
+<lay-out xs="story(fade)">
   <figure>
     <img src="first.jpg" alt="…">
     <img src="second.jpg" alt="…">
@@ -386,8 +386,8 @@ size (`32rem`) and `--layout-story-panel-r` its corners (`0.75rem`).
 In Chrome each change is a scroll-triggered animation of `--layout-story-dur` (`0.6s`).
 Safari has no scroll triggers yet, so there the layer follows the scroll over the first
 `--layout-story-blend` (`15%`) of its step. With reduced motion, layers swap without an
-animation. The shipped build generates `story()` at `md`; below that the stage and the
-steps follow the smaller breakpoint's layout.
+animation. The shipped build generates `story()` at `xs`, so it runs at every width; a phone
+held upright gets the portrait look.
 
 ## Circle
 
