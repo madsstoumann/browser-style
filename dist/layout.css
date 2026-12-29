@@ -729,6 +729,7 @@
 				--_sty-as: center;
 				--_sty-bg: var(--layout-story-panel, Canvas);
 				--_sty-mbs: auto;
+				--_sty-mi: var(--layout-space-unit);
 				--_sty-mis: var(--layout-story-panel-w, 32rem);
 				--_sty-pad: calc(var(--layout-space-unit) * 1.5);
 				--_sty-rad: var(--layout-story-panel-r, 0.75rem);
@@ -872,11 +873,11 @@
 
 
 @layer layout.xs {
-  lay-out:is([xs*="auto("], [xs*="circle("], [xs*="conveyor("], [xs*="stack("]) {
+  lay-out:is([xs*="auto("], [xs*="circle("], [xs*="conveyor("], [xs*="stack("], [xs*="story("]) {
     --_ga: initial;
   }
 
-  lay-out:is([xs*="auto("], [xs*="circle("], [xs*="conveyor("], [xs*="stack("]) > * {
+  lay-out:is([xs*="auto("], [xs*="circle("], [xs*="conveyor("], [xs*="stack("], [xs*="story("]) > * {
     --layout-ga: auto;
   }
 
@@ -1179,6 +1180,56 @@
     overflow: clip;
     view-timeline: --stack-run;
     --_sa: stack-depth;
+  }
+
+  lay-out[xs*="story("] {
+    --_pn: 4;
+    --layout-gtc: var(--_sty-gtc, var(--layout-story-cols, 1fr 1fr));
+    align-items: start;
+    grid-auto-rows: var(--_sty-gar, auto);
+  }
+
+  lay-out[xs*="story("] > *:first-child {
+    --layout-ga: var(--_sty-ga, 1 / var(--layout-story-stage, 1) / span calc(sibling-count() - 1) / span 1);
+    align-self: start;
+    block-size: var(--layout-story-height, 100dvh);
+    display: grid;
+    inset-block-start: var(--layout-story-top, 0px);
+    position: sticky;
+  }
+
+  lay-out[xs*="story("] > *:first-child > * {
+    grid-area: 1 / 1;
+    min-block-size: 0;
+  }
+
+  lay-out[xs*="story("] > *:not(:first-child) {
+    --layout-ga: var(--_sty-ga, auto / calc(3 - var(--layout-story-stage, 1)));
+    align-content: center;
+    align-self: var(--_sty-as, auto);
+    background: var(--_sty-bg, none);
+    border-radius: var(--_sty-rad, 0);
+    justify-self: var(--_sty-as, auto);
+    margin-inline: var(--_sty-mi, 0);
+    max-inline-size: var(--_sty-mis, none);
+    min-block-size: var(--_sty-mbs, var(--layout-story-step, 100dvh));
+    padding: var(--_sty-pad, 0);
+    z-index: 1;
+  }
+
+  lay-out[xs*="story(fade)"] {
+    --_pn: 4;
+    --_sta: story-fade;
+  }
+
+  lay-out[xs*="story(wipe)"] {
+    --_pn: 4;
+    --_sta: story-wipe;
+  }
+
+  lay-out[xs*="story(zoom)"] {
+    --_pn: 4;
+    --_sta: story-zoom;
   }
 
   :is(lay-out, lay-out-group) {
@@ -1797,11 +1848,11 @@
 
 @media (min-width: 540px) {
 @layer layout.md {
-  lay-out:is([md*="circle("], [md*="columns("], [md*="lanes("], [md*="grid("], [md*="story("]) {
+  lay-out:is([md*="circle("], [md*="columns("], [md*="lanes("], [md*="grid("]) {
     --_ga: initial;
   }
 
-  lay-out:is([md*="circle("], [md*="columns("], [md*="lanes("], [md*="grid("], [md*="story("]) > * {
+  lay-out:is([md*="circle("], [md*="columns("], [md*="lanes("], [md*="grid("]) > * {
     --layout-ga: auto;
   }
 
@@ -1926,55 +1977,6 @@
 
   lay-out[md*="grid(3a)"] > *:nth-child(3n+3) {
     --layout-ga: auto / span 2;
-  }
-
-  lay-out[md*="story("] {
-    --_pn: 4;
-    --layout-gtc: var(--_sty-gtc, var(--layout-story-cols, 1fr 1fr));
-    align-items: start;
-    grid-auto-rows: var(--_sty-gar, auto);
-  }
-
-  lay-out[md*="story("] > *:first-child {
-    --layout-ga: var(--_sty-ga, 1 / var(--layout-story-stage, 1) / span calc(sibling-count() - 1) / span 1);
-    align-self: start;
-    block-size: var(--layout-story-height, 100dvh);
-    display: grid;
-    inset-block-start: var(--layout-story-top, 0px);
-    position: sticky;
-  }
-
-  lay-out[md*="story("] > *:first-child > * {
-    grid-area: 1 / 1;
-    min-block-size: 0;
-  }
-
-  lay-out[md*="story("] > *:not(:first-child) {
-    --layout-ga: var(--_sty-ga, auto / calc(3 - var(--layout-story-stage, 1)));
-    align-content: center;
-    align-self: var(--_sty-as, auto);
-    background: var(--_sty-bg, none);
-    border-radius: var(--_sty-rad, 0);
-    justify-self: var(--_sty-as, auto);
-    max-inline-size: var(--_sty-mis, none);
-    min-block-size: var(--_sty-mbs, var(--layout-story-step, 100dvh));
-    padding: var(--_sty-pad, 0);
-    z-index: 1;
-  }
-
-  lay-out[md*="story(fade)"] {
-    --_pn: 4;
-    --_sta: story-fade;
-  }
-
-  lay-out[md*="story(wipe)"] {
-    --_pn: 4;
-    --_sta: story-wipe;
-  }
-
-  lay-out[md*="story(zoom)"] {
-    --_pn: 4;
-    --_sta: story-zoom;
   }
 
   lay-out[md~="subgrid"] {

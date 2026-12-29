@@ -44,6 +44,7 @@
             "background": "var(--_sty-bg, none)",
             "border-radius": "var(--_sty-rad, 0)",
             "justify-self": "var(--_sty-as, auto)",
+            "margin-inline": "var(--_sty-mi, 0)",
             "max-inline-size": "var(--_sty-mis, none)",
             "min-block-size": "var(--_sty-mbs, var(--layout-story-step, 100dvh))",
             "padding": "var(--_sty-pad, 0)",

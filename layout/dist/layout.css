@@ -729,7 +729,8 @@
 				--_sty-as: center;
 				--_sty-bg: var(--layout-story-panel, Canvas);
 				--_sty-mbs: auto;
-				--_sty-mis: min(var(--layout-story-panel-w, 32rem), 100% - 2 * var(--layout-space-unit));
+				--_sty-mi: var(--layout-space-unit);
+				--_sty-mis: var(--layout-story-panel-w, 32rem);
 				--_sty-pad: calc(var(--layout-space-unit) * 1.5);
 				--_sty-rad: var(--layout-story-panel-r, 0.75rem);
 			}
@@ -1209,6 +1210,7 @@
     background: var(--_sty-bg, none);
     border-radius: var(--_sty-rad, 0);
     justify-self: var(--_sty-as, auto);
+    margin-inline: var(--_sty-mi, 0);
     max-inline-size: var(--_sty-mis, none);
     min-block-size: var(--_sty-mbs, var(--layout-story-step, 100dvh));
     padding: var(--_sty-pad, 0);
