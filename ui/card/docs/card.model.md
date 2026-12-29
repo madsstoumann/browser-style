@@ -1290,7 +1290,7 @@ is live. One value per token instance — `chip(ts) chip(red-700)`, never `chip(
 <!-- tokens:args attr=media -->
 | token | arg class | values | aliases |
 |---|---|---|---|
-| `asr()` | **ratio** | 1/1 1/2 6/7 3/4 4/3 3/2 2/3 16/9 21/9 | — |
+| `asr()` | **ratio** | 1/1 1/2 6/7 3/4 4/3 3/2 2/3 16/9 2/1 21/9 | — |
 | `obp()` | **pos** | ts tc te cs cc ce bs bc be | — |
 | `rds()` | **size** | non sm md lg xl 2xl full pill sm-sq md-sq lg-sq xl-sq | — |
 | `rds()` | **mode** | prg | — |

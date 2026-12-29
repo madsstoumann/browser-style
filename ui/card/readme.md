@@ -216,7 +216,7 @@ Argument vocabularies, **generated from `data/tokens.json`** so they can't drift
 <!-- tokens:args attr=media stems=asr,obf,obp,flp,hov,rds,scm,nav -->
 | token | arg class | values | aliases |
 |---|---|---|---|
-| `asr()` | **ratio** | 1/1 1/2 6/7 3/4 4/3 3/2 2/3 16/9 21/9 | — |
+| `asr()` | **ratio** | 1/1 1/2 6/7 3/4 4/3 3/2 2/3 16/9 2/1 21/9 | — |
 | `obf()` | **mode** | cover contain fill none | — |
 | `obp()` | **pos** | ts tc te cs cc ce bs bc be | — |
 | `flp()` | **mode** | h v hv | — |

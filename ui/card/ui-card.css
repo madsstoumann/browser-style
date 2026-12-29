@@ -277,6 +277,7 @@
 		:where([media~="md:asr(3/2)"])  :is(cq-box, summary), :where(ui-media[media~="md:asr(3/2)"])  { --ui-media-ar: 3 / 2; }
 		:where([media~="md:asr(2/3)"])  :is(cq-box, summary), :where(ui-media[media~="md:asr(2/3)"])  { --ui-media-ar: 2 / 3; }
 		:where([media~="md:asr(16/9)"]) :is(cq-box, summary), :where(ui-media[media~="md:asr(16/9)"]) { --ui-media-ar: 16 / 9; }
+		:where([media~="md:asr(2/1)"])  :is(cq-box, summary), :where(ui-media[media~="md:asr(2/1)"])  { --ui-media-ar: 2 / 1; }
 		:where([media~="md:asr(21/9)"]) :is(cq-box, summary), :where(ui-media[media~="md:asr(21/9)"]) { --ui-media-ar: 21 / 9; }
 	}
 
@@ -376,6 +377,7 @@
 		:where([media~="lg:asr(3/2)"])  :is(cq-box, summary), :where(ui-media[media~="lg:asr(3/2)"])  { --ui-media-ar: 3 / 2; }
 		:where([media~="lg:asr(2/3)"])  :is(cq-box, summary), :where(ui-media[media~="lg:asr(2/3)"])  { --ui-media-ar: 2 / 3; }
 		:where([media~="lg:asr(16/9)"]) :is(cq-box, summary), :where(ui-media[media~="lg:asr(16/9)"]) { --ui-media-ar: 16 / 9; }
+		:where([media~="lg:asr(2/1)"])  :is(cq-box, summary), :where(ui-media[media~="lg:asr(2/1)"])  { --ui-media-ar: 2 / 1; }
 		:where([media~="lg:asr(21/9)"]) :is(cq-box, summary), :where(ui-media[media~="lg:asr(21/9)"]) { --ui-media-ar: 21 / 9; }
 	}
 

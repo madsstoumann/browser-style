@@ -17282,6 +17282,9 @@ lay-out:has(ui-reveal[variant~=exp][variant~=pop] > details[open]) {
   :where([media~="asr(16/9)"]) {
     --ui-media-ar: 16 / 9;
   }
+  :where([media~="asr(2/1)"]) {
+    --ui-media-ar: 2 / 1;
+  }
   :where([media~="asr(21/9)"]) {
     --ui-media-ar: 21 / 9;
   }
@@ -21349,6 +21352,10 @@ ui-media[popover] > ui-carousel-controls:not(:where([data-media~=nav], [data-med
     :where(ui-media[media~="md:asr(16/9)"]) {
       --ui-media-ar: 16 / 9;
     }
+    :where([media~="md:asr(2/1)"]) :is(cq-box, summary),
+    :where(ui-media[media~="md:asr(2/1)"]) {
+      --ui-media-ar: 2 / 1;
+    }
     :where([media~="md:asr(21/9)"]) :is(cq-box, summary),
     :where(ui-media[media~="md:asr(21/9)"]) {
       --ui-media-ar: 21 / 9;
@@ -21646,6 +21653,10 @@ ui-media[popover] > ui-carousel-controls:not(:where([data-media~=nav], [data-med
     :where([media~="lg:asr(16/9)"]) :is(cq-box, summary),
     :where(ui-media[media~="lg:asr(16/9)"]) {
       --ui-media-ar: 16 / 9;
+    }
+    :where([media~="lg:asr(2/1)"]) :is(cq-box, summary),
+    :where(ui-media[media~="lg:asr(2/1)"]) {
+      --ui-media-ar: 2 / 1;
     }
     :where([media~="lg:asr(21/9)"]) :is(cq-box, summary),
     :where(ui-media[media~="lg:asr(21/9)"]) {

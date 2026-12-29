@@ -116,7 +116,7 @@ inventory cannot drift from the CSS. The prose tables under it explain what the 
 <!-- tokens:args attr=media stems=asr,tmb -->
 | token | arg class | values | aliases |
 |---|---|---|---|
-| `asr()` | **ratio** | 1/1 1/2 6/7 3/4 4/3 3/2 2/3 16/9 21/9 | — |
+| `asr()` | **ratio** | 1/1 1/2 6/7 3/4 4/3 3/2 2/3 16/9 2/1 21/9 | — |
 | `tmb()` | **ratio** | 1/1 4/3 3/4 16/9 3/2 2/3 | — |
 <!-- /tokens -->
 

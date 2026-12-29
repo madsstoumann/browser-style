@@ -41,6 +41,7 @@ on a section never changes the cards inside it.
 | `asr(4/3)`, `asr(3/4)` | Landscape and portrait photo |
 | `asr(3/2)`, `asr(2/3)` | Camera ratio |
 | `asr(16/9)` | Video |
+| `asr(2/1)` | Wide strip, a good match for `rds(pill)` |
 | `asr(21/9)` | Wide banner |
 | `asr(1/2)`, `asr(6/7)` | Tall formats |
 
@@ -74,6 +75,8 @@ A frame on its own takes `rds()`:
 ```
 
 Sizes are `non sm md lg xl 2xl full pill`, and `sm-sq` to `xl-sq` are squircles.
+On a square frame `pill` looks the same as `full`, so give a pill a wide ratio:
+`media="asr(2/1) rds(pill)"`.
 
 ## Hover effects: `hov()`
 

@@ -89,7 +89,7 @@ export function spec(set, icon) {
 		case 'scl.json': k.variant.push('col'); k.media = ['asr(16/9)']; pick(k, 'content', id); k.text = 'full'; break
 		case 'wid.json': k.variant.push('vis(content)', 'bdr'); k.media = []; k.content.push('pad(md)'); pick(k, 'content', id); k.text = 'long'; break
 		case 'obp.json': k.variant.push('vis(media)'); k.media = ['asr(3/4)']; pick(k, 'media', id); break
-		case 'rds.json': k.variant.push('vis(media)'); k.media = ['asr(1/1)']; pick(k, 'variant', id === 'squircle' ? 'rds(lg-sq)' : id); break
+		case 'rds.json': k.variant.push('vis(media)'); k.media = [id === 'rds(pill)' ? 'asr(2/1)' : 'asr(1/1)']; pick(k, 'variant', id === 'squircle' ? 'rds(lg-sq)' : id); break
 		case 'shp.json': k.host = 'ui-media'; k.media = ['asr(1/1)']; pick(k, 'media', id); break
 		case 'media.json':
 			k.variant.push('vis(media)'); k.media = ['asr(1/1)']

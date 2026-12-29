@@ -103,7 +103,7 @@ base's `--_dir-s`/`--_dir-e` pair.)
 
 | Token | Layer | Effect |
 |-------|-------|--------|
-| `asr(1/1 · 1/2 · 6/7 · 3/4 · 4/3 · 3/2 · 2/3 · 16/9 · 21/9)` | CSS | Aspect ratio of the frame — nine ratios, and the one `media=` token that takes `md:`/`lg:` prefixes |
+| `asr(1/1 · 1/2 · 6/7 · 3/4 · 4/3 · 3/2 · 2/3 · 16/9 · 2/1 · 21/9)` | CSS | Aspect ratio of the frame — ten ratios, and the one `media=` token that takes `md:`/`lg:` prefixes |
 | `obf(cover · contain · fill · none)` | CSS | `object-fit` (default cover) |
 | `obp(<pos>)` | CSS | `object-position` on the logical 9-grid. Arbitrary focal point: `--ui-media-op` |
 | `rds(non · sm · md · lg · xl · 2xl · full · pill)` | CSS | Corner radius (standalone frame); `-sq` variants add a squircle corner. The old `rds(none)` spelling was removed in v5 |

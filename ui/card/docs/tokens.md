@@ -14,7 +14,7 @@ sit on. Notes below each table carry the per-token caveats.
 
 | token | axis | args | aliases | bare | writes | md:/lg: | hosts | requiresJs | deprecated |
 |---|---|---|---|---|---|---|---|---|---|
-| `asr()` | aspect | **ratio** 1/1 1/2 6/7 3/4 4/3 3/2 2/3 16/9 21/9 | — | — | --ui-media-ar | md: lg: (ratio) | ui-media ui-card ui-reveal | — | — |
+| `asr()` | aspect | **ratio** 1/1 1/2 6/7 3/4 4/3 3/2 2/3 16/9 2/1 21/9 | — | — | --ui-media-ar | md: lg: (ratio) | ui-media ui-card ui-reveal | — | — |
 | `obp()` | position | **pos** ts tc te cs cc ce bs bc be | — | — | --ui-media-op | — | ui-media ui-card ui-reveal | — | — |
 | `rds()` | corners | **size** non sm md lg xl 2xl full pill sm-sq md-sq lg-sq xl-sq · **mode** prg | — | — | --ui-media-radius --ui-media-squircle-exp | — | ui-media ui-card ui-reveal | — | — |
 | `obf()` | fit | **mode** cover contain fill none | — | — | --ui-media-fit | — | ui-media ui-card ui-reveal | — | — |

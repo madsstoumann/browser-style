@@ -76,6 +76,7 @@
 	:where([media~="asr(3/2)"])   { --ui-media-ar: 3 / 2; }
 	:where([media~="asr(2/3)"])   { --ui-media-ar: 2 / 3; }
 	:where([media~="asr(16/9)"])  { --ui-media-ar: 16 / 9; }
+	:where([media~="asr(2/1)"])   { --ui-media-ar: 2 / 1; }
 	:where([media~="asr(21/9)"])  { --ui-media-ar: 21 / 9; }
 
 	/* obp() — object-position on the 9-cell grid; inline axis via base's --_dir-*.

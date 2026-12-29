@@ -127,7 +127,7 @@ drift from the CSS. (`md:/lg:` is the container-query prefix column: only `asr()
 <!-- tokens:summary attr=media -->
 | token | axis | args | aliases | bare | writes | md:/lg: | deprecated |
 |---|---|---|---|---|---|---|---|
-| `asr()` | aspect | **ratio** 1/1 1/2 6/7 3/4 4/3 3/2 2/3 16/9 21/9 | — | — | --ui-media-ar | md: lg: (ratio) | — |
+| `asr()` | aspect | **ratio** 1/1 1/2 6/7 3/4 4/3 3/2 2/3 16/9 2/1 21/9 | — | — | --ui-media-ar | md: lg: (ratio) | — |
 | `obp()` | position | **pos** ts tc te cs cc ce bs bc be | — | — | --ui-media-op | — | — |
 | `rds()` | corners | **size** non sm md lg xl 2xl full pill sm-sq md-sq lg-sq xl-sq · **mode** prg | — | — | --ui-media-radius --ui-media-squircle-exp | — | — |
 | `obf()` | fit | **mode** cover contain fill none | — | — | --ui-media-fit | — | — |
@@ -193,7 +193,7 @@ What each one is *for*:
 <!-- tokens:args attr=media stems=asr -->
 | token | arg class | values | aliases |
 |---|---|---|---|
-| `asr()` | **ratio** | 1/1 1/2 6/7 3/4 4/3 3/2 2/3 16/9 21/9 | — |
+| `asr()` | **ratio** | 1/1 1/2 6/7 3/4 4/3 3/2 2/3 16/9 2/1 21/9 | — |
 <!-- /tokens -->
 
 There were never any named keywords — ratios are always numeric. Any other ratio goes through the escape hatch: `style="--ui-media-ar: 5/4"`. Setting `asr()` also zeroes the frame's `min-block-size` so the ratio governs height.
@@ -1197,7 +1197,7 @@ No extra markup. The grid columns follow the inline axis, so all overlay positio
 
 `<ui-card>` / `<ui-reveal>` support `md:` / `lg:` breakpoint prefixes — **named** container queries, `@container bs-card (inline-size >= 25rem)` and `>= 44rem`, evaluated against the queryable descendant (`cq-box` in a card, `summary` in a reveal) or against the primitive itself.
 
-**`asr()` is the one prefixable `media=` token.** `md:asr()` / `lg:asr()` ship all nine ratios per tier — the aspect a card wants genuinely depends on how wide it renders (portrait in a 1-up carousel, landscape once it widens). Every other `media=` token (`obp()`, `hov()`, `scm()`, `obf()`, `flp()`, `rds()`…) is unprefixed; the base `asr()` rule is whole-token (`~=`) matched so the prefixed forms never leak into it.
+**`asr()` is the one prefixable `media=` token.** `md:asr()` / `lg:asr()` ship all ten ratios per tier — the aspect a card wants genuinely depends on how wide it renders (portrait in a 1-up carousel, landscape once it widens). Every other `media=` token (`obp()`, `hov()`, `scm()`, `obf()`, `flp()`, `rds()`…) is unprefixed; the base `asr()` rule is whole-token (`~=`) matched so the prefixed forms never leak into it.
 
 Placement and the standalone opt-in are covered under [`asr()`](#asr--the-8-numeric-aspect-ratios) above: two arms (host + self), and a standalone `<ui-media>` joins the tiers by sitting in a `bs-card`-named container.
 
