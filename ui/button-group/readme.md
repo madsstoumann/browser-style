@@ -13,7 +13,7 @@ so the control works in a form, with the keyboard, and with assistive tech for f
   `<legend>` labelling and `fieldset[disabled]` propagation.
 - **Two host spellings** — `<ui-button-group>` for the bare attributes, or the class on the
   fieldset itself.
-- **Four composable variants** — `border`, `inline`, `outline`, `rounded`.
+- **Five composable variants** — `border`, `inline`, `outline`, `rounded`, `square`.
 - **A six-rung size ladder** — `xs` … `2xl`, shared with `ui/chip` and `ui/beacon`.
 - **The shared colour axis** — any palette colour (`<hue>-<step>`).
 - **Zero specificity** (`:where()`) — trivial to override.
@@ -129,6 +129,12 @@ container.
 
 The checked segment is outlined rather than filled — a lighter-weight selection for dense
 UI.
+
+### `square`
+
+Fixed-width tiles that wrap onto new rows and share their borders, for size pickers and
+similar option grids. The checked tile gets a heavier ring in the text colour, and a disabled
+option is struck through. Set the tile width with `--ui-button-group-tile` (default `4em`).
 
 ### `rounded`
 

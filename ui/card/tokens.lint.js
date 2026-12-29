@@ -266,7 +266,7 @@ const PART_VARIANTS = {
 	/* `popover` is a MODE word, not chrome: render.js strips it and emits <button
 	   popovertarget> + <div popover> pairs instead of <details> (readme.md § Popover mode) */
 	accordion: new Set(['bordered', 'divided', 'rounded', 'pill', 'separate', 'filled', 'popover']),
-	buttonGroup: new Set(['inline', 'rounded', 'border', 'outline']),
+	buttonGroup: new Set(['inline', 'rounded', 'border', 'outline', 'square']),
 	/* the control's other two axes are its own documented API, not card DSL: font-size
 	   utilities from base, and the shared hue-step theme axis */
 	buttonGroupSize: new Set(['fs-xxs', 'fs-xs', 'fs-sm', 'fs-md', 'fs-lg']),

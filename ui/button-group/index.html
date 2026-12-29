@@ -122,6 +122,74 @@
 	</fieldset>
 
 	<br>
+	<h2>Square</h2>
+	<p>With <code>data-variant="square"</code>: fixed-width tiles that wrap and share their borders, for size pickers and similar. A disabled option is struck through. Set the tile width with <code>--ui-button-group-tile</code> (default <code>4em</code>).</p>
+	<fieldset class="ui-button-group" data-variant="square" style="--ui-button-group-tile: 6em; max-inline-size: 30em">
+		<legend>Choose size</legend>
+		<label class="ui-button">
+			<input type="radio" name="size-square" value="28" data-sr>
+			28
+		</label>
+		<label class="ui-button">
+			<input type="radio" name="size-square" value="29" data-sr>
+			29
+		</label>
+		<label class="ui-button">
+			<input type="radio" name="size-square" value="30" data-sr disabled>
+			30
+		</label>
+		<label class="ui-button">
+			<input type="radio" name="size-square" value="31" data-sr>
+			31
+		</label>
+		<label class="ui-button">
+			<input type="radio" name="size-square" value="32" data-sr>
+			32
+		</label>
+		<label class="ui-button">
+			<input type="radio" name="size-square" value="33" data-sr checked>
+			33
+		</label>
+		<label class="ui-button">
+			<input type="radio" name="size-square" value="34" data-sr disabled>
+			34
+		</label>
+		<label class="ui-button">
+			<input type="radio" name="size-square" value="35" data-sr disabled>
+			35
+		</label>
+		<label class="ui-button">
+			<input type="radio" name="size-square" value="36" data-sr disabled>
+			36
+		</label>
+		<label class="ui-button">
+			<input type="radio" name="size-square" value="38" data-sr>
+			38
+		</label>
+		<label class="ui-button">
+			<input type="radio" name="size-square" value="40" data-sr disabled>
+			40
+		</label>
+	</fieldset>
+
+	<br>
+	<fieldset class="ui-button-group" data-variant="square" style="--ui-button-group-tile: 6em">
+		<legend>Length</legend>
+		<label class="ui-button">
+			<input type="radio" name="length-square" value="30" data-sr disabled>
+			30
+		</label>
+		<label class="ui-button">
+			<input type="radio" name="length-square" value="32" data-sr>
+			32
+		</label>
+		<label class="ui-button">
+			<input type="radio" name="length-square" value="34" data-sr>
+			34
+		</label>
+	</fieldset>
+
+	<br>
 	<h2>The <code>&lt;ui-button-group&gt;</code> host</h2>
 	<p>
 		Wrap the <code>&lt;fieldset&gt;</code> in <code>&lt;ui-button-group&gt;</code> to write the <em>bare</em> attributes —
