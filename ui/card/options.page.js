@@ -83,7 +83,7 @@ export function spec(set, icon) {
 			break
 		case 'scm-strength.json': case 'scm-reach.json': k.variant.push('ovr(bs)'); k.media.push('scm'); pick(k, 'media', id); break
 		case 'spl.json': k.variant.push('row'); pick(k, 'variant', id); break
-		case 'off.json': k.variant.push('col'); k.theme = 'gray-100'; k.text = 'full'; pick(k, 'variant', ...(id === 'off(txt)' ? ['off(lg)', id] : [id])); break
+		case 'off.json': k.variant.push('col'); k.theme = id === 'off(txt)' ? 'gray-800' : 'gray-100'; k.text = 'full'; pick(k, 'variant', ...(id === 'off(txt)' ? ['off(lg)', id] : [id])); break
 		case 'asr.json': k.variant.push('col'); k.media = []; pick(k, 'media', id); k.text = 'headline'; break
 		case 'tal.json': k.variant.push('col'); k.media = ['asr(16/9)']; pick(k, 'content', id); k.text = 'full'; break
 		case 'scl.json': k.variant.push('col'); k.media = ['asr(16/9)']; pick(k, 'content', id); k.text = 'full'; break

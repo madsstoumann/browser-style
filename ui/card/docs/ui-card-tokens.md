@@ -67,7 +67,7 @@ attribute and therefore the same table; they are explained under *Reveal tokens*
 | `spl()` | split | **ratio** 1/1 1/2 2/1 1/3 3/1 | — | — | --ui-card-split | md: lg: (ratio) | — |
 | `vis()` | visibility | **value** media content | — | — | — | md: lg: (value) | — |
 | `ovr()` | overlay | **pos** ts tc te cs cc ce bs bc be | — | — | --ui-card-stack --ui-content-ov-ink --ui-content-ov-z --ui-content-heading-text-shadow --ui-content-eyebrow-text-shadow --ui-content-ov-justify --ui-content-ov-align --ui-content-ov-text --ui-media-scrim-default | — | — |
-| `off()` | offset | **size** sm md lg · **flag** txt | — | — | --ui-card-off-shift --ui-card-off-overlap --ui-card-off-shadow | — | — |
+| `off()` | offset | **size** sm md lg · **flag** txt | — | — | --ui-card-off-shift --ui-card-off-overlap --ui-card-off-lift --ui-card-off-shadow | — | — |
 | `flp()` | reveal-animation | **pos** top btm lft rgt | — | yes | --_rvl --_face-closed --_face-open --_panel-closed --_panel-open --ui-reveal-icon-clear | — | — |
 | `sld()` | reveal-animation | **pos** top btm lft rgt | — | yes | --_rvl | — | — |
 | `grw()` | reveal-animation | **pos** ts te bs be | — | yes | --_rvl --_scale-bs --_scale-be --_scale-is --_scale-ie | lg: (pos) | — |
@@ -181,8 +181,8 @@ Staggers the media and the text and lets them overlap, instead of butting them t
 `variant="col md:row-r off(md)"` is the quiz look: image above, text below on a narrow card, text at the start and the image lower at the end from `md:`.
 
 - **The surface moves to the parts.** The host drops its background, shadow and clipping. The text area paints `--ui-card-bg` (so `theme=` colours it), and both parts take `--ui-card-radius` and `--ui-card-off-shadow` (default `none`).
-- **The media sits on top** by default, and the text gets extra padding on the edge the media covers, so no text hides under the image. `off(txt)` swaps the stacking and drops the extra padding.
-- **Knobs:** `--ui-card-off-shift` and `--ui-card-off-overlap` override the size step.
+- **The media sits on top** by default, and the text gets extra padding on the edge the media covers, so no text hides under the image. `off(txt)` swaps the stacking and drops the extra padding. The text panel then anchors to the media's free block edge and sits `--ui-card-off-lift` (default half the shift) inside it, so the two edges never line up however long the text is.
+- **Knobs:** `--ui-card-off-shift` and `--ui-card-off-overlap` override the size step; `--ui-card-off-lift` sets how far `off(txt)` lifts the panel.
 - `spl()` is ignored under `off()`: the row tracks are `1fr overlap 1fr`.
 - Needs `<cq-box>`. `<ui-card>` only.
 

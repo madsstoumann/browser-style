@@ -3178,6 +3178,7 @@ export default {
 					"writes": [
 						"--ui-card-off-shift",
 						"--ui-card-off-overlap",
+						"--ui-card-off-lift",
 						"--ui-card-off-shadow"
 					],
 					"realProperties": true,
@@ -3193,7 +3194,7 @@ export default {
 					"sources": [
 						"ui/card/ui-card.css:381-437"
 					],
-					"notes": "Offset arrangement: media and text sit on a 3×3 grid, each spanning 2×2 cells from opposite corners, so they overlap in the middle track and leave a gap at the two free corners. The size sets the shift (--ui-card-off-shift: 1 / 1.5 / 3rem) and the overlap (--ui-card-off-overlap: 2 / 4 / 8rem). It follows the active arrangement, including md:/lg: forms: col = media top-start, text bottom-end; row = media start, text end shifted down; the -r forms swap the parts. The media sits on top by default and the text gets extra padding on its covered edge; off(txt) puts the text on top instead. The card surface moves to the parts: the host drops background, shadow and clipping, the text area takes --ui-card-bg and both parts take --ui-card-radius (and --ui-card-off-shadow, default none). Needs <cq-box>. spl() is ignored under off(). ui-card only."
+					"notes": "Offset arrangement: media and text sit on a 3×3 grid, each spanning 2×2 cells from opposite corners, so they overlap in the middle track and leave a gap at the two free corners. The size sets the shift (--ui-card-off-shift: 1 / 1.5 / 3rem) and the overlap (--ui-card-off-overlap: 2 / 4 / 8rem). It follows the active arrangement, including md:/lg: forms: col = media top-start, text bottom-end; row = media start, text end shifted down; the -r forms swap the parts. The media sits on top by default and the text gets extra padding on its covered edge; off(txt) puts the text on top instead and anchors it to the media's free block edge, inset by --ui-card-off-lift (default half the shift), so the two edges never line up (col: lifted from the bottom, col-r: down from the top; row forms are already offset). The card surface moves to the parts: the host drops background, shadow and clipping, the text area takes --ui-card-bg and both parts take --ui-card-radius (and --ui-card-off-shadow, default none). Needs <cq-box>. spl() is ignored under off(). ui-card only."
 				},
 				"flp": {
 					"axis": "reveal-animation",
