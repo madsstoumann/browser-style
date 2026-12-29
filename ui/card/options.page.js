@@ -43,7 +43,7 @@ const ONE = new Set(['wid.json'])
 const HINT = {
 	'hover.json': 'Hover the cards to compare.',
 	'motion.json': 'Scroll the page to see it move.',
-	'headline.json': 'Scroll the page to see it move.',
+	'headline.json': 'The card replays the rise each time it scrolls into view.',
 	'reveal.json': 'Click a card to open it.',
 	'reveal-icon.json': 'Click a card to open it.',
 	'carousel.json': 'Swipe, or use the controls.',
@@ -101,7 +101,7 @@ export function spec(set, icon) {
 			else if (id !== 'hov(none)') pick(k, 'media', id)
 			break
 		case 'motion.json': k.variant.push('col'); k.media = ['asr(16/9)']; pick(k, 'media', id); break
-		case 'headline.json': k.variant.push('col'); k.media = ['asr(16/9)']; pick(k, 'content', id); k.text = 'full'; break
+		case 'headline.json': k.variant.push('col'); k.media = ['asr(16/9)']; pick(k, 'content', id); k.text = 'full'; k.replay = true; break
 		case 'frame.json': k.variant.push('col'); pick(k, 'variant', id); break
 		case 'theme.json': theme(k, id); break
 		case 'furniture.json': furniture(k, id); break
@@ -240,6 +240,7 @@ function card(set, icon, esc) {
 		html = `<ui-card${attrs(host)}><cq-box>${media}${uiContent}</cq-box></ui-card>`
 	}
 	if (k.stage) html = `<div class="glass-stage">${html}</div>`
+	if (k.replay) html = `<lay-out animate="fade-up() trigger-replay">${html}</lay-out>`
 	return { html, code: tags.map(s => `<code>${s}</code>`).join(' ') }
 }
 

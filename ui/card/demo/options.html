@@ -368,12 +368,12 @@
 		</div>
 
 		<h2 id="headline-motion">Headline motion <small><code>hl(rise)</code></small></h2>
-		<p>The headline rises into view through a mask as the card scrolls in. Scroll the page to see it move.</p>
+		<p>The headline rises into view through a mask as the card scrolls in. The card replays the rise each time it scrolls into view.</p>
 		<div class="choices">
 			<section>
 				<h3><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor"><rect rx="2.3" width="64" height="9.2" x="8" y="30" /><rect rx="2.3" width="64" height="9.2" x="8" y="42" class="light" fill="#CCC" /><rect rx="2.3" width="84" height="5.75" x="8" y="58" /><rect rx="2.3" width="50.4" height="5.75" x="8" y="67.2" /><path d="M87 50V28M81 34l6-6 6 6" fill="none" stroke="#999" class="mid" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /></svg>Rise</h3>
 				<small><code>&lt;ui-card variant=&quot;col&quot; media=&quot;asr(16/9)&quot; content=&quot;<b>hl(rise)</b>&quot;&gt;</code></small>
-				<ui-card variant="col" media="asr(16/9)" content="hl(rise)"><cq-box><ui-media><img src="/assets/images/river.png" alt="" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=240/assets/images/river.png 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/river.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/river.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/river.png 720w" sizes="auto, (min-width: 720px) 24rem, 100vw" loading="lazy" decoding="async"></ui-media><ui-content><small data-part="eyebrow">Travel</small><h4 data-part="headline">Ten quiet places to visit this spring</h4><p data-part="summary">Small towns, slow trains and long walks, picked by our readers.</p></ui-content></cq-box></ui-card>
+				<lay-out animate="fade-up() trigger-replay"><ui-card variant="col" media="asr(16/9)" content="hl(rise)"><cq-box><ui-media><img src="/assets/images/river.png" alt="" srcset="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=240/assets/images/river.png 240w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=320/assets/images/river.png 320w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=480/assets/images/river.png 480w, https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=720/assets/images/river.png 720w" sizes="auto, (min-width: 720px) 24rem, 100vw" loading="lazy" decoding="async"></ui-media><ui-content><small data-part="eyebrow">Travel</small><h4 data-part="headline">Ten quiet places to visit this spring</h4><p data-part="summary">Small towns, slow trains and long walks, picked by our readers.</p></ui-content></cq-box></ui-card></lay-out>
 			</section>
 		</div>
 
