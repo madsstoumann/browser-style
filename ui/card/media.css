@@ -237,4 +237,21 @@
 		position: absolute;
 		z-index: 1;
 	}
+
+	/* plx — the picture drifts inside its frame while the card (or a standalone frame) crosses the screen. Docs: docs/media.md § Parallax */
+	:where(ui-media[media~="plx"]) { view-timeline: --ui-media-plx; }
+	:where(ui-card[media~="plx"], ui-reveal[media~="plx"]):not(:where([animate~="deep"]) > *) { view-timeline: --ui-card-view; }
+	@media (prefers-reduced-motion: no-preference) {
+		:where(ui-media[media~="plx"], :is(ui-card, ui-reveal)[media~="plx"] ui-media) > :is(img, picture, video) {
+			animation: ui-media-plx linear both;
+			animation-timeline: --ui-media-plx;
+			scale: var(--ui-media-plx-scale, 1.15);
+		}
+		:where(:is(ui-card, ui-reveal)[media~="plx"] ui-media) > :is(img, picture, video) { animation-timeline: --ui-card-view; }
+		:where([animate~="deep"] > :is(ui-card, ui-reveal)[media~="plx"] ui-media) > :is(img, picture, video) { animation-timeline: --animate-item; }
+	}
+	@keyframes ui-media-plx {
+		from { translate: 0 calc(-1 * var(--ui-media-plx-shift, 6%)); }
+		to { translate: 0 var(--ui-media-plx-shift, 6%); }
+	}
 }

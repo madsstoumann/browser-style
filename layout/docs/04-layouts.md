@@ -1,7 +1,7 @@
 # 4. The layouts
 
 Every layout token has the form `family(variant)`, like `columns(3)`, `grid(3a)` or
-`bento(6a)`. There are twelve families. Each section below shows one variant, and the matching
+`bento(6a)`. There are thirteen families. Each section below shows one variant, and the matching
 demo page shows all of them, with an icon for each.
 
 ![One variant of each of the twelve layout families: columns, ratio, grid, asymmetrical, bento, lanes, mosaic, stack, conveyor, tilt, circle and auto](assets/layout-layers/L04-families.webp)
@@ -17,6 +17,7 @@ demo page shows all of them, with an icon for each.
 | `mosaic()` | `photo` `scatter` `hex` `pinwheel` `cornerstone` | Editorial and gallery arrangements, some overlapping | [`mosaic.html`](https://v4.browser.style/layout/dist/mosaic.html) |
 | `stack()` | `layers` `pin` `reveal` `seq` `deck` `pan` `depth` | Children layered on top of each other, and scroll-driven scenes | [`stack.html`](https://v4.browser.style/layout/dist/stack.html) |
 | `conveyor()` | `tl-br` `br-tl` `bl-tr` `tr-bl`, plus `flow` | Items gliding along a diagonal as the page scrolls, one at a time in the middle | [`conveyor.html`](https://v4.browser.style/layout/dist/conveyor.html) |
+| `story()` | `fade` `wipe` `zoom` | Scrollytelling: a sticky stage beside text steps, each step bringing in its own layer | [`story.html`](https://v4.browser.style/layout/dist/story.html) |
 | `overflow="tilt"` | | A row that turns in 3D as you scroll sideways, the centred item facing you. It is an `overflow` word, so it sits on the `overflow` attribute: see [Carousels](09-carousels.md#a-3d-scroller-tilt) | [`tilt.html`](https://v4.browser.style/layout/dist/tilt.html) |
 | `circle()` | `ring` `hub` `hub-burst` | Items around a circle, like the numbers on a clock | [`circle.html`](https://v4.browser.style/layout/dist/circle.html) |
 | `auto()` | `fit` `fill` | As many columns as fit, with no breakpoints needed | [`autofit.html`](https://v4.browser.style/layout/dist/autofit.html) |
@@ -340,6 +341,46 @@ physical, so `tl-br` also runs from top left to bottom right on a right-to-left 
 In Safari the items stick in place with `position: sticky`, so an item that is taller than it
 is wide leaves the middle a little early, by the difference. Square items run the same in
 every browser.
+
+## Story
+
+`story()` is for scrollytelling. The first child is a stage that sticks to the screen, and
+every other child is a text step that scrolls past beside it. The stage holds one layer per
+step. When a step reaches the middle of the screen, its layer comes in over the one before
+it, and scrolling back up takes it away again.
+
+```html
+<lay-out md="story(fade)">
+  <figure>
+    <img src="first.jpg" alt="…">
+    <img src="second.jpg" alt="…">
+    <img src="third.jpg" alt="…">
+  </figure>
+  <div><h3>First</h3><p>…</p></div>
+  <div><h3>Second</h3><p>…</p></div>
+  <div><h3>Third</h3><p>…</p></div>
+</lay-out>
+```
+
+![story(fade): the stage on the left showing the layer of the step in the middle](assets/family-story.jpg)
+
+| Token | How a layer comes in |
+|---|---|
+| `story(fade)` | Fades in |
+| `story(wipe)` | Wipes up from the bottom |
+| `story(zoom)` | Fades in from a little larger |
+
+The first layer is there from the start. Up to eight steps are supported. Each step is at
+least a screen tall (`--layout-story-step`, `100dvh`) and its text is centred in it. The
+stage is a screen tall (`--layout-story-height`) and sticks at `--layout-story-top`.
+`--layout-story-cols` sets the two columns (`1fr 1fr`), and `--layout-story-stage: 2` puts
+the stage on the other side.
+
+In Chrome each change is a scroll-triggered animation of `--layout-story-dur` (`0.6s`).
+Safari has no scroll triggers yet, so there the layer follows the scroll over the first
+`--layout-story-blend` (`15%`) of its step. With reduced motion, layers swap without an
+animation. The shipped build generates `story()` at `md`; below that the stage and the
+steps follow the smaller breakpoint's layout.
 
 ## Circle
 

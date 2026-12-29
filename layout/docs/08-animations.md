@@ -105,6 +105,7 @@ Add plain words to the same attribute:
 | `exit` `exit-fast` `exit-slow` | Also animate out as the section leaves the screen |
 | `trigger` | Start the animation when the section scrolls in, then let it play at its own speed instead of following the scroll |
 | `trigger-both` `trigger-exit` `trigger-down` `trigger-up` | Variations of `trigger` for leaving, or for one scroll direction |
+| `trigger-replay` | Like `trigger`, but the animation plays again from the start each time the item comes back into view |
 | `deep` | Animate the grandchildren too, with a two-level stagger |
 | `reverse` | Run a shape reveal backwards, from the full frame into the shape |
 | `clip` | Clip the section so items sliding in don't cause overflow |
@@ -166,6 +167,46 @@ you can tune one section:
 The `easing` attribute picks a curve from base's easing tokens:
 `easing="ease-spring-1"`. Both are on the
 [Easing and intensity](https://v4.browser.style/layout/dist/animate-easing.html) demo page.
+
+## Stagger on every row and every page
+
+The items cascade in the order of their position in the layout's pattern, and the cascade
+starts again with each pattern. In `columns(3)` every row runs first, second, third; in
+`bento(6a)` the six items of each pattern run in turn. In a carousel the position counts
+within the page, so with `overflow media="pages"` the first card of every page starts at
+once. The same goes for the `stagger` attribute.
+
+To cascade over another number of items, set it on the layout:
+
+```html
+<lay-out animate="fade-up() trigger" lg="grid(3a)" style="--layout-stagger: 2">
+```
+
+## Morph: animated layout changes
+
+Add `morph` to a layout and its items glide to their new places when the layout changes:
+at a breakpoint, when a script switches the layout token, or when items are hidden by a
+filter. Each item needs one wrapper, which holds its place in the grid, while the content
+inside it moves:
+
+```html
+<lay-out morph md="columns(2)" lg="columns(3)">
+  <div><ui-card>…</ui-card></div>
+  <div><ui-card>…</ui-card></div>
+  <div><ui-card>…</ui-card></div>
+</lay-out>
+```
+
+![morph: cards on their way from three columns to two](assets/morph.jpg)
+
+The content is anchored to its wrapper with anchor positioning, and its `inset` transitions,
+so a change part-way through simply turns around. Because the content leaves the normal
+flow, the rows have a fixed height, `--layout-morph-row` (`12rem`). `--layout-morph-dur`
+(`0.4s`) and `--layout-morph-easing` set the motion. With reduced motion, items move without
+a transition. Every item becomes an anchored box, which costs layout time: switching
+200 items took 32ms instead of 6ms in Chrome, so keep `morph` to small sets such as a
+product grid with a list/grid switch. Firefox moves the items without a transition. Demo:
+[`morph.html`](https://v4.browser.style/layout/dist/morph.html).
 
 ## Reveal layers with `stack(reveal)`
 

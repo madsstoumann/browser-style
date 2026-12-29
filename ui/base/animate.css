@@ -1,3 +1,6 @@
+/* registered so deep grandchildren inherit the item's index, not their own sibling-index() */
+@property --_anim-n { syntax: "<integer>"; inherits: true; initial-value: 0; }
+
 @layer bs-core {
 
 	/* ==========================================================================
@@ -254,7 +257,7 @@
 	   Container Animation (scroll-driven via view())
 	   ========================================================================== */
 
-	@supports (view-transition-name: none) {
+	@supports (animation-timeline: view()) {
 		:where([animate-self]) {
 			animation-name: var(--_animn), var(--_anim-exit, none);
 			animation-direction: normal, reverse;
@@ -275,7 +278,6 @@
 		:where([animate]) > * { --_animn: initial; }
 
 		[animate] > * {
-			--_anim-n: 0;
 			--_anim-o: calc(var(--_anim-n) * var(--animate-step));
 			animation-name: var(--_animn), var(--_anim-exit, none);
 			animation-direction: normal, reverse;
@@ -296,9 +298,8 @@
 		}
 		[animate~="reverse"] > * { animation-fill-mode: both, forwards; }
 
-		/* cascade index (0-based), capped at the 3rd item */
-		[animate] > :nth-child(2)   { --_anim-n: 1; }
-		[animate] > :nth-child(n+3) { --_anim-n: 2; }
+		/* cascade index (0-based) restarts every pattern / page of --_pn items. Docs: layout/core/animations.md § Item Animation */
+		[animate] > * { --_anim-n: mod(sibling-index() - 1, var(--layout-stagger, var(--_pn, 3))); }
 
 		/* overflow carousel: the items sit in the layout's own scroller, so they keep the layout's timeline */
 		[animate]:where([overflow]) {
@@ -357,22 +358,22 @@
 
 	@supports (timeline-trigger-name: --t) {
 		/* trigger on each item; deep grandchildren resolve to their item's */
-		:is([animate~="trigger"], [animate~="trigger-exit"], [animate~="trigger-both"], [animate~="trigger-down"], [animate~="trigger-up"]) > * {
+		:is([animate~="trigger"], [animate~="trigger-exit"], [animate~="trigger-both"], [animate~="trigger-down"], [animate~="trigger-up"], [animate~="trigger-replay"]) > * {
 			timeline-trigger: --animate-trigger view() var(--animate-trigger-start, entry 25%) exit 0%;
 			trigger-scope: --animate-trigger;
 		}
 		/* overflow carousel: one trigger on the layout, as the items sit in its own scroller */
-		:is([animate~="trigger"], [animate~="trigger-exit"], [animate~="trigger-both"], [animate~="trigger-down"], [animate~="trigger-up"])[overflow] {
+		:is([animate~="trigger"], [animate~="trigger-exit"], [animate~="trigger-both"], [animate~="trigger-down"], [animate~="trigger-up"], [animate~="trigger-replay"])[overflow] {
 			timeline-trigger: --animate-trigger view() var(--animate-trigger-start, entry 25%) exit 0%;
 			trigger-scope: --animate-trigger;
 		}
-		:is([animate~="trigger"], [animate~="trigger-exit"], [animate~="trigger-both"], [animate~="trigger-down"], [animate~="trigger-up"])[overflow] > * {
+		:is([animate~="trigger"], [animate~="trigger-exit"], [animate~="trigger-both"], [animate~="trigger-down"], [animate~="trigger-up"], [animate~="trigger-replay"])[overflow] > * {
 			timeline-trigger: none;
 			trigger-scope: none;
 		}
 
 		/* trigger: shared item properties */
-		:is([animate~="trigger"], [animate~="trigger-exit"], [animate~="trigger-both"], [animate~="trigger-down"], [animate~="trigger-up"]) > * {
+		:is([animate~="trigger"], [animate~="trigger-exit"], [animate~="trigger-both"], [animate~="trigger-down"], [animate~="trigger-up"], [animate~="trigger-replay"]) > * {
 			animation-timeline: auto;
 			animation-duration: var(--animate-dur);
 			animation-range: normal;
@@ -381,6 +382,7 @@
 
 		/* trigger direction per variant */
 		[animate~="trigger"] > *      { animation-trigger: --animate-trigger play-forwards; }
+		[animate~="trigger-replay"] > * { animation-trigger: --animate-trigger play-forwards reset; }
 		[animate~="trigger-exit"] > * { animation-direction: reverse; animation-fill-mode: both; animation-trigger: --animate-trigger play-backwards play-forwards; }
 		:is([animate~="trigger-both"], [animate~="trigger-down"], [animate~="trigger-up"]) > * { animation-trigger: --animate-trigger play-forwards play-backwards; }
 
@@ -392,8 +394,8 @@
 		   timeline name so it can coexist with an item [animate] trigger on the
 		   same element. Plays at a fixed duration (not scrubbed) so overshoot
 		   effects like bounce look right; trigger-both replays it on scroll-back. */
-		:is([animate-self~="trigger"], [animate-self~="trigger-exit"], [animate-self~="trigger-both"], [animate-self~="trigger-down"], [animate-self~="trigger-up"]) {
-			timeline-trigger: --animate-self-trigger view() entry 25% exit 0%;
+		:is([animate-self~="trigger"], [animate-self~="trigger-exit"], [animate-self~="trigger-both"], [animate-self~="trigger-down"], [animate-self~="trigger-up"], [animate-self~="trigger-replay"]) {
+			timeline-trigger: --animate-self-trigger view() var(--animate-trigger-start, entry 25%) exit 0%;
 			trigger-scope: --animate-self-trigger;
 			animation-timeline: auto;
 			animation-duration: var(--animate-dur);
@@ -401,13 +403,14 @@
 			animation-range: normal;
 		}
 		[animate-self~="trigger"]      { animation-trigger: --animate-self-trigger play-forwards; }
+		[animate-self~="trigger-replay"] { animation-trigger: --animate-self-trigger play-forwards reset; }
 		[animate-self~="trigger-exit"] { animation-direction: reverse; animation-trigger: --animate-self-trigger play-backwards play-forwards; }
 		:is([animate-self~="trigger-both"], [animate-self~="trigger-down"], [animate-self~="trigger-up"]) { animation-trigger: --animate-self-trigger play-forwards play-backwards; }
 		[animate-self~="trigger-down"] { timeline-trigger-active-range: entry 0% exit 1000000px; }
 		[animate-self~="trigger-up"] { timeline-trigger-active-range: entry -1000000px exit 100%; }
 
 		/* trigger: deep shared properties */
-		:is([animate~="trigger"], [animate~="trigger-exit"], [animate~="trigger-both"], [animate~="trigger-down"], [animate~="trigger-up"]):is([animate~="deep"]) > * > * {
+		:is([animate~="trigger"], [animate~="trigger-exit"], [animate~="trigger-both"], [animate~="trigger-down"], [animate~="trigger-up"], [animate~="trigger-replay"]):is([animate~="deep"]) > * > * {
 			animation-name: var(--_animn);
 			animation-timing-function: var(--animate-item-timing, var(--animtm, ease-out));
 			animation-fill-mode: both;
@@ -419,6 +422,7 @@
 
 		/* trigger direction per variant (deep) */
 		[animate~="trigger"][animate~="deep"] > * > *      { animation-trigger: --animate-trigger play-forwards; }
+		[animate~="trigger-replay"][animate~="deep"] > * > * { animation-trigger: --animate-trigger play-forwards reset; }
 		[animate~="trigger-exit"][animate~="deep"] > * > *  { animation-direction: reverse; animation-trigger: --animate-trigger play-backwards play-forwards; }
 		:is([animate~="trigger-both"], [animate~="trigger-down"], [animate~="trigger-up"])[animate~="deep"] > * > * { animation-trigger: --animate-trigger play-forwards play-backwards; }
 

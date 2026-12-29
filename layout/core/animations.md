@@ -150,9 +150,9 @@ Animate each child of the container independently, staggered by scroll position:
 </lay-out>
 ```
 
-Each child plays on its **own** `view()` timeline, so it animates when it reaches the viewport: a card on the fifth row plays when the fifth row arrives, not when the container does. The cascade is an inset on that timeline (`view(block <o> <o>)`): the second child starts one `--animate-step` (6% of the viewport) later, the third and every later child two steps later. One row cascades left to right, and the cascade never grows down the page.
+Each child plays on its **own** `view()` timeline, so it animates when it reaches the viewport: a card on the fifth row plays when the fifth row arrives, not when the container does. The cascade is an inset on that timeline (`view(block <o> <o>)`): each child starts one `--animate-step` (6% of the viewport) later per position in its pattern. The position is `mod(sibling-index() - 1, --_pn)`, where `--_pn` is the number of items in one pattern of the layout token (3 for `columns(3)` or `grid(3a)`, 6 for `bento(6a)`, the lane count for `lanes(n)`). So every row cascades left to right the same way, and the cascade never grows down the page. Set `--layout-stagger` on the layout to choose another count; without a layout token the count is 3. `--_anim-n` is registered as an inheriting `<integer>`, so `deep` grandchildren inherit their item's position instead of computing their own `sibling-index()`.
 
-Inside an `overflow` carousel the children sit in the layout's own horizontal scroller, where a block-axis `view()` has nothing to track. There the container keeps one `view-timeline: --animate-tl` and the children offset their ranges on it (20% per step, capped at the third child).
+Inside an `overflow` carousel the children sit in the layout's own horizontal scroller, where a block-axis `view()` has nothing to track. There the container keeps one `view-timeline: --animate-tl` and the children offset their ranges on it (20% per step, by the position within the page).
 
 Keep an `overflow` carousel to vertical effects (`fade-up()`, `fade-down()`, `fade-in()`). A sideways effect (`fade-left()`, `fade-right()`, `fade-up-left()` and the other diagonals, `slide-in()`, `bounce-in-left()`) moves each slide's snap area with it: before the entry the scroller rests as far past the first slide as the effect travels (110px for `fade-right(2)`), and it can stay there, cutting the first slide off, also after scrolling forward and back (Chrome 150). Nothing in CSS guards this. `fade-up(2)` and `fade-in()` were checked; zooms and flips change a slide's box too and were not.
 
@@ -229,7 +229,8 @@ Override these on any `[animate-self]` or `[animate]` element:
 | `--animate-mult` | `1` | Multiplier (set automatically by `(1)`/`(2)`/`(3)`) |
 | `--animate-delay` | `0.005s` | Time factor per offset unit (triggered mode) |
 | `--animate-stagger` | `10` | Stagger multiplier for item trigger delay |
-| `--animate-step` | `6%` | Timeline inset per cascade step for scroll-driven items (2nd child 1×, 3rd and later 2×; a share of the viewport) |
+| `--animate-step` | `6%` | Timeline inset per cascade step for scroll-driven items (one step per position in the pattern; a share of the viewport) |
+| `--layout-stagger` | the layout's pattern size | How many items cascade before the stagger starts again (set on the layout) |
 | `--animate-dur` | `0.5s` | Animation duration in triggered mode |
 | `--animate-dur-very-slow` | `1.5s` | Duration for `very-slow` pace (triggered mode) |
 | `--animate-dur-slow` | `1s` | Duration for `slow` pace (triggered mode) |
@@ -307,10 +308,10 @@ Item animations (`animate`) that have an exit token use `cover 75%` to `cover 10
 The animation system uses layered feature detection:
 
 ### Layer 1: Scroll-driven animations
-`@supports (view-transition-name: none)` — All modern browsers with scroll-driven animation support. Container and item animations use `animation-timeline: view()`.
+`@supports (animation-timeline: view())` — All modern browsers with scroll-driven animation support. Container and item animations use `animation-timeline: view()`.
 
 ### Layer 2: `sibling-index()`
-`@supports (width: calc(sibling-index() * 1px))` — Computes the deep child offset for any number of grandchildren. The item cascade needs no `sibling-index()`: it is capped at the third child, so two `nth-child` rules carry it.
+`@supports (width: calc(sibling-index() * 1px))` — Computes the deep child offset for any number of grandchildren. The item cascade uses `sibling-index()` too, through `mod()` against the pattern size `--_pn`.
 
 ### Layer 3: Scroll-triggered animations (Chrome 145+)
 `@supports (timeline-trigger-name: --t)` — Enables time-based delays for item and deep animations via the `trigger` token, triggered by scroll position. Inner elements use `animation-delay` instead of scroll-range offsets, producing smoother stagger timing. Pace tokens map to `--animate-dur` in this mode.
@@ -363,6 +364,7 @@ Trigger tokens in the `animate` attribute opt into scroll-triggered animations (
 | `trigger-both` | Both | Animates in each time it enters, out each time it leaves (`play-forwards play-backwards`) |
 | `trigger-down` | Scrolling down | Animates in each time you scroll down to it; stays as you scroll back up |
 | `trigger-up` | Scrolling up | Animates in each time you scroll back up to it; stays as you scroll down |
+| `trigger-replay` | Every entry | Animates in each time it enters, from the start; jumps back to the start once it has left (`play-forwards reset`) |
 
 `trigger-down` and `trigger-up` play like `trigger-both`, but their active range reaches 1,000,000px past one edge (`timeline-trigger-active-range: entry 0% exit 1000000px` for down, `entry -1000000px exit 100%` for up). Leaving on that side never deactivates the trigger, so the item stays shown; leaving on the other side does, and it rewinds there, out of view, ready to play again. Every one of them plays the first time an item appears, whichever way the page is scrolled. Measured in Chrome 155: `exit 100%` or `normal` is not enough as the far edge, as the trigger then deactivates once the item has scrolled out of view and replays on its return.
 
@@ -416,7 +418,7 @@ Browsers without `timeline-trigger-name` support ignore the `@supports` block an
 └──────────────────────────────────────────────────────────┘
 ```
 
-Each child defines its own `timeline-trigger`, so it fires when that child enters the viewport, and switches from scroll-driven to a time-based animation linked to it by `animation-trigger`. An `overflow` carousel keeps one trigger on the container, as its children sit in the layout's own scroller. Stagger uses `animation-delay` by the child's index, capped at the third child (0, 1, 2), instead of scroll-range offsets. The `--animate-stagger` property (default `10`) multiplies the delay factor to produce visible stagger between items.
+Each child defines its own `timeline-trigger`, so it fires when that child enters the viewport, and switches from scroll-driven to a time-based animation linked to it by `animation-trigger`. An `overflow` carousel keeps one trigger on the container, as its children sit in the layout's own scroller. Stagger uses `animation-delay` by the child's position in its pattern or carousel page (0, 1, 2 for `columns(3)`, on every row), instead of scroll-range offsets. The `--animate-stagger` property (default `10`) multiplies the delay factor to produce visible stagger between items.
 
 **Important:** The `animation-trigger` property requires literal keywords (`play-forwards`, `play-backwards`) — CSS custom properties cannot be used for play direction.
 

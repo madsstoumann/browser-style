@@ -337,6 +337,14 @@ Demos: [stack](https://v4.browser.style/layout/dist/stack.html) and [Stack: reve
 ```
 A band that sticks to the top of the screen while its children move one after another along a diagonal, then scrolls away: the item in the middle is full size, three on either side are smaller. Add `conveyor(flow)` to let the band scroll with the page instead, running its items while it crosses the screen. Paint the band with `--layout-bg`. `tl-br`, `br-tl`, `bl-tr` and `tr-bl` name the start and end corners. CSS only (a `view-timeline` on the band and `sibling-index()`). Adjust it with `--layout-conveyor-height` (`40dvh`: the angle and the band's height in one value, lower is flatter), `--layout-conveyor-step` (`15dvh` of scroll per item while it sticks), `--layout-conveyor-top` (`0px`, where it sticks), `--layout-conveyor-size`, `--layout-conveyor-scale`, `--layout-conveyor-x` and `--layout-conveyor-y`. Generated at `xs` only in the shipped config. [Conveyor demo](https://v4.browser.style/layout/dist/conveyor.html). Guide: [docs/04-layouts.md § Conveyor](docs/04-layouts.md#conveyor).
 
+**Story:**
+```html
+<lay-out md="story(fade)"><figure>…layers…</figure><div>step</div><div>step</div>…</lay-out>
+```
+Scrollytelling: the first child is a sticky stage holding one layer per step, every other child is a text step. When step n reaches the middle of the screen, layer n comes in over the one before (`fade`, `wipe` or `zoom`); scrolling back takes it away. Up to eight steps. Scroll-triggered in Chrome (`--layout-story-dur`), scroll-driven in Safari (`--layout-story-blend`). Knobs: `--layout-story-cols`, `--layout-story-stage` (`2` for the other side), `--layout-story-height`, `--layout-story-step`, `--layout-story-top`. Generated at `md` in the shipped config. [Story demo](https://v4.browser.style/layout/dist/story.html). Guide: [docs/04-layouts.md § Story](docs/04-layouts.md#story).
+
+**Morph:** `<lay-out morph lg="columns(3)">` with one wrapper per item: the items glide to their new cells when the layout changes. Fixed row height `--layout-morph-row` (`12rem`); `--layout-morph-dur`, `--layout-morph-easing`. Guide: [docs/08-animations.md § Morph](docs/08-animations.md#morph-animated-layout-changes).
+
 **Circle:**
 ```html
 <lay-out width="sm" md="circle(ring)">...</lay-out>

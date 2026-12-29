@@ -615,7 +615,7 @@
 
 		/* animate-self="reveal(…)": the last child clips away instead of the container. Engine: @browser.style/base */
 		@media (prefers-reduced-motion: no-preference) {
-		@supports (view-transition-name: none) {
+		@supports (animation-timeline: view()) {
 			& > :last-child {
 				animation-name: var(--_sra, none), var(--_srx, none);
 				animation-direction: reverse, normal;
@@ -696,6 +696,70 @@
 		}
 	}
 
+	/* story(fade|wipe|zoom): a sticky stage of layers beside scrolling steps; step n (child n+1) shows layer n. Docs: docs/04-layouts.md § Story */
+	:where([xs*="story("], [sm*="story("], [md*="story("], [lg*="story("], [xl*="story("], [xxl*="story("]) {
+		--_sta: none;
+		timeline-scope: --story-v2, --story-v3, --story-v4, --story-v5, --story-v6, --story-v7, --story-v8;
+		trigger-scope: --story-2, --story-3, --story-4, --story-5, --story-6, --story-7, --story-8;
+		& > :first-child > :not(:first-child) {
+			animation: var(--_sta) linear both;
+			animation-range: cover 0% cover var(--layout-story-blend, 15%);
+		}
+		& > :nth-child(3) { view-timeline: --story-v2 block 50%; timeline-trigger: --story-2 view(block 50%) cover 0% exit 1000000px; }
+		& > :nth-child(4) { view-timeline: --story-v3 block 50%; timeline-trigger: --story-3 view(block 50%) cover 0% exit 1000000px; }
+		& > :nth-child(5) { view-timeline: --story-v4 block 50%; timeline-trigger: --story-4 view(block 50%) cover 0% exit 1000000px; }
+		& > :nth-child(6) { view-timeline: --story-v5 block 50%; timeline-trigger: --story-5 view(block 50%) cover 0% exit 1000000px; }
+		& > :nth-child(7) { view-timeline: --story-v6 block 50%; timeline-trigger: --story-6 view(block 50%) cover 0% exit 1000000px; }
+		& > :nth-child(8) { view-timeline: --story-v7 block 50%; timeline-trigger: --story-7 view(block 50%) cover 0% exit 1000000px; }
+		& > :nth-child(9) { view-timeline: --story-v8 block 50%; timeline-trigger: --story-8 view(block 50%) cover 0% exit 1000000px; }
+		& > :first-child > :nth-child(2) { animation-trigger: --story-2 play-forwards play-backwards; }
+		& > :first-child > :nth-child(3) { animation-trigger: --story-3 play-forwards play-backwards; }
+		& > :first-child > :nth-child(4) { animation-trigger: --story-4 play-forwards play-backwards; }
+		& > :first-child > :nth-child(5) { animation-trigger: --story-5 play-forwards play-backwards; }
+		& > :first-child > :nth-child(6) { animation-trigger: --story-6 play-forwards play-backwards; }
+		& > :first-child > :nth-child(7) { animation-trigger: --story-7 play-forwards play-backwards; }
+		& > :first-child > :nth-child(8) { animation-trigger: --story-8 play-forwards play-backwards; }
+		@supports (timeline-trigger-name: --t) {
+			& > :first-child > :not(:first-child) {
+				animation-duration: var(--layout-story-dur, 0.6s);
+				animation-range: normal;
+				animation-timing-function: var(--animtm, ease-out);
+			}
+		}
+		@supports not (timeline-trigger-name: --t) {
+			& > :first-child > :nth-child(2) { animation-timeline: --story-v2; }
+			& > :first-child > :nth-child(3) { animation-timeline: --story-v3; }
+			& > :first-child > :nth-child(4) { animation-timeline: --story-v4; }
+			& > :first-child > :nth-child(5) { animation-timeline: --story-v5; }
+			& > :first-child > :nth-child(6) { animation-timeline: --story-v6; }
+			& > :first-child > :nth-child(7) { animation-timeline: --story-v7; }
+			& > :first-child > :nth-child(8) { animation-timeline: --story-v8; }
+		}
+		@media (prefers-reduced-motion: reduce) {
+			& > :first-child > :not(:first-child) { animation-duration: 1ms; animation-timing-function: steps(1, jump-start); }
+		}
+	}
+
+	/* morph: items glide to their new cell when the layout changes (anchored content in fixed-height cells). Docs: docs/08-animations.md § Morph */
+	lay-out[morph] {
+		grid-auto-rows: var(--layout-morph-row, 12rem);
+		position: relative;
+		& > * {
+			anchor-name: --layout-morph;
+			anchor-scope: --layout-morph;
+			min-block-size: var(--layout-morph-row, 12rem);
+			position: static;
+		}
+		& > * > * {
+			inset: anchor(inside);
+			position: absolute;
+			position-anchor: --layout-morph;
+			@media (prefers-reduced-motion: no-preference) {
+				transition: inset var(--layout-morph-dur, 0.4s) var(--layout-morph-easing, cubic-bezier(0.2, 0.8, 0.2, 1));
+			}
+		}
+	}
+
 	/* conveyor: the band sticks to the top while its items run, one --layout-conveyor-step each; flow scrolls it (cover 25%–75%). Docs: docs/04-layouts.md § Conveyor */
 	:where([xs*="conveyor("], [sm*="conveyor("], [md*="conveyor("], [lg*="conveyor("], [xl*="conveyor("], [xxl*="conveyor("]) { --_cva: none; --_cvq: none; --_cvz: none; }
 	:where([xs*="conveyor("], [sm*="conveyor("], [md*="conveyor("], [lg*="conveyor("], [xl*="conveyor("], [xxl*="conveyor("])::before {
@@ -747,6 +811,9 @@
 		}
 	}
 
+	@keyframes story-fade { from { opacity: 0; } }
+	@keyframes story-wipe { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+	@keyframes story-zoom { from { opacity: 0; scale: 1.15; } }
 	@keyframes stack-seq { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
 	@keyframes stack-recede {
 		to {
@@ -800,15 +867,18 @@
 
   lay-out[xs*="auto(fit)"] {
     --layout-gtc: repeat(auto-fit, minmax(min(7.5rem, 100%), 1fr));
+    --_pn: 3;
   }
 
   lay-out[xs*="auto(fill)"] {
     --layout-gtc: repeat(auto-fill, minmax(min(7.5rem, 100%), 1fr));
+    --_pn: 3;
   }
 
   lay-out[xs*="circle("] {
     --layout-gtc: minmax(0, 1fr);
     --layout-gtr: auto;
+    --_pn: 7;
     container-type: inline-size;
   }
 
@@ -834,6 +904,10 @@
     position: relative;
   }
 
+  lay-out[xs*="circle(hub)"] {
+    --_pn: 7;
+  }
+
   lay-out[xs*="circle(hub)"] > * {
     --_cn: max(1, sibling-count() - 1);
     --_cp: calc(sibling-index() - 2);
@@ -847,6 +921,7 @@
   lay-out[xs*="conveyor(tl-br)"] {
     --layout-gtc: minmax(0, 1fr);
     --layout-gtr: var(--_cvb);
+    --_pn: 8;
     --_cva: conveyor;
     --_cvq: conveyor-pin;
     --_cvz: conveyor-z;
@@ -885,6 +960,7 @@
   lay-out[xs*="conveyor(br-tl)"] {
     --layout-gtc: minmax(0, 1fr);
     --layout-gtr: var(--_cvb);
+    --_pn: 8;
     --_cva: conveyor;
     --_cvq: conveyor-pin;
     --_cvz: conveyor-z;
@@ -923,6 +999,7 @@
   lay-out[xs*="conveyor(bl-tr)"] {
     --layout-gtc: minmax(0, 1fr);
     --layout-gtr: var(--_cvb);
+    --_pn: 8;
     --_cva: conveyor;
     --_cvq: conveyor-pin;
     --_cvz: conveyor-z;
@@ -961,6 +1038,7 @@
   lay-out[xs*="conveyor(tr-bl)"] {
     --layout-gtc: minmax(0, 1fr);
     --layout-gtr: var(--_cvb);
+    --_pn: 8;
     --_cva: conveyor;
     --_cvq: conveyor-pin;
     --_cvz: conveyor-z;
@@ -999,6 +1077,7 @@
   lay-out[xs*="conveyor(flow)"] {
     --layout-gtc: minmax(0, 1fr);
     --layout-gtr: var(--_cvb);
+    --_pn: 8;
     --_cvs: 0px;
   }
 
@@ -1010,6 +1089,7 @@
 
   lay-out[xs*="stack("] {
     --layout-gtc: 1fr;
+    --_pn: 2;
   }
 
   lay-out[xs*="stack("] > * {
@@ -1017,6 +1097,7 @@
   }
 
   lay-out[xs*="stack(pin)"] {
+    --_pn: 2;
     grid-template-rows: 1fr;
     min-block-size: calc(100dvh + var(--_spad));
     view-timeline: --stack-run;
@@ -1032,6 +1113,7 @@
   }
 
   lay-out[xs*="stack(reveal)"] {
+    --_pn: 2;
     grid-template-rows: 1fr;
     min-block-size: calc(100dvh + var(--_spad));
     view-timeline: --stack-run;
@@ -1044,6 +1126,7 @@
   }
 
   lay-out[xs*="stack(seq)"] {
+    --_pn: 3;
     grid-template-rows: 1fr;
     min-block-size: calc(100dvh + var(--_spad));
     view-timeline: --stack-run;
@@ -1051,6 +1134,7 @@
   }
 
   lay-out[xs*="stack(deck)"] {
+    --_pn: 3;
     view-timeline: --stack-run;
     --_sa: stack-recede;
   }
@@ -1067,6 +1151,7 @@
   }
 
   lay-out[xs*="stack(pan)"] {
+    --_pn: 3;
     grid-template-rows: 1fr;
     min-block-size: calc(100dvh + var(--_spad));
     view-timeline: --stack-run;
@@ -1075,6 +1160,7 @@
   }
 
   lay-out[xs*="stack(depth)"] {
+    --_pn: 3;
     overflow: clip;
     view-timeline: --stack-run;
     --_sa: stack-depth;
@@ -1576,37 +1662,45 @@
 
   lay-out[sm*="auto(fit)"] {
     --layout-gtc: repeat(auto-fit, minmax(min(7.5rem, 100%), 1fr));
+    --_pn: 3;
   }
 
   lay-out[sm*="auto(fill)"] {
     --layout-gtc: repeat(auto-fill, minmax(min(7.5rem, 100%), 1fr));
+    --_pn: 3;
   }
 
   lay-out[sm*="lanes(auto)"] {
     --layout-gtc: repeat(auto-fill, minmax(min(var(--layout-lanes-min, 10rem), 100%), var(--layout-lanes-max, 1fr)));
+    --_pn: 15;
   }
 
   lay-out[sm*="lanes(2)"] {
+    --_pn: 2;
     --_ci: 2;
     --layout-gtc: repeat(auto-fill, minmax(min(calc((100% - 1 * var(--layout-colmg) * var(--layout-space-unit)) / 2), 100%), 1fr));
   }
 
   lay-out[sm*="lanes(3)"] {
+    --_pn: 3;
     --_ci: 3;
     --layout-gtc: repeat(auto-fill, minmax(min(calc((100% - 2 * var(--layout-colmg) * var(--layout-space-unit)) / 3), 100%), 1fr));
   }
 
   lay-out[sm*="lanes(4)"] {
+    --_pn: 4;
     --_ci: 4;
     --layout-gtc: repeat(auto-fill, minmax(min(calc((100% - 3 * var(--layout-colmg) * var(--layout-space-unit)) / 4), 100%), 1fr));
   }
 
   lay-out[sm*="lanes(5)"] {
+    --_pn: 5;
     --_ci: 5;
     --layout-gtc: repeat(auto-fill, minmax(min(calc((100% - 4 * var(--layout-colmg) * var(--layout-space-unit)) / 5), 100%), 1fr));
   }
 
   lay-out[sm*="lanes(6)"] {
+    --_pn: 6;
     --_ci: 6;
     --layout-gtc: repeat(auto-fill, minmax(min(calc((100% - 5 * var(--layout-colmg) * var(--layout-space-unit)) / 6), 100%), 1fr));
   }
@@ -1614,10 +1708,12 @@
   lay-out[sm*="columns(2)"] {
     --layout-gtc: minmax(0, 1fr) minmax(0, 1fr);
     --_ci: 2;
+    --_pn: 2;
   }
 
   lay-out[sm*="grid(3a)"] {
     --layout-gtc: 1fr 1fr;
+    --_pn: 3;
   }
 
   lay-out[sm*="grid(3a)"] > *:nth-child(3n+3) {
@@ -1626,6 +1722,7 @@
 
   lay-out[sm*="mosaic(photo)"] {
     --layout-gtc: repeat(4, 1fr);
+    --_pn: 10;
     --layout-bg: var(--_theme-bg, light-dark(#333, #EEE));
     --layout-colmg: 0.25;
     --layout-rg: 0.25;
@@ -1685,17 +1782,18 @@
 
 @media (min-width: 540px) {
 @layer layout.md {
-  lay-out:is([md*="circle("], [md*="columns("], [md*="lanes("], [md*="grid("]) {
+  lay-out:is([md*="circle("], [md*="columns("], [md*="lanes("], [md*="grid("], [md*="story("]) {
     --_ga: initial;
   }
 
-  lay-out:is([md*="circle("], [md*="columns("], [md*="lanes("], [md*="grid("]) > * {
+  lay-out:is([md*="circle("], [md*="columns("], [md*="lanes("], [md*="grid("], [md*="story("]) > * {
     --layout-ga: auto;
   }
 
   lay-out[md*="circle("] {
     --layout-gtc: minmax(0, 1fr);
     --layout-gtr: auto;
+    --_pn: 7;
     container-type: inline-size;
   }
 
@@ -1721,6 +1819,10 @@
     position: relative;
   }
 
+  lay-out[md*="circle(hub)"] {
+    --_pn: 7;
+  }
+
   lay-out[md*="circle(hub)"] > * {
     --_cn: max(1, sibling-count() - 1);
     --_cp: calc(sibling-index() - 2);
@@ -1734,68 +1836,122 @@
   lay-out[md*="columns(1)"] {
     --layout-gtc: minmax(0, 1fr);
     --_ci: 1;
+    --_pn: 1;
   }
 
   lay-out[md*="columns(2)"] {
     --layout-gtc: minmax(0, 1fr) minmax(0, 1fr);
     --_ci: 2;
+    --_pn: 2;
   }
 
   lay-out[md*="columns(3)"] {
     --layout-gtc: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
     --_ci: 3;
+    --_pn: 3;
   }
 
   lay-out[md*="columns(4)"] {
     --layout-gtc: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
     --_ci: 4;
+    --_pn: 4;
   }
 
   lay-out[md*="columns(5)"] {
     --layout-gtc: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
     --_ci: 5;
+    --_pn: 5;
   }
 
   lay-out[md*="columns(6)"] {
     --layout-gtc: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
     --_ci: 6;
+    --_pn: 6;
   }
 
   lay-out[md*="lanes(auto)"] {
     --layout-gtc: repeat(auto-fill, minmax(min(var(--layout-lanes-min, 10rem), 100%), var(--layout-lanes-max, 1fr)));
+    --_pn: 15;
   }
 
   lay-out[md*="lanes(2)"] {
+    --_pn: 2;
     --_ci: 2;
     --layout-gtc: repeat(auto-fill, minmax(min(calc((100% - 1 * var(--layout-colmg) * var(--layout-space-unit)) / 2), 100%), 1fr));
   }
 
   lay-out[md*="lanes(3)"] {
+    --_pn: 3;
     --_ci: 3;
     --layout-gtc: repeat(auto-fill, minmax(min(calc((100% - 2 * var(--layout-colmg) * var(--layout-space-unit)) / 3), 100%), 1fr));
   }
 
   lay-out[md*="lanes(4)"] {
+    --_pn: 4;
     --_ci: 4;
     --layout-gtc: repeat(auto-fill, minmax(min(calc((100% - 3 * var(--layout-colmg) * var(--layout-space-unit)) / 4), 100%), 1fr));
   }
 
   lay-out[md*="lanes(5)"] {
+    --_pn: 5;
     --_ci: 5;
     --layout-gtc: repeat(auto-fill, minmax(min(calc((100% - 4 * var(--layout-colmg) * var(--layout-space-unit)) / 5), 100%), 1fr));
   }
 
   lay-out[md*="lanes(6)"] {
+    --_pn: 6;
     --_ci: 6;
     --layout-gtc: repeat(auto-fill, minmax(min(calc((100% - 5 * var(--layout-colmg) * var(--layout-space-unit)) / 6), 100%), 1fr));
   }
 
   lay-out[md*="grid(3a)"] {
     --layout-gtc: 1fr 1fr;
+    --_pn: 3;
   }
 
   lay-out[md*="grid(3a)"] > *:nth-child(3n+3) {
     --layout-ga: auto / span 2;
+  }
+
+  lay-out[md*="story("] {
+    --_pn: 4;
+    --layout-gtc: var(--layout-story-cols, 1fr 1fr);
+    align-items: start;
+  }
+
+  lay-out[md*="story("] > *:first-child {
+    --layout-ga: 1 / var(--layout-story-stage, 1) / span calc(sibling-count() - 1) / span 1;
+    align-self: start;
+    block-size: var(--layout-story-height, 100dvh);
+    display: grid;
+    inset-block-start: var(--layout-story-top, 0px);
+    position: sticky;
+  }
+
+  lay-out[md*="story("] > *:first-child > * {
+    grid-area: 1 / 1;
+    min-block-size: 0;
+  }
+
+  lay-out[md*="story("] > *:not(:first-child) {
+    --layout-ga: auto / calc(3 - var(--layout-story-stage, 1));
+    align-content: center;
+    min-block-size: var(--layout-story-step, 100dvh);
+  }
+
+  lay-out[md*="story(fade)"] {
+    --_pn: 4;
+    --_sta: story-fade;
+  }
+
+  lay-out[md*="story(wipe)"] {
+    --_pn: 4;
+    --_sta: story-wipe;
+  }
+
+  lay-out[md*="story(zoom)"] {
+    --_pn: 4;
+    --_sta: story-zoom;
   }
 
   lay-out[md~="subgrid"] {
@@ -1878,6 +2034,7 @@
   lay-out[lg*="asym(t-b)"],
   lay-out[lg*="asym(b-t)"] {
     --layout-gtc: repeat(8, 1fr);
+    --_pn: 2;
   }
 
   lay-out[lg*="asym(l-r)"] > *:nth-child(1) {
@@ -1933,6 +2090,7 @@
   lay-out[lg*="asym(tl-br)"],
   lay-out[lg*="asym(bl-tr)"] {
     --layout-gtc: repeat(7, 1fr);
+    --_pn: 3;
   }
 
   lay-out[lg*="asym(tl-br)"] > *:nth-child(1) {
@@ -1959,6 +2117,7 @@
   lay-out[lg*="bento(4a)"] {
     --layout-gtc: 1fr 1fr;
     --layout-gtr: repeat(5, 1fr);
+    --_pn: 4;
   }
 
   lay-out[lg*="bento(4a)"] > *:nth-child(4n+1),
@@ -1999,6 +2158,7 @@
   lay-out[lg*="bento(6b)"] {
     --layout-gtc: repeat(10, 1fr);
     --layout-gtr: repeat(5, 1fr);
+    --_pn: 6;
   }
 
   lay-out[lg*="bento(6a)"] > *:nth-child(6n+1),
@@ -2048,6 +2208,7 @@
   lay-out[lg*="bento(7a)"] {
     --layout-gtc: repeat(3, 1fr);
     --layout-gtr: repeat(5, 1fr);
+    --_pn: 7;
   }
 
   lay-out[lg*="bento(7a)"] > *:nth-child(7n+1),
@@ -2068,6 +2229,7 @@
   lay-out[lg*="bento(7b)"] {
     --layout-gtc: repeat(10, 1fr);
     --layout-gtr: repeat(6, 1fr);
+    --_pn: 7;
   }
 
   lay-out[lg*="bento(7b)"] > *:nth-child(7n+4),
@@ -2088,6 +2250,7 @@
   lay-out[lg*="bento(7c)"] {
     --layout-gtc: repeat(8, 1fr);
     --layout-gtr: repeat(5, 1fr);
+    --_pn: 7;
   }
 
   lay-out[lg*="bento(7c)"] > *:nth-child(7n+1) {
@@ -2121,6 +2284,7 @@
   lay-out[lg*="bento(8a)"] {
     --layout-gtc: repeat(3, 1fr);
     --layout-gtr: repeat(6, 1fr);
+    --_pn: 8;
   }
 
   lay-out[lg*="bento(8a)"] > *:nth-child(8n+1) {
@@ -2130,6 +2294,7 @@
   lay-out[lg*="bento(8b)"] {
     --layout-gtc: repeat(10, 1fr);
     --layout-gtr: repeat(4, 1fr);
+    --_pn: 8;
   }
 
   lay-out[lg*="bento(8b)"] > *:nth-child(8n+2) {
@@ -2149,15 +2314,18 @@
 
   lay-out[lg*="bento(9a)"] {
     --layout-gtc: repeat(4, 1fr);
+    --_pn: 9;
   }
 
   lay-out[lg*="bento(9b)"] {
     --layout-gtc: repeat(10, 1fr);
+    --_pn: 9;
   }
 
   lay-out[lg*="circle("] {
     --layout-gtc: minmax(0, 1fr);
     --layout-gtr: auto;
+    --_pn: 7;
     container-type: inline-size;
   }
 
@@ -2183,6 +2351,10 @@
     position: relative;
   }
 
+  lay-out[lg*="circle(hub)"] {
+    --_pn: 7;
+  }
+
   lay-out[lg*="circle(hub)"] > * {
     --_cn: max(1, sibling-count() - 1);
     --_cp: calc(sibling-index() - 2);
@@ -2195,6 +2367,7 @@
   }
 
   lay-out[lg*="circle(hub-burst)"] {
+    --_pn: 7;
     --_cba: var(--layout-circle-burst, circle-burst);
     view-timeline: --circle-run;
   }
@@ -2226,38 +2399,43 @@
   lay-out[lg*="columns(1)"] {
     --layout-gtc: minmax(0, 1fr);
     --_ci: 1;
+    --_pn: 1;
   }
 
   lay-out[lg*="columns(2)"] {
     --layout-gtc: minmax(0, 1fr) minmax(0, 1fr);
     --_ci: 2;
+    --_pn: 2;
   }
 
   lay-out[lg*="columns(3)"] {
     --layout-gtc: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
     --_ci: 3;
+    --_pn: 3;
   }
 
   lay-out[lg*="columns(4)"] {
     --layout-gtc: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
     --_ci: 4;
+    --_pn: 4;
   }
 
   lay-out[lg*="columns(5)"] {
     --layout-gtc: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
     --_ci: 5;
+    --_pn: 5;
   }
 
   lay-out[lg*="columns(6)"] {
     --layout-gtc: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
     --_ci: 6;
+    --_pn: 6;
   }
 
   lay-out[lg*="grid(3a)"],
-  lay-out[lg*="grid(3b)"],
-  lay-out[lg*="grid(5a)"],
-  lay-out[lg*="grid(5b)"] {
+  lay-out[lg*="grid(3b)"] {
     --layout-gtc: 1fr 1fr;
+    --_pn: 3;
   }
 
   lay-out[lg*="grid(3a)"] > *:nth-child(3n+3),
@@ -2271,26 +2449,42 @@
     --layout-ga: auto / span 2;
   }
 
-  lay-out[lg*="grid(3c)"],
-  lay-out[lg*="grid(4a)"],
-  lay-out[lg*="grid(5c)"],
-  lay-out[lg*="ratio(66:33)"] {
+  lay-out[lg*="grid(3c)"] {
     --layout-gtc: 2fr 1fr;
+    --_pn: 3;
   }
 
-  lay-out[lg*="grid(3d)"],
-  lay-out[lg*="grid(4b)"],
-  lay-out[lg*="grid(5d)"],
-  lay-out[lg*="ratio(33:66)"] {
+  lay-out[lg*="grid(3d)"] {
     --layout-gtc: 1fr 2fr;
+    --_pn: 3;
+  }
+
+  lay-out[lg*="grid(4a)"] {
+    --layout-gtc: 2fr 1fr;
+    --_pn: 4;
+  }
+
+  lay-out[lg*="grid(4b)"] {
+    --layout-gtc: 1fr 2fr;
+    --_pn: 4;
   }
 
   lay-out[lg*="grid(4c)"],
   lay-out[lg*="grid(4d)"],
-  lay-out[lg*="grid(4e)"],
-  lay-out[lg*="grid(5e)"],
-  lay-out[lg*="grid(5f)"] {
+  lay-out[lg*="grid(4e)"] {
     --layout-gtc: 1fr 1fr 1fr;
+    --_pn: 4;
+  }
+
+  lay-out[lg*="grid(5a)"],
+  lay-out[lg*="grid(5b)"] {
+    --layout-gtc: 1fr 1fr;
+    --_pn: 5;
+  }
+
+  lay-out[lg*="grid(5c)"] {
+    --layout-gtc: 2fr 1fr;
+    --_pn: 5;
   }
 
   lay-out[lg*="grid(5c)"] > *:nth-child(5n+1),
@@ -2298,72 +2492,108 @@
     --layout-ga: span 4 / auto;
   }
 
+  lay-out[lg*="grid(5d)"] {
+    --layout-gtc: 1fr 2fr;
+    --_pn: 5;
+  }
+
+  lay-out[lg*="grid(5e)"],
+  lay-out[lg*="grid(5f)"] {
+    --layout-gtc: 1fr 1fr 1fr;
+    --_pn: 5;
+  }
+
   lay-out[lg*="grid(5g)"],
   lay-out[lg*="grid(5h)"] {
     --layout-gtc: 1fr 1fr 1fr 1fr;
+    --_pn: 5;
   }
 
   lay-out[lg*="grid(6a)"],
   lay-out[lg*="grid(6b)"] {
     --layout-gtc: 1fr 1fr 1fr 1fr;
     --layout-gtr: 1fr 1fr 1fr;
+    --_pn: 6;
   }
 
   lay-out[lg*="lanes(auto)"] {
     --layout-gtc: repeat(auto-fill, minmax(min(var(--layout-lanes-min, 10rem), 100%), var(--layout-lanes-max, 1fr)));
+    --_pn: 15;
   }
 
   lay-out[lg*="lanes(2)"] {
+    --_pn: 2;
     --_ci: 2;
     --layout-gtc: repeat(auto-fill, minmax(min(calc((100% - 1 * var(--layout-colmg) * var(--layout-space-unit)) / 2), 100%), 1fr));
   }
 
   lay-out[lg*="lanes(3)"] {
+    --_pn: 3;
     --_ci: 3;
     --layout-gtc: repeat(auto-fill, minmax(min(calc((100% - 2 * var(--layout-colmg) * var(--layout-space-unit)) / 3), 100%), 1fr));
   }
 
   lay-out[lg*="lanes(4)"] {
+    --_pn: 4;
     --_ci: 4;
     --layout-gtc: repeat(auto-fill, minmax(min(calc((100% - 3 * var(--layout-colmg) * var(--layout-space-unit)) / 4), 100%), 1fr));
   }
 
   lay-out[lg*="lanes(5)"] {
+    --_pn: 5;
     --_ci: 5;
     --layout-gtc: repeat(auto-fill, minmax(min(calc((100% - 4 * var(--layout-colmg) * var(--layout-space-unit)) / 5), 100%), 1fr));
   }
 
   lay-out[lg*="lanes(6)"] {
+    --_pn: 6;
     --_ci: 6;
     --layout-gtc: repeat(auto-fill, minmax(min(calc((100% - 5 * var(--layout-colmg) * var(--layout-space-unit)) / 6), 100%), 1fr));
   }
 
   lay-out[lg*="ratio(25:75)"] {
     --layout-gtc: 1fr 3fr;
+    --_pn: 2;
+  }
+
+  lay-out[lg*="ratio(33:66)"] {
+    --layout-gtc: 1fr 2fr;
+    --_pn: 2;
   }
 
   lay-out[lg*="ratio(40:60)"] {
     --layout-gtc: 2fr 3fr;
+    --_pn: 2;
   }
 
   lay-out[lg*="ratio(60:40)"] {
     --layout-gtc: 3fr 2fr;
+    --_pn: 2;
+  }
+
+  lay-out[lg*="ratio(66:33)"] {
+    --layout-gtc: 2fr 1fr;
+    --_pn: 2;
   }
 
   lay-out[lg*="ratio(75:25)"] {
     --layout-gtc: 3fr 1fr;
+    --_pn: 2;
   }
 
   lay-out[lg*="ratio(25:25:50)"] {
     --layout-gtc: 1fr 1fr 2fr;
+    --_pn: 3;
   }
 
   lay-out[lg*="ratio(25:50:25)"] {
     --layout-gtc: 1fr 2fr 1fr;
+    --_pn: 3;
   }
 
   lay-out[lg*="ratio(50:25:25)"] {
     --layout-gtc: 2fr 1fr 1fr;
+    --_pn: 3;
   }
 
   :is(lay-out, lay-out-group) {
@@ -2902,6 +3132,7 @@
   lay-out[xl*="bento(6a)"] {
     --layout-gtc: repeat(10, 1fr);
     --layout-gtr: repeat(5, 1fr);
+    --_pn: 6;
   }
 
   lay-out[xl*="bento(6a)"] > *:nth-child(6n+1),
@@ -2932,6 +3163,7 @@
   lay-out[xl*="mosaic(scatter)"] {
     --layout-gtc: repeat(12, 1fr);
     --layout-gtr: repeat(12, 1fr);
+    --_pn: 8;
   }
 
   lay-out[xl*="mosaic(scatter)"] > *:nth-child(8n+1) {
@@ -2968,6 +3200,7 @@
 
   lay-out[xl*="mosaic(hex)"] {
     --layout-gtc: repeat(12, 1fr);
+    --_pn: 8;
   }
 
   lay-out[xl*="mosaic(hex)"] > *:nth-child(8n+1) {
@@ -3010,6 +3243,7 @@
   lay-out[xl*="mosaic(pinwheel)"] {
     --layout-gtc: repeat(10, 1fr);
     --layout-gtr: repeat(10, 1fr);
+    --_pn: 9;
   }
 
   lay-out[xl*="mosaic(pinwheel)"] > *:nth-child(9n+1) {
@@ -3052,6 +3286,7 @@
   lay-out[xl*="mosaic(cornerstone)"] {
     --layout-gtc: repeat(5, 1fr);
     --layout-gtr: repeat(5, 1fr);
+    --_pn: 5;
   }
 
   lay-out[xl*="mosaic(cornerstone)"] > *:nth-child(5n+1) {
@@ -3153,6 +3388,7 @@
   lay-out[xxl*="bento(6a)"] {
     --layout-gtc: repeat(10, 1fr);
     --layout-gtr: repeat(5, 1fr);
+    --_pn: 6;
   }
 
   lay-out[xxl*="bento(6a)"] > *:nth-child(6n+1),

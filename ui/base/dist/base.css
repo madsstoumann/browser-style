@@ -2717,10 +2717,10 @@
       translate: 0;
       transform-origin: var(--_stg-origin, 50% 50%);
       transition:
-        opacity var(--stagger-duration, 0.75s) var(--stagger-easing, cubic-bezier(0.16, 1, 0.3, 1)),
-        translate var(--stagger-duration, 0.75s) var(--stagger-easing, cubic-bezier(0.16, 1, 0.3, 1)),
-        scale var(--stagger-duration, 0.75s) var(--stagger-easing, cubic-bezier(0.16, 1, 0.3, 1)),
-        filter var(--stagger-duration, 0.75s) var(--stagger-easing, cubic-bezier(0.16, 1, 0.3, 1));
+        opacity var(--stagger-duration) var(--stagger-easing),
+        translate var(--stagger-duration) var(--stagger-easing),
+        scale var(--stagger-duration) var(--stagger-easing),
+        filter var(--stagger-duration) var(--stagger-easing);
       transition-delay: calc(var(--stagger-begin, 0s) + (var(--_stg-base-i) + var(--_stg-i) - 1) * var(--_stg-step, var(--stagger-step, 0.07s)));
     }
     @starting-style {
@@ -2750,10 +2750,10 @@
     ui-media:where([media*=stagger]) ui-content > * {
       transform-origin: var(--_stg-origin, 50% 50%);
       transition:
-        opacity var(--stagger-duration, 0.75s) var(--stagger-easing, cubic-bezier(0.16, 1, 0.3, 1)),
-        translate var(--stagger-duration, 0.75s) var(--stagger-easing, cubic-bezier(0.16, 1, 0.3, 1)),
-        scale var(--stagger-duration, 0.75s) var(--stagger-easing, cubic-bezier(0.16, 1, 0.3, 1)),
-        filter var(--stagger-duration, 0.75s) var(--stagger-easing, cubic-bezier(0.16, 1, 0.3, 1));
+        opacity var(--stagger-duration) var(--stagger-easing),
+        translate var(--stagger-duration) var(--stagger-easing),
+        scale var(--stagger-duration) var(--stagger-easing),
+        filter var(--stagger-duration) var(--stagger-easing);
       transition-delay: calc(var(--stagger-begin, 0s) + (var(--_stg-base-i) + var(--_stg-i) - 1) * var(--_stg-step, var(--stagger-step, 0.07s)));
     }
     @container not scroll-state(snapped: inline) {
@@ -2789,49 +2789,49 @@
     @supports (animation-timeline: view()) {
       lay-out[overflow][stagger]:not([animate-self]):not(:where(details *, ui-media *)) {
         transform-origin: var(--_stg-origin, 50% 50%);
-        animation: ui-stagger-in both var(--stagger-easing, cubic-bezier(0.16, 1, 0.3, 1));
+        animation: ui-stagger-in both var(--stagger-easing);
         animation-timeline: view();
         animation-range: entry 0% cover 30%;
       }
       lay-out[overflow][stagger]:not(:where(details *, ui-media *)) > *:not(lay-out, ui-carousel-controls) {
         transform-origin: var(--_stg-origin, 50% 50%);
-        animation: ui-stagger-in both var(--stagger-easing, cubic-bezier(0.16, 1, 0.3, 1));
+        animation: ui-stagger-in both var(--stagger-easing);
         animation-timeline: view(inline);
         animation-range: entry 5% cover 40%;
       }
       lay-out[stagger]:not([overflow]):not(:where(details *, ui-media *)) > *:not(lay-out, ui-carousel-controls) {
-        --_stg-n: min(var(--_stg-i) - 1, 2);
-        --_stg-o: min(var(--_stg-n) * 20%, var(--_stg-n) * var(--stagger-distance, 5rem));
+        --_stg-n: mod(var(--_stg-i) - 1, var(--layout-stagger, var(--_pn, 3)));
+        --_stg-o: calc(min(var(--_stg-n), 2) * min(20%, var(--stagger-distance, 5rem)));
         transform-origin: var(--_stg-origin, 50% 50%);
-        animation: ui-stagger-in both var(--stagger-easing, cubic-bezier(0.16, 1, 0.3, 1));
+        animation: ui-stagger-in both var(--stagger-easing);
         animation-timeline: view();
         animation-range: entry var(--_stg-o) entry calc(75% + var(--_stg-o));
       }
       @supports (timeline-trigger-name: --t) {
         lay-out[overflow][stagger~=trigger]:not([animate-self]):not(:where(details *, ui-media *)) {
-          timeline-trigger: --stg-self view() entry 25% exit 0%;
+          timeline-trigger: --stg-self view() var(--animate-trigger-start, entry 25%) exit 0%;
           trigger-scope: --stg-self;
           animation-timeline: auto;
           animation-range: normal;
-          animation-duration: var(--stagger-duration, 0.75s);
+          animation-duration: var(--stagger-duration);
           animation-trigger: --stg-self play-forwards;
           animation-delay: 0s;
         }
         lay-out[overflow][stagger~=trigger]:not(:where(details *, ui-media *)) > *:not(lay-out, ui-carousel-controls) {
-          timeline-trigger: --stg-card view(inline) entry 25% exit 0%;
+          timeline-trigger: --stg-card view(inline) var(--animate-trigger-start, entry 25%) exit 0%;
           trigger-scope: --stg-card;
           animation-timeline: auto;
           animation-range: normal;
-          animation-duration: var(--stagger-duration, 0.75s);
+          animation-duration: var(--stagger-duration);
           animation-trigger: --stg-card play-forwards;
-          animation-delay: calc((var(--_stg-i) - 1) * var(--animate-stagger, 10) * var(--animate-delay, 0.005s));
+          animation-delay: calc(mod(var(--_stg-i) - 1, var(--layout-stagger, var(--_pn, 3))) * var(--animate-stagger, 10) * var(--animate-delay, 0.005s));
         }
         lay-out[stagger~=trigger]:not([overflow]):not(:where(details *, ui-media *)) > *:not(lay-out, ui-carousel-controls) {
-          timeline-trigger: --stg-item view() entry 25% exit 0%;
+          timeline-trigger: --stg-item view() var(--animate-trigger-start, entry 25%) exit 0%;
           trigger-scope: --stg-item;
           animation-timeline: auto;
           animation-range: normal;
-          animation-duration: var(--stagger-duration, 0.75s);
+          animation-duration: var(--stagger-duration);
           animation-trigger: --stg-item play-forwards;
           animation-delay: calc(var(--_stg-n) * var(--animate-stagger, 10) * var(--animate-delay, 0.005s));
         }
@@ -3430,7 +3430,7 @@
     --animre: exit 100%;
   }
   @media (prefers-reduced-motion: no-preference) {
-    @supports (view-transition-name: none) {
+    @supports (animation-timeline: view()) {
       :where([class*=an-]) {
         animation: var(--animn) var(--animtm, linear) var(--animfm, forwards);
         animation-timeline: var(--animtl, view());
@@ -3441,6 +3441,7 @@
 }
 
 /* animate.css */
+@property --_anim-n { syntax: "<integer>"; inherits: true; initial-value: 0; }
 @layer bs-core {
   [animate-self],
   [animate] {
@@ -4065,7 +4066,7 @@
   :where([animate~=exit], [animate~=exit-fast], [animate~=exit-slow]) > * {
     --_anim-exit: var(--_animn);
   }
-  @supports (view-transition-name: none) {
+  @supports (animation-timeline: view()) {
     :where([animate-self]) {
       animation-name: var(--_animn), var(--_anim-exit, none);
       animation-direction: normal, reverse;
@@ -4081,7 +4082,6 @@
       --_animn: initial;
     }
     [animate] > * {
-      --_anim-n: 0;
       --_anim-o: calc(var(--_anim-n) * var(--animate-step));
       animation-name: var(--_animn), var(--_anim-exit, none);
       animation-direction: normal, reverse;
@@ -4097,11 +4097,8 @@
     [animate~=reverse] > * {
       animation-fill-mode: both, forwards;
     }
-    [animate] > :nth-child(2) {
-      --_anim-n: 1;
-    }
-    [animate] > :nth-child(n+3) {
-      --_anim-n: 2;
+    [animate] > * {
+      --_anim-n: mod(sibling-index() - 1, var(--layout-stagger, var(--_pn, 3)));
     }
     [animate]:where([overflow]) {
       view-timeline: --animate-tl;
@@ -4142,19 +4139,19 @@
     }
   }
   @supports (timeline-trigger-name: --t) {
-    :is([animate~=trigger], [animate~=trigger-exit], [animate~=trigger-both], [animate~=trigger-down], [animate~=trigger-up]) > * {
+    :is([animate~=trigger], [animate~=trigger-exit], [animate~=trigger-both], [animate~=trigger-down], [animate~=trigger-up], [animate~=trigger-replay]) > * {
       timeline-trigger: --animate-trigger view() var(--animate-trigger-start, entry 25%) exit 0%;
       trigger-scope: --animate-trigger;
     }
-    :is([animate~=trigger], [animate~=trigger-exit], [animate~=trigger-both], [animate~=trigger-down], [animate~=trigger-up])[overflow] {
+    :is([animate~=trigger], [animate~=trigger-exit], [animate~=trigger-both], [animate~=trigger-down], [animate~=trigger-up], [animate~=trigger-replay])[overflow] {
       timeline-trigger: --animate-trigger view() var(--animate-trigger-start, entry 25%) exit 0%;
       trigger-scope: --animate-trigger;
     }
-    :is([animate~=trigger], [animate~=trigger-exit], [animate~=trigger-both], [animate~=trigger-down], [animate~=trigger-up])[overflow] > * {
+    :is([animate~=trigger], [animate~=trigger-exit], [animate~=trigger-both], [animate~=trigger-down], [animate~=trigger-up], [animate~=trigger-replay])[overflow] > * {
       timeline-trigger: none;
       trigger-scope: none;
     }
-    :is([animate~=trigger], [animate~=trigger-exit], [animate~=trigger-both], [animate~=trigger-down], [animate~=trigger-up]) > * {
+    :is([animate~=trigger], [animate~=trigger-exit], [animate~=trigger-both], [animate~=trigger-down], [animate~=trigger-up], [animate~=trigger-replay]) > * {
       animation-timeline: auto;
       animation-duration: var(--animate-dur);
       animation-range: normal;
@@ -4162,6 +4159,9 @@
     }
     [animate~=trigger] > * {
       animation-trigger: --animate-trigger play-forwards;
+    }
+    [animate~=trigger-replay] > * {
+      animation-trigger: --animate-trigger play-forwards reset;
     }
     [animate~=trigger-exit] > * {
       animation-direction: reverse;
@@ -4177,8 +4177,8 @@
     :is([animate~=trigger-up] > *, [animate~=trigger-up][overflow]) {
       timeline-trigger-active-range: entry -1000000px exit 100%;
     }
-    :is([animate-self~=trigger], [animate-self~=trigger-exit], [animate-self~=trigger-both], [animate-self~=trigger-down], [animate-self~=trigger-up]) {
-      timeline-trigger: --animate-self-trigger view() entry 25% exit 0%;
+    :is([animate-self~=trigger], [animate-self~=trigger-exit], [animate-self~=trigger-both], [animate-self~=trigger-down], [animate-self~=trigger-up], [animate-self~=trigger-replay]) {
+      timeline-trigger: --animate-self-trigger view() var(--animate-trigger-start, entry 25%) exit 0%;
       trigger-scope: --animate-self-trigger;
       animation-timeline: auto;
       animation-duration: var(--animate-dur);
@@ -4187,6 +4187,9 @@
     }
     [animate-self~=trigger] {
       animation-trigger: --animate-self-trigger play-forwards;
+    }
+    [animate-self~=trigger-replay] {
+      animation-trigger: --animate-self-trigger play-forwards reset;
     }
     [animate-self~=trigger-exit] {
       animation-direction: reverse;
@@ -4201,7 +4204,7 @@
     [animate-self~=trigger-up] {
       timeline-trigger-active-range: entry -1000000px exit 100%;
     }
-    :is([animate~=trigger], [animate~=trigger-exit], [animate~=trigger-both], [animate~=trigger-down], [animate~=trigger-up]):is([animate~=deep]) > * > * {
+    :is([animate~=trigger], [animate~=trigger-exit], [animate~=trigger-both], [animate~=trigger-down], [animate~=trigger-up], [animate~=trigger-replay]):is([animate~=deep]) > * > * {
       animation-name: var(--_animn);
       animation-timing-function: var(--animate-item-timing, var(--animtm, ease-out));
       animation-fill-mode: both;
@@ -4212,6 +4215,9 @@
     }
     [animate~=trigger][animate~=deep] > * > * {
       animation-trigger: --animate-trigger play-forwards;
+    }
+    [animate~=trigger-replay][animate~=deep] > * > * {
+      animation-trigger: --animate-trigger play-forwards reset;
     }
     [animate~=trigger-exit][animate~=deep] > * > * {
       animation-direction: reverse;

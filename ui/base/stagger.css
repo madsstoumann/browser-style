@@ -141,10 +141,10 @@
 			translate: 0;
 			transform-origin: var(--_stg-origin, 50% 50%);
 			transition:
-				opacity var(--stagger-duration, 0.75s) var(--stagger-easing, cubic-bezier(0.16, 1, 0.3, 1)),
-				translate var(--stagger-duration, 0.75s) var(--stagger-easing, cubic-bezier(0.16, 1, 0.3, 1)),
-				scale var(--stagger-duration, 0.75s) var(--stagger-easing, cubic-bezier(0.16, 1, 0.3, 1)),
-				filter var(--stagger-duration, 0.75s) var(--stagger-easing, cubic-bezier(0.16, 1, 0.3, 1));
+				opacity var(--stagger-duration) var(--stagger-easing),
+				translate var(--stagger-duration) var(--stagger-easing),
+				scale var(--stagger-duration) var(--stagger-easing),
+				filter var(--stagger-duration) var(--stagger-easing);
 			transition-delay: calc(var(--stagger-begin, 0s) + (var(--_stg-base-i) + var(--_stg-i) - 1) * var(--_stg-step, var(--stagger-step, 0.07s)));
 		}
 		/* standalone @starting-style — the form that re-fires on each re-open */
@@ -187,10 +187,10 @@
 		ui-media:where([media*="stagger"]) ui-content > * {
 			transform-origin: var(--_stg-origin, 50% 50%);
 			transition:
-				opacity var(--stagger-duration, 0.75s) var(--stagger-easing, cubic-bezier(0.16, 1, 0.3, 1)),
-				translate var(--stagger-duration, 0.75s) var(--stagger-easing, cubic-bezier(0.16, 1, 0.3, 1)),
-				scale var(--stagger-duration, 0.75s) var(--stagger-easing, cubic-bezier(0.16, 1, 0.3, 1)),
-				filter var(--stagger-duration, 0.75s) var(--stagger-easing, cubic-bezier(0.16, 1, 0.3, 1));
+				opacity var(--stagger-duration) var(--stagger-easing),
+				translate var(--stagger-duration) var(--stagger-easing),
+				scale var(--stagger-duration) var(--stagger-easing),
+				filter var(--stagger-duration) var(--stagger-easing);
 			transition-delay: calc(var(--stagger-begin, 0s) + (var(--_stg-base-i) + var(--_stg-i) - 1) * var(--_stg-step, var(--stagger-step, 0.07s)));
 		}
 		/* from-state — held until the slide snaps into the inline viewport */
@@ -260,23 +260,23 @@
 			     inline viewport — so later pages cascade in as you swipe. */
 			lay-out[overflow][stagger]:not([animate-self]):not(:where(details *, ui-media *)) {
 				transform-origin: var(--_stg-origin, 50% 50%);
-				animation: ui-stagger-in both var(--stagger-easing, cubic-bezier(0.16, 1, 0.3, 1));
+				animation: ui-stagger-in both var(--stagger-easing);
 				animation-timeline: view();
 				animation-range: entry 0% cover 30%;
 			}
 			lay-out[overflow][stagger]:not(:where(details *, ui-media *)) > *:not(lay-out, ui-carousel-controls) {
 				transform-origin: var(--_stg-origin, 50% 50%);
-				animation: ui-stagger-in both var(--stagger-easing, cubic-bezier(0.16, 1, 0.3, 1));
+				animation: ui-stagger-in both var(--stagger-easing);
 				animation-timeline: view(inline);
 				animation-range: entry 5% cover 40%;
 			}
-			/* BLOCK axis — each card on its OWN view(), cascade capped at the 3rd card (docs: stagger.md § 3).
+			/* BLOCK axis — each card on its OWN view(), cascade restarts every pattern of --_pn cards (docs: stagger.md § 3).
 			   Excludes lay-out grids used as SLIDES inside a <ui-media> carousel (adapter 2). */
 			lay-out[stagger]:not([overflow]):not(:where(details *, ui-media *)) > *:not(lay-out, ui-carousel-controls) {
-				--_stg-n: min(var(--_stg-i) - 1, 2);
-				--_stg-o: min(var(--_stg-n) * 20%, var(--_stg-n) * var(--stagger-distance, 5rem));
+				--_stg-n: mod(var(--_stg-i) - 1, var(--layout-stagger, var(--_pn, 3)));
+				--_stg-o: calc(min(var(--_stg-n), 2) * min(20%, var(--stagger-distance, 5rem)));
 				transform-origin: var(--_stg-origin, 50% 50%);
-				animation: ui-stagger-in both var(--stagger-easing, cubic-bezier(0.16, 1, 0.3, 1));
+				animation: ui-stagger-in both var(--stagger-easing);
 				animation-timeline: view();
 				animation-range: entry var(--_stg-o) entry calc(75% + var(--_stg-o));
 			}
@@ -289,31 +289,31 @@
 				/* container: one-shot on vertical entry (skipped when [animate-self]
 				   owns the container entry) */
 				lay-out[overflow][stagger~="trigger"]:not([animate-self]):not(:where(details *, ui-media *)) {
-					timeline-trigger: --stg-self view() entry 25% exit 0%;
+					timeline-trigger: --stg-self view() var(--animate-trigger-start, entry 25%) exit 0%;
 					trigger-scope: --stg-self;
 					animation-timeline: auto;
 					animation-range: normal;
-					animation-duration: var(--stagger-duration, 0.75s);
+					animation-duration: var(--stagger-duration);
 					animation-trigger: --stg-self play-forwards;
 					animation-delay: 0s;
 				}
 				/* cards: one-shot on horizontal entry */
 				lay-out[overflow][stagger~="trigger"]:not(:where(details *, ui-media *)) > *:not(lay-out, ui-carousel-controls) {
-					timeline-trigger: --stg-card view(inline) entry 25% exit 0%;
+					timeline-trigger: --stg-card view(inline) var(--animate-trigger-start, entry 25%) exit 0%;
 					trigger-scope: --stg-card;
 					animation-timeline: auto;
 					animation-range: normal;
-					animation-duration: var(--stagger-duration, 0.75s);
+					animation-duration: var(--stagger-duration);
 					animation-trigger: --stg-card play-forwards;
-					animation-delay: calc((var(--_stg-i) - 1) * var(--animate-stagger, 10) * var(--animate-delay, 0.005s));
+					animation-delay: calc(mod(var(--_stg-i) - 1, var(--layout-stagger, var(--_pn, 3))) * var(--animate-stagger, 10) * var(--animate-delay, 0.005s));
 				}
 				/* grid cards: one-shot on each card's own vertical entry */
 				lay-out[stagger~="trigger"]:not([overflow]):not(:where(details *, ui-media *)) > *:not(lay-out, ui-carousel-controls) {
-					timeline-trigger: --stg-item view() entry 25% exit 0%;
+					timeline-trigger: --stg-item view() var(--animate-trigger-start, entry 25%) exit 0%;
 					trigger-scope: --stg-item;
 					animation-timeline: auto;
 					animation-range: normal;
-					animation-duration: var(--stagger-duration, 0.75s);
+					animation-duration: var(--stagger-duration);
 					animation-trigger: --stg-item play-forwards;
 					animation-delay: calc(var(--_stg-n) * var(--animate-stagger, 10) * var(--animate-delay, 0.005s));
 				}

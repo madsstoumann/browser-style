@@ -13,7 +13,7 @@
 
 		/* animate-self="reveal(…)": the last child clips away instead of the container. Engine: @browser.style/base */
 		@media (prefers-reduced-motion: no-preference) {
-		@supports (view-transition-name: none) {
+		@supports (animation-timeline: view()) {
 			& > :last-child {
 				animation-name: var(--_sra, none), var(--_srx, none);
 				animation-direction: reverse, normal;
@@ -94,6 +94,70 @@
 		}
 	}
 
+	/* story(fade|wipe|zoom): a sticky stage of layers beside scrolling steps; step n (child n+1) shows layer n. Docs: docs/04-layouts.md § Story */
+	:where([xs*="story("], [sm*="story("], [md*="story("], [lg*="story("], [xl*="story("], [xxl*="story("]) {
+		--_sta: none;
+		timeline-scope: --story-v2, --story-v3, --story-v4, --story-v5, --story-v6, --story-v7, --story-v8;
+		trigger-scope: --story-2, --story-3, --story-4, --story-5, --story-6, --story-7, --story-8;
+		& > :first-child > :not(:first-child) {
+			animation: var(--_sta) linear both;
+			animation-range: cover 0% cover var(--layout-story-blend, 15%);
+		}
+		& > :nth-child(3) { view-timeline: --story-v2 block 50%; timeline-trigger: --story-2 view(block 50%) cover 0% exit 1000000px; }
+		& > :nth-child(4) { view-timeline: --story-v3 block 50%; timeline-trigger: --story-3 view(block 50%) cover 0% exit 1000000px; }
+		& > :nth-child(5) { view-timeline: --story-v4 block 50%; timeline-trigger: --story-4 view(block 50%) cover 0% exit 1000000px; }
+		& > :nth-child(6) { view-timeline: --story-v5 block 50%; timeline-trigger: --story-5 view(block 50%) cover 0% exit 1000000px; }
+		& > :nth-child(7) { view-timeline: --story-v6 block 50%; timeline-trigger: --story-6 view(block 50%) cover 0% exit 1000000px; }
+		& > :nth-child(8) { view-timeline: --story-v7 block 50%; timeline-trigger: --story-7 view(block 50%) cover 0% exit 1000000px; }
+		& > :nth-child(9) { view-timeline: --story-v8 block 50%; timeline-trigger: --story-8 view(block 50%) cover 0% exit 1000000px; }
+		& > :first-child > :nth-child(2) { animation-trigger: --story-2 play-forwards play-backwards; }
+		& > :first-child > :nth-child(3) { animation-trigger: --story-3 play-forwards play-backwards; }
+		& > :first-child > :nth-child(4) { animation-trigger: --story-4 play-forwards play-backwards; }
+		& > :first-child > :nth-child(5) { animation-trigger: --story-5 play-forwards play-backwards; }
+		& > :first-child > :nth-child(6) { animation-trigger: --story-6 play-forwards play-backwards; }
+		& > :first-child > :nth-child(7) { animation-trigger: --story-7 play-forwards play-backwards; }
+		& > :first-child > :nth-child(8) { animation-trigger: --story-8 play-forwards play-backwards; }
+		@supports (timeline-trigger-name: --t) {
+			& > :first-child > :not(:first-child) {
+				animation-duration: var(--layout-story-dur, 0.6s);
+				animation-range: normal;
+				animation-timing-function: var(--animtm, ease-out);
+			}
+		}
+		@supports not (timeline-trigger-name: --t) {
+			& > :first-child > :nth-child(2) { animation-timeline: --story-v2; }
+			& > :first-child > :nth-child(3) { animation-timeline: --story-v3; }
+			& > :first-child > :nth-child(4) { animation-timeline: --story-v4; }
+			& > :first-child > :nth-child(5) { animation-timeline: --story-v5; }
+			& > :first-child > :nth-child(6) { animation-timeline: --story-v6; }
+			& > :first-child > :nth-child(7) { animation-timeline: --story-v7; }
+			& > :first-child > :nth-child(8) { animation-timeline: --story-v8; }
+		}
+		@media (prefers-reduced-motion: reduce) {
+			& > :first-child > :not(:first-child) { animation-duration: 1ms; animation-timing-function: steps(1, jump-start); }
+		}
+	}
+
+	/* morph: items glide to their new cell when the layout changes (anchored content in fixed-height cells). Docs: docs/08-animations.md § Morph */
+	lay-out[morph] {
+		grid-auto-rows: var(--layout-morph-row, 12rem);
+		position: relative;
+		& > * {
+			anchor-name: --layout-morph;
+			anchor-scope: --layout-morph;
+			min-block-size: var(--layout-morph-row, 12rem);
+			position: static;
+		}
+		& > * > * {
+			inset: anchor(inside);
+			position: absolute;
+			position-anchor: --layout-morph;
+			@media (prefers-reduced-motion: no-preference) {
+				transition: inset var(--layout-morph-dur, 0.4s) var(--layout-morph-easing, cubic-bezier(0.2, 0.8, 0.2, 1));
+			}
+		}
+	}
+
 	/* conveyor: the band sticks to the top while its items run, one --layout-conveyor-step each; flow scrolls it (cover 25%–75%). Docs: docs/04-layouts.md § Conveyor */
 	:where([xs*="conveyor("], [sm*="conveyor("], [md*="conveyor("], [lg*="conveyor("], [xl*="conveyor("], [xxl*="conveyor("]) { --_cva: none; --_cvq: none; --_cvz: none; }
 	:where([xs*="conveyor("], [sm*="conveyor("], [md*="conveyor("], [lg*="conveyor("], [xl*="conveyor("], [xxl*="conveyor("])::before {
@@ -145,6 +209,9 @@
 		}
 	}
 
+	@keyframes story-fade { from { opacity: 0; } }
+	@keyframes story-wipe { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+	@keyframes story-zoom { from { opacity: 0; scale: 1.15; } }
 	@keyframes stack-seq { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
 	@keyframes stack-recede {
 		to {

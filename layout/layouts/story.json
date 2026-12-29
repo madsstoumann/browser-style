@@ -1,0 +1,235 @@
+{
+  "name": "Story Layouts",
+  "prefix": "story",
+  "desc": "A sticky stage beside text steps that scroll past. The first child is the stage and holds the layers; every other child is a step. When step <em>n</em> reaches the middle of the screen, layer <em>n</em> comes in over the one before it: <strong>fade</strong> cross-fades, <strong>wipe</strong> wipes up from the bottom and <strong>zoom</strong> fades in from a little larger.",
+  "layouts": [
+    {
+      "id": "*",
+      "description": "Any story() token sets up the stage and the steps; the name picks the effect",
+      "items": 4,
+      "srcset": "50%",
+      "rules": [
+        {
+          "selector": "&",
+          "properties": {
+            "--layout-gtc": "var(--layout-story-cols, 1fr 1fr)",
+            "align-items": "start"
+          }
+        },
+        {
+          "selector": "*:first-child",
+          "properties": {
+            "--layout-ga": "1 / var(--layout-story-stage, 1) / span calc(sibling-count() - 1) / span 1",
+            "align-self": "start",
+            "block-size": "var(--layout-story-height, 100dvh)",
+            "display": "grid",
+            "inset-block-start": "var(--layout-story-top, 0px)",
+            "position": "sticky"
+          }
+        },
+        {
+          "selector": "*:first-child > *",
+          "properties": {
+            "grid-area": "1 / 1",
+            "min-block-size": "0"
+          }
+        },
+        {
+          "selector": "*:not(:first-child)",
+          "properties": {
+            "--layout-ga": "auto / calc(3 - var(--layout-story-stage, 1))",
+            "align-content": "center",
+            "min-block-size": "var(--layout-story-step, 100dvh)"
+          }
+        }
+      ],
+      "icon": [
+        {
+          "w": 48,
+          "h": 100,
+          "x": 0,
+          "y": 0,
+          "label": false
+        },
+        {
+          "w": 48,
+          "h": 20,
+          "x": 52,
+          "y": 10,
+          "class": "light",
+          "label": false
+        },
+        {
+          "w": 48,
+          "h": 20,
+          "x": 52,
+          "y": 40,
+          "label": false
+        },
+        {
+          "w": 48,
+          "h": 20,
+          "x": 52,
+          "y": 70,
+          "class": "light",
+          "label": false
+        }
+      ]
+    },
+    {
+      "id": "fade",
+      "description": "A sticky stage of layers beside the steps; each step fades its layer in",
+      "items": 4,
+      "srcset": "50%",
+      "icon": [
+        {
+          "w": 48,
+          "h": 100,
+          "x": 0,
+          "y": 0,
+          "class": "mid",
+          "label": false
+        },
+        {
+          "w": 48,
+          "h": 20,
+          "x": 52,
+          "y": 10,
+          "class": "light",
+          "label": false
+        },
+        {
+          "w": 48,
+          "h": 20,
+          "x": 52,
+          "y": 40,
+          "label": false
+        },
+        {
+          "w": 48,
+          "h": 20,
+          "x": 52,
+          "y": 70,
+          "class": "light",
+          "label": false
+        }
+      ],
+      "rules": [
+        {
+          "selector": "&",
+          "properties": {
+            "--_sta": "story-fade"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wipe",
+      "description": "A sticky stage of layers beside the steps; each step wipes its layer up from the bottom",
+      "items": 4,
+      "srcset": "50%",
+      "icon": [
+        {
+          "w": 48,
+          "h": 100,
+          "x": 0,
+          "y": 0,
+          "label": false
+        },
+        {
+          "w": 48,
+          "h": 50,
+          "x": 0,
+          "y": 50,
+          "class": "mid",
+          "label": false
+        },
+        {
+          "w": 48,
+          "h": 20,
+          "x": 52,
+          "y": 10,
+          "class": "light",
+          "label": false
+        },
+        {
+          "w": 48,
+          "h": 20,
+          "x": 52,
+          "y": 40,
+          "label": false
+        },
+        {
+          "w": 48,
+          "h": 20,
+          "x": 52,
+          "y": 70,
+          "class": "light",
+          "label": false
+        }
+      ],
+      "rules": [
+        {
+          "selector": "&",
+          "properties": {
+            "--_sta": "story-wipe"
+          }
+        }
+      ]
+    },
+    {
+      "id": "zoom",
+      "description": "A sticky stage of layers beside the steps; each step zooms its layer in",
+      "items": 4,
+      "srcset": "50%",
+      "icon": [
+        {
+          "w": 48,
+          "h": 100,
+          "x": 0,
+          "y": 0,
+          "class": "mid",
+          "label": false
+        },
+        {
+          "w": 36,
+          "h": 76,
+          "x": 6,
+          "y": 12,
+          "label": false
+        },
+        {
+          "w": 48,
+          "h": 20,
+          "x": 52,
+          "y": 10,
+          "class": "light",
+          "label": false
+        },
+        {
+          "w": 48,
+          "h": 20,
+          "x": 52,
+          "y": 40,
+          "label": false
+        },
+        {
+          "w": 48,
+          "h": 20,
+          "x": 52,
+          "y": 70,
+          "class": "light",
+          "label": false
+        }
+      ],
+      "rules": [
+        {
+          "selector": "&",
+          "properties": {
+            "--_sta": "story-zoom"
+          }
+        }
+      ]
+    }
+  ]
+}

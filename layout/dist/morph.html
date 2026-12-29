@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<head>
+	<title>Morph</title>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<meta name="text-scale" content="scale">
+	<meta name="color-scheme" content="light dark">
+	<meta name="description" content="Morph — items glide to their new places when the layout changes">
+	<link rel="stylesheet" href="/ui/base/index.css">
+	<link rel="stylesheet" href="layout.min.css">
+	<link rel="stylesheet" href="/layout/demo.css">
+	<script type="module" src="../polyfills/attr-fallback.js"></script>
+	<style>
+		/* Demo-only paint: morph moves the tiles */
+		.tile { border-radius: 0.5rem; color: #FFF; display: grid; font-size: 2rem; font-weight: 700; overflow: clip; place-items: center; }
+		.tile > * { grid-area: 1 / 1; }
+		.tile img { block-size: 100%; inline-size: 100%; object-fit: cover; }
+		.tile span { text-shadow: 0 0 0.5rem #000; }
+		.demo-switch { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block: 1rem; }
+		body:has(#odd:checked) #filter > :nth-child(even) { display: none; }
+	</style>
+</head>
+<body>
+	<h1>Morph</h1>
+	<p>Add <strong>morph</strong> to a layout and its items glide to their new places when the
+	layout changes: at a breakpoint, when a script switches the layout token, or when a filter
+	hides items. Each item is a wrapper that holds its place in the grid, and its content is
+	anchored to it with anchor positioning, so the content follows with a transition. Rows are
+	<code>--layout-morph-row</code> (12rem) tall.</p>
+
+	<h2>Switch the layout</h2>
+	<section>
+		<small>The buttons set the <code>lg</code> attribute. Resizing the window across a breakpoint does the same.</small>
+		<p><code>&lt;lay-out morph md="columns(2)" lg="columns(3)"&gt;</code></p>
+		<div class="demo-switch">
+			<button type="button" value="columns(3)">columns(3)</button>
+			<button type="button" value="columns(4)">columns(4)</button>
+			<button type="button" value="grid(3a)">grid(3a)</button>
+			<button type="button" value="bento(6a)">bento(6a)</button>
+		</div>
+		<lay-out id="switch" morph md="columns(2)" lg="columns(3)" cg="md" rg="md">
+			<div><div class="tile"><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=640/assets/images/hubble.png" alt="" loading="lazy" decoding="async"><span>1</span></div></div>
+			<div><div class="tile"><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=640/assets/images/elephants.png" alt="" loading="lazy" decoding="async"><span>2</span></div></div>
+			<div><div class="tile"><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=640/assets/images/gastronomy.png" alt="" loading="lazy" decoding="async"><span>3</span></div></div>
+			<div><div class="tile"><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=640/assets/images/hammershus.png" alt="" loading="lazy" decoding="async"><span>4</span></div></div>
+			<div><div class="tile"><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=640/assets/images/destinations.png" alt="" loading="lazy" decoding="async"><span>5</span></div></div>
+			<div><div class="tile"><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=640/assets/images/mindfulness.png" alt="" loading="lazy" decoding="async"><span>6</span></div></div>
+			<div><div class="tile"><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=640/assets/images/nordic-table-series.png" alt="" loading="lazy" decoding="async"><span>7</span></div></div>
+			<div><div class="tile"><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=640/assets/images/quantum.png" alt="" loading="lazy" decoding="async"><span>8</span></div></div>
+			<div><div class="tile"><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=640/assets/images/summersalad.png" alt="" loading="lazy" decoding="async"><span>9</span></div></div>
+		</lay-out>
+	</section>
+
+	<h2>Filter</h2>
+	<section>
+		<small>Hiding items with CSS reflows the rest, and they glide to their new cells.</small>
+		<p><label><input type="checkbox" id="odd" switch> Odd numbers only</label></p>
+		<lay-out id="filter" morph md="columns(3)" lg="columns(4)" cg="md" rg="md">
+			<div><div class="tile"><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=640/assets/images/hubble.png" alt="" loading="lazy" decoding="async"><span>1</span></div></div>
+			<div><div class="tile"><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=640/assets/images/elephants.png" alt="" loading="lazy" decoding="async"><span>2</span></div></div>
+			<div><div class="tile"><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=640/assets/images/gastronomy.png" alt="" loading="lazy" decoding="async"><span>3</span></div></div>
+			<div><div class="tile"><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=640/assets/images/hammershus.png" alt="" loading="lazy" decoding="async"><span>4</span></div></div>
+			<div><div class="tile"><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=640/assets/images/destinations.png" alt="" loading="lazy" decoding="async"><span>5</span></div></div>
+			<div><div class="tile"><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=640/assets/images/mindfulness.png" alt="" loading="lazy" decoding="async"><span>6</span></div></div>
+			<div><div class="tile"><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=640/assets/images/nordic-table-series.png" alt="" loading="lazy" decoding="async"><span>7</span></div></div>
+			<div><div class="tile"><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=640/assets/images/quantum.png" alt="" loading="lazy" decoding="async"><span>8</span></div></div>
+			<div><div class="tile"><img src="https://v4.browser.style/cdn-cgi/image/format=auto,quality=80,width=640/assets/images/summersalad.png" alt="" loading="lazy" decoding="async"><span>9</span></div></div>
+		</lay-out>
+	</section>
+	<div class="demo-runway"></div>
+	<script>
+		for (const button of document.querySelectorAll('.demo-switch button'))
+			button.addEventListener('click', () => document.getElementById('switch').setAttribute('lg', button.value))
+	</script>
+</body>
+</html>

@@ -81,7 +81,7 @@ function motionHeadlines(html, page, iconsDir) {
 }
 
 /* Hand-written family pages: each headline gets its layout icon before the name, as the generated pages' headlines have (docs/icons.md § Demo headlines) */
-const ICON_PAGES = { 'circle.html': 'circle', 'conveyor.html': 'conveyor', 'stack.html': 'stack', 'tilt.html': 'overflow' }
+const ICON_PAGES = { 'circle.html': 'circle', 'conveyor.html': 'conveyor', 'stack.html': 'stack', 'story.html': 'story', 'tilt.html': 'overflow' }
 
 function layoutHeadlines(html, family, iconsDir) {
 	const tokenRe = new RegExp(`(?<![\\w-])${family}(?:\\([^)]*\\))?(?![\\w-])`, 'g')
@@ -621,6 +621,7 @@ const INDEX_GROUPS = [
 		['mosaic.html', 'Mosaic', '5 patterns, including hex'],
 		['stack.html', 'Stack', 'Layers in one cell, and the scroll stacks pin, reveal, seq, deck, pan and depth'],
 		['conveyor.html', 'Conveyor', 'Items glide along a diagonal as the page scrolls, in four directions'],
+		['story.html', 'Story', 'A sticky stage beside text steps; each step brings in its own layer'],
 		['tilt.html', 'Tilt', 'A row that turns in 3D as you scroll sideways, the centred item facing you'],
 		['circle.html', 'Circle', 'Items around a circle, like a clock face'],
 		['autofit.html', 'Autofit', 'auto(fit) and auto(fill)'],
@@ -632,6 +633,7 @@ const INDEX_GROUPS = [
 		['overflow.html', 'Overflow', 'Horizontal scroller — preview, snap, fade, center/frame'],
 		['carousel.html', 'Carousel', 'media= controls: dots, arrows, paging, autoplay'],
 		['gapdeco.html', 'Gap decorations', 'Rules drawn in the grid gaps'],
+		['morph.html', 'Morph', 'Items glide to their new places when the layout changes'],
 	]],
 	['Motion', 'Scroll-driven animation. The engine lives in @browser.style/base; load it alongside layout.css.', [
 		['animate.html', 'Animate', 'animate= — the children animate, staggered'],

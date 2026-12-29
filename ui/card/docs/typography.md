@@ -351,6 +351,21 @@ Rebrand the static scale in one place by overriding `--font-size-*` globally —
 
 ---
 
+## Headline reveal — `hl(rise)`
+
+`hl(rise)` lets the headline rise into place from behind its own lower edge as the card
+scrolls in:
+
+```html
+<ui-card content="hl(rise)">…</ui-card>
+```
+
+It follows the scroll on the card's `--ui-card-view` timeline (from `entry 20%` to
+`cover 35%`). When the card is an item of a layout with a trigger word
+(`<lay-out animate="fade-up() trigger">`), the headline plays on the card's trigger instead,
+`--ui-content-hl-rise-dur` (`0.7s`) long, just after the card itself. The headline moves as
+one block and its text stays whole for screen readers. It is off with reduced motion.
+
 ## How resolution works (when you need to reason about it)
 
 - **Co-located tokens compose relationally.** `scl()` + any size on the same host (or inherited without an intermediate override): the size reads the shifted ladder. This is the normal case and the one to reach for.
