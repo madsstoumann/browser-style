@@ -81,7 +81,7 @@ function motionHeadlines(html, page, iconsDir) {
 }
 
 /* Hand-written family pages: each headline gets its layout icon before the name, as the generated pages' headlines have (docs/icons.md § Demo headlines) */
-const ICON_PAGES = { 'circle.html': 'circle', 'conveyor.html': 'conveyor', 'stack.html': 'stack', 'story.html': 'story', 'tilt.html': 'overflow' }
+const ICON_PAGES = { 'circle.html': 'circle', 'conveyor.html': 'conveyor', 'stack.html': 'stack', 'story.html': 'story', 'tilt.html': 'overflow', 'morph.html': 'morph' }
 
 function layoutHeadlines(html, family, iconsDir) {
 	const tokenRe = new RegExp(`(?<![\\w-])${family}(?:\\([^)]*\\))?(?![\\w-])`, 'g')
@@ -91,7 +91,9 @@ function layoutHeadlines(html, family, iconsDir) {
 		let tokens = m[2].match(tokenRe) || []
 		if (!tokens.length) {
 			const tag = m[3].match(/<lay-out\s[^>]*>/)?.[0] || ''
-			tokens = family === 'overflow'
+			tokens = family === 'morph'
+				? (/\smorph[\s>=]/.test(tag) ? ['morph'] : [])
+				: family === 'overflow'
 				? (tag.match(/overflow="([^"]*)"/)?.[1].split(/\s+/) || []).map(w => `overflow(${w})`)
 				: [...tag.matchAll(/(?:xs|sm|md|lg|xl|xxl)="([^"]*)"/g)].flatMap(a => a[1].match(tokenRe) || [])
 		}

@@ -12,7 +12,7 @@ const PHOTO = {
 	'legibility.json': 'autumn.jpg', 'scm-strength.json': 'hubble.png', 'scm-reach.json': 'hubble.png',
 	'spl.json': 'finance.png', 'off.json': 'sport-match.png', 'asr.json': 'elephants.png', 'tal.json': 'quantum.png', 'scl.json': 'river.png', 'wid.json': 'river.png',
 	'obp.json': 'hammershus.png', 'rds.json': 'mindfulness.png', 'shp.json': 'mindfulness.png', 'media.json': 'elephants.png',
-	'hover.json': 'gastronomy.png', 'frame.json': 'finance.png', 'theme.json': 'hammershus.png',
+	'hover.json': 'gastronomy.png', 'motion.json': 'hammershus.png', 'headline.json': 'river.png', 'frame.json': 'finance.png', 'theme.json': 'hammershus.png',
 	'furniture.json': 'ergochair.png', 'reveal.json': 'movie_01.png', 'reveal-icon.json': 'movie_02.png',
 	'carousel.json': 'river.png', 'lightbox.json': 'river.png'
 }
@@ -42,6 +42,8 @@ const ONE = new Set(['wid.json'])
 /* a line under the set description */
 const HINT = {
 	'hover.json': 'Hover the cards to compare.',
+	'motion.json': 'Scroll the page to see it move.',
+	'headline.json': 'Scroll the page to see it move.',
 	'reveal.json': 'Click a card to open it.',
 	'reveal-icon.json': 'Click a card to open it.',
 	'carousel.json': 'Swipe, or use the controls.',
@@ -98,6 +100,8 @@ export function spec(set, icon) {
 			if (id === 'hov(shape)') pick(k, 'media', 'hov(shape)', 'shp(pt-d)')
 			else if (id !== 'hov(none)') pick(k, 'media', id)
 			break
+		case 'motion.json': k.variant.push('col'); k.media = ['asr(16/9)']; pick(k, 'media', id); break
+		case 'headline.json': k.variant.push('col'); k.media = ['asr(16/9)']; pick(k, 'content', id); k.text = 'full'; break
 		case 'frame.json': k.variant.push('col'); pick(k, 'variant', id); break
 		case 'theme.json': theme(k, id); break
 		case 'furniture.json': furniture(k, id); break

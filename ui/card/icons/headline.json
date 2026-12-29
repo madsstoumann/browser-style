@@ -1,0 +1,16 @@
+{
+  "name": "Headline motion",
+  "token": "hl(rise)",
+  "desc": "The headline rises into view through a mask as the card scrolls in.",
+  "order": 17.5,
+  "page": "layout",
+  "icons": [
+    { "id": "hl(rise)", "label": "Rise", "icon": [
+      { "x": 8, "y": 30, "w": 64, "h": 9.2, "rx": 2.3 },
+      { "x": 8, "y": 42, "w": 64, "h": 9.2, "rx": 2.3, "class": "light" },
+      { "x": 8, "y": 58, "w": 84, "h": 5.75, "rx": 2.3 },
+      { "x": 8, "y": 67.2, "w": 50.4, "h": 5.75, "rx": 2.3 },
+      { "type": "path", "d": "M87 50V28M81 34l6-6 6 6", "stroke": 3, "class": "mid" }
+    ] }
+  ]
+}

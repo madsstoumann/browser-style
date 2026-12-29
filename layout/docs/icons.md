@@ -10,6 +10,7 @@ the motion icons on [dist/icons-motion.html](https://v4.browser.style/layout/dis
 | `layouts/*.json`, each layout's `icon` | `dist/icons/<token>.svg` | one icon per layout token, `grid(3a).svg` |
 | `icons/motion/*.json` | `dist/icons/motion/<name>.svg` | one icon per animation in `animate=` and `animate-self=` |
 | `icons/overflow.json` | `dist/icons/overflow(<word>).svg` | one icon per `overflow` word that changes the look, `overflow(tilt).svg` |
+| `icons/attributes.json` | `dist/icons/<attribute>.svg` | one icon per layout attribute that has no token, `morph.svg` |
 
 `npm run build:icons` in `layout` builds both (`src/icons.js`, which calls `src/motion-icons.js`);
 `npm run build:demo` and `build:all` run it too. The build is idempotent and fails on two

@@ -117,6 +117,17 @@ export function buildIcons(layoutsDir, outputDir, gap = 2, borderRadius = 4) {
 			console.log(`✓ Generated ${entries.length} overflow icons from icons/overflow.json`)
 		}
 
+		/* icons/attributes.json: one icon per layout attribute, <attribute>.svg */
+		const attrSource = path.join(layoutsDir, '..', 'icons', 'attributes.json')
+		if (fs.existsSync(attrSource)) {
+			const entries = Object.entries(JSON.parse(fs.readFileSync(attrSource, 'utf8')))
+			renderIcons(entries.map(([id, icon]) => ({ id, icon })), gap, borderRadius).forEach((icon, index) => {
+				fs.writeFileSync(path.join(outputDir, `${entries[index][0]}.svg`), icon)
+			})
+			totalIcons += entries.length
+			console.log(`✓ Generated ${entries.length} attribute icons from icons/attributes.json`)
+		}
+
 		totalIcons += buildMotionIcons(path.join(outputDir, 'motion'))
 
 		console.log(`\n✓ Total: Generated ${totalIcons} SVG icon files\n`)
