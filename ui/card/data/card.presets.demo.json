@@ -45,6 +45,12 @@
       "element": "ui-media",
       "media": "asr(16/9)"
     },
+    "media-asr-2x1": {
+      "name": "Media Aspect 2:1",
+      "description": "Standalone <ui-media> frame, 2:1 crop",
+      "element": "ui-media",
+      "media": "asr(2/1)"
+    },
     "media-asr-21x9": {
       "name": "Media Aspect 21:9",
       "description": "Standalone <ui-media> frame, 21:9 crop",
