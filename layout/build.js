@@ -75,6 +75,7 @@ async function build() {
 			cssnano({ preset: ['cssnano-preset-advanced', {
 				convertValues: false,
 				reduceIdents: false,
+				mergeIdents: false,
 				discardUnused: false
 			}] })
 		]).process(css, { from: outputPath })
