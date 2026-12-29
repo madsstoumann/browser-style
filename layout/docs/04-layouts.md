@@ -376,6 +376,13 @@ stage is a screen tall (`--layout-story-height`) and sticks at `--layout-story-t
 `--layout-story-cols` sets the two columns (`1fr 1fr`), and `--layout-story-stage: 2` puts
 the stage on the other side.
 
+On a portrait screen, such as a tablet held upright or a 1080×1920 monitor, the stage fills
+the whole screen and each step scrolls over it as a panel, centred in its own screen-tall row.
+`--layout-story-panel` sets the panel colour (`Canvas`), `--layout-story-panel-w` its widest
+size (`32rem`) and `--layout-story-panel-r` its corners (`0.75rem`).
+
+![story(fade) on a 1080×1920 screen: the photo fills the screen and the step text sits on a panel over it](assets/story-portrait.jpg)
+
 In Chrome each change is a scroll-triggered animation of `--layout-story-dur` (`0.6s`).
 Safari has no scroll triggers yet, so there the layer follows the scroll over the first
 `--layout-story-blend` (`15%`) of its step. With reduced motion, layers swap without an

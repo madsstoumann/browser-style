@@ -117,6 +117,20 @@
 		& > :first-child > :nth-child(6) { animation-trigger: --story-6 play-forwards play-backwards; }
 		& > :first-child > :nth-child(7) { animation-trigger: --story-7 play-forwards play-backwards; }
 		& > :first-child > :nth-child(8) { animation-trigger: --story-8 play-forwards play-backwards; }
+		@media (orientation: portrait) {
+			--_sty-gtc: 1fr;
+			--_sty-gar: var(--layout-story-step, 100dvh);
+			& > :first-child { --_sty-ga: 1 / 1 / span calc(sibling-count() - 1); }
+			& > :not(:first-child) {
+				--_sty-ga: calc(sibling-index() - 1) / 1;
+				--_sty-as: center;
+				--_sty-bg: var(--layout-story-panel, Canvas);
+				--_sty-mbs: auto;
+				--_sty-mis: var(--layout-story-panel-w, 32rem);
+				--_sty-pad: calc(var(--layout-space-unit) * 1.5);
+				--_sty-rad: var(--layout-story-panel-r, 0.75rem);
+			}
+		}
 		@supports (timeline-trigger-name: --t) {
 			& > :first-child > :not(:first-child) {
 				animation-duration: var(--layout-story-dur, 0.6s);

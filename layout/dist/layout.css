@@ -719,6 +719,20 @@
 		& > :first-child > :nth-child(6) { animation-trigger: --story-6 play-forwards play-backwards; }
 		& > :first-child > :nth-child(7) { animation-trigger: --story-7 play-forwards play-backwards; }
 		& > :first-child > :nth-child(8) { animation-trigger: --story-8 play-forwards play-backwards; }
+		@media (orientation: portrait) {
+			--_sty-gtc: 1fr;
+			--_sty-gar: var(--layout-story-step, 100dvh);
+			& > :first-child { --_sty-ga: 1 / 1 / span calc(sibling-count() - 1); }
+			& > :not(:first-child) {
+				--_sty-ga: calc(sibling-index() - 1) / 1;
+				--_sty-as: center;
+				--_sty-bg: var(--layout-story-panel, Canvas);
+				--_sty-mbs: auto;
+				--_sty-mis: var(--layout-story-panel-w, 32rem);
+				--_sty-pad: calc(var(--layout-space-unit) * 1.5);
+				--_sty-rad: var(--layout-story-panel-r, 0.75rem);
+			}
+		}
 		@supports (timeline-trigger-name: --t) {
 			& > :first-child > :not(:first-child) {
 				animation-duration: var(--layout-story-dur, 0.6s);
@@ -1915,12 +1929,13 @@
 
   lay-out[md*="story("] {
     --_pn: 4;
-    --layout-gtc: var(--layout-story-cols, 1fr 1fr);
+    --layout-gtc: var(--_sty-gtc, var(--layout-story-cols, 1fr 1fr));
     align-items: start;
+    grid-auto-rows: var(--_sty-gar, auto);
   }
 
   lay-out[md*="story("] > *:first-child {
-    --layout-ga: 1 / var(--layout-story-stage, 1) / span calc(sibling-count() - 1) / span 1;
+    --layout-ga: var(--_sty-ga, 1 / var(--layout-story-stage, 1) / span calc(sibling-count() - 1) / span 1);
     align-self: start;
     block-size: var(--layout-story-height, 100dvh);
     display: grid;
@@ -1934,9 +1949,16 @@
   }
 
   lay-out[md*="story("] > *:not(:first-child) {
-    --layout-ga: auto / calc(3 - var(--layout-story-stage, 1));
+    --layout-ga: var(--_sty-ga, auto / calc(3 - var(--layout-story-stage, 1)));
     align-content: center;
-    min-block-size: var(--layout-story-step, 100dvh);
+    align-self: var(--_sty-as, auto);
+    background: var(--_sty-bg, none);
+    border-radius: var(--_sty-rad, 0);
+    justify-self: var(--_sty-as, auto);
+    max-inline-size: var(--_sty-mis, none);
+    min-block-size: var(--_sty-mbs, var(--layout-story-step, 100dvh));
+    padding: var(--_sty-pad, 0);
+    z-index: 1;
   }
 
   lay-out[md*="story(fade)"] {
