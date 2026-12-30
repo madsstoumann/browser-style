@@ -1,0 +1,45 @@
+{
+  "name": "@browser.style/choice",
+  "version": "4.0.0-next.0",
+  "description": "CSS-first choice card: a question with stacked radio options that collapses to the picked one",
+  "type": "module",
+  "style": "index.css",
+  "exports": {
+    ".": {
+      "style": "./index.css"
+    },
+    "./style": "./index.css",
+    "./index.css": "./index.css",
+    "./ui-choice.css": "./ui-choice.css"
+  },
+  "files": [
+    "index.css",
+    "ui-choice.css"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/",
+    "tag": "next"
+  },
+  "keywords": [
+    "browser.style",
+    "choice",
+    "radio-group",
+    "css-first"
+  ],
+  "author": "Mads Stoumann",
+  "license": "ISC",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/madsstoumann/browser-style.git",
+    "directory": "ui/choice"
+  },
+  "homepage": "https://browser.style/ui/choice",
+  "peerDependencies": {
+    "@browser.style/base": "^2.0.0-next.1",
+    "@browser.style/icon": "^4.1.0-next.1"
+  },
+  "peerDependenciesMeta": {
+    "@browser.style/icon": { "optional": true }
+  }
+}

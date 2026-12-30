@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<head>
+	<title>Choice</title>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<meta name="color-scheme" content="light dark">
+	<meta name="description" content="CSS-only choice card: a question with stacked options that collapses to the one you pick.">
+	<meta name="view-transition" content="same-origin">
+	<link rel="stylesheet" href="/ui/base/index.css">
+	<link rel="stylesheet" href="/ui/icon/ui-icon.css">
+	<link rel="stylesheet" href="/ui/chip/ui-chip.css">
+	<link rel="stylesheet" href="ui-choice.css">
+	<style>
+		.demo-grid { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fill, minmax(min(24rem, 100%), 1fr)); align-items: start; }
+	</style>
+</head>
+<body>
+	<main>
+		<h1>UI: Choice</h1>
+		<p>
+			<code>&lt;ui-choice&gt;</code> asks one question and lists the answers as stacked options. Pick one and the others fold away, leaving your answer with a checkmark. <em>Change</em> opens the list again. It is a <code>&lt;fieldset&gt;</code> of radio buttons, styled with CSS only.
+		</p>
+
+		<h2>Default</h2>
+		<div class="demo-grid">
+			<ui-choice>
+				<fieldset>
+					<legend>
+						<small><ui-icon><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 1 3.5 6.6L4 20l1.2-3.6A8 8 0 0 1 4 12"/></svg></ui-icon> Start a new project</small>
+						How do you want to load browser.style?
+					</legend>
+					<label>
+						<input type="radio" name="load" value="npm">
+						<strong>npm packages <ui-chip size="sm" variant="light" theme="blue-700">Recommended</ui-chip></strong>
+						<span>Install @browser.style/base and the components you use. Your bundler picks up updates with each release.</span>
+						<ui-icon type="check"></ui-icon>
+					</label>
+					<label>
+						<input type="radio" name="load" value="cdn">
+						<strong>Link the CSS from a CDN</strong>
+						<span>One &lt;link&gt; per package, in the order base, carousel, card. No build step.</span>
+						<ui-icon type="check"></ui-icon>
+					</label>
+					<label>
+						<input type="radio" name="load" value="copy">
+						<strong>Copy the sheets</strong>
+						<span>Paste the CSS files into your project and update them by hand.</span>
+						<ui-icon type="check"></ui-icon>
+					</label>
+					<label data-change><input type="radio" name="load" value="">Change</label>
+				</fieldset>
+			</ui-choice>
+
+			<ui-choice theme="gray-800">
+				<fieldset>
+					<legend>Which card arrangement do you need?</legend>
+					<label>
+						<input type="radio" name="arrangement" value="col">
+						<strong>Column</strong>
+						<span>Media on top, text below. The default <code>variant="col"</code>.</span>
+						<ui-icon type="check"></ui-icon>
+					</label>
+					<label>
+						<input type="radio" name="arrangement" value="row" checked>
+						<strong>Row <ui-chip size="sm" variant="light" theme="green-700">Most used</ui-chip></strong>
+						<span>Media beside the text, for lists and search results.</span>
+						<ui-icon type="check"></ui-icon>
+					</label>
+					<label>
+						<input type="radio" name="arrangement" value="ovr">
+						<strong>Overlay</strong>
+						<span>Text on top of the image with <code>ovr()</code>.</span>
+						<ui-icon type="check"></ui-icon>
+					</label>
+					<label data-change><input type="radio" name="arrangement" value="">Change</label>
+				</fieldset>
+			</ui-choice>
+		</div>
+		<p>The second card uses <code>theme="gray-800"</code> and starts with an option already <code>checked</code>, so it renders collapsed.</p>
+
+		<h2>Without Change</h2>
+		<p>Leave out the <code>data-change</code> label and the first pick is final for pointer users. Keyboard users can still move between options with the arrow keys.</p>
+		<div class="demo-grid">
+			<ui-choice size="md">
+				<fieldset>
+					<legend>Publish card 4.0.0-next.12 to npm?</legend>
+					<label>
+						<input type="radio" name="ship" value="yes">
+						<strong>Publish</strong>
+						<span>Run <code>npm run publish-next</code> from the repo root.</span>
+						<ui-icon type="check"></ui-icon>
+					</label>
+					<label>
+						<input type="radio" name="ship" value="no">
+						<strong>Hold</strong>
+						<span>Wait for the Safari check of the new tokens.</span>
+						<ui-icon type="check"></ui-icon>
+					</label>
+				</fieldset>
+			</ui-choice>
+
+			<fieldset class="ui-choice" data-theme="blue-100">
+				<legend>Class host: <code>fieldset.ui-choice</code></legend>
+				<label>
+					<input type="radio" name="cls" value="a">
+					<strong>First option</strong>
+					<span>Same markup without the custom element wrapper.</span>
+					<ui-icon type="check"></ui-icon>
+				</label>
+				<label>
+					<input type="radio" name="cls" value="b">
+					<strong>Second option</strong>
+					<span>The theme goes on <code>data-theme</code>.</span>
+					<ui-icon type="check"></ui-icon>
+				</label>
+				<label data-change><input type="radio" name="cls" value="">Change</label>
+			</fieldset>
+		</div>
+
+		<h2>Disabled option</h2>
+		<div class="demo-grid">
+			<ui-choice>
+				<fieldset>
+					<legend>Carousel controls</legend>
+					<label>
+						<input type="radio" name="controls" value="dots">
+						<strong>Dots</strong>
+						<span>Scroll markers under the slides.</span>
+						<ui-icon type="check"></ui-icon>
+					</label>
+					<label>
+						<input type="radio" name="controls" value="arrows" disabled>
+						<strong>Arrows</strong>
+						<span>Add <code>nav</code> to the media frame first.</span>
+						<ui-icon type="check"></ui-icon>
+					</label>
+					<label data-change><input type="radio" name="controls" value="">Change</label>
+				</fieldset>
+			</ui-choice>
+		</div>
+	</main>
+</body>
+</html>

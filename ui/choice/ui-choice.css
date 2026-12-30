@@ -1,0 +1,201 @@
+/**
+ * ui-choice — a question with stacked radio options that collapses to the picked one. Docs: readme.md
+ * @version 1.0.0
+ * @date 2026-12-30
+ * @author Mads Stoumann
+ */
+@layer bs-component {
+	/* host = the card box: <ui-choice> around a fieldset, or fieldset.ui-choice. Docs: readme.md § Hosts */
+	:where(ui-choice, .ui-choice) {
+		--ui-choice-border-color: var(--color-border);
+		--ui-choice-border-width: 1px;
+		--ui-choice-check-color: currentColor;
+		--ui-choice-check-size: 1.25em;
+		--ui-choice-duration: var(--duration-normal);
+		--ui-choice-easing: var(--ease-default);
+		--ui-choice-gap: 0.25em;
+		--ui-choice-hairline: var(--color-border);
+		--ui-choice-hover-bg: color-mix(in oklab, currentColor 6%, transparent);
+		--ui-choice-muted: color-mix(in oklab, currentColor 62%, transparent);
+		--ui-choice-padding: 1.25em;
+		--ui-choice-option-padding: 1em;
+		--ui-choice-option-bleed: 0.75em;
+		--ui-choice-radius: var(--radius-xl);
+
+		/* size ladder shared with ui/button-group */
+		&:is([size~="xs"],  [data-size~="xs"])  { --ui-choice-font-size: 0.5em; }
+		&:is([size~="sm"],  [data-size~="sm"])  { --ui-choice-font-size: 0.75em; }
+		&:is([size~="md"],  [data-size~="md"])  { --ui-choice-font-size: 0.875em; }
+		&:is([size~="lg"],  [data-size~="lg"])  { --ui-choice-font-size: 1em; }
+		&:is([size~="xl"],  [data-size~="xl"])  { --ui-choice-font-size: 1.15em; }
+		&:is([size~="2xl"], [data-size~="2xl"]) { --ui-choice-font-size: 1.4em; }
+
+		/* theme resolver paints the host; the frame follows currentColor */
+		&:is([theme], [data-theme]) {
+			--ui-choice-border-color: color-mix(in oklab, currentColor 18%, transparent);
+			--ui-choice-hairline: color-mix(in oklab, currentColor 18%, transparent);
+			color: var(--_theme-c, var(--_theme-ink));
+		}
+
+		border: var(--ui-choice-border-width) solid var(--ui-choice-border-color);
+		border-radius: var(--ui-choice-radius);
+		box-sizing: border-box;
+		display: block;
+		font-size: var(--ui-choice-font-size, 1em);
+		interpolate-size: allow-keywords;
+		margin: 0;
+		min-inline-size: 0;
+		padding: var(--ui-choice-padding);
+	}
+
+	/* variant="plain" — no frame */
+	:where(ui-choice, .ui-choice):where([variant~="plain"], [data-variant~="plain"]) {
+		--ui-choice-border-width: 0;
+		--ui-choice-padding: 0;
+	}
+
+	:where(ui-choice > fieldset) {
+		all: unset;
+		display: block;
+	}
+
+	/* THE LIST — wrapped fieldset or class host */
+	:where(ui-choice > fieldset, fieldset.ui-choice) {
+		/* floated legend: no border notch. Docs: readme.md § Notes */
+		& > legend {
+			float: inline-start;
+			font-size: 1.15em;
+			font-weight: 600;
+			inline-size: 100%;
+			line-height: 1.35;
+			margin: 0;
+			padding: 0 0 0.5em;
+			text-wrap: pretty;
+			/* context line */
+			& small {
+				align-items: center;
+				color: var(--ui-choice-muted);
+				display: flex;
+				font-size: 0.8em;
+				font-weight: 400;
+				gap: 0.4em;
+				margin-block-end: 0.5em;
+			}
+		}
+
+		/* option = every label but [data-change] */
+		& > label { clear: both; }
+		& > label:not([data-change]) {
+			border-radius: var(--radius-md);
+			column-gap: 1em;
+			cursor: pointer;
+			display: grid;
+			grid-template-columns: 1fr auto;
+			margin: 0 calc(-1 * var(--ui-choice-option-bleed));
+			overflow: clip;
+			padding: var(--ui-choice-option-padding) var(--ui-choice-option-bleed);
+			position: relative;
+			row-gap: var(--ui-choice-gap);
+			transition-behavior: allow-discrete;
+			transition-duration: var(--ui-choice-duration);
+			transition-property: block-size, opacity, padding-block;
+			transition-timing-function: var(--ui-choice-easing);
+			/* hairline, inset to the text column */
+			&::before {
+				border-block-start: 1px solid var(--ui-choice-hairline);
+				content: "";
+				inset: 0 var(--ui-choice-option-bleed) auto;
+				position: absolute;
+				transition: opacity var(--ui-choice-duration) var(--ui-choice-easing);
+			}
+			&:nth-child(1 of label:not([data-change]))::before,
+			&:hover::before, &:hover + label::before,
+			&:has(:focus-visible)::before, &:has(:focus-visible) + label::before { opacity: 0; }
+
+			& > strong {
+				align-items: center;
+				display: flex;
+				flex-wrap: wrap;
+				font-weight: 600;
+				gap: 0.25em 0.75em;
+				grid-column: 1;
+			}
+			& > span {
+				color: var(--ui-choice-muted);
+				grid-column: 1;
+				text-wrap: pretty;
+			}
+			& > ui-icon {
+				align-self: center;
+				color: var(--ui-choice-check-color);
+				grid-column: 2;
+				grid-row: 1 / span 2;
+				opacity: 0;
+				scale: 0.4;
+				transition: opacity var(--ui-choice-duration) var(--ui-choice-easing),
+				            scale var(--ui-choice-duration) var(--ui-choice-easing);
+				--ui-icon-size: var(--ui-choice-check-size);
+			}
+			&:has(:checked) > ui-icon { opacity: 1; scale: 1; }
+			&:has(:disabled) { cursor: not-allowed; opacity: 0.5; }
+		}
+
+		/* radio visually hidden, same recipe as base's [data-sr] */
+		& > label > input {
+			block-size: 1px;
+			border: 0;
+			clip-path: inset(50%);
+			inline-size: 1px;
+			margin: 0;
+			overflow: hidden;
+			position: absolute;
+			white-space: nowrap;
+		}
+
+		@media (any-hover: hover) {
+			& > label:not([data-change]):not(:has(:checked, :disabled)):hover {
+				background: linear-gradient(var(--ui-choice-hover-bg), var(--ui-choice-hover-bg));
+			}
+		}
+		& > label:has(:focus-visible) {
+			outline: 2px solid var(--color-accent);
+			outline-offset: -2px;
+		}
+
+		/* Change = a value="" radio in the same group; shown only when collapsed. Docs: readme.md § Change */
+		& > label[data-change] {
+			color: var(--ui-choice-muted);
+			cursor: pointer;
+			display: none;
+			font-size: 0.875em;
+			justify-self: end;
+			margin-block-start: 0.5em;
+			text-align: end;
+			text-decoration: underline;
+			text-underline-offset: 0.2em;
+			@media (any-hover: hover) { &:hover { color: inherit; } }
+		}
+	}
+
+	/* collapsed: picked, and not keyboard-focused. Docs: readme.md § Keyboard */
+	:where(ui-choice > fieldset, fieldset.ui-choice):has(> label:not([data-change]) > input:checked):not(:has(> label > input:focus-visible)) {
+		& > label { clear: both; }
+		& > label:not([data-change]) {
+			&::before { opacity: 0; }
+			&:not(:has(:checked)) {
+				block-size: 0;
+				opacity: 0;
+				padding-block: 0;
+				row-gap: 0;
+			}
+		}
+		& > label[data-change] { display: block; }
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		:where(ui-choice > fieldset, fieldset.ui-choice) > label,
+		:where(ui-choice > fieldset, fieldset.ui-choice) > label > ui-icon {
+			transition-duration: 0s;
+		}
+	}
+}
